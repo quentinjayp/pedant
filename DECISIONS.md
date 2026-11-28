@@ -162,7 +162,8 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **New conversation:** the mode's description at the top; below it, the whole page scrolls: Level, Mode, Style, Scenario, Language, then Start.
   - **Dropdowns:** a choice with more than three options is a dropdown, with a search box at the top of its menu. Scenario and Language are.
   - **Language:** chosen, then started with Start, and remembered for the next conversation.
-- **Loading:** an estimated loading bar. The app opens without a loading screen while the models load behind it.
+- **Loading:** an estimated loading bar. The app opens without a loading screen while the models load behind it. Gemma and ZIPA load side by side.
+- **Debug mode:** in Settings, off by default. Only with it on does the app record its steps and an event log, and report a crash the next time it opens: recording writes to storage before each step, which slows the app a little.
 - **Battery:** a notice asks for unrestricted battery use and opens that setting.
 - **Footer:** the conversation footer folds away with a chevron, leaving the talk button.
 - **Talk buttons:** a tap starts listening and a second tap stops it, on every talk button (the conversation's, the practice window's, the word-by-word page's and the quiz's).

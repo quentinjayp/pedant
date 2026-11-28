@@ -145,6 +145,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var band by mutableStateOf(Band.entries.firstOrNull { it.name == uiPrefs.getString("band", null) } ?: Band.Basic)
         private set
 
+    /** Debug mode (Settings): records what the app does, and reports a crash when it opens next. Off by default. */
+    var debugMode by mutableStateOf(uiPrefs.getBoolean(Diagnostics.DEBUG_MODE, false))
+        private set
+
+    fun chooseDebugMode(on: Boolean) {
+        debugMode = on
+        uiPrefs.edit().putBoolean(Diagnostics.DEBUG_MODE, on).commit()
+        // Turned off, what was recorded goes, so turning it on again doesn't report an old step as a crash.
+        if (!on) diagnostics.clear()
+    }
+
     /** Chooses the band for a new conversation. The scenario chosen is kept only if the band offers it. */
     fun chooseBand(chosen: Band) {
         band = chosen
@@ -460,14 +471,22 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }
             try {
                 withContext(Dispatchers.Default) {
-                    // Gemma first: it needs the most memory, so it loads while the most is free.
-                    if (tutor == null) {
-                        tutor = timedLoad("Gemma") {
-                            Tutor(getApplication(), checkNotNull(store.gemmaFile()) { "Gemma model file is missing" })
+                    // Gemma and ZIPA load side by side, each on its own threads, to open sooner.
+                    coroutineScope {
+                        val gemma = async {
+                            if (tutor == null) {
+                                tutor = timedLoad("Gemma") {
+                                    Tutor(getApplication(), checkNotNull(store.gemmaFile()) { "Gemma model file is missing" })
+                                }
+                            }
                         }
+                        val sounds = async {
+                            if (zipa == null) zipa = timedLoad("ZIPA") { SoundRecognizer(store, diagnostics::log) }
+                        }
+                        gemma.await()
+                        sounds.await()
                     }
                     if (stt == null) stt = SpeechToText(store, diagnostics::log)
-                    if (zipa == null) zipa = timedLoad("ZIPA") { SoundRecognizer(store, diagnostics::log) }
                     diagnostics.step = null
                     loadingStep = null
                 }

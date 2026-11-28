@@ -90,6 +90,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -605,7 +606,33 @@ private fun SettingsScreen(vm: AppViewModel) {
             Text("The Gemma model that talks with you, translates and explains.", fontSize = 13.sp, color = Pastel.InkSoft)
             Gemma.entries.forEach { GemmaRow(vm, it) }
             vm.settingsError?.let { PeachNotice(it) }
+            Spacer(Modifier.height(8.dp))
+            DebugModeSetting(vm)
         }
+    }
+}
+
+/** Debug mode: off unless something needs looking into, since recording slows the app a little. */
+@Composable
+private fun DebugModeSetting(vm: AppViewModel) {
+    SmallLabel("Debug mode", Pastel.InkSoft)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .card(Pastel.White, shape = RoundedCornerShape(20.dp))
+            .clickable { vm.chooseDebugMode(!vm.debugMode) }
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            "Keeps a log of what the app is doing and, if it closes unexpectedly, shows a report the next time it opens. " +
+                "Leave it off unless something needs looking into: recording slows the app a little.",
+            fontSize = 13.sp,
+            color = Pastel.InkSoft,
+            modifier = Modifier.weight(1f),
+        )
+        Switch(checked = vm.debugMode, onCheckedChange = vm::chooseDebugMode)
     }
 }
 
