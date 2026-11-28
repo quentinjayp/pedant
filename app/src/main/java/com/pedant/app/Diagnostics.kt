@@ -26,17 +26,27 @@ class Diagnostics(private val context: Context) {
     /**
      * Whether debug mode is on (Settings, off by default). Only then is anything recorded: the
      * steps, the event log and crashes, and a crash reported when the app opens next. Off, nothing
-     * is written, so nothing slows the app down.
+     * is written, so nothing slows the app down. Turned on, recording starts afresh: nothing from
+     * before (a step, a crash, Android's record of how the app closed) is reported.
      */
-    val enabled: Boolean get() = isEnabled(context)
+    var enabled: Boolean
+        get() = debugMode(context)
+        set(on) {
+            if (on == enabled) return
+            debug = on
+            context.getSharedPreferences("ui", Context.MODE_PRIVATE).edit().putBoolean(DEBUG_MODE, on).apply()
+            if (on) {
+                prefs.edit().remove("step").apply()
+                writer.execute { runCatching { markSeen(recentExits()); eventLog.delete(); javaCrashFile.delete() } }
+            }
+        }
     private val javaCrashFile = File(context.filesDir, "last-crash.txt")
 
-    /** Catches Kotlin/Java crashes and saves their stack trace before the app closes. */
+    /** Catches Kotlin/Java crashes and, in debug mode, saves their stack trace before the app closes. */
     fun installCrashHandler() {
-        if (!enabled) return
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
-            runCatching {
+            if (enabled) runCatching {
                 val trace = StringWriter().also { error.printStackTrace(PrintWriter(it)) }.toString()
                 javaCrashFile.writeText("Thread: ${thread.name}\n$trace")
             }
@@ -173,20 +183,17 @@ class Diagnostics(private val context: Context) {
         else -> "code $reason"
     }
 
-    /** Forgets what was recorded: the step, the event log and any crash, as debug mode is turned off. */
-    fun clear() {
-        prefs.edit().remove("step").commit()
-        writer.execute { runCatching { eventLog.delete(); javaCrashFile.delete() } }
-    }
-
-    companion object {
+    private companion object {
         /** Writes the event log's lines in order, one at a time, off the caller's thread. */
-        private val writer: ExecutorService = Executors.newSingleThreadExecutor { Thread(it, "diagnostics").apply { isDaemon = true } }
+        val writer: ExecutorService = Executors.newSingleThreadExecutor { Thread(it, "diagnostics").apply { isDaemon = true } }
 
         /** Debug mode's setting, in the "ui" preferences with the app's other choices. */
         const val DEBUG_MODE = "debugMode"
 
-        fun isEnabled(context: Context): Boolean =
-            context.getSharedPreferences("ui", Context.MODE_PRIVATE).getBoolean(DEBUG_MODE, false)
+        /** Debug mode, read once and then kept, since it's asked before every step. */
+        @Volatile var debug: Boolean? = null
+
+        fun debugMode(context: Context): Boolean =
+            debug ?: context.getSharedPreferences("ui", Context.MODE_PRIVATE).getBoolean(DEBUG_MODE, false).also { debug = it }
     }
 }

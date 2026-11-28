@@ -31,6 +31,14 @@ enum class Mode(val title: String, val about: String) {
     Beginner("Repeat word", "Say what you want in your own language, then say it one word at a time before the whole phrase."),
     Intermediate("Repeat phrase", "Say what you want in your own language, then repeat it back in the language until you get it right."),
     FreeTalk("Free talk", "Say what you want in the language, and the tutor replies. There's nothing to repeat."),
+    ;
+
+    /**
+     * Whether the learner's lines are said in their own language, translated, then repeated and
+     * graded: so ZIPA (which hears sounds) and the translation instructions are wanted. Not in Free
+     * talk, which neither translates nor grades.
+     */
+    val translatesAndGrades: Boolean get() = this != FreeTalk
 }
 
 /**

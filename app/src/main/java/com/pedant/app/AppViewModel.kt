@@ -146,14 +146,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     /** Debug mode (Settings): records what the app does, and reports a crash when it opens next. Off by default. */
-    var debugMode by mutableStateOf(uiPrefs.getBoolean(Diagnostics.DEBUG_MODE, false))
+    var debugMode by mutableStateOf(diagnostics.enabled)
         private set
 
     fun chooseDebugMode(on: Boolean) {
         debugMode = on
-        uiPrefs.edit().putBoolean(Diagnostics.DEBUG_MODE, on).commit()
-        // Turned off, what was recorded goes, so turning it on again doesn't report an old step as a crash.
-        if (!on) diagnostics.clear()
+        diagnostics.enabled = on
     }
 
     /** Chooses the band for a new conversation. The scenario chosen is kept only if the band offers it. */
@@ -246,7 +244,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun chooseMode(chosen: Mode) {
         mode = chosen
         uiPrefs.edit().putString("mode", chosen.name).apply()
-        if (screen == Screen.Conversation) fitZipaToMode()
+        // Loaded ahead of the first try; switching to Free talk lets ZIPA go at the first talk there,
+        // and the translation instructions go now.
+        if (screen == Screen.Conversation && chosen.translatesAndGrades) fitZipaToMode()
+        if (!chosen.translatesAndGrades) tutor?.dropTranslation()
     }
 
     /**
@@ -255,9 +256,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * quiz) loads it then.
      */
     private fun fitZipaToMode() {
-        val needed = mode != Mode.FreeTalk
+        val needed = mode.translatesAndGrades
         viewModelScope.launch(Dispatchers.Default) {
             runCatching { if (needed) zipa?.warm() else zipa?.release() }
+                .onFailure { diagnostics.log("ZIPA couldn't be ${if (needed) "loaded" else "released"}: ${it.message}") }
         }
     }
 
@@ -465,11 +467,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             earlier?.join()
             // Only a full load is a fair guide for next time; otherwise the files' size is.
             val loadingAll = tutor == null && zipa == null
-            val growthKey = "loading-${store.gemma.name}"
+            // Free talk loads without ZIPA, so its loading grows by less.
+            val growthKey = "loading-${store.gemma.name}" + if (mode.translatesAndGrades) "" else "-no-zipa"
             val startBytes = residentBytes()
             val files = listOfNotNull(
                 store.gemmaFile().takeIf { tutor == null },
-                store.zipaModel.takeIf { zipa == null && mode != Mode.FreeTalk },
+                store.zipaModel.takeIf { zipa == null && mode.translatesAndGrades },
             )
             val expected = loadPrefs.getLong(growthKey, 0L).takeIf { it > 0 && loadingAll }
                 ?: files.sumOf { it.length() }.coerceAtLeast(1L)
@@ -486,22 +489,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 withContext(Dispatchers.Default) {
                     // Gemma and ZIPA load side by side, each on its own threads, to open sooner.
                     coroutineScope {
-                        val gemma = async {
+                        launch {
                             if (tutor == null) {
                                 tutor = timedLoad("Gemma") {
                                     Tutor(getApplication(), checkNotNull(store.gemmaFile()) { "Gemma model file is missing" })
                                 }
                             }
                         }
-                        val sounds = async {
+                        launch {
                             // Not loaded in Free talk, which doesn't grade sounds; it loads when it's needed.
                             if (zipa == null) {
-                                zipa = if (mode == Mode.FreeTalk) SoundRecognizer(store, diagnostics::log, loadNow = false)
-                                else timedLoad("ZIPA") { SoundRecognizer(store, diagnostics::log) }
+                                val loadNow = mode.translatesAndGrades
+                                zipa = timedLoad("ZIPA") { SoundRecognizer(store, diagnostics::log, loadNow) }
                             }
                         }
-                        gemma.await()
-                        sounds.await()
                     }
                     if (stt == null) stt = SpeechToText(store, diagnostics::log)
                     diagnostics.step = null
@@ -692,12 +693,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                             }
                             checkNotNull(tutor).startConversation(lang, scenario, own, band, earlier)
                             diagnostics.log("Gemma ready for the ${lang.englishName} session")
-                            // The learner's lines are translated (not in Free talk): Gemma reads how,
-                            // once, now, so the first translation doesn't wait for it.
-                            if (mode != Mode.FreeTalk) {
-                                runCatching { checkNotNull(tutor).prepareTranslation(lang, register) }
-                                    .onFailure { diagnostics.log("Couldn't prepare translating: ${it.message}") }
-                            }
                         }
                         loadVoice(lang, voice)
                         when (start) {
@@ -949,10 +944,21 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // The speech recognizer loads while the learner talks, ready for when they've finished.
         stt?.expectSpeech()
         // So does ZIPA, if it was released after long audio, when this talk will be graded (not in Free talk).
-        val graded = mode != Mode.FreeTalk || practiceTarget != null || walkTalking || quizTalking
+        // A try at a word or phrase (the practice window, word by word, the quiz) is graded in any mode.
+        val trying = practiceTarget != null || walkTalking || quizTalking
+        val graded = mode.translatesAndGrades || trying
+        // What's said to be translated (no phrase under way): Gemma reads how to translate while the
+        // learner talks, once, so the translation doesn't wait for it.
+        val toTranslate = mode.translatesAndGrades && drill == null && !trying
+        val lang = language
         viewModelScope.launch(Dispatchers.Default) {
             runCatching { stt?.warm() }
-            if (graded) runCatching { zipa?.warm() }
+            // In Free talk ZIPA isn't needed: its memory is given back.
+            runCatching { if (graded) zipa?.warm() else zipa?.release() }
+            if (toTranslate && lang != null) {
+                runCatching { tutor?.prepareTranslation(lang, register) }
+                    .onFailure { diagnostics.log("Couldn't prepare translating: ${it.message}") }
+            }
         }
         viewModelScope.launch { pauseBackground() }
     }

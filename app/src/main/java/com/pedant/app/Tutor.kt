@@ -69,13 +69,14 @@ class Tutor(context: Context, modelFile: File) {
         this.band = band
         conversation?.close()
         conversation = null
+        // A new language, band or own language translates differently: read again when it's wanted.
+        dropTranslation()
         val kept = fitting(earlier.map { if (it.fromLearner) it else Turn(false, compact(it.text)) })
         synchronized(turns) {
             turns.clear()
             turns += kept
         }
-        // Gemma reads the instructions (and what was said before) now, not on the first message. The
-        // conversation is used as it is, not copied, so no second copy of its memory is kept.
+        // Gemma reads the instructions (and what was said before) now, not on the first message.
         conversation = engine.createConversation(
             ConversationConfig(
                 systemInstruction = Contents.of(Instructions.system(language, scenario, own, band)),
@@ -122,10 +123,8 @@ class Tutor(context: Context, modelFile: File) {
      * Translates what the learner wants to say, in its own short conversation so the main one only
      * ever holds the language being learned. [onText] gets the answer as it is written.
      */
-    suspend fun translate(language: Language, register: Register, said: String, onText: (String) -> Unit): String {
-        val instruction = Instructions.translate(language, register, own, band)
-        return askIn(said, onText) { translation(instruction).clone() }
-    }
+    suspend fun translate(language: Language, register: Register, said: String, onText: (String) -> Unit): String =
+        askIn(said, onText) { translation(language, register).clone() }
 
     /**
      * The translation instructions, already read by Gemma, copied for each translation so it doesn't
@@ -135,15 +134,24 @@ class Tutor(context: Context, modelFile: File) {
     private var translating: Pair<String, Conversation>? = null
 
     @Synchronized
-    private fun translation(instruction: String): Conversation =
-        translating?.takeIf { it.first == instruction }?.second ?: run {
+    private fun translation(language: Language, register: Register): Conversation {
+        val instruction = Instructions.translate(language, register, own, band)
+        return translating?.takeIf { it.first == instruction }?.second ?: run {
             translating?.second?.close()
             engine.createConversation(oneOff(instruction, prefill = true)).also { translating = instruction to it }
         }
+    }
 
     /** Has Gemma read the translation instructions ahead, so the first translation doesn't wait for them. */
     fun prepareTranslation(language: Language, register: Register) {
-        translation(Instructions.translate(language, register, own, band))
+        translation(language, register)
+    }
+
+    /** Gives back the translation instructions' memory, when nothing will be translated for now (Free talk). */
+    @Synchronized
+    fun dropTranslation() {
+        translating?.second?.close()
+        translating = null
     }
 
     /**
@@ -200,7 +208,7 @@ class Tutor(context: Context, modelFile: File) {
     )
 
     /** Asks [question] in the one-off conversation [make] sets up, which is closed afterwards. */
-    private suspend fun askIn(question: String, onText: (String) -> Unit = {}, make: () -> Conversation): String {
+    private suspend fun askIn(question: String, onText: (String) -> Unit, make: () -> Conversation): String {
         // Setting up and closing a conversation reserves and frees memory, which can take seconds when
         // the phone is short of it, so neither is done on the main thread, where it would hold up the
         // screen and touches (the talk button). Not cancellable, so a conversation made is always closed.

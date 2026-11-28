@@ -91,6 +91,8 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -620,7 +622,7 @@ private fun DebugModeSetting(vm: AppViewModel) {
         Modifier
             .fillMaxWidth()
             .card(Pastel.White, shape = RoundedCornerShape(20.dp))
-            .clickable { vm.chooseDebugMode(!vm.debugMode) }
+            .toggleable(value = vm.debugMode, onValueChange = vm::chooseDebugMode, role = Role.Switch)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -632,7 +634,7 @@ private fun DebugModeSetting(vm: AppViewModel) {
             color = Pastel.InkSoft,
             modifier = Modifier.weight(1f),
         )
-        Switch(checked = vm.debugMode, onCheckedChange = vm::chooseDebugMode)
+        Switch(checked = vm.debugMode, onCheckedChange = null)
     }
 }
 

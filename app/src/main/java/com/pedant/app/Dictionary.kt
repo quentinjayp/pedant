@@ -70,8 +70,7 @@ class Dictionary(file: File) : Closeable {
      * in its place ("iyi"); names spelled with it ("İstanbul") are filed under the dotted key.
      */
     fun entries(word: String): List<Entry> {
-        val keys = listOf(key(word)) + if ('İ' in word) listOf(key(word.replace('İ', 'i'))) else emptyList()
-        return keys.distinct().flatMap(::entriesUnder)
+        return setOf(key(word), key(word.replace('İ', 'i'))).flatMap(::entriesUnder)
     }
 
     private fun entriesUnder(key: String): List<Entry> =
