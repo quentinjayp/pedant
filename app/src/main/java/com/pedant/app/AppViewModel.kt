@@ -246,6 +246,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun chooseMode(chosen: Mode) {
         mode = chosen
         uiPrefs.edit().putString("mode", chosen.name).apply()
+        if (screen == Screen.Conversation) fitZipaToMode()
+    }
+
+    /**
+     * ZIPA hears sounds, which only the modes that grade need: in Free talk its memory is given back,
+     * and in the others it's loaded ahead of the first try. Whatever else needs it in Free talk (the
+     * quiz) loads it then.
+     */
+    private fun fitZipaToMode() {
+        val needed = mode != Mode.FreeTalk
+        viewModelScope.launch(Dispatchers.Default) {
+            runCatching { if (needed) zipa?.warm() else zipa?.release() }
+        }
     }
 
     /**
@@ -456,7 +469,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val startBytes = residentBytes()
             val files = listOfNotNull(
                 store.gemmaFile().takeIf { tutor == null },
-                store.zipaModel.takeIf { zipa == null },
+                store.zipaModel.takeIf { zipa == null && mode != Mode.FreeTalk },
             )
             val expected = loadPrefs.getLong(growthKey, 0L).takeIf { it > 0 && loadingAll }
                 ?: files.sumOf { it.length() }.coerceAtLeast(1L)
@@ -481,7 +494,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                             }
                         }
                         val sounds = async {
-                            if (zipa == null) zipa = timedLoad("ZIPA") { SoundRecognizer(store, diagnostics::log) }
+                            // Not loaded in Free talk, which doesn't grade sounds; it loads when it's needed.
+                            if (zipa == null) {
+                                zipa = if (mode == Mode.FreeTalk) SoundRecognizer(store, diagnostics::log, loadNow = false)
+                                else timedLoad("ZIPA") { SoundRecognizer(store, diagnostics::log) }
+                            }
                         }
                         gemma.await()
                         sounds.await()
@@ -657,6 +674,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     }
                 }
                 showConversation(lang, start)
+                fitZipaToMode()
                 try {
                     diagnostics.step = "Starting a ${lang.englishName} session and loading the $voice voice"
                     coroutineScope {
@@ -930,10 +948,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         )
         // The speech recognizer loads while the learner talks, ready for when they've finished.
         stt?.expectSpeech()
-        // So does ZIPA, if it was released after long audio.
+        // So does ZIPA, if it was released after long audio, when this talk will be graded (not in Free talk).
+        val graded = mode != Mode.FreeTalk || practiceTarget != null || walkTalking || quizTalking
         viewModelScope.launch(Dispatchers.Default) {
             runCatching { stt?.warm() }
-            runCatching { zipa?.warm() }
+            if (graded) runCatching { zipa?.warm() }
         }
         viewModelScope.launch { pauseBackground() }
     }

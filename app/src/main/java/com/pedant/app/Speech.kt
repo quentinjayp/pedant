@@ -208,7 +208,12 @@ class SpeechToText(private val store: ModelStore, private val onEvent: (String) 
  * long audio the model is released ([releaseIfGrown]) and loads again the next time it's needed,
  * or ahead of that with [warm]. [onEvent] is told when either happens.
  */
-class SoundRecognizer(private val store: ModelStore, private val onEvent: (String) -> Unit = {}) {
+class SoundRecognizer(
+    private val store: ModelStore,
+    private val onEvent: (String) -> Unit = {},
+    /** Whether to load the model now: not in Free talk, which doesn't grade sounds. */
+    loadNow: Boolean = true,
+) {
     private var recognizer: OfflineRecognizer? = null
 
     /** The longest audio heard since the model was loaded, in seconds. */
@@ -216,7 +221,7 @@ class SoundRecognizer(private val store: ModelStore, private val onEvent: (Strin
 
     init {
         // Loaded from the start, so a model that can't be loaded shows on the loading screen.
-        loaded()
+        if (loadNow) loaded()
     }
 
     private fun loaded(): OfflineRecognizer = recognizer ?: recognizer(
