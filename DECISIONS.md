@@ -31,7 +31,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - ZIPA is released after long audio.
   - Gemma keeps no spare copy of the conversation: it used to keep the conversation's start, so starting the same choices again was faster.
   - Gemma keeps the translation instructions read, once, and copies them for each translation, so it doesn't read them (and their examples) again each time. Not in Free talk, which doesn't translate.
-  - Gemma's working memory stays at 2,048 tokens.
+  - Gemma's working memory stays at 2,048 tokens. Tested with each language's fullest conversation (the instructions and the 2,500 characters of history the app keeps): it takes 1,100–1,640 tokens before Gemma's reply (Czech the most), so 1,536 fails Czech and 1,024 fails every language, and 1,536 would save only about 45 MB. Where a conversation fits, the replies are identical at any limit.
 - **Rejected:** Gemini Nano. It can't be tested without a supported phone or measured in CI.
 - **In the evals:**
   - Qwen3.5-4B and Ministral 3 3B were removed.
