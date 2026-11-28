@@ -24,7 +24,7 @@ competences (pages 130–142), and Appendix 3 (pages 183–185).
 Most scales also have "plus" levels (A2+, B1+, B2+) printed within the level above them. They're
 counted with their level here, which makes no difference at band level.
 
-The Companion Volume also has a Pre-A1 level, below the bands, which isn't used here.
+The Companion Volume also has a Pre-A1 level, below the bands, in [Pre-A1](#pre-a1).
 
 ## The scales that concern Pedant
 
@@ -870,6 +870,209 @@ Vocabulary range, pages 130–131).
   not as the learner's own subject.
 - **Where the language is spoken:** the themes are the same for every language. Gemma sets each
   scene where the language is spoken (task 9).
+
+## Pre-A1
+
+Research for the roadmap's "Investigate sentence starters (Pre-A1)", with French (France) as the one
+language studied. France has its own level for the very start of learning, A1.1, so French has more
+published Pre-A1 material than most languages.
+
+### Sources
+
+- **The Companion Volume** (above). Page numbers are its own.
+- **DGLFLF booklet:** Délégation générale à la langue française et aux langues de France, *Les
+  premiers apprentissages du français : les niveaux A1.1 et A1 du « Cadre européen commun de
+  référence pour les langues »*. It sets the A1.1 and A1 descriptors side by side, for teachers of
+  complete beginners and for DILF examiners. Its A1.1 descriptors are from Beacco et al., *Niveau
+  A1.1 pour le français* (Didier, 2005), which wasn't read.
+  https://www.culture.gouv.fr/content/download/93457/840626
+- **Paris booklet:** Ville de Paris, *Mon livret d'apprentissage du français*, a booklet for adult
+  learners in Paris's French classes, with "I can" statements by level from A1.1 (pages 17, 21 and 25
+  for listening, conversation and speaking).
+  https://cdn.paris.fr/paris/2022/06/15/4cfef0338c170988a9796748f3429294.pdf
+- **DELF Prim A1.1:** CIEP, *DELF Prim A1.1, livret de l'examinateur, production orale*, the oral
+  exam for children at A1.1.
+  https://www.delfdalf.ch/fileadmin/user_upload/Unterlagen/Exemples_examens/A1/A1_1/2018_uploads/DELF_Prim_A1.1_Livret_examinateur.pdf
+- **LMU course:** Sprachenzentrum, Ludwig-Maximilians-Universität München, *Français A 1.1*, the
+  contents of its A1.1 course, from the textbook *Édito A1* (Didier).
+  https://cms-cdn.lmu.de/media/50-zentren/sprachenzentrum/downloads/kursinhalt-franz-a1_1-neu.pdf
+
+Not read: the Council of Europe's own A1.1 documents (rm.coe.int blocks automated downloads); France
+Éducation international's DILF page (blocked the same way); Lire et Écrire's A1.1 materials
+(lire-et-ecrire.be, which didn't download). The English *Breakthrough* specification (A1) was never
+published.
+
+### What Pre-A1 is
+
+The CEFR 2001 already described a band below A1 (quoted in the Companion Volume, page 37):
+
+> A1 (Breakthrough) is probably the lowest "level" of generative language proficiency which can be
+> identified. Before this stage is reached, however, there may be a range of specific tasks which
+> learners can perform effectively using a very restricted range of language and which are relevant
+> to the needs of the learners concerned. […] In certain contexts, for example with young learners,
+> it may be appropriate to elaborate such a "milestone".
+>
+> The following descriptors relate to simple, general tasks, which were scaled below Level A1, but
+> can constitute useful objectives for beginners:
+> - can make simple purchases where pointing or other gesture can support the verbal reference;
+> - can ask and tell day, time of day and date;
+> - can use some basic greetings;
+> - can say yes, no, excuse me, please, thank you, sorry;
+> - can fill in uncomplicated forms with personal details, name, address, nationality, marital status;
+> - can write a short, simple postcard (CEFR 2001 Section 3.5).
+
+The Companion Volume names this band Pre-A1 and fills it out "on the basis of descriptors from the
+Swiss Lingualevel project and the Japanese CEFR-J project, both targeted at primary and lower
+secondary school" (page 38). Its definition (page 243):
+
+> Pre-A1 represents a "milestone" halfway towards Level A1, a band of proficiency at which the learner
+> has not yet acquired a generative capacity, but relies upon a repertoire of words and formulaic
+> expressions.
+
+France's A1.1 covers the same ground. The DGLFLF booklet: "Le niveau A1.1 […] évalue le tout début de
+l'apprentissage du français. Il s'adresse à tous les grands débutants en français langue étrangère"
+(A1.1 assesses the very start of learning French, for complete beginners). Its descriptors allow the
+learner's own language: "communiquer, de façon très simple, en ayant aussi recours à sa langue
+maternelle ou à d'autres langues acquises, si l'interlocuteur parle lentement et distinctement et se
+montre coopératif et bienveillant" (communicate very simply, also using their own language or others
+they know, if the other person speaks slowly and clearly and is cooperative and kind). The Paris
+booklet puts A1.1 listening at "environ 300 mots" (about 300 words), against about 800 at A1 (page
+16).
+
+### The speaking descriptors
+
+The Companion Volume's Pre-A1 descriptors for speaking:
+
+- **Overall oral production** (page 62): "Can produce short phrases about themselves, giving basic
+  personal information (e.g. name, address, family, nationality)."
+- **Sustained monologue: describing experience** (page 63): "Can describe themselves (e.g. name, age,
+  family), using simple words/signs and formulaic expressions, provided they can prepare in advance."
+  "Can express how they are feeling using simple adjectives like 'happy' or 'tired', accompanied by
+  body language."
+- **Compensating** (page 69): "Can point to something and ask what it is."
+- **Overall oral interaction** (page 72): "Can ask and answer questions about themselves and daily
+  routines, using short, formulaic expressions and relying on gestures to reinforce the information."
+- **Understanding an interlocutor** (page 73): "Can understand simple personal information (e.g.
+  name, age, place of residence, origin) when other people introduce themselves slowly and clearly,
+  directly to them, and can understand questions on this theme addressed to them, though the
+  questions may need to be repeated."
+- **Conversation** (page 74): "Can understand and use basic, formulaic expressions such as 'Yes',
+  'No', 'Excuse me', 'Please', 'Thank you', 'No thank you', 'Sorry'. Can recognise simple greetings.
+  Can greet people, state their name and take leave in a simple way."
+- **Obtaining goods and services** (page 78): "Can make simple purchases and/or order food or drink
+  when pointing or other gesture can support the verbal reference."
+- **Information exchange** (page 79): "Can ask and tell what day, time of day and date it is. Can ask
+  for and give a date of birth. Can ask for and give a phone number. Can tell people their age and ask
+  people about their age. Can ask very simple questions for information, such as 'What is this?' and
+  understand one- or two-word/sign answers."
+- **General linguistic range** (page 131): "Can use isolated words/signs and basic expressions in
+  order to give simple information about themselves."
+- **Grammatical accuracy** (page 132): "Can employ very simple principles of word/sign order in short
+  statements."
+- **Propositional precision** (page 142): "Can communicate very basic information about personal
+  details in a simple way."
+- **Fluency** (page 142): "Can manage very short, isolated, rehearsed utterances using gesture and
+  signalled requests for help when necessary."
+
+No Pre-A1 descriptors: Planning (page 69), Turntaking (page 88), Co-operating and Asking for
+clarification (page 89), Phonological control (page 133), Sociolinguistic appropriateness (page 137).
+
+### The French A1.1 descriptors
+
+**DGLFLF booklet, A1.1, Parler** (speaking):
+- "utiliser des expressions élémentaires de salutation et de congé" (use basic greetings and
+  goodbyes);
+- "répondre à des questions simples et poser quelques questions simples sur des informations comme le
+  nom, l'âge, l'origine, la langue, le domicile…" (answer and ask simple questions about name, age,
+  origin, language, where one lives);
+- "comprendre, accepter/refuser et exécuter des instructions très simples" (understand, accept or
+  refuse, and carry out very simple instructions);
+- "demander à quelqu'un de ses nouvelles et réagir" (ask someone how they are and respond);
+- "demander des objets, des services simples à quelqu'un, lui en donner ou lui en rendre, en se
+  débrouillant, en particulier, avec les nombres, l'argent et l'heure…" (ask someone for things or
+  simple services, and give or return them, getting by with numbers, money and the time).
+
+**Paris booklet, A1.1, conversation** (page 21):
+- "Je comprends différentes façons de saluer et je réponds en fonction de ce qu'on me dit : « - Salut
+  ! Ça va ? - Ça va. Et toi ? ». « - Bonjour Madame, vous allez bien ? - Très bien. Et vous ? »."
+- "Je sais quand dire « vous » ou « tu »." (I know when to say vous or tu.)
+- "Je sais répondre à quelqu'un qui me demande comment je m'appelle, où j'habite, quel âge j'ai, ce que
+  je fais et poser à mon tour les mêmes questions." (I can answer someone who asks my name, where I
+  live, my age and what I do, and ask the same.)
+- "Je sais épeler mon nom, mon prénom…" (I can spell my name.)
+- "Je peux demander un prix ou une quantité et comprendre la réponse." (I can ask a price or a
+  quantity and understand the answer.)
+- "Je peux demander un renseignement simple pour aller quelque part et comprendre la réponse, si elle
+  est courte." (I can ask for simple directions and understand a short answer.)
+- What goes with it: questions with rising intonation, "est-ce que", "comment, combien, où, quand";
+  "Qui est-ce ?" against "Qu'est-ce que c'est ?"; "Pourriez-vous… ?", "Peux-tu… ?" to ask a favour;
+  the alphabet; numbers; one -er verb in the present.
+
+**Paris booklet, A1.1, speaking** (page 25):
+- "Je sais dire que je ne comprends pas, demander de répéter ou de parler lentement." (I can say I
+  don't understand, and ask someone to repeat or speak slowly.)
+- "Je sais demander comment on dit quelque chose en français." (I can ask how to say something in
+  French.)
+- "Je peux demander à quelqu'un de m'aider." (I can ask someone for help.)
+- "Je sais exprimer un besoin : « Je voudrais…, il me faut… »." (I can say what I need.)
+- "Je sais remercier quelqu'un ou m'excuser." (I can thank someone or apologise.)
+- "Je sais accepter ou refuser." (I can accept or refuse.)
+- "Je peux dire ce que je ressens : « J'ai froid ! Je suis triste. Je suis malade… »." (I can say how
+  I feel.)
+- "Je peux décrire une photo représentant ma (une) famille." "Je peux décrire une pièce de la maison."
+  (Describing a family photo, a room.)
+
+**Paris booklet, A1.1, listening** (page 17): instructions at the doctor's or the bank, where a place
+is, a price, a phone number, a postcode, the time, the days of the week, family words, whether
+someone accepts or refuses, a public announcement.
+
+### The French A1.1 exams and courses
+
+- **DELF Prim A1.1** (children): the oral is 15 minutes, 25 points, in three parts: "entretien dirigé
+  : parler de soi" (a guided interview about oneself: name, age, nationality, family, pets, home,
+  hobbies, school), "exprimer ses goûts" (saying what one likes, from pictures), "faire une
+  description simple" (describing a picture). The examiner is told: "Indiquez à l'enfant qu'il peut
+  faire répéter un mot ou faire clarifier la question" (tell the child they can ask for a word to be
+  repeated or the question to be explained).
+- **DILF** (adults, A1.1): its oral, from France Éducation international's description as found in a
+  search (the page itself couldn't be read), is "Entretien avec le jury ; demander et donner un prix ;
+  présenter des personnes ou décrire des lieux" (an interview with the examiners; asking and giving a
+  price; introducing people or describing places).
+- **LMU's A1.1 course** (adults, *Édito A1* units 1–5): introducing oneself and personal information;
+  where one lives, likes, family; food shopping, prices, ordering at a restaurant; describing a town,
+  public transport, asking and giving directions; prices, sizes, clothes, the weather. A1.1 here is a
+  first-semester course, with the grammar of A1 (articles, present-tense -er verbs, the futur proche),
+  not a phrase list.
+
+### What the sources agree on
+
+Every source that lists Pre-A1 or A1.1 speaking has these:
+- greeting and saying goodbye;
+- yes, no, please, thank you, excuse me, sorry;
+- saying one's name, and the basic personal details: age, where one is from, where one lives;
+- asking for things and buying them, with numbers, prices and money.
+
+Most have these:
+- the day and the time (Companion Volume, CEFR 2001, DGLFLF, Paris);
+- asking what something is (Companion Volume, Paris);
+- saying how one feels (Companion Volume, Paris);
+- asking how someone is (DGLFLF, Paris; the Companion Volume has it at A1);
+- asking the way, or where something is (Paris, LMU; not in the Companion Volume's Pre-A1);
+- saying one doesn't understand, and asking for a repeat or for slower speech (Paris, DELF Prim; the
+  Companion Volume's Fluency descriptor has "signalled requests for help", and its Asking for
+  clarification scale has no Pre-A1 descriptor).
+
+None of the sources has a list of ten phrases. The CEFR 2001's six "useful objectives for beginners"
+are the nearest, and are tasks, not phrases. The French sources are lists of tasks too ("je peux
+demander un prix"); the exact words are left to the course. Two are the exception: the Companion
+Volume's formulaic expressions ("Yes", "No", "Excuse me", "Please", "Thank you", "No thank you",
+"Sorry") and the Paris booklet's examples ("Ça va ? Et toi ?", "Je voudrais…, il me faut…", "J'ai
+froid ! Je suis triste. Je suis malade…").
+
+The descriptors assume a patient person to talk to: one who speaks slowly, repeats, uses gestures,
+and lets the learner point. The Companion Volume's word for the learner's language is "formulaic":
+rehearsed expressions, not sentences the learner builds ("has not yet acquired a generative
+capacity").
 
 ## Open questions
 
