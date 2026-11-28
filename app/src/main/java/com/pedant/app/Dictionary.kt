@@ -65,12 +65,13 @@ class Dictionary(file: File) : Closeable {
             .joinToString("")
 
     /**
-     * The entries under [word]'s key. Turkish "İ" lower-cases to "i" with a combining dot, not to
-     * Turkish "i", so a word with it ("İyi", starting a sentence) is also looked up with a plain "i"
-     * in its place ("iyi"); names spelled with it ("İstanbul") are filed under the dotted key.
+     * The entries under [word]'s key. Turkish capitals don't lower-case to Turkish letters: "İ"
+     * becomes "i" with a combining dot, and "I" becomes "i", not dotless "ı". So a word with either
+     * ("İyi", "Ilık", starting a sentence) is also looked up with the Turkish letters in their place
+     * ("iyi", "ılık"); names spelled with "İ" ("İstanbul") are filed under the dotted key.
      */
     fun entries(word: String): List<Entry> {
-        return setOf(key(word), key(word.replace('İ', 'i'))).flatMap(::entriesUnder)
+        return setOf(key(word), key(word.replace('İ', 'i').replace('I', 'ı'))).flatMap(::entriesUnder)
     }
 
     private fun entriesUnder(key: String): List<Entry> =
