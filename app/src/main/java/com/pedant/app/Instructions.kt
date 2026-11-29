@@ -52,7 +52,6 @@ object Instructions {
     fun translate(language: Language, register: Register, own: Language, band: Band) =
         fill(withBand(json.getString("translate"), band), language, own).replace("{register}", register.name.lowercase())
     fun lookup(language: Language, own: Language) = text("lookup", language, own)
-    fun expression(language: Language, own: Language) = text("expression", language, own)
     fun sentenceLookup(language: Language, own: Language) = text("sentenceLookup", language, own)
     fun quizForms(language: Language, own: Language) = text("quizForms", language, own)
     fun quizAlike(language: Language, own: Language) = text("quizAlike", language, own)

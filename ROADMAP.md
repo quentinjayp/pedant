@@ -149,6 +149,13 @@ The band setting (Basic or Independent) is built (see DECISIONS.md); each band's
 - **Investigate whether to offer Formal / Casual at the Basic band.** The CEFR expects a neutral
   register up to B1, a choice between formal and informal from B2, and consistent control of formal,
   informal and colloquial at C1. See [docs/research/bands.md](docs/research/bands.md#register).
+- **Investigate bringing back the Tutor's note on expressions.** A note on a common expression in
+  a translated phrase, about one in every 5 to 8 translations, removed for now. Gemma looked for the
+  expression in the background, in a one-off conversation of its own, while the learner practised
+  the phrase. Each try stopped it and it started again, setting up a new conversation each time: in
+  one profile, closing the stopped ones took 2–4 seconds. In another, Pedant was using about 1.9 GB
+  of memory, with 1.4 GB more swapped out, before it closed. No note has been seen in a conversation
+  yet, so whether they help is to be found too.
 - **Investigate whether Gemma should welcome words from the learner's own language mid-sentence.**
   The CEFR counts it as a skill: at B1, "Can 'foreignise' word/signs in their first language and ask
   for confirmation", and using all of one's languages runs through every level. Related to "Reaching

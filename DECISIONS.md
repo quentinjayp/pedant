@@ -85,10 +85,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - Gemma's own limits apply to content; no extra restrictions are added.
 - **Gemma's memory:** the main conversation holds only the language being learned. Translations are separate one-off steps, made when needed.
 - **Your own line:** while its phrase is being practised, it can be edited or deleted from its three-dot menu (no long press).
-- **Tutor's note:** a note on a common expression in a translated phrase.
-  - About one in every 5 to 8 translations, at random.
-  - Only on translations of the learner's own lines.
-  - It slots in above the phrase card with an animation, in the strong violet.
+- **Tutor's note on expressions:** removed for now, for the memory it used; on the roadmap.
 - **Continue:** one saved conversation, replaced when a new one starts. It continues exactly where it was left. If Android closes the app, it opens on the home page, with Continue.
 
 ## Quiz
@@ -132,7 +129,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 ## Words and dictionary
 
 - **Tappable words:** every word can be tapped, with a dotted underline.
-- **When Gemma explains words:** only for words the dictionary lacks, and only when asked for: a tapped word, then the other words of its sentence the dictionary lacks; and the phrase's words as the word-by-word page or the practice window opens, the word shown first. Nothing is looked up ahead for new sentences. The Tutor's note still looks for an expression in the background.
+- **When Gemma explains words:** only for words the dictionary lacks, and only when asked for: a tapped word, then the other words of its sentence the dictionary lacks; and the phrase's words as the word-by-word page or the practice window opens, the word shown first. Nothing is looked up ahead for new sentences.
 - **The word bubble:**
   - shows the meaning, the IPA and an English-style "sounds like" respelling;
   - plays the word at normal speed on opening and on switching words;
