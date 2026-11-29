@@ -12,6 +12,7 @@ import com.google.ai.edge.litertlm.SamplerConfig
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
@@ -25,6 +26,7 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import java.io.File
 
 /** One tutor answer, split into its labelled parts: the reply, its translation into the learner's own language, or a phrase to say. */
@@ -157,8 +159,8 @@ class Tutor(context: Context, modelFile: File) {
     }
 
     /** Has Gemma read the translation instructions ahead, so the first translation doesn't wait for them. */
-    fun prepareTranslation(language: Language, register: Register) {
-        translation(language, register)
+    suspend fun prepareTranslation(language: Language, register: Register) {
+        withContext(oneAtATime) { translation(language, register) }
     }
 
     /** Gives back the translation instructions' memory, when nothing will be translated for now (Free talk). */
@@ -218,12 +220,16 @@ class Tutor(context: Context, modelFile: File) {
     )
 
     /**
-     * Where one-off conversations are set up and closed: off the main thread, where it would hold up
-     * the screen and touches, and apart from whoever asked. Setting one up and closing it reserves
-     * and frees memory, which can take seconds when the phone is short of it, and a lookup stopped
-     * for the learner's tap shouldn't make the tap wait for that.
+     * Where one-off conversations (and the translation instructions) are set up and closed, one at
+     * a time and in order, so a conversation is set up only once the last one has closed and two
+     * are never in memory at once. Off the main thread, where it would hold up the screen and
+     * touches, and apart from whoever asked: setting one up and closing it reserves and frees
+     * memory, which can take seconds when the phone is short of it, and a lookup stopped for the
+     * learner's tap shouldn't make the tap wait for that.
      */
-    private val setup = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val oneAtATime = Dispatchers.Default.limitedParallelism(1)
+    private val setup = CoroutineScope(SupervisorJob() + oneAtATime)
 
     /**
      * Asks [question] in the one-off conversation [make] sets up, which is closed afterwards.

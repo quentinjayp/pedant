@@ -27,13 +27,14 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **Phonemes:** espeak-ng, compiled into the app, for the expected sounds shown.
 - **Downloads:** the models are downloaded on first run from Hugging Face, not bundled in the APK. The exception is Silero VAD (under 1 MB), which tells when the learner has stopped talking.
 - **Memory:**
-  - The speech recognizer loads only while the learner talks.
+  - The speech recognizer loads only while the learner talks, and not for a word tried in the practice window, which only ZIPA hears.
   - ZIPA is released after long audio, and isn't loaded in Free talk, which doesn't grade sounds (something there that needs it, such as the quiz, loads it then).
   - Gemma keeps no spare copy of the conversation: it used to keep the conversation's start, so starting the same choices again was faster.
   - Gemma keeps the translation instructions read, once, and copies them for each translation, so it doesn't read them (and their examples) again each time. It reads them as the conversation opens, while the opening plays, not while the learner talks, when the speech recognizer needs the phone. Not in Free talk, which doesn't translate.
   - Gemma's working memory stays at 2,048 tokens. Tested with each language's fullest conversation (the instructions and the 2,500 characters of history the app keeps): it takes 1,100–1,640 tokens before Gemma's reply (Czech the most), so 1,536 fails Czech and 1,024 fails every language, and 1,536 would save only about 45 MB. Where a conversation fits, the replies are identical at any limit.
 - **From the learner's English to their try:**
   - A tap on the talk button never waits for a lookup in the background: the lookup stops, and its Gemma conversation is set up or closed apart from the tap.
+  - Gemma's one-off conversations (lookups, translations, the translation instructions) are set up and closed one at a time, in order, so a new one waits for the last to close and two are never in memory at once.
   - The translation is said a sentence at a time, each as soon as Gemma has written it, as Gemma's replies are.
 - **Rejected:** Gemini Nano. It can't be tested without a supported phone or measured in CI.
 - **In the evals:**

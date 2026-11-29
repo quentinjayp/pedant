@@ -306,7 +306,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * wait for them: done while the conversation opens, not while the learner talks, when the
      * speech recognizer needs the phone. Nothing to do in Free talk, or if they've been read.
      */
-    private fun prepareTranslation(lang: Language) {
+    private suspend fun prepareTranslation(lang: Language) {
         if (!mode.translatesAndGrades) return
         runCatching { tutor?.prepareTranslation(lang, register) }
             .onFailure { diagnostics.log("Couldn't prepare translating: ${it.message}") }
@@ -1011,8 +1011,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             },
             onSilence = { viewModelScope.launch { stopTalking() } },
         )
-        // The speech recognizer loads while the learner talks, ready for when they've finished.
-        stt?.expectSpeech()
+        // The speech recognizer loads while the learner talks, ready for when they've finished; not
+        // for a word tried in the practice window, which only ZIPA hears.
+        val wordsHeard = practiceTarget != PracticeTarget.Word
+        if (wordsHeard) stt?.expectSpeech()
         // So does ZIPA, if it was released after long audio, when this talk will be graded (not in Free talk).
         // A try at a word or phrase (the practice window, word by word, the quiz) is graded in any mode.
         val trying = practiceTarget != null || walkTalking || quizTalking
@@ -1022,7 +1024,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val toTranslate = mode.translatesAndGrades && drill == null && !trying
         val lang = language
         viewModelScope.launch(Dispatchers.Default) {
-            runCatching { stt?.warm() }
+            if (wordsHeard) runCatching { stt?.warm() }
             // In Free talk ZIPA isn't needed: its memory is given back.
             runCatching { if (graded) zipa?.warm() else zipa?.release() }
             if (toTranslate && lang != null) prepareTranslation(lang)
