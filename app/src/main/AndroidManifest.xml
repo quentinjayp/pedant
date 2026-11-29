@@ -16,6 +16,10 @@
         android:largeHeap="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
+        <!-- Lets Android's profilers (System Tracing's stack samples, Perfetto) see into the app's
+             own threads in a release build. It changes nothing else about the app. -->
+        <profileable android:shell="true" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
