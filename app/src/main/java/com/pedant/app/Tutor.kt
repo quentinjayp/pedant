@@ -10,15 +10,20 @@ import com.google.ai.edge.litertlm.EngineConfig
 import com.google.ai.edge.litertlm.Message
 import com.google.ai.edge.litertlm.SamplerConfig
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import java.io.File
 
 /** One tutor answer, split into its labelled parts: the reply, its translation into the learner's own language, or a phrase to say. */
@@ -207,12 +212,24 @@ class Tutor(context: Context, modelFile: File) {
         prefillPrefaceOnInit = prefill,
     )
 
+    /**
+     * Where one-off conversations are set up and closed: off the main thread, where it would hold up
+     * the screen and touches, and apart from whoever asked. Setting one up and closing it reserves
+     * and frees memory, which can take seconds when the phone is short of it, and a lookup stopped
+     * for the learner's tap shouldn't make the tap wait for that.
+     */
+    private val setup = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
     /** Asks [question] in the one-off conversation [make] sets up, which is closed afterwards. */
     private suspend fun askIn(question: String, onText: (String) -> Unit, make: () -> Conversation): String {
-        // Setting up and closing a conversation reserves and frees memory, which can take seconds when
-        // the phone is short of it, so neither is done on the main thread, where it would hold up the
-        // screen and touches (the talk button). Not cancellable, so a conversation made is always closed.
-        val conv = withContext(NonCancellable + Dispatchers.Default) { make() }
+        val making = setup.async { make() }
+        val conv = try {
+            making.await()
+        } catch (e: CancellationException) {
+            // Stopped while it was being set up: it's closed once it's ready, without waiting here.
+            setup.launch { runCatching { making.await().close() } }
+            throw e
+        }
         lookupConversation = conv
         try {
             currentCoroutineContext().ensureActive()
@@ -227,7 +244,7 @@ class Tutor(context: Context, modelFile: File) {
             throw e
         } finally {
             lookupConversation = null
-            withContext(NonCancellable + Dispatchers.Default) { conv.close() }
+            setup.launch { conv.close() }
         }
     }
 
@@ -242,6 +259,8 @@ class Tutor(context: Context, modelFile: File) {
     }
 
     fun close() {
+        // One-off conversations still being set up or closed are finished with first.
+        runBlocking { checkNotNull(setup.coroutineContext[Job]).children.toList().joinAll() }
         conversation?.close()
         translating?.second?.close()
         engine.close()

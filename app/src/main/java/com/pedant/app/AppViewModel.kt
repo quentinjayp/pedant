@@ -246,8 +246,22 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         uiPrefs.edit().putString("mode", chosen.name).apply()
         // Loaded ahead of the first try; switching to Free talk lets ZIPA go at the first talk there,
         // and the translation instructions go now.
-        if (screen == Screen.Conversation && chosen.translatesAndGrades) fitZipaToMode()
+        if (screen == Screen.Conversation && chosen.translatesAndGrades) {
+            fitZipaToMode()
+            language?.let { lang -> viewModelScope.launch(Dispatchers.Default) { prepareTranslation(lang) } }
+        }
         if (!chosen.translatesAndGrades) tutor?.dropTranslation()
+    }
+
+    /**
+     * Has Gemma read the translation instructions for [lang], so the first translation doesn't
+     * wait for them: done while the conversation opens, not while the learner talks, when the
+     * speech recognizer needs the phone. Nothing to do in Free talk, or if they've been read.
+     */
+    private fun prepareTranslation(lang: Language) {
+        if (!mode.translatesAndGrades) return
+        runCatching { tutor?.prepareTranslation(lang, register) }
+            .onFailure { diagnostics.log("Couldn't prepare translating: ${it.message}") }
     }
 
     /**
@@ -693,6 +707,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                             }
                             checkNotNull(tutor).startConversation(lang, scenario, own, band, earlier)
                             diagnostics.log("Gemma ready for the ${lang.englishName} session")
+                            // While the saved opening plays. A fresh one is written first (below).
+                            if (start !is Start.Fresh) prepareTranslation(lang)
                         }
                         loadVoice(lang, voice)
                         when (start) {
@@ -726,6 +742,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                             is Start.Fresh -> {
                                 gemmaReady.await()
                                 runTurn(Instructions.start(register), saveOpening = start.key to voice)
+                                // Without holding up the learner's first tap.
+                                conversationScope.launch(Dispatchers.Default) { prepareTranslation(lang) }
                             }
                         }
                     }
@@ -947,18 +965,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // A try at a word or phrase (the practice window, word by word, the quiz) is graded in any mode.
         val trying = practiceTarget != null || walkTalking || quizTalking
         val graded = mode.translatesAndGrades || trying
-        // What's said to be translated (no phrase under way): Gemma reads how to translate while the
-        // learner talks, once, so the translation doesn't wait for it.
+        // What's said to be translated (no phrase under way): if Gemma hasn't read how to translate
+        // (read as the conversation opened; a changed register needs reading again), it reads it now.
         val toTranslate = mode.translatesAndGrades && drill == null && !trying
         val lang = language
         viewModelScope.launch(Dispatchers.Default) {
             runCatching { stt?.warm() }
             // In Free talk ZIPA isn't needed: its memory is given back.
             runCatching { if (graded) zipa?.warm() else zipa?.release() }
-            if (toTranslate && lang != null) {
-                runCatching { tutor?.prepareTranslation(lang, register) }
-                    .onFailure { diagnostics.log("Couldn't prepare translating: ${it.message}") }
-            }
+            if (toTranslate && lang != null) prepareTranslation(lang)
         }
         viewModelScope.launch { pauseBackground() }
     }
@@ -1495,7 +1510,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private class Graded(val transcript: String, val heardText: String, val result: AttemptResult, val recording: Recording)
 
-    /** Translates what the learner wants to say and starts drilling it. */
+    /**
+     * Translates what the learner wants to say and starts drilling it. The translation is said a
+     * sentence at a time, each as soon as Gemma has finished writing it, so the voice starts while
+     * the rest is still being written.
+     */
     private suspend fun translate(english: String, addLine: Boolean = true) {
         if (addLine) {
             chat += ChatItem.User(english)
@@ -1506,42 +1525,88 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         chat += ChatItem.Say(english, "")
         // In Beginner the words are gone through one by one, so they aren't hidden.
         hiddenPhraseIndex = index.takeIf { phraseGuide == PhraseGuide.VoiceOnly && mode != Mode.Beginner }
-        diagnostics.step = "Translating with Gemma"
-        val raw = checkNotNull(tutor).translate(checkNotNull(language), register, english) { partial ->
-            chat[index] = ChatItem.Say(english, Tutor.parse(partial).say ?: "")
-        }
-        val phrase = Tutor.parseSay(raw)
-        chat[index] = ChatItem.Say(english, phrase)
-        if (phrase.isBlank()) {
-            chat[index] = ChatItem.Note("Couldn't translate that. Try saying it another way.")
-            hiddenPhraseIndex = null
-            return
-        }
-        // Every few phrases, a Tutor's note on a common expression in it, looked for in the background.
-        noteCountdown = (noteCountdown - 1).coerceAtLeast(0)
-        if (noteCountdown == 0) pendingNote = phrase
-        busy = Busy.Preparing
-        diagnostics.step = "Preparing the phrase with Piper and ZIPA"
+        diagnostics.step = "Translating with Gemma and saying it with Piper"
         val voice = checkNotNull(tts)
-        val audio = withContext(Dispatchers.Default) { voice.synthesize(phrase) }
-        // The expected sounds are worked out while the phrase plays, and go on being worked out after
-        // it: the learner can start their try as soon as the voice stops, and the try waits for them.
-        val expected = conversationScope.async(Dispatchers.Default) { expectedSounds(phrase, audio) }
-        startDrill(Drill(phrase, audio, expected))
-        if (phraseSpoken) {
-            busy = Busy.Speaking
-            withContext(Dispatchers.Default) { voice.play(audio) }
+        var started: Drill? = null
+        coroutineScope {
+            // The voice makes each finished sentence's audio while Gemma writes the next...
+            val sentences = Channel<String>(Channel.UNLIMITED)
+            val clips = Channel<Audio>(Channel.UNLIMITED)
+            // ...and, once it has made them all, the whole phrase's, for the drill.
+            val whole = async(Dispatchers.Default) {
+                val made = mutableListOf<Audio>()
+                for (sentence in sentences) voice.synthesize(sentence.trim()).also { made += it; clips.send(it) }
+                clips.close()
+                joined(made)
+            }
+            // ...and says them in order.
+            val speaking = launch(Dispatchers.Default) {
+                for (clip in clips) {
+                    if (!phraseSpoken) continue
+                    busy = Busy.Speaking
+                    voice.play(clip)
+                }
+            }
+            var handed = 0
+            var phrase = ""
+            try {
+                val raw = checkNotNull(tutor).translate(checkNotNull(language), register, english) { partial ->
+                    val say = Tutor.parse(partial).say ?: ""
+                    chat[index] = ChatItem.Say(english, say)
+                    val end = finishedSentencesEnd(say, handed)
+                    if (end > handed) {
+                        sentences.trySend(say.substring(handed, end))
+                        handed = end
+                    }
+                }
+                phrase = Tutor.parseSay(raw)
+                // Whatever is left once Gemma has finished.
+                if (phrase.length > handed) {
+                    phrase.substring(handed).takeIf { rest -> rest.any { it.isLetterOrDigit() } }?.let { sentences.trySend(it) }
+                }
+            } finally {
+                sentences.close()
+            }
+            chat[index] = ChatItem.Say(english, phrase)
+            if (phrase.isBlank()) {
+                chat[index] = ChatItem.Note("Couldn't translate that. Try saying it another way.")
+                hiddenPhraseIndex = null
+                return@coroutineScope
+            }
+            // Every few phrases, a Tutor's note on a common expression in it, looked for in the background.
+            noteCountdown = (noteCountdown - 1).coerceAtLeast(0)
+            if (noteCountdown == 0) pendingNote = phrase
+            val audio = whole.await() ?: withContext(Dispatchers.Default) { voice.synthesize(phrase) }
+            // The expected sounds are worked out while the phrase plays, and go on being worked out
+            // after it: the learner can start their try as soon as the voice stops, and the try waits.
+            val expected = conversationScope.async(Dispatchers.Default) { expectedSounds(phrase, audio) }
+            started = Drill(phrase, audio, expected).also { startDrill(it) }
+            if (phraseSpoken && !speaking.isCompleted) busy = Busy.Speaking
+            speaking.join()
         }
+        val d = started ?: return
         if (mode == Mode.Beginner) {
             // Word by word first: it needs each word's expected sounds, so it waits for them.
             busy = Busy.Preparing
-            val words = expected.await()
+            val words = d.refWords.await()
             if (words.isNotEmpty()) {
-                walk = WordWalk(phrase, words, position = 0)
+                walk = WordWalk(d.phrase, words, position = 0)
                 refreshWalkInfo()
                 sayWalkWord()
             }
         }
+    }
+
+    /** [clips] one after another, as one; null if there are none. */
+    private fun joined(clips: List<Audio>): Audio? {
+        val first = clips.firstOrNull() ?: return null
+        val whole = FloatArray(clips.sumOf { it.samples.size })
+        var at = 0
+        for (clip in clips) {
+            clip.samples.copyInto(whole, at)
+            at += clip.samples.size
+        }
+        return Audio(whole, first.sampleRate)
     }
 
     /** Says the word-by-word step's word, unless the voice is turned off for the phrase. */
@@ -1815,13 +1880,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             if (saveOpening != null && reply.isNotBlank() && spoken.isNotEmpty()) {
                 openings.save(saveOpening.first, Opening(reply, english))
                 // The sentences' audio, joined into one.
-                val whole = FloatArray(spoken.sumOf { it.samples.size })
-                var at = 0
-                for (clip in spoken) {
-                    clip.samples.copyInto(whole, at)
-                    at += clip.samples.size
-                }
-                openings.saveAudio(saveOpening.first, saveOpening.second, Audio(whole, spoken.first().sampleRate))
+                openings.saveAudio(saveOpening.first, saveOpening.second, checkNotNull(joined(spoken)))
             }
         } catch (e: CancellationException) {
             throw e
