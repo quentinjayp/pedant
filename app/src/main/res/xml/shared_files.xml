@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files the app shares: recorded profiles; see ProfileRecorder. -->
+<paths>
+    <cache-path name="profiles" path="profiles/" />
+</paths>

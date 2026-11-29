@@ -167,6 +167,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - **Language:** chosen, then started with Start, and remembered for the next conversation.
 - **Loading:** an estimated loading bar. The app opens without a loading screen while the models load behind it. Gemma and ZIPA load side by side.
 - **Debug mode:** in Settings, off by default. Only with it on does the app record its steps and an event log, and report a crash the next time it opens: recording writes to storage before each step, which slows the app a little.
+  - **Profiles:** with debug mode on (Android 15 and later), Settings can record a profile: Android's system trace of the app, with each of the app's steps as a named block and its memory, for up to three minutes. It's shared from the share sheet, to be read with Perfetto. Android limits how often an app may record.
 - **Battery:** a notice asks for unrestricted battery use and opens that setting.
 - **Footer:** the conversation footer folds away with a chevron, leaving the talk button.
 - **Talk buttons:** a tap starts listening and a second tap stops it, on every talk button (the conversation's, the practice window's, the word-by-word page's and the quiz's).

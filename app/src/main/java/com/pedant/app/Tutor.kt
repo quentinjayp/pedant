@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -45,7 +46,7 @@ class Tutor(context: Context, modelFile: File) {
             maxNumTokens = 2048,
             cacheDir = context.cacheDir.path,
         ),
-    ).also { it.initialize() }
+    ).also { Profile.section("Gemma: load") { it.initialize() } }
     private var conversation: Conversation? = null
 
     /** One message in the main conversation: from the learner, or Gemma's answer. */
@@ -82,14 +83,16 @@ class Tutor(context: Context, modelFile: File) {
             turns += kept
         }
         // Gemma reads the instructions (and what was said before) now, not on the first message.
-        conversation = engine.createConversation(
-            ConversationConfig(
-                systemInstruction = Contents.of(Instructions.system(language, scenario, own, band)),
-                initialMessages = kept.map { if (it.fromLearner) Message.user(it.text) else Message.model(it.text) },
-                samplerConfig = SamplerConfig(topK = 40, topP = 0.95, temperature = 0.7),
-                prefillPrefaceOnInit = true,
-            ),
-        )
+        conversation = Profile.section("Gemma: read the conversation's instructions") {
+            engine.createConversation(
+                ConversationConfig(
+                    systemInstruction = Contents.of(Instructions.system(language, scenario, own, band)),
+                    initialMessages = kept.map { if (it.fromLearner) Message.user(it.text) else Message.model(it.text) },
+                    samplerConfig = SamplerConfig(topK = 40, topP = 0.95, temperature = 0.7),
+                    prefillPrefaceOnInit = true,
+                ),
+            )
+        }
     }
 
     /** The most recent [turns] that fit Gemma's memory, starting with one of the learner's. */
@@ -109,12 +112,16 @@ class Tutor(context: Context, modelFile: File) {
     fun respond(userText: String): Flow<String> {
         val conv = checkNotNull(conversation) { "No conversation started" }
         val sb = StringBuilder()
+        val timing = Timing("Gemma: reply")
         return conv.sendMessageAsync(Message.user(userText))
+            .onStart { timing.start() }
             .map { chunk ->
+                timing.wrote()
                 sb.append(chunk.toString())
                 sb.toString()
             }
             .onCompletion { error ->
+                timing.done()
                 if (error == null) synchronized(turns) {
                     turns += Turn(true, userText)
                     turns += Turn(false, compact(sb.toString()))
@@ -129,7 +136,7 @@ class Tutor(context: Context, modelFile: File) {
      * ever holds the language being learned. [onText] gets the answer as it is written.
      */
     suspend fun translate(language: Language, register: Register, said: String, onText: (String) -> Unit): String =
-        askIn(said, onText) { translation(language, register).clone() }
+        askIn("Gemma: translate", said, onText) { translation(language, register).clone() }
 
     /**
      * The translation instructions, already read by Gemma, copied for each translation so it doesn't
@@ -143,7 +150,9 @@ class Tutor(context: Context, modelFile: File) {
         val instruction = Instructions.translate(language, register, own, band)
         return translating?.takeIf { it.first == instruction }?.second ?: run {
             translating?.second?.close()
-            engine.createConversation(oneOff(instruction, prefill = true)).also { translating = instruction to it }
+            Profile.section("Gemma: read the translation instructions") {
+                engine.createConversation(oneOff(instruction, prefill = true))
+            }.also { translating = instruction to it }
         }
     }
 
@@ -165,7 +174,7 @@ class Tutor(context: Context, modelFile: File) {
      * [parseTranslation].
      */
     suspend fun translateReply(language: Language, reply: String, onText: (String) -> Unit): String =
-        ask(Instructions.replyTranslate(language, own), reply, onText)
+        ask("Gemma: translate the reply", Instructions.replyTranslate(language, own), reply, onText)
 
 
     /** The one-off conversation in progress (a lookup or translation), so it can be stopped. */
@@ -176,34 +185,34 @@ class Tutor(context: Context, modelFile: File) {
      * unless given). Returns the raw answer; see [parseLookup].
      */
     suspend fun lookUp(language: Language, word: String, sentence: String, own: Language = this.own): String =
-        ask(Instructions.lookup(language, own), "Word: $word\nSentence: $sentence")
+        ask("Gemma: look up a word", Instructions.lookup(language, own), "Word: $word\nSentence: $sentence")
 
     /** For the quiz: a word of [sentence] and wrong forms of it. Returns the raw answer; see [QuizMaker.parseForms]. */
     suspend fun quizForms(language: Language, own: Language, sentence: String): String =
-        ask(Instructions.quizForms(language, own), sentence)
+        ask("Gemma: quiz forms", Instructions.quizForms(language, own), sentence)
 
     /** For the quiz: words that look or sound like [word]. Returns the raw answer; see [QuizMaker.parseAlike]. */
     suspend fun quizAlike(language: Language, own: Language, word: String): String =
-        ask(Instructions.quizAlike(language, own), word)
+        ask("Gemma: quiz look-alikes", Instructions.quizAlike(language, own), word)
 
     /** For the quiz: the nouns of [sentence] and their articles. Returns the raw answer; see [QuizMaker.parseArticles]. */
     suspend fun quizArticles(language: Language, own: Language, sentence: String): String =
-        ask(Instructions.quizArticles(language, own), sentence)
+        ask("Gemma: quiz articles", Instructions.quizArticles(language, own), sentence)
 
     /** Looks for a common expression in [phrase]. Returns the raw answer; see [parseExpression]. */
     suspend fun expression(language: Language, phrase: String): String =
-        ask(Instructions.expression(language, own), phrase)
+        ask("Gemma: look for an expression", Instructions.expression(language, own), phrase)
 
     /** Explains every word of [sentence] at once. Returns the raw answer; see [parseSentenceLookup]. */
     suspend fun lookUpSentence(language: Language, sentence: String): String =
-        ask(Instructions.sentenceLookup(language, own), sentence)
+        ask("Gemma: look up a sentence", Instructions.sentenceLookup(language, own), sentence)
 
     /**
      * Asks a one-off question in its own short conversation, so the main one is left untouched.
      * Stops early if the coroutine is cancelled.
      */
-    private suspend fun ask(instruction: String, question: String, onText: (String) -> Unit = {}): String =
-        askIn(question, onText) { engine.createConversation(oneOff(instruction)) }
+    private suspend fun ask(name: String, instruction: String, question: String, onText: (String) -> Unit = {}): String =
+        askIn(name, question, onText) { engine.createConversation(oneOff(instruction)) }
 
     /** A one-off conversation's setup: [instruction], always the likeliest next word, read now if [prefill]. */
     private fun oneOff(instruction: String, prefill: Boolean = false) = ConversationConfig(
@@ -220,9 +229,12 @@ class Tutor(context: Context, modelFile: File) {
      */
     private val setup = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    /** Asks [question] in the one-off conversation [make] sets up, which is closed afterwards. */
-    private suspend fun askIn(question: String, onText: (String) -> Unit, make: () -> Conversation): String {
-        val making = setup.async { make() }
+    /**
+     * Asks [question] in the one-off conversation [make] sets up, which is closed afterwards.
+     * [name] is the step's name in a profile.
+     */
+    private suspend fun askIn(name: String, question: String, onText: (String) -> Unit, make: () -> Conversation): String {
+        val making = setup.async { Profile.section("Gemma: set up a one-off conversation") { make() } }
         val conv = try {
             making.await()
         } catch (e: CancellationException) {
@@ -231,10 +243,13 @@ class Tutor(context: Context, modelFile: File) {
             throw e
         }
         lookupConversation = conv
+        val timing = Timing(name)
         try {
             currentCoroutineContext().ensureActive()
             val answer = StringBuilder()
+            timing.start()
             conv.sendMessageAsync(Message.user(question)).flowOn(Dispatchers.Default).collect {
+                timing.wrote()
                 answer.append(it.toString())
                 onText(answer.toString())
             }
@@ -243,8 +258,35 @@ class Tutor(context: Context, modelFile: File) {
             conv.cancelProcess()
             throw e
         } finally {
+            timing.done()
             lookupConversation = null
-            setup.launch { conv.close() }
+            setup.launch { Profile.section("Gemma: close a one-off conversation") { conv.close() } }
+        }
+    }
+
+    /**
+     * One answer's two blocks in a profile: [name] reading (until Gemma's first word) and writing
+     * (until its last).
+     */
+    private class Timing(private val name: String) {
+        private var reading: Int? = null
+        private var writing: Int? = null
+
+        fun start() {
+            reading = Profile.begin("$name: reading")
+        }
+
+        fun wrote() {
+            reading?.let { Profile.end("$name: reading", it) }
+            reading = null
+            if (writing == null) writing = Profile.begin("$name: writing")
+        }
+
+        fun done() {
+            reading?.let { Profile.end("$name: reading", it) }
+            writing?.let { Profile.end("$name: writing", it) }
+            reading = null
+            writing = null
         }
     }
 

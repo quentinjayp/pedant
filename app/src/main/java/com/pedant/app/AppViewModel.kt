@@ -2,12 +2,15 @@ package com.pedant.app
 
 import android.app.Application
 import android.content.Context
+import android.content.Intent
+import android.os.Build
 import android.system.Os
 import android.system.OsConstants
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.FileProvider
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.compose.runtime.snapshotFlow
@@ -152,6 +155,51 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun chooseDebugMode(on: Boolean) {
         debugMode = on
         diagnostics.enabled = on
+        if (!on) recordProfile(false)
+    }
+
+    /** Recording a profile can be offered: Android 15 and later. */
+    val profilesOffered = Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
+
+    /** A profile is being recorded (see [ProfileRecorder]). */
+    var profiling by mutableStateOf(false)
+        private set
+
+    /** Why the last profile couldn't be recorded, if it couldn't. */
+    var profileProblem by mutableStateOf<String?>(null)
+        private set
+
+    private val profileRecorder: Any? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) ProfileRecorder(app) else null
+
+    /**
+     * Starts or stops recording a profile. Once it's recorded, the share sheet opens to send it
+     * somewhere (Files, Drive, an email).
+     */
+    fun recordProfile(on: Boolean) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM || on == profiling) return
+        val recorder = profileRecorder as? ProfileRecorder ?: return
+        if (!on) {
+            recorder.stop()
+            return
+        }
+        profileProblem = null
+        profiling = true
+        recorder.start { profile, problem ->
+            profiling = false
+            profileProblem = problem
+            if (profile != null) shareProfile(profile)
+        }
+    }
+
+    private fun shareProfile(profile: File) {
+        val app = getApplication<Application>()
+        val uri = FileProvider.getUriForFile(app, "${app.packageName}.files", profile)
+        val send = Intent(Intent.ACTION_SEND)
+            .setType("application/octet-stream")
+            .putExtra(Intent.EXTRA_STREAM, uri)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        app.startActivity(Intent.createChooser(send, "Share the profile").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     /** Chooses the band for a new conversation. The scenario chosen is kept only if the band offers it. */
@@ -955,8 +1003,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun startTalking() {
         if (busy != Busy.Idle) return
         busy = Busy.MicStarting
+        val tapped = Profile.begin("Tap: until listening")
         recorder.start(
-            onListening = { viewModelScope.launch { if (busy == Busy.MicStarting) busy = Busy.Listening } },
+            onListening = {
+                Profile.end("Tap: until listening", tapped)
+                listening = Profile.begin("Listening")
+                viewModelScope.launch { if (busy == Busy.MicStarting) busy = Busy.Listening }
+            },
             onSilence = { viewModelScope.launch { stopTalking() } },
         )
         // The speech recognizer loads while the learner talks, ready for when they've finished.
@@ -1025,8 +1078,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** The profile's "Listening" block under way, from the microphone starting to the try's end. */
+    @Volatile private var listening: Int? = null
+
     fun stopTalking() {
         if (busy != Busy.Listening) return
+        listening?.let { Profile.end("Listening", it) }
+        listening = null
         launchAction(Busy.Transcribing) {
             try {
                 val audio = withContext(Dispatchers.Default) { Audio(recorder.stop(), SAMPLE_RATE) }
@@ -1269,7 +1327,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun pauseBackground() {
         val job = backgroundJob ?: return
         tutor?.cancelLookup()
-        job.cancelAndJoin()
+        Profile.section("Stop background lookups") { job.cancelAndJoin() }
         backgroundJob = null
         diagnostics.log("Background lookups: paused")
     }
@@ -1482,10 +1540,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Hears the recording with both Omnilingual (words) and ZIPA (sounds), side by side. */
     private suspend fun hear(audio: Audio): Pair<String, List<String>> = withContext(Dispatchers.Default) {
         diagnostics.step = "Hearing ${audio.samples.size / audio.sampleRate.toDouble()} s of speech"
-        coroutineScope {
-            val words = async { checkNotNull(stt).transcribe(audio.samples) }
-            val sounds = async { checkNotNull(zipa).sounds(audio) }
-            words.await() to sounds.await()
+        Profile.section("Hear a try (words and sounds)") {
+            coroutineScope {
+                val words = async { checkNotNull(stt).transcribe(audio.samples) }
+                val sounds = async { checkNotNull(zipa).sounds(audio) }
+                words.await() to sounds.await()
+            }
         }
     }
 
@@ -1528,6 +1588,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         diagnostics.step = "Translating with Gemma and saying it with Piper"
         val voice = checkNotNull(tts)
         var started: Drill? = null
+        val turn = Profile.begin("Turn: English to the phrase said")
         coroutineScope {
             // The voice makes each finished sentence's audio while Gemma writes the next...
             val sentences = Channel<String>(Channel.UNLIMITED)
@@ -1584,11 +1645,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             if (phraseSpoken && !speaking.isCompleted) busy = Busy.Speaking
             speaking.join()
         }
+        Profile.end("Turn: English to the phrase said", turn)
         val d = started ?: return
         if (mode == Mode.Beginner) {
             // Word by word first: it needs each word's expected sounds, so it waits for them.
             busy = Busy.Preparing
-            val words = d.refWords.await()
+            val words = Profile.section("Turn: waiting for word by word") { d.refWords.await() }
             if (words.isNotEmpty()) {
                 walk = WordWalk(d.phrase, words, position = 0)
                 refreshWalkInfo()
@@ -1726,11 +1788,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * boundaries fall. The sounds shown are the phonemes Piper was given (espeak-ng's).
      */
     private fun expectedSounds(phrase: String, audio: Audio): List<RefWord> {
-        val isolated = wordsOf(phrase).map { w -> RefWord(w, wordSounds(w)) }
-        val heard = checkNotNull(zipa).sounds(audio)
-        // A long phrase grows ZIPA's memory as a long recording does.
-        zipa?.releaseIfGrown()
-        return withShownSounds(phrase, Matching.segmentReference(heard, isolated))
+        return Profile.section("Expected sounds") {
+            val isolated = wordsOf(phrase).map { w -> RefWord(w, wordSounds(w)) }
+            val heard = checkNotNull(zipa).sounds(audio)
+            // A long phrase grows ZIPA's memory as a long recording does.
+            zipa?.releaseIfGrown()
+            withShownSounds(phrase, Matching.segmentReference(heard, isolated))
+        }
     }
 
     /**
@@ -1805,7 +1869,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun runTurn(
         message: String,
         saveOpening: Pair<String, String>? = null,
-    ) {
+    ): Unit = Profile.section("Turn: Gemma's reply") {
         busy = Busy.Thinking
         val index = chat.size
         chat += ChatItem.Tutor("")

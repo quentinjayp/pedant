@@ -610,6 +610,7 @@ private fun SettingsScreen(vm: AppViewModel) {
             vm.settingsError?.let { PeachNotice(it) }
             Spacer(Modifier.height(8.dp))
             DebugModeSetting(vm)
+            if (vm.debugMode && vm.profilesOffered) ProfileSetting(vm)
         }
     }
 }
@@ -636,6 +637,32 @@ private fun DebugModeSetting(vm: AppViewModel) {
         )
         Switch(checked = vm.debugMode, onCheckedChange = null)
     }
+}
+
+/** Records a profile of how long each step takes, to share; see ProfileRecorder. */
+@Composable
+private fun ProfileSetting(vm: AppViewModel) {
+    SmallLabel("Profile", Pastel.InkSoft)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .card(Pastel.White, shape = RoundedCornerShape(20.dp))
+            .toggleable(value = vm.profiling, onValueChange = vm::recordProfile, role = Role.Switch)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            if (vm.profiling) "Recording. Do what's slow, then turn this off to share the profile."
+            else "Records what the app does and how long each step takes, for up to three minutes, then shares " +
+                "the file. Android allows only so many recordings, so record a turn or two at a time.",
+            fontSize = 13.sp,
+            color = Pastel.InkSoft,
+            modifier = Modifier.weight(1f),
+        )
+        Switch(checked = vm.profiling, onCheckedChange = null)
+    }
+    vm.profileProblem?.let { Text(it, fontSize = 13.sp, color = Pastel.InkSoft) }
 }
 
 /**

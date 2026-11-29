@@ -54,6 +54,7 @@ class MicRecorder(private val assets: AssetManager) {
         thread = Thread {
             var record: AudioRecord? = null
             var vad: Vad? = null
+            val starting = Profile.begin("Microphone: start")
             try {
                 val minSize = AudioRecord.getMinBufferSize(
                     SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT,
@@ -65,6 +66,7 @@ class MicRecorder(private val assets: AssetManager) {
                 vad = runCatching { speechDetector() }.getOrNull()
                 val chunk = ByteArray(minSize)
                 record.startRecording()
+                Profile.end("Microphone: start", starting)
                 onListening()
                 var lastSpeech = System.nanoTime()
                 var silenceTold = false
@@ -154,7 +156,7 @@ private fun OfflineRecognizer.recognize(samples: FloatArray, sampleRate: Int): O
 class SpeechToText(private val store: ModelStore, private val onEvent: (String) -> Unit = {}) {
     private var recognizer: OfflineRecognizer? = null
 
-    private fun loaded(): OfflineRecognizer = recognizer ?: run {
+    private fun loaded(): OfflineRecognizer = recognizer ?: Profile.section("Speech recognizer: load") {
         val start = System.currentTimeMillis()
         recognizer(
             OfflineModelConfig(
@@ -187,7 +189,10 @@ class SpeechToText(private val store: ModelStore, private val onEvent: (String) 
     /** What was said in [samples]. The model is released afterwards. */
     @Synchronized
     fun transcribe(samples: FloatArray): String = try {
-        if (samples.size < SAMPLE_RATE / 4) "" else loaded().recognize(samples, SAMPLE_RATE).text.trim()
+        if (samples.size < SAMPLE_RATE / 4) "" else {
+            val model = loaded()
+            Profile.section("Speech recognizer: transcribe") { model.recognize(samples, SAMPLE_RATE).text.trim() }
+        }
     } finally {
         release()
     }
@@ -224,12 +229,14 @@ class SoundRecognizer(
         if (loadNow) loaded()
     }
 
-    private fun loaded(): OfflineRecognizer = recognizer ?: recognizer(
-        OfflineModelConfig(
-            zipformerCtc = OfflineZipformerCtcModelConfig(model = store.zipaModel.path),
-            tokens = store.zipaTokens.path,
-        ),
-    ).also { recognizer = it }
+    private fun loaded(): OfflineRecognizer = recognizer ?: Profile.section("ZIPA: load") {
+        recognizer(
+            OfflineModelConfig(
+                zipformerCtc = OfflineZipformerCtcModelConfig(model = store.zipaModel.path),
+                tokens = store.zipaTokens.path,
+            ),
+        ).also { recognizer = it }
+    }
 
     /** Loads the model if it isn't in memory, ahead of [sounds]. */
     @Synchronized
@@ -250,7 +257,9 @@ class SoundRecognizer(
         val samples = FloatArray(length).also { audio.samples.copyInto(it, destinationOffset = margin) }
         warm()
         longest = maxOf(longest, length.toDouble() / audio.sampleRate)
-        return loaded().recognize(samples, audio.sampleRate).tokens.map { it.trim() }.filter { it.isNotEmpty() }
+        val model = loaded()
+        return Profile.section("ZIPA: hear") { model.recognize(samples, audio.sampleRate).tokens }
+            .map { it.trim() }.filter { it.isNotEmpty() }
     }
 
     /** Releases the model if it has heard audio longer than [LONG_SECONDS], to give back the memory that took. */
@@ -321,8 +330,8 @@ class TextToSpeech(
         ),
     )
 
-    fun synthesize(text: String, speed: Float = 1.0f): Audio {
-        return tts.generate(espeakText(text), sid = 0, speed = speed).toAudio()
+    fun synthesize(text: String, speed: Float = 1.0f): Audio = Profile.section("Piper: make audio") {
+        tts.generate(espeakText(text), sid = 0, speed = speed).toAudio()
     }
 
     private fun GeneratedAudio.toAudio() = Audio(samples, sampleRate)
@@ -330,6 +339,10 @@ class TextToSpeech(
     /** Plays [audio] and returns once playback has finished. */
     fun play(audio: Audio) {
         if (audio.samples.isEmpty()) return
+        Profile.section("Piper: play") { playNow(audio) }
+    }
+
+    private fun playNow(audio: Audio) {
         val track = AudioTrack.Builder()
             .setAudioAttributes(
                 AudioAttributes.Builder()
