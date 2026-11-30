@@ -1033,7 +1033,8 @@ private fun ScenarioHeader(scenario: Scenario, language: Language?) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(scenario.title, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            Text(if (open) "▴" else "▾", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Pastel.InkSoft)
+            // The same chevron as the footer's.
+            ChevronButton(if (open) Chevron.Up else Chevron.Down, { open = !open }, Modifier.size(28.dp))
         }
         language?.let { scenario.setting(it) }?.let { Text("Where: $it", fontSize = 12.sp, color = Pastel.InkSoft) }
         if (open) {
