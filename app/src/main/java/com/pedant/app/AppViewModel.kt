@@ -378,15 +378,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * ZIPA hears sounds, which only the modes that grade need: in Free talk its memory is given back,
-     * and in the others it's loaded ahead of the first try. Whatever else needs it in Free talk (the
-     * quiz) loads it then.
+     * ZIPA hears sounds, which only the modes that grade need: in Free talk its memory is given back.
+     * In the others it's not loaded ahead either: it loads once the first phrase's translation is
+     * written, for its expected sounds, and whatever else needs it (a try, a lookup, the quiz) loads
+     * it then.
      */
     private fun fitZipaToMode() {
-        val needed = mode.translatesAndGrades
+        if (mode.translatesAndGrades) return
         viewModelScope.launch(Dispatchers.Default) {
-            runCatching { if (needed) zipa?.warm() else zipa?.release() }
-                .onFailure { diagnostics.log("ZIPA couldn't be ${if (needed) "loaded" else "released"}: ${it.message}") }
+            runCatching { zipa?.release() }.onFailure { diagnostics.log("ZIPA couldn't be released: ${it.message}") }
         }
     }
 
@@ -1080,17 +1080,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // for a word tried in the practice window, which only ZIPA hears.
         val wordsHeard = practiceTarget != PracticeTarget.Word
         if (wordsHeard) stt?.expectSpeech()
-        // So does ZIPA, if it was released after long audio, when this talk will be graded (not in Free talk).
-        // A try at a word or phrase (the practice window, word by word, the quiz) is graded in any mode.
+        // So does ZIPA when this talk is a try, which it grades: at a word or phrase (the practice
+        // window, word by word, the quiz) in any mode, or at the phrase under way. Not for the
+        // learner's own line, which isn't graded: it's given back instead, so Gemma's model has the
+        // room as it translates, and loads once the translation is written (see [translate]). In the
+        // parts test that made the translation 0.6-1.1 s faster, with the phrase's expected sounds
+        // still ready before Piper had finished reading it.
         val trying = practiceTarget != null || walkTalking || quizTalking
-        val graded = mode.translatesAndGrades || trying
+        val graded = trying || (mode.translatesAndGrades && drill != null)
         // What's said to be translated (no phrase under way): if Gemma hasn't read how to translate
         // (read as the conversation opened; a changed register needs reading again), it reads it now.
         val toTranslate = mode.translatesAndGrades && drill == null && !trying
         val lang = language
         viewModelScope.launch(Dispatchers.Default) {
             if (wordsHeard) runCatching { stt?.warm() }
-            // In Free talk ZIPA isn't needed: its memory is given back.
             runCatching { if (graded) zipa?.warm() else zipa?.release() }
             if (toTranslate && lang != null) prepareTranslation(lang)
         }
@@ -1647,6 +1650,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     }
                 }
                 phrase = Tutor.parseSay(raw)
+                // ZIPA loads now, while Piper makes and reads the phrase, for its expected sounds.
+                if (phrase.isNotBlank()) conversationScope.launch(Dispatchers.Default) { runCatching { zipa?.warm() } }
                 // Whatever is left once Gemma has finished.
                 if (phrase.length > handed) {
                     phrase.substring(handed).takeIf { rest -> rest.any { it.isLetterOrDigit() } }?.let { sentences.trySend(it) }
