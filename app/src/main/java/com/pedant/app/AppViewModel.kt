@@ -1909,6 +1909,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         saveOpening: Pair<String, String>? = null,
     ): Unit = Profile.section("Turn: Gemma's reply") {
         busy = Busy.Thinking
+        // ZIPA isn't used while Gemma replies: its memory is given back so Gemma's model has room
+        // (kept loaded, it pushed Gemma's model out, and a three-sentence reply took 2 s longer to
+        // write), and it loads again at the next tap, while the learner speaks.
+        withContext(Dispatchers.Default) { zipa?.release() }
         val index = chat.size
         chat += ChatItem.Tutor("")
         fun update(change: (ChatItem.Tutor) -> ChatItem.Tutor) {

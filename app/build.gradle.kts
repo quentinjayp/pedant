@@ -95,3 +95,24 @@ dependencies {
     testImplementation("io.github.takahirom.roborazzi:roborazzi:1.77.0")
     testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.77.0")
 }
+
+// Robolectric's copy of Android 14 (the SDK the JVM tests run on: @Config(sdk = [34])), fetched by
+// Gradle and kept in its cache, not downloaded by Robolectric as the tests start: that download
+// often failed in CI, and kept failing for the whole runner. Robolectric reads it offline from
+// build/robolectric.
+val robolectricAndroid: Configuration by configurations.creating { isTransitive = false }
+
+dependencies {
+    robolectricAndroid("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
+}
+
+val robolectricJars = tasks.register<Sync>("robolectricJars") {
+    from(robolectricAndroid)
+    into(layout.buildDirectory.dir("robolectric"))
+}
+
+tasks.withType<Test>().configureEach {
+    dependsOn(robolectricJars)
+    systemProperty("robolectric.offline", "true")
+    systemProperty("robolectric.dependency.dir", layout.buildDirectory.dir("robolectric").get().asFile.absolutePath)
+}
