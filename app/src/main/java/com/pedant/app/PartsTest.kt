@@ -135,6 +135,14 @@ class PartsTest(
                 translateReply(tutor, copied = true, round)
                 translateReply(tutor, copied = false, round)
             }
+            // The tap for the learner's English line: ZIPA loaded with the speech recognizer (as
+            // now), or only once the translation is written, while Piper reads the phrase.
+            val (_, rereading) = timed { tutor.prepareTranslation(language, Register.Formal) }
+            measure("Gemma: read the translation instructions again, kept", rereading)
+            repeat(ROUNDS) {
+                englishTap(tutor, zipaAtTap = true)
+                englishTap(tutor, zipaAtTap = false)
+            }
         } finally {
             tutor.close()
         }
@@ -308,6 +316,83 @@ class PartsTest(
         }
     }
 
+    /**
+     * The learner's English line, from their tap to the phrase's expected sounds, with Piper loaded
+     * and ZIPA given back (as after a reply). With [zipaAtTap], ZIPA loads at the tap, alongside the
+     * speech recognizer (as now); otherwise only once Gemma has written the translation, while
+     * Piper reads the phrase. The learner is taken to speak for [SPEAKING_MS]; nothing is played,
+     * but the phrase's reading takes as long as its audio.
+     */
+    private suspend fun englishTap(tutor: Tutor, zipaAtTap: Boolean) = coroutineScope {
+        note("The English line's tap, ZIPA ${if (zipaAtTap) "loaded at the tap" else "loaded after the translation"}:")
+        val voice = store.installedVoice(language)
+        if (voice == null) {
+            note("No ${language.englishName} voice downloaded, so not measured.")
+            return@coroutineScope
+        }
+        val onnx = OnnxSettings.noPool(context.cacheDir)
+        val tts = TextToSpeech(store, voice, language::espeakText, context.cacheDir, onnx)
+        val zipa = SoundRecognizer(store, loadNow = false, onnx = onnx)
+        try {
+            measure("Piper loaded, ZIPA given back")
+            val stt = SpeechToText(store, onnx = onnx)
+            val tapped = SystemClock.elapsedRealtime()
+            val sttReady = async(Dispatchers.Default) {
+                stt.expectSpeech()
+                stt.warm()
+                SystemClock.elapsedRealtime()
+            }
+            val zipaReady = async(Dispatchers.Default) {
+                if (zipaAtTap) zipa.warm()
+                SystemClock.elapsedRealtime()
+            }
+            val sttAt = sttReady.await()
+            val zipaAt = zipaReady.await()
+            delay((SPEAKING_MS - (SystemClock.elapsedRealtime() - tapped)).coerceAtLeast(0))
+            note(
+                "  Tap: speech recognizer loaded after %.1f s".format((sttAt - tapped) / 1000.0) +
+                    if (zipaAtTap) ", ZIPA after %.1f s.".format((zipaAt - tapped) / 1000.0) else ".",
+            )
+            measure("  The learner has spoken")
+            val (_, transcribing) = timed { stt.transcribe(FloatArray(SAMPLE_RATE * 3)) }
+            measure("  Transcribed, and the speech recognizer given back", transcribing)
+
+            val start = SystemClock.elapsedRealtime()
+            var first = 0L
+            val raw = tutor.translate(language, Register.Formal, SENTENCE) {
+                if (first == 0L) first = SystemClock.elapsedRealtime()
+            }
+            val written = SystemClock.elapsedRealtime()
+            note(
+                "  Gemma: translate with the copy: first word after %.1f s, done in %.1f s."
+                    .format(if (first == 0L) 0.0 else (first - start) / 1000.0, (written - start) / 1000.0),
+            )
+            measure("  Afterwards")
+
+            // The phrase read out, and its expected sounds worked out as it's read.
+            val reading = SystemClock.elapsedRealtime()
+            val audio = tts.synthesize(Tutor.parseSay(raw).ifBlank { SENTENCE })
+            val made = SystemClock.elapsedRealtime()
+            val readFor = audio.samples.size * 1000L / audio.sampleRate
+            val expected = async(Dispatchers.Default) {
+                zipa.sounds(audio)
+                SystemClock.elapsedRealtime()
+            }
+            delay(readFor)
+            val readAt = SystemClock.elapsedRealtime()
+            val expectedAt = expected.await()
+            note(
+                "  The phrase: audio made in %.1f s, read for %.1f s; expected sounds ready %.1f s after the reading began (%.1f s after it ended)."
+                    .format((made - reading) / 1000.0, readFor / 1000.0, (expectedAt - reading) / 1000.0, ((expectedAt - readAt) / 1000.0).coerceAtLeast(0.0)),
+            )
+            measure("  Afterwards")
+        } finally {
+            zipa.release()
+            tts.release()
+        }
+        measure("Piper and ZIPA given back")
+    }
+
     /** Translates the last reply into the learner's own language, with or without the kept copy. */
     private suspend fun translateReply(tutor: Tutor, copied: Boolean, round: Int) {
         val reply = lastReply.ifBlank { phrase }
@@ -347,6 +432,9 @@ class PartsTest(
         private const val SENTENCE = "I would like a return ticket to the city centre for tomorrow morning, please."
 
         private const val ROUNDS = 2
+
+        /** How long the learner is taken to speak for, after their tap. */
+        private const val SPEAKING_MS = 3_000L
 
         /** How often the app's memory is sampled while a reply is written, at most. */
         private const val SAMPLE_MS = 500L
