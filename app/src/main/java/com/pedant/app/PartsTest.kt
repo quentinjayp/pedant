@@ -122,8 +122,12 @@ class PartsTest(
             val (_, replying) = timed { tutor.respond(Instructions.said(phrase, Register.Formal)).collect {} }
             measure("Gemma: a reply", replying)
             // A reply of a few sentences, as the app makes one, with Piper and ZIPA loaded.
-            replyPart(tutor, "pool on", onnx = null)
-            replyPart(tutor, "pool off", onnx = OnnxSettings.noPool(context.cacheDir))
+            // With ONNX Runtime's pool off, as the app runs: ZIPA kept loaded while Gemma replies (as
+            // now), then given back for the reply and loaded again at the next tap, alongside the
+            // speech recognizer.
+            val noPool = OnnxSettings.noPool(context.cacheDir)
+            replyPart(tutor, "ZIPA kept loaded", onnx = noPool, zipaKept = true)
+            replyPart(tutor, "ZIPA given back for the reply", onnx = noPool, zipaKept = false)
             // The reply's translation, with and without a kept copy of its instructions.
             val (_, preparingReply) = timed { tutor.prepareReplyTranslation(language) }
             measure("Gemma: read the reply translation instructions, kept", preparingReply)
@@ -148,9 +152,11 @@ class PartsTest(
      * run to several sentences, with Piper and ZIPA loaded (as in Repeat word and Repeat phrase).
      * Piper makes each sentence's audio as soon as Gemma has written it, then Gemma translates the
      * reply while Piper finishes. Nothing is played. ONNX Runtime is set up by [onnx] (null for its
-     * defaults); [label] names the pass in the report.
+     * defaults); [label] names the pass in the report. With [zipaKept] false, ZIPA is given back
+     * before Gemma replies. Either way the learner's next tap follows: the speech recognizer
+     * loaded, and ZIPA loaded alongside it if it was given back.
      */
-    private suspend fun replyPart(tutor: Tutor, label: String, onnx: OnnxSettings?) = coroutineScope {
+    private suspend fun replyPart(tutor: Tutor, label: String, onnx: OnnxSettings?, zipaKept: Boolean) = coroutineScope {
         note("A reply of a few sentences, $label:")
         val voice = store.installedVoice(language)
         if (voice == null) {
@@ -161,6 +167,10 @@ class PartsTest(
         val zipa = SoundRecognizer(store, loadNow = true, onnx = onnx)
         try {
             measure("Piper and ZIPA loaded")
+            if (!zipaKept) {
+                zipa.release()
+                measure("ZIPA given back for the reply")
+            }
             val (_, starting) = timed { tutor.startConversation(language, Scenario.None, own, Band.Independent) }
             measure("Gemma: read the conversation's instructions, at Independent", starting)
 
@@ -222,6 +232,28 @@ class PartsTest(
             }
             note("  At its fullest: app ${peak.rss} MB + ${peak.swap} MB swapped, ${peak.allocated} MB allocated; phone ${peak.phoneAvailable} MB available.")
             measure("  Afterwards")
+
+            // The learner's next tap: the speech recognizer loads (and ZIPA, if it was given back)
+            // while they speak.
+            val stt = SpeechToText(store, onnx = onnx)
+            val tapped = SystemClock.elapsedRealtime()
+            val sttReady = async(Dispatchers.Default) {
+                stt.expectSpeech()
+                stt.warm()
+                SystemClock.elapsedRealtime()
+            }
+            val zipaReady = async(Dispatchers.Default) {
+                if (!zipaKept) zipa.warm()
+                SystemClock.elapsedRealtime()
+            }
+            val sttAt = sttReady.await()
+            val zipaAt = zipaReady.await()
+            note(
+                "  Next tap: speech recognizer loaded after %.1f s".format((sttAt - tapped) / 1000.0) +
+                    if (zipaKept) " (ZIPA already loaded)." else ", ZIPA after %.1f s.".format((zipaAt - tapped) / 1000.0),
+            )
+            measure("  With the speech recognizer loaded")
+            stt.release()
         } finally {
             zipa.release()
             tts.release()
