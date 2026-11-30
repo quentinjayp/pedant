@@ -1031,13 +1031,17 @@ private fun ScenarioHeader(scenario: Scenario, language: Language?) {
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
+        // Labelled like the chat's "Tutor"; where it takes place shows with the rest when it's opened.
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(scenario.title, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Tag("Scenario")
+                Text(scenario.title, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            }
             // The same chevron as the footer's.
             ChevronButton(if (open) Chevron.Up else Chevron.Down, { open = !open }, Modifier.size(28.dp))
         }
-        language?.let { scenario.setting(it) }?.let { Text("Where: $it", fontSize = 12.sp, color = Pastel.InkSoft) }
         if (open) {
+            language?.let { scenario.setting(it) }?.let { Text("Where: $it", fontSize = 12.sp, color = Pastel.InkSoft) }
             Text(scenario.situation, fontSize = 12.sp, color = Pastel.Ink)
             scenario.prompts.forEach { Text("• $it", fontSize = 12.sp, color = Pastel.InkSoft) }
         }

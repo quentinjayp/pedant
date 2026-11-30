@@ -88,7 +88,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **Formal / Casual:** a per-conversation setting, in the conversation settings (the gear). Casual has its own opening.
 - **How the phrase is given:** voice and text, voice only, or text only (never neither), set in the conversation settings.
 - **Scenarios:** each band's own (see Levels and scenarios), or No Scenario.
-  - The chosen scenario's card is above the conversation: its title and where it takes place, opening to the situation and what the learner does.
+  - The chosen scenario's card is above the conversation: labelled "Scenario" (like the chat's "Tutor"), with its title and the footer's chevron, opening to where it takes place, the situation and what the learner does.
   - Each opens with the same line every time. For English speakers the openings ship with the app (written by Claude); for other own languages Gemma writes one on the phone the first time and it's saved.
   - The five scenarios from before the bands (recommendations, coffee, first date, bus stop, airport) are retired, kept so a conversation saved with one can be continued.
   - Gemma's own limits apply to content; no extra restrictions are added.
