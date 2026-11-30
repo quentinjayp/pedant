@@ -96,14 +96,15 @@ dependencies {
     testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.77.0")
 }
 
-// Robolectric's copy of Android 14 (the SDK the JVM tests run on: @Config(sdk = [34])), fetched by
-// Gradle and kept in its cache, not downloaded by Robolectric as the tests start: that download
-// often failed in CI, and kept failing for the whole runner. Robolectric reads it offline from
-// build/robolectric.
+// Robolectric's copies of Android, fetched by Gradle and kept in its cache, not downloaded by
+// Robolectric as the tests start: that download often failed in CI, and kept failing for the whole
+// runner. Robolectric reads them offline from build/robolectric. Android 14 for the tests set to it
+// (@Config(sdk = [34])); Android 15, the app's target SDK, for the others.
 val robolectricAndroid: Configuration by configurations.creating { isTransitive = false }
 
 dependencies {
     robolectricAndroid("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
+    robolectricAndroid("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
 }
 
 val robolectricJars = tasks.register<Sync>("robolectricJars") {
