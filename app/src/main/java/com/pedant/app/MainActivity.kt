@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.os.PowerManager
 import android.provider.Settings
 import android.view.WindowManager
@@ -98,6 +99,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -1370,7 +1372,7 @@ private fun ConversationScreen(vm: AppViewModel) {
                 Spacer(Modifier.width(8.dp))
                 ChevronButton(Chevron.Down, vm::toggleDock, Modifier.size(28.dp))
             }
-            Text(vm.hint, fontSize = 12.sp, color = Pastel.InkSoft, modifier = Modifier.padding(top = 6.dp, bottom = 4.dp))
+            HintLine(vm, Modifier.padding(top = 6.dp, bottom = 4.dp))
             MicButton(vm)
         },
         overlay = {
@@ -1474,15 +1476,18 @@ private fun MicButton(vm: AppViewModel, onStart: () -> Unit = vm::startTalking) 
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (starting) {
-            CircularProgressIndicator(Modifier.size(26.dp), color = content, strokeWidth = 3.dp)
-            Spacer(Modifier.height(6.dp))
+        if (!enabled) {
+            // Greyed out, the app is busy: a spinner in place of everything, since there's nothing to
+            // tap for. The line above says what it's busy with.
+            CircularProgressIndicator(Modifier.size(30.dp), color = content, strokeWidth = 3.dp)
         } else {
-            MicIcon(content, Modifier.size(30.dp))
-            if (enabled) Spacer(Modifier.height(2.dp))
-        }
-        // Greyed out (the app is busy), it says nothing: there's nothing to tap for.
-        if (enabled) {
+            if (starting) {
+                CircularProgressIndicator(Modifier.size(26.dp), color = content, strokeWidth = 3.dp)
+                Spacer(Modifier.height(6.dp))
+            } else {
+                MicIcon(content, Modifier.size(30.dp))
+                Spacer(Modifier.height(2.dp))
+            }
             Text(
                 when {
                     starting -> "Wait…"
@@ -1600,6 +1605,29 @@ private fun Bubble(
             }
         }
     }
+}
+
+/**
+ * The conversation's line above the talk button: what to do, or, while the app is busy, exactly what
+ * it's doing, with the seconds counting up once it has taken 3 s (not while listening).
+ */
+@Composable
+private fun HintLine(vm: AppViewModel, modifier: Modifier = Modifier) {
+    val counting = vm.busy != Busy.Idle && vm.busy != Busy.Listening
+    var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
+    LaunchedEffect(counting, vm.status) {
+        while (counting) {
+            now = SystemClock.elapsedRealtime()
+            delay(200)
+        }
+    }
+    val seconds = (now - vm.status.since) / 1000
+    Text(
+        if (counting && seconds >= 3) "${vm.hint} $seconds s" else vm.hint,
+        fontSize = 12.sp,
+        color = Pastel.InkSoft,
+        modifier = modifier,
+    )
 }
 
 /** The phrase to say; with [hidden], its text is kept back so it's repeated by ear. */

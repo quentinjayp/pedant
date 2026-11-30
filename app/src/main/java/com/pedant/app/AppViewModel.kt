@@ -140,8 +140,30 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var language by mutableStateOf<Language?>(null)
         private set
-    var busy by mutableStateOf(Busy.Idle)
+    private var busyState by mutableStateOf(Busy.Idle)
+
+    /** What the app is busy with; Idle when it's waiting for the learner. A change resets [status]. */
+    var busy: Busy
+        get() = busyState
+        private set(value) {
+            if (value == busyState) return
+            busyState = value
+            status = Status(value.label, SystemClock.elapsedRealtime())
+        }
+
+    /**
+     * What the app is doing while it's busy, said exactly (as AI chatbots do): [text], since [since]
+     * (SystemClock.elapsedRealtime), so the conversation can count the seconds.
+     */
+    data class Status(val text: String, val since: Long)
+
+    var status by mutableStateOf(Status("", 0L))
         private set
+
+    /** Says exactly what's under way, while busy; the seconds count again from now if it changed. */
+    private fun step(text: String) {
+        if (status.text != text) status = Status(text, SystemClock.elapsedRealtime())
+    }
     /** The conversation's scenario: chosen in New conversation (see [scenarioChoice]), or the saved one's. */
     var scenario by mutableStateOf(Scenario.None)
     /** Formal or casual: what Gemma is told with each phrase and translation, so a change applies to the next one. */
@@ -489,7 +511,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** What to do next, shown above the talk button. */
     val hint: String
         get() = when {
-            busy != Busy.Idle -> busy.label
+            busy != Busy.Idle -> status.text
             drillPhrase == null && mode == Mode.FreeTalk -> "Tap the button and say what you want in ${language?.englishName ?: "the language"}"
             drillPhrase == null -> "Tap the button and say in ${own.englishName} what you want to say, or type it"
             else -> "Tap the button and say the phrase"
@@ -1178,7 +1200,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         val english = withContext(Dispatchers.Default) { checkNotNull(stt).transcribe(audio.samples) }
                         if (english.isNotBlank()) translate(english)
                     }
-                    else -> checkAttempt(d, audio)
+                    else -> {
+                        step("Checking how you said it…")
+                        checkAttempt(d, audio)
+                    }
                 }
             } finally {
                 // The speech recognizer is released as soon as it has heard the learner; this covers
@@ -1376,7 +1401,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun pauseBackground() {
         val job = backgroundJob ?: return
         tutor?.cancelLookup()
+        val before = status.text
+        if (busy != Busy.Idle) step("Finishing a lookup…")
         Profile.section("Stop background lookups") { job.cancelAndJoin() }
+        if (busy != Busy.Idle) step(before)
         backgroundJob = null
         diagnostics.log("Background lookups: paused")
     }
@@ -1609,6 +1637,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             editableIndex = chat.lastIndex
         }
         busy = Busy.Thinking
+        step("The tutor is reading…")
         val index = chat.size
         chat += ChatItem.Say(english, "")
         // In Beginner the words are gone through one by one, so they aren't hidden.
@@ -1633,6 +1662,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 for (clip in clips) {
                     if (!phraseSpoken) continue
                     busy = Busy.Speaking
+                    step("Reading the phrase…")
                     voice.play(clip)
                 }
             }
@@ -1642,6 +1672,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 val raw = checkNotNull(tutor).translate(checkNotNull(language), register, english) { partial ->
                     val say = Tutor.parse(partial).say ?: ""
+                    if (busy == Busy.Thinking) step("The tutor is translating…")
                     if (redraw.due()) chat[index] = ChatItem.Say(english, say)
                     val end = finishedSentencesEnd(say, handed)
                     if (end > handed) {
@@ -1670,7 +1701,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             // after it: the learner can start their try as soon as the voice stops, and the try waits.
             val expected = conversationScope.async(Dispatchers.Default) { expectedSounds(phrase, audio) }
             started = Drill(phrase, audio, expected).also { startDrill(it) }
-            if (phraseSpoken && !speaking.isCompleted) busy = Busy.Speaking
+            if (phraseSpoken && !speaking.isCompleted) {
+                busy = Busy.Speaking
+                step("Reading the phrase…")
+            }
             speaking.join()
         }
         Profile.end("Turn: English to the phrase said", turn)
@@ -1678,6 +1712,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (mode == Mode.Beginner) {
             // Word by word first: it needs each word's expected sounds, so it waits for them.
             busy = Busy.Preparing
+            step("Getting the sounds ready…")
             val words = Profile.section("Turn: waiting for word by word") { d.refWords.await() }
             if (words.isNotEmpty()) {
                 walk = WordWalk(d.phrase, words, position = 0)
@@ -1870,6 +1905,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             drillAttempts++
             if (phraseSpoken) {
                 busy = Busy.Speaking
+                step("Reading the phrase…")
                 withContext(Dispatchers.Default) { tts?.play(d.audio) }
             }
         }
@@ -1894,6 +1930,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Plays the saved opening [reply] for [key] (its saved audio, or Piper's if there is none yet). */
     private suspend fun playOpening(key: String, voice: String, reply: String) {
         busy = Busy.Speaking
+        step("Reading the opening…")
         diagnostics.step = "Speaking the saved opening with Piper"
         withContext(Dispatchers.Default) {
             val engine = checkNotNull(tts)
@@ -1914,6 +1951,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         saveOpening: Pair<String, String>? = null,
     ): Unit = Profile.section("Turn: Gemma's reply") {
         busy = Busy.Thinking
+        step("The tutor is reading…")
         // ZIPA isn't used while Gemma replies: its memory is given back so Gemma's model has room
         // (kept loaded, it pushed Gemma's model out, and a three-sentence reply took 2 s longer to
         // write), and it loads again at the next tap, while the learner speaks.
@@ -1945,6 +1983,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     for (clip in clips) {
                         ensureActive()
                         busy = Busy.Speaking
+                        step("Reading the reply…")
                         spoken += clip
                         voice.play(clip)
                     }
@@ -1955,6 +1994,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val redraw = Every(REDRAW_MS)
                 try {
                     checkNotNull(tutor).respond(message).collect { raw ->
+                        if (busy == Busy.Thinking) step("The tutor is replying…")
                         reply = Tutor.parse(raw).reply
                         if (redraw.due()) update { it.copy(reply = reply) }
                         val end = finishedSentencesEnd(reply, handed)
@@ -1989,7 +2029,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     }
                 }
                 speaking.join()
-                if (extra.isActive) busy = Busy.Translating
+                if (extra.isActive) {
+                    busy = Busy.Translating
+                    step("The tutor is translating the reply…")
+                }
                 extra.await()
             }
             if (saveOpening != null && reply.isNotBlank() && spoken.isNotEmpty()) {
