@@ -116,20 +116,36 @@ class PartsTest(
         }
         measure("Gemma: closed")
 
+        // The speech parts twice: with ONNX Runtime's memory pool (as the app runs them), then without.
+        speechParts("pool on", onnx = null)
+        speechParts("pool off", onnx = OnnxSettings.noPool(context.cacheDir))
+        note("Done.")
+        lines.joinToString("\n")
+    }
+
+    /**
+     * Piper, the speech recognizer and ZIPA, each loaded, used twice and given back, with ONNX
+     * Runtime set up by [onnx] (null for its defaults); [label] names the pass in the report.
+     */
+    private suspend fun speechParts(label: String, onnx: OnnxSettings?) {
+        note("Speech parts, $label:")
         val voice = store.installedVoice(language)
         val tts = voice?.let {
-            val (made, took) = timed { TextToSpeech(store, it, language::espeakText, context.cacheDir) }
+            val (made, took) = timed { TextToSpeech(store, it, language::espeakText, context.cacheDir, onnx) }
             measure("Piper: load the $it voice", took)
             made
         }
-        val spoken = tts?.let {
-            val (audio, took) = timed { it.synthesize(phrase.ifBlank { SENTENCE }) }
-            measure("Piper: make the phrase's audio", took)
-            audio
+        var spoken: Audio? = null
+        tts?.let {
+            repeat(2) { time ->
+                val (audio, took) = timed { it.synthesize(phrase.ifBlank { SENTENCE }) }
+                measure("Piper: make the phrase's audio, ${time + 1} of 2", took)
+                spoken = audio
+            }
         }
         if (tts == null) note("Piper: no ${language.englishName} voice downloaded, so not measured.")
 
-        val stt = SpeechToText(store)
+        val stt = SpeechToText(store, onnx = onnx)
         val (_, sttLoading) = timed {
             stt.expectSpeech()
             stt.warm()
@@ -138,10 +154,13 @@ class PartsTest(
         val (_, transcribing) = timed { stt.transcribe(FloatArray(SAMPLE_RATE * 3)) }
         measure("Speech recognizer: transcribe 3 s, and given back", transcribing)
 
-        val (zipa, zipaLoading) = timed { SoundRecognizer(store, loadNow = true) }
+        val (zipa, zipaLoading) = timed { SoundRecognizer(store, loadNow = true, onnx = onnx) }
         measure("ZIPA: load", zipaLoading)
-        val (_, hearing) = timed { zipa.sounds(spoken ?: Audio(FloatArray(SAMPLE_RATE * 3), SAMPLE_RATE)) }
-        measure("ZIPA: hear the phrase", hearing)
+        val heard = spoken ?: Audio(FloatArray(SAMPLE_RATE * 3), SAMPLE_RATE)
+        repeat(2) { time ->
+            val (_, hearing) = timed { zipa.sounds(heard) }
+            measure("ZIPA: hear the phrase, ${time + 1} of 2", hearing)
+        }
         zipa.release()
         measure("ZIPA: given back")
 
@@ -149,8 +168,6 @@ class PartsTest(
             it.release()
             measure("Piper: given back")
         }
-        note("Done.")
-        lines.joinToString("\n")
     }
 
     /** Translates [SENTENCE], with or without the copy, noting when Gemma's first word came. */
