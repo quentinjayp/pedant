@@ -363,14 +363,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * Has Gemma read the translation instructions for [lang], so the first translation doesn't
-     * wait for them: done while the conversation opens, not while the learner talks, when the
-     * speech recognizer needs the phone. Nothing to do in Free talk, or if they've been read.
+     * Has Gemma read the translation instructions for [lang], the learner's lines' and its replies',
+     * so the first translation doesn't wait for them: done while the conversation opens, not while
+     * the learner talks, when the speech recognizer needs the phone. In Free talk only the replies'
+     * (the learner's lines aren't translated); nothing to do for any already read.
      */
     private suspend fun prepareTranslation(lang: Language) {
-        if (!mode.translatesAndGrades) return
-        runCatching { tutor?.prepareTranslation(lang, register) }
-            .onFailure { diagnostics.log("Couldn't prepare translating: ${it.message}") }
+        runCatching {
+            // The learner's lines first, since they're translated first (not in Free talk); then
+            // Gemma's replies, in every mode.
+            if (mode.translatesAndGrades) tutor?.prepareTranslation(lang, register)
+            tutor?.prepareReplyTranslation(lang)
+        }.onFailure { diagnostics.log("Couldn't prepare translating: ${it.message}") }
     }
 
     /**

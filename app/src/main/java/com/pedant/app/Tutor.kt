@@ -80,6 +80,7 @@ class Tutor(context: Context, modelFile: File) {
         conversation = null
         // A new language, band or own language translates differently: read again when it's wanted.
         dropTranslation()
+        dropReplyTranslation()
         val kept = fitting(earlier.map { if (it.fromLearner) it else Turn(false, compact(it.text)) })
         synchronized(turns) {
             turns.clear()
@@ -174,27 +175,33 @@ class Tutor(context: Context, modelFile: File) {
     /** Gives back the translation instructions' memory, when nothing will be translated for now (Free talk). */
     @Synchronized
     fun dropTranslation() {
-        val had = translating != null || replyTranslating != null
+        val had = translating != null
         translating?.second?.close()
         translating = null
+        if (had) NativeMemory.giveBack()
+    }
+
+    /** Gives back the reply translation's instructions' memory, when a new conversation starts. */
+    @Synchronized
+    private fun dropReplyTranslation() {
+        val had = replyTranslating != null
         replyTranslating?.second?.close()
         replyTranslating = null
         if (had) NativeMemory.giveBack()
     }
 
     /**
-     * Translates Gemma's [reply] into the learner's own language, in its own short conversation: the
-     * translation is written fresh each time and never kept in the main conversation. See
-     * [parseTranslation].
+     * Translates Gemma's [reply] into the learner's own language, in a copy of the reply translation's
+     * instructions, already read (as [translate] does), so the translation is never kept in the main
+     * conversation. The copy saved about 1 s per reply, and next to no memory: a translation set up
+     * fresh left as much behind until Gemma's next step. See [parseTranslation].
      */
     suspend fun translateReply(language: Language, reply: String, onText: (String) -> Unit): String =
-        ask("Gemma: translate the reply", Instructions.replyTranslate(language, own), reply, onText)
-
-    // ---- Only for the parts test (see PartsTest), to measure before anything here is used ----
+        askIn("Gemma: translate the reply", reply, onText) { replyTranslation(language).clone() }
 
     /**
      * The reply translation's instructions, read by Gemma and kept, as [translating] is for the
-     * learner's lines; copied for each reply by [translateReplyCopied].
+     * learner's lines, in every mode (Free talk's replies are translated too).
      */
     private var replyTranslating: Pair<String, Conversation>? = null
 
@@ -209,14 +216,16 @@ class Tutor(context: Context, modelFile: File) {
         }
     }
 
-    /** Has Gemma read the reply translation's instructions and keep them. */
+    /** Has Gemma read the reply translation's instructions ahead, so the first reply's translation doesn't wait for them. */
     suspend fun prepareReplyTranslation(language: Language) {
         withContext(oneAtATime) { replyTranslation(language) }
     }
 
-    /** [translateReply] from a copy of its instructions, already read. */
-    suspend fun translateReplyCopied(language: Language, reply: String, onText: (String) -> Unit): String =
-        askIn("Gemma: translate the reply (copied)", reply, onText) { replyTranslation(language).clone() }
+    // ---- Only for the parts test (see PartsTest) ----
+
+    /** [translateReply] without the copy, in a conversation of its own that reads the instructions first. */
+    suspend fun translateReplyUncopied(language: Language, reply: String, onText: (String) -> Unit): String =
+        ask("Gemma: translate the reply (uncopied)", Instructions.replyTranslate(language, own), reply, onText)
 
     /**
      * Has Gemma write one word, in a throwaway copy of the translation instructions, then stops:

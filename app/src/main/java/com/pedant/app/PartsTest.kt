@@ -282,7 +282,7 @@ class PartsTest(
         val start = SystemClock.elapsedRealtime()
         var first = 0L
         val onText: (String) -> Unit = { if (first == 0L) first = SystemClock.elapsedRealtime() }
-        if (copied) tutor.translateReplyCopied(language, reply, onText) else tutor.translateReply(language, reply, onText)
+        if (copied) tutor.translateReply(language, reply, onText) else tutor.translateReplyUncopied(language, reply, onText)
         val done = (SystemClock.elapsedRealtime() - start) / 1000.0
         val firstWord = if (first == 0L) "no words" else "first word after %.1f s".format((first - start) / 1000.0)
         note("Gemma: translate the reply ${if (copied) "with" else "without"} the copy, ${round + 1} of $ROUNDS: $firstWord, done in %.1f s.".format(done))
