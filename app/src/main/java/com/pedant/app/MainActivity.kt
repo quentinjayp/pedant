@@ -1479,18 +1479,21 @@ private fun MicButton(vm: AppViewModel, onStart: () -> Unit = vm::startTalking) 
             Spacer(Modifier.height(6.dp))
         } else {
             MicIcon(content, Modifier.size(30.dp))
-            Spacer(Modifier.height(2.dp))
+            if (enabled) Spacer(Modifier.height(2.dp))
         }
-        Text(
-            when {
-                starting -> "Wait…"
-                listening -> "Tap to stop"
-                else -> "Tap to talk"
-            },
-            color = content,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-        )
+        // Greyed out (the app is busy), it says nothing: there's nothing to tap for.
+        if (enabled) {
+            Text(
+                when {
+                    starting -> "Wait…"
+                    listening -> "Tap to stop"
+                    else -> "Tap to talk"
+                },
+                color = content,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+            )
+        }
     }
 }
 
