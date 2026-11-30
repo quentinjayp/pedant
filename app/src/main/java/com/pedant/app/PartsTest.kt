@@ -5,6 +5,9 @@ import android.os.Build
 import android.os.Debug
 import android.os.SystemClock
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -111,16 +114,104 @@ class PartsTest(
             }
             val (_, replying) = timed { tutor.respond(Instructions.said(phrase, Register.Formal)).collect {} }
             measure("Gemma: a reply", replying)
+            // A reply of a few sentences, as the app makes one, with Piper and ZIPA loaded.
+            replyPart(tutor, "pool on", onnx = null)
+            replyPart(tutor, "pool off", onnx = OnnxSettings.noPool(context.cacheDir))
         } finally {
             tutor.close()
         }
         measure("Gemma: closed")
 
-        // The speech parts twice: with ONNX Runtime's memory pool (as the app runs them), then without.
+        // The speech parts twice: with ONNX Runtime's memory pool on, then off (as the app runs them).
         speechParts("pool on", onnx = null)
         speechParts("pool off", onnx = OnnxSettings.noPool(context.cacheDir))
         note("Done.")
         lines.joinToString("\n")
+    }
+
+    /**
+     * A reply of a few sentences, made as the app makes one: at the Independent band, whose replies
+     * run to several sentences, with Piper and ZIPA loaded (as in Repeat word and Repeat phrase).
+     * Piper makes each sentence's audio as soon as Gemma has written it, then Gemma translates the
+     * reply while Piper finishes. Nothing is played. ONNX Runtime is set up by [onnx] (null for its
+     * defaults); [label] names the pass in the report.
+     */
+    private suspend fun replyPart(tutor: Tutor, label: String, onnx: OnnxSettings?) = coroutineScope {
+        note("A reply of a few sentences, $label:")
+        val voice = store.installedVoice(language)
+        if (voice == null) {
+            note("No ${language.englishName} voice downloaded, so not measured.")
+            return@coroutineScope
+        }
+        val tts = TextToSpeech(store, voice, language::espeakText, context.cacheDir, onnx)
+        val zipa = SoundRecognizer(store, loadNow = true, onnx = onnx)
+        try {
+            measure("Piper and ZIPA loaded")
+            val (_, starting) = timed { tutor.startConversation(language, Scenario.None, own, Band.Independent) }
+            measure("Gemma: read the conversation's instructions, at Independent", starting)
+
+            val start = SystemClock.elapsedRealtime()
+            fun seconds(at: Long) = (at - start) / 1000.0
+            val sentences = Channel<String>(Channel.UNLIMITED)
+            // Each sentence's audio, made as soon as it's written: when it started, and how long it took.
+            val making = async(Dispatchers.Default) {
+                buildList {
+                    for (sentence in sentences) {
+                        val began = SystemClock.elapsedRealtime()
+                        val (_, took) = timed { tts.synthesize(sentence.trim()) }
+                        add(seconds(began) to took)
+                    }
+                }
+            }
+            var reply = ""
+            var handed = 0
+            var first = 0L
+            var peak = Memory.now()
+            var sampled = 0L
+            fun sample() {
+                val now = SystemClock.elapsedRealtime()
+                if (now - sampled < SAMPLE_MS) return
+                sampled = now
+                Memory.now().let { if (it.rss + it.swap > peak.rss + peak.swap) peak = it }
+            }
+            try {
+                tutor.respond(Instructions.said(phrase.ifBlank { SENTENCE }, Register.Formal)).collect { raw ->
+                    if (first == 0L) first = SystemClock.elapsedRealtime()
+                    reply = Tutor.parse(raw).reply
+                    val end = AppViewModel.finishedSentencesEnd(reply, handed)
+                    if (end > handed) {
+                        sentences.trySend(reply.substring(handed, end))
+                        handed = end
+                    }
+                    sample()
+                }
+                if (handed < reply.length) reply.substring(handed).takeIf { r -> r.any { it.isLetterOrDigit() } }?.let { sentences.trySend(it) }
+            } finally {
+                sentences.close()
+            }
+            val written = SystemClock.elapsedRealtime()
+            // The reply's translation, while Piper finishes, as in the app.
+            val translated = async(Dispatchers.Default) {
+                tutor.translateReply(language, reply) { sample() }
+                SystemClock.elapsedRealtime()
+            }
+            val made = making.await()
+            val translatedAt = translated.await()
+            note(
+                "Gemma: the reply, ${made.size} pieces, ${reply.length} characters: first word after %.1f s, written by %.1f s; "
+                    .format(if (first == 0L) 0.0 else seconds(first), seconds(written)) +
+                    "translated by %.1f s.".format(seconds(translatedAt)),
+            )
+            made.forEachIndexed { i, (at, took) ->
+                note("  Piper: piece ${i + 1} started at %.1f s, took %.1f s.".format(at, took))
+            }
+            note("  At its fullest: app ${peak.rss} MB + ${peak.swap} MB swapped, ${peak.allocated} MB allocated; phone ${peak.phoneAvailable} MB available.")
+            measure("  Afterwards")
+        } finally {
+            zipa.release()
+            tts.release()
+        }
+        measure("Piper and ZIPA given back")
     }
 
     /**
@@ -196,6 +287,9 @@ class PartsTest(
         private const val SENTENCE = "I would like a return ticket to the city centre for tomorrow morning, please."
 
         private const val ROUNDS = 2
+
+        /** How often the app's memory is sampled while a reply is written, at most. */
+        private const val SAMPLE_MS = 500L
 
         /** How long to wait after a step before measuring, so its memory has settled. */
         private const val SETTLE_MS = 1_000L

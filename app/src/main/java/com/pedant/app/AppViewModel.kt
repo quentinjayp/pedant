@@ -118,6 +118,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val openings = OpeningCache(app.filesDir, app.assets)
     private val recorder = MicRecorder(app.assets)
     private var tutor: Tutor? = null
+
+    /**
+     * ONNX Runtime's settings for the speech recognizer, ZIPA and Piper: its memory pool off. With
+     * it on, Piper and ZIPA held 859 MB after a little use, against 453 MB with it off, and kept
+     * growing (Piper by about 160 MB at each of its first runs); they were no slower without it.
+     */
+    private val onnx by lazy { OnnxSettings.noPool(app.cacheDir) }
     private var stt: SpeechToText? = null
     private var zipa: SoundRecognizer? = null
     private var tts: TextToSpeech? = null
@@ -616,11 +623,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                             // Not loaded in Free talk, which doesn't grade sounds; it loads when it's needed.
                             if (zipa == null) {
                                 val loadNow = mode.translatesAndGrades
-                                zipa = timedLoad("ZIPA") { SoundRecognizer(store, diagnostics::log, loadNow) }
+                                zipa = timedLoad("ZIPA") { SoundRecognizer(store, diagnostics::log, loadNow, onnx) }
                             }
                         }
                     }
-                    if (stt == null) stt = SpeechToText(store, diagnostics::log)
+                    if (stt == null) stt = SpeechToText(store, diagnostics::log, onnx)
                     diagnostics.step = null
                     loadingStep = null
                 }
@@ -900,7 +907,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun loadVoice(lang: Language, voice: String) = withContext(Dispatchers.Default) {
         if (ttsVoice != voice) {
             tts?.release()
-            tts = TextToSpeech(store, voice, lang::espeakText, getApplication<Application>().cacheDir)
+            tts = TextToSpeech(store, voice, lang::espeakText, getApplication<Application>().cacheDir, onnx)
             ttsVoice = voice
             wordSoundsCache.clear()
             synchronized(wordAudioKept) { wordAudioKept.clear() }
@@ -1987,22 +1994,22 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /**
-     * Where the last finished sentence of [text] ends (the index after it), looking past [from]; or
-     * [from] if none has finished. A sentence has finished once something follows its full stop,
-     * question mark or exclamation mark; a piece shorter than [MIN_SPOKEN_CHARS] waits for the next
-     * sentence, so an abbreviation's full stop ("M. Dupont") rarely cuts one in two.
-     */
-    private fun finishedSentencesEnd(text: String, from: Int): Int {
-        for (i in text.length - 2 downTo from + MIN_SPOKEN_CHARS - 1) {
-            val mark = text[i]
-            // In writing without spaces between sentences (Chinese, Hindi's danda) the mark is enough.
-            if (mark in "。！？।" || (mark in ".!?…" && text[i + 1].isWhitespace())) return i + 1
-        }
-        return from
-    }
-
     companion object {
+        /**
+         * Where the last finished sentence of [text] ends (the index after it), looking past [from]; or
+         * [from] if none has finished. A sentence has finished once something follows its full stop,
+         * question mark or exclamation mark; a piece shorter than [MIN_SPOKEN_CHARS] waits for the next
+         * sentence, so an abbreviation's full stop ("M. Dupont") rarely cuts one in two.
+         */
+        fun finishedSentencesEnd(text: String, from: Int): Int {
+            for (i in text.length - 2 downTo from + MIN_SPOKEN_CHARS - 1) {
+                val mark = text[i]
+                // In writing without spaces between sentences (Chinese, Hindi's danda) the mark is enough.
+                if (mark in "。！？।" || (mark in ".!?…" && text[i + 1].isWhitespace())) return i + 1
+            }
+            return from
+        }
+
         /** How often Gemma's text is redrawn as it writes. */
         private const val REDRAW_MS = 250L
 
