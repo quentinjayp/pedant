@@ -37,6 +37,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - A tap on the talk button never waits for a lookup in the background: the lookup stops, and its Gemma conversation is set up or closed apart from the tap.
   - Gemma's one-off conversations (lookups, translations, the translation instructions) are set up and closed one at a time, in order, so a new one waits for the last to close and two are never in memory at once.
   - The translation is said a sentence at a time, each as soon as Gemma has written it, as Gemma's replies are.
+  - Gemma's text is redrawn four times a second as it writes, not at every word: redrawing used the processor Gemma writes with.
 - **Rejected:** Gemini Nano. It can't be tested without a supported phone or measured in CI.
 - **In the evals:**
   - Qwen3.5-4B and Ministral 3 3B were removed.
@@ -168,6 +169,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **Debug mode:** in Settings, off by default. Only with it on does the app record its steps and an event log, and report a crash the next time it opens: recording writes to storage before each step, which slows the app a little.
   - **Profiles:** with debug mode on (Android 15 and later), Settings can record a profile: Android's system trace of the app, with each of the app's steps as a named block and its memory, for up to three minutes. It's shared from the share sheet, to be read with Perfetto. Android limits how often an app may record.
   - The app is profileable, so Android's profilers (such as System Tracing's stack samples) can read its threads' call stacks in the release build.
+  - **Parts test:** with debug mode on, Settings can run a one-off test that loads Gemma, Piper, the speech recognizer and ZIPA one at a time, with the memory each adds and how long each takes, and times Gemma translating with and without its copy of the read translation instructions. The report is shared as text.
 - **Battery:** a notice asks for unrestricted battery use and opens that setting.
 - **Footer:** the conversation footer folds away with a chevron, leaving the talk button.
 - **Talk buttons:** a tap starts listening and a second tap stops it, on every talk button (the conversation's, the practice window's, the word-by-word page's and the quiz's).

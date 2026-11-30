@@ -610,6 +610,7 @@ private fun SettingsScreen(vm: AppViewModel) {
             Spacer(Modifier.height(8.dp))
             DebugModeSetting(vm)
             if (vm.debugMode && vm.profilesOffered) ProfileSetting(vm)
+            if (vm.debugMode) PartsTestSetting(vm)
         }
     }
 }
@@ -662,6 +663,36 @@ private fun ProfileSetting(vm: AppViewModel) {
         Switch(checked = vm.profiling, onCheckedChange = null)
     }
     vm.profileProblem?.let { Text(it, fontSize = 13.sp, color = Pastel.InkSoft) }
+}
+
+/** The parts test: each part's memory and time, and Gemma with and without its copy; see PartsTest. */
+@Composable
+private fun PartsTestSetting(vm: AppViewModel) {
+    SmallLabel("Parts test", Pastel.InkSoft)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .card(Pastel.White, shape = RoundedCornerShape(20.dp))
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            "Loads Gemma, Piper, the speech recognizer and ZIPA one at a time and measures the memory each adds and " +
+                "how long each takes. It also times Gemma translating with and without its copy of the translation " +
+                "instructions. It takes a few minutes and stops a conversation under way.",
+            fontSize = 13.sp,
+            color = Pastel.InkSoft,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PillButton(if (vm.partsTestRunning) "Running…" else "Run the test", onClick = vm::runPartsTest, enabled = !vm.partsTestRunning)
+            if (!vm.partsTestRunning && !vm.partsReport.isNullOrBlank()) {
+                PillButton("Share the report", onClick = vm::sharePartsReport, style = PillStyle.Outline)
+            }
+        }
+        vm.partsReport?.takeIf { it.isNotBlank() }?.let {
+            Text(it, fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = Pastel.Ink)
+        }
+    }
 }
 
 /**

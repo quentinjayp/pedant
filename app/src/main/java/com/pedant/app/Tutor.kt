@@ -141,6 +141,13 @@ class Tutor(context: Context, modelFile: File) {
         askIn("Gemma: translate", said, onText) { translation(language, register).clone() }
 
     /**
+     * [translate] without the copy: in a conversation of its own, which reads the translation
+     * instructions first. Only for the parts test (see [PartsTest]), to compare the two.
+     */
+    suspend fun translateUncopied(language: Language, register: Register, said: String, onText: (String) -> Unit): String =
+        ask("Gemma: translate (uncopied)", Instructions.translate(language, register, own, band), said, onText)
+
+    /**
      * The translation instructions, already read by Gemma, copied for each translation so it doesn't
      * read them again each time (they're long, with their examples). One is kept: a new language,
      * register or band replaces it.

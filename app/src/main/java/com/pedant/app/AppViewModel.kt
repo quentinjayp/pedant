@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.SystemClock
 import android.system.Os
 import android.system.OsConstants
 import androidx.compose.runtime.getValue
@@ -190,6 +191,59 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             profileProblem = problem
             if (profile != null) shareProfile(profile)
         }
+    }
+
+    /** The parts test is running (see [PartsTest]). */
+    var partsTestRunning by mutableStateOf(false)
+        private set
+
+    /** The parts test's report so far, or once done; null if it hasn't been run. */
+    var partsReport by mutableStateOf<String?>(null)
+        private set
+
+    /**
+     * Runs the parts test: the app's models are given back, each part is loaded and measured on
+     * its own, then the models are loaded again as at startup. A conversation under way is stopped.
+     */
+    fun runPartsTest() {
+        if (partsTestRunning) return
+        partsTestRunning = true
+        partsReport = ""
+        viewModelScope.launch {
+            stopConversationWork()
+            modelsLoading?.join()
+            val lang = language ?: LANGUAGES.first { it.code == "fr" }
+            partsReport = try {
+                withContext(Dispatchers.Default) {
+                    tutor?.close()
+                    tutor = null
+                    zipa?.release()
+                    zipa = null
+                    stt?.release()
+                    tts?.release()
+                    tts = null
+                    ttsVoice = null
+                }
+                PartsTest(getApplication(), store, lang, ownSetting) { line ->
+                    viewModelScope.launch { partsReport = partsReport.orEmpty() + line + "\n" }
+                }.run()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                partsReport.orEmpty() + "The test stopped: ${e.message}"
+            } finally {
+                partsTestRunning = false
+            }
+            loadModels(then = Screen.Settings)
+        }
+    }
+
+    /** Opens the share sheet with the parts test's report, as text. */
+    fun sharePartsReport() {
+        val report = partsReport?.takeIf { it.isNotBlank() } ?: return
+        val app = getApplication<Application>()
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, report)
+        app.startActivity(Intent.createChooser(send, "Share the report").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     private fun shareProfile(profile: File) {
@@ -1570,10 +1624,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }
             var handed = 0
             var phrase = ""
+            val redraw = Every(REDRAW_MS)
             try {
                 val raw = checkNotNull(tutor).translate(checkNotNull(language), register, english) { partial ->
                     val say = Tutor.parse(partial).say ?: ""
-                    chat[index] = ChatItem.Say(english, say)
+                    if (redraw.due()) chat[index] = ChatItem.Say(english, say)
                     val end = finishedSentencesEnd(say, handed)
                     if (end > handed) {
                         sentences.trySend(say.substring(handed, end))
@@ -1613,6 +1668,21 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 refreshWalkInfo()
                 sayWalkWord()
             }
+        }
+    }
+
+    /**
+     * Lets something through at most once every [ms]: Gemma's text is redrawn a few times a second
+     * as it writes, not at every word, since redrawing takes the processor Gemma is writing with.
+     */
+    private class Every(private val ms: Long) {
+        private var last = 0L
+
+        fun due(): Boolean {
+            val now = SystemClock.uptimeMillis()
+            if (now - last < ms) return false
+            last = now
+            return true
         }
     }
 
@@ -1862,16 +1932,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 diagnostics.step = "Generating a reply with Gemma"
                 // How much of the reply has been handed to the voice.
                 var handed = 0
+                val redraw = Every(REDRAW_MS)
                 try {
                     checkNotNull(tutor).respond(message).collect { raw ->
                         reply = Tutor.parse(raw).reply
-                        update { it.copy(reply = reply) }
+                        if (redraw.due()) update { it.copy(reply = reply) }
                         val end = finishedSentencesEnd(reply, handed)
                         if (end > handed) {
                             sentences.trySend(reply.substring(handed, end))
                             handed = end
                         }
                     }
+                    update { it.copy(reply = reply) }
                     // Whatever is left once Gemma has finished.
                     if (handed <= reply.length) {
                         reply.substring(handed).takeIf { rest -> rest.any { it.isLetterOrDigit() } }?.let { sentences.trySend(it) }
@@ -1883,10 +1955,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val extra = async {
                     try {
                         if (reply.isNotBlank()) {
+                            val redrawEnglish = Every(REDRAW_MS)
                             val raw = checkNotNull(tutor).translateReply(lang, reply) { partial ->
-                                update { it.copy(english = Tutor.parse(partial).translation) }
+                                if (redrawEnglish.due()) update { it.copy(english = Tutor.parse(partial).translation) }
                             }
                             english = Tutor.parseTranslation(raw)
+                            update { it.copy(english = english) }
                         }
                     } catch (e: CancellationException) {
                         throw e
@@ -1929,6 +2003,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     companion object {
+        /** How often Gemma's text is redrawn as it writes. */
+        private const val REDRAW_MS = 250L
+
         /** The shortest piece of a reply the voice is given on its own, in characters. */
         private const val MIN_SPOKEN_CHARS = 20
 
