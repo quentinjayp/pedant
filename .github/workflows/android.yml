@@ -64,7 +64,22 @@ jobs:
           curl -fsSL -o app/libs/sherpa-onnx-1.13.8.aar \
             https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-1.13.8.aar
       - name: Run the tests and draw the screenshots
-        run: ./gradlew --no-daemon :app:testDebugUnitTest --tests 'com.pedant.app.Quiz*' --tests 'com.pedant.app.WordMeaning*' --tests 'com.pedant.app.NewConversation*' -Proborazzi.test.record=true
+        # Robolectric downloads Android's own library from Maven the first time, and that download
+        # often fails (MavenArtifactFetcher). Tried up to three times when that's why; any other
+        # failure is reported at once.
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if ./gradlew --no-daemon :app:testDebugUnitTest --tests 'com.pedant.app.Quiz*' --tests 'com.pedant.app.WordMeaning*' --tests 'com.pedant.app.NewConversation*' -Proborazzi.test.record=true 2>&1 | tee test-run.log; then
+              exit 0
+            fi
+            if ! grep -q MavenArtifactFetcher test-run.log; then
+              exit 1
+            fi
+            echo "Robolectric's download failed (attempt $attempt); trying again."
+            sleep 20
+          done
+          exit 1
       - name: Package them
         if: always()
         run: |

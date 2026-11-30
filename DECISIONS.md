@@ -230,7 +230,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - Each model translates at both bands; the report gives chrF and the words per translation for each.
   - Scored against human reference translations (chrF), with a promptfoo report. Langfuse isn't used.
   - Cross-language evals cover own languages other than English.
-- **Quiz tests:** unit tests and screenshots of the quiz screens run as a non-blocking CI job, published on the "screenshots" pre-release.
+- **Quiz tests:** unit tests and screenshots of the quiz screens run as a non-blocking CI job, published on the "screenshots" pre-release. They're tried up to three times when Robolectric's download of Android's library from Maven fails, which happens often; any other failure is reported at once.
 - **Working with Claude:**
   - Ask rather than assume, and remind about unanswered questions.
   - Don't start work without a go-ahead, and don't add functionality that wasn't asked for.
