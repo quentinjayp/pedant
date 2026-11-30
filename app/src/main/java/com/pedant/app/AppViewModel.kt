@@ -828,9 +828,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 try {
                     diagnostics.step = "Starting a ${lang.englishName} session and loading the $voice voice"
                     coroutineScope {
+                        // What Gemma is doing, said while the learner waits for it (once the voice
+                        // has loaded, which is said first).
+                        var tutorStep = "Getting ready…"
+                        var voiceLoaded = false
+                        fun showTutorStep(text: String) {
+                            tutorStep = text
+                            if (busy == Busy.Starting && voiceLoaded) step(text)
+                        }
                         // Gemma reads its instructions while the voice loads and the opening plays.
                         val gemmaReady = async(Dispatchers.Default) {
                             // Still loading, if the conversation was opened soon after the app.
+                            if (modelsLoading?.isActive == true) showTutorStep("Loading the tutor…")
                             modelsLoaded()
                             val earlier = when (start) {
                                 is Start.Continue -> start.saved.history
@@ -840,17 +849,25 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                                 )
                                 is Start.Fresh -> emptyList()
                             }
+                            showTutorStep("The tutor is reading the conversation…")
                             checkNotNull(tutor).startConversation(lang, scenario, own, band, earlier)
                             diagnostics.log("Gemma ready for the ${lang.englishName} session")
                             // While the saved opening plays. A fresh one is written first (below).
-                            if (start !is Start.Fresh) prepareTranslation(lang)
+                            if (start !is Start.Fresh) {
+                                showTutorStep("The tutor is reading how to translate…")
+                                prepareTranslation(lang)
+                            }
                         }
+                        step("Loading the voice…")
                         loadVoice(lang, voice)
+                        voiceLoaded = true
+                        step(tutorStep)
                         when (start) {
                             is Start.Continue -> {
                                 // Back to the phrase being practised, with the tries made so far.
                                 modelsLoaded()
                                 start.saved.drillPhrase?.let { phrase ->
+                                    step("Getting the phrase back…")
                                     drill = withContext(Dispatchers.Default) {
                                         val audio = checkNotNull(tts).synthesize(phrase)
                                         // Words that weren't saved, or were saved before they were split as
@@ -867,11 +884,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                                         refreshWalkInfo()
                                     }
                                 }
+                                step(tutorStep)
                                 gemmaReady.await()
                             }
                             is Start.Opened -> {
                                 playOpening(start.key, voice, start.opening.reply)
                                 busy = Busy.Starting
+                                step(tutorStep)
                                 gemmaReady.await()
                             }
                             is Start.Fresh -> {
