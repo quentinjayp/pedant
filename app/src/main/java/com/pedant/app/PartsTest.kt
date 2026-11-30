@@ -2,6 +2,7 @@ package com.pedant.app
 
 import android.content.Context
 import android.os.Build
+import android.os.Debug
 import android.os.SystemClock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -28,15 +29,20 @@ class PartsTest(
     /** The phrase Gemma translated last, for its reply. */
     private var phrase = ""
 
-    /** The app's memory: in memory (RSS), its own working memory within that, and swapped out; and the phone's available memory. MB. */
-    data class Memory(val rss: Long, val anon: Long, val swap: Long, val phoneAvailable: Long) {
+    /**
+     * The app's memory: in memory (RSS), its own working memory within that, and swapped out; what
+     * its native code (the models) has allocated, which memory freed but kept for reuse doesn't hide;
+     * and the phone's available memory. MB.
+     */
+    data class Memory(val rss: Long, val anon: Long, val swap: Long, val allocated: Long, val phoneAvailable: Long) {
         val files: Long get() = rss - anon
 
         companion object {
             fun now(): Memory {
                 val app = kilobytes(File("/proc/self/smaps_rollup"), "Rss:", "Anonymous:", "Swap:")
                 val phone = kilobytes(File("/proc/meminfo"), "MemAvailable:")
-                return Memory(app[0] / 1024, app[1] / 1024, app[2] / 1024, phone[0] / 1024)
+                val allocated = Debug.getNativeHeapAllocatedSize() / (1024 * 1024)
+                return Memory(app[0] / 1024, app[1] / 1024, app[2] / 1024, allocated, phone[0] / 1024)
             }
 
             private fun kilobytes(file: File, vararg fields: String): LongArray {
@@ -66,10 +72,12 @@ class PartsTest(
         val now = Memory.now()
         val took = seconds?.let { " (%.1f s)".format(it) }.orEmpty()
         note(
-            "$step$took: ${signed(now.rss - last.rss)} MB in memory " +
+            "$step$took: allocated ${signed(now.allocated - last.allocated)} MB; " +
+                "${signed(now.rss - last.rss)} MB in memory " +
                 "(working ${signed(now.anon - last.anon)}, files ${signed(now.files - last.files)}), " +
                 "${signed(now.swap - last.swap)} MB swapped. " +
-                "App ${now.rss} MB + ${now.swap} MB swapped; phone ${now.phoneAvailable} MB available.",
+                "App ${now.rss} MB + ${now.swap} MB swapped, ${now.allocated} MB allocated; " +
+                "phone ${now.phoneAvailable} MB available.",
         )
         last = now
     }
@@ -128,7 +136,7 @@ class PartsTest(
         }
         measure("Speech recognizer: load", sttLoading)
         val (_, transcribing) = timed { stt.transcribe(FloatArray(SAMPLE_RATE * 3)) }
-        measure("Speech recognizer: transcribe 3 s, then given back", transcribing)
+        measure("Speech recognizer: transcribe 3 s, and given back", transcribing)
 
         val (zipa, zipaLoading) = timed { SoundRecognizer(store, loadNow = true) }
         measure("ZIPA: load", zipaLoading)
