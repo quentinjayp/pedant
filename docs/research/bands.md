@@ -1176,6 +1176,45 @@ inside the tasks: whether there's a formal "you" ("tu" and "vous" in French), gr
 handshake or a kiss on the cheek), the alphabet (Latin letters, or another script to learn), and how
 numbers are built (French "soixante-dix", "quatre-vingts").
 
+### A language without a formal "you": English
+
+French has "tu" and "vous"; some languages have no formal "you". English is the most taught of them,
+so its beginner courses were read for how they handle formal and informal at the start.
+
+**Sources read:**
+- **English File Beginner** (Oxford, 4th edition), teacher's guide, unit 1.
+  https://www.oup.es/wp-content/uploads/2024/10/EF4e-A1-TG-unit-1.pdf
+- **Headway Elementary** (Oxford, 5th edition), teacher's guide, unit 1 "Nice to meet you!".
+  https://www.oup.es/wp-content/uploads/2024/07/HW5e-Elementary-TG-unit1.pdf
+- **Cambridge English Pre A1 Starters** (an exam at Pre-A1, for children), the handbook for teachers.
+  https://www.cambridgeenglish.org/es/Images/young-learners-handbook-2024.pdf
+
+**English File Beginner, the first lesson** ("A cappuccino, please", in a coffee shop where people are
+asked their names for their cups): learners listen to short conversations, then "repeat each phrase in
+chorus. Encourage Sts to copy the rhythm", then individually; they introduce themselves to the class
+("Hello. I'm (…)") and to each other. The teacher's notes say: "There is only one form of you – i.e.
+there is no formal and informal form, unlike in many other languages." The same lesson still teaches
+formal and informal, in the greetings and goodbyes:
+- "hello and hi mean the same, although hi is more informal."
+- "bye is a shorter form of goodbye and it is more informal."
+- "Good afternoon and Good evening are rather formal in English. People often just say Hello when they
+  greet each other."
+- "When asked What's your name?, you usually reply with your first name in an informal situation, or
+  your surname or full name in a formal situation, e.g. checking into a hotel."
+
+**Headway Elementary, unit 1,** on hellos and goodbyes: "There are phrases to use for different levels
+of formality."
+
+**Pre A1 Starters.** The speaking test opens with the examiner greeting the child and checking their
+name ("This part is unassessed"). The advice to teachers: "Make sure they are happy using Hello,
+Goodbye and Thank you, and that they have plenty of practice at using Sorry, or I don't understand
+whenever this is appropriate." Its list of structures includes "Yes, please. I'd like one.", "Can I
+have some birthday cake?" and "How do you spell that?".
+
+**What this shows.** With no formal "you", English courses teach formal and informal from the first
+lesson all the same, through which greeting or goodbye to use ("hi" or "hello", "bye" or "goodbye",
+"Good afternoon") and how to give your name. In French it's also "tu" and "vous".
+
 ## Open questions
 
 **From this research, for later decisions:**
