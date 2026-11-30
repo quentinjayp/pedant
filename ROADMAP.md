@@ -35,6 +35,7 @@ separate from the language level (see Levels and scenarios), and every mode work
   graded on them.
 - **Investigate tracking words said right and wrong over time.** Whether keeping how often each word
   is said right or wrong (for example in a SQLite table of attempts) would show useful trends.
+- **Investigate LLM and/or non-LLM backed guided lessons for pre-A1.**
 
 ## Languages
 
