@@ -100,11 +100,11 @@ dependencies {
 // Robolectric as the tests start: that download often failed in CI, and kept failing for the whole
 // runner. Robolectric reads them offline from build/robolectric. Android 14, which the tests run on
 // (@Config(sdk = [34])), and Android 15, the app's target SDK, which Robolectric asks for as well.
-val robolectricAndroid: Configuration by configurations.creating { isTransitive = false }
-
-dependencies {
-    robolectricAndroid("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
-    robolectricAndroid("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
+// One configuration per version: in one, Gradle would keep only the newest.
+val robolectricAndroid = listOf("14-robolectric-10818077-i7", "15-robolectric-12650502-i7").map { version ->
+    configurations.create("robolectricAndroid-$version") { isTransitive = false }.also {
+        dependencies.add(it.name, "org.robolectric:android-all-instrumented:$version")
+    }
 }
 
 val robolectricJars = tasks.register<Sync>("robolectricJars") {
