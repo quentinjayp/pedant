@@ -1074,6 +1074,108 @@ and lets the learner point. The Companion Volume's word for the learner's langua
 rehearsed expressions, not sentences the learner builds ("has not yet acquired a generative
 capacity").
 
+### The first lessons of French courses
+
+How courses teach the very start, from their teachers' guides and lessons. French only, as above; the
+sources are listed first, then what they show.
+
+**Sources read:**
+- **Édito A1** (Didier, 2016), teacher's guide: Unité 0 "Bienvenue !", lesson by lesson. LMU's A1.1
+  course (above) follows this textbook.
+  https://www.klett-sprachen.de/downloads/14159/guide-pedagogique-a1/pdf
+- **Silhouette 1** (Oxford), contents: Unité 0 "Bonjour !".
+  https://www.oup.es/wp-content/uploads/2024/07/Silhouette-1-Table-des-contenus_0.pdf
+- **Expérience 1** (Oxford), teacher's book sample: Unité 0 and Unité 1 "Salut ! C'est nous !".
+  https://online.oupe.es/FLE/documentos/demos/LP_1_EXP.pdf
+- **University of Geneva, Maison des Langues**, A1.1 summer course: what learners know and do, its
+  tasks, and the learners' portfolio of exercises.
+  https://mdl.unige.ch/application/files/6517/6397/4657/TdMA1.1.pdf,
+  https://mdl.unige.ch/application/files/2117/6397/4126/Portfolio_A1.1_v2025.pdf
+- **TV5MONDE**, "Saluer, prendre congé" (A1), a free online lesson.
+  https://apprendre.tv5monde.com/fr/aides/vocabulaire-saluer-prendre-conge-0
+- **Référentiel FLI** (Français langue d'intégration), France's framework for courses for adult
+  migrants. https://fli.atilf.fr/wp-content/uploads/2015/04/R%C3%A9ferentiel-FLI.pdf
+- **fide** (Switzerland's programme for migrants' language learning): its module descriptions for
+  training teachers, its reference examples for rating levels, and its test handbook.
+  https://fide-info.ch/doc/4803/fideFR_Descriptifs_de_module_Version_2025.pdf,
+  https://fide-info.ch/doc/510/fideFR_ExemplesDeReference.pdf,
+  https://fide-info.ch/doc/3152/fide_Test_Handbuch_F_Juli_2023.pdf.pdf
+
+Not read: the teacher's guide of Totem 1 (Hachette), whose site refuses automated downloads; the EU
+Academy's "French basics" lessons, whose site refused the request; Interactions 1 (CLE), shown only in
+a page-flipping viewer.
+
+**What the first unit covers.** Each textbook opens with a "unit 0" before its themed units:
+- **Édito A1, Unité 0, in order:** French words the learner already knows ("merci", "bienvenue",
+  "bonjour", "salut"; "Un café, s'il vous plaît !", "Taxi !"); "Salut, ça va ?" (greeting, asking and
+  saying how you are, formal and informal, shaking hands or kissing on the cheek); the alphabet;
+  "Je m'appelle…" (introducing yourself, spelling your name); numbers 0 to 31; "Aujourd'hui, c'est
+  le…" (days, months, seasons); "Dans la classe" (phrases used in class, and "Pour demander,
+  s'excuser").
+- **Silhouette 1, Unité 0:** the alphabet and spelling; numbers 0 to 100; greetings; languages;
+  classroom things and phrases; "s'appeler", "je parle", "j'ai", "c'est, ce sont, voici, voilà".
+- **Expérience 1:** a Unité 0, then Unité 1 "Salut ! C'est nous !" on greeting and introducing
+  yourself and others.
+- **Geneva's A1.1 course, as a whole:** introducing yourself and giving your details (name, first
+  name, age, nationality, address, telephone, email); counting and spelling; classroom things, "il y
+  a" and "c'est"; what belongs to whom; "Peut faire des achats simples éventuellement à l'aide de
+  gestes" (can make simple purchases, perhaps with gestures); "tu" and "vous"; asking and saying the
+  date and time, days and months; asking questions by intonation; "les expressions de politesse pour
+  saluer, remercier, prendre congé" (polite expressions to greet, thank and take leave); tastes and
+  free time (sport, music); daily activities; the town and finding your way in it; health and the body.
+
+**How a lesson runs.** Édito's teacher's guide gives the steps of each lesson. For "Salut, ça va ?":
+1. The teacher reads the title and shows the pictures.
+2. The class listens to four short recorded dialogues and matches each to a picture, compares answers
+   with a neighbour, and corrects them together; then listens again.
+3. The teacher reads the boxes "Pour saluer" (to greet) and "Pour demander / dire comment ça va" (to
+   ask and say how you are), corrects pronunciation, and checks understanding with questions: "J'utilise
+   Salut ! en situation formelle ou informelle ?" (Do I use "Salut !" formally or informally?).
+4. A cultural point follows: whom you shake hands with, whom you kiss on the cheek.
+
+For "Je m'appelle…": a recorded dialogue ("Bonjour à tous ! Je m'appelle Lou." "Bonjour, Lou !" "Moi,
+je m'appelle Élodie, et vous ?" "Alexandre." "Et moi, je m'appelle Théo." "Bonjour Théo, bonjour
+Alexandre."), then learners introduce themselves in pairs, using the boxes, while the teacher goes
+round correcting; then two or three pairs do it for the class. Then spelling a name, in pairs.
+
+Throughout, expressions are repeated after the recording, one at a time ("faire répéter chaque lettre
+au fur et à mesure", "Faire répéter les expressions en groupe classe").
+
+TV5MONDE's lesson on greetings is a short video saying when to use each expression, then each
+expression on its own to listen to: "La plupart du temps, dites juste « bonjour », tout simplement…
+Ça marche dans toutes les situations de la vie quotidienne." ("bonsoir" towards sunset; "salut" and
+"coucou" with people you know well; "à plus", "à demain", "à bientôt", "bonne journée", "bonne
+soirée"; "Et si vous avez un doute, dites juste « au revoir »"). Then: Bonjour, Bonsoir, Salut, Bonne
+journée !, Bonne soirée !, Au revoir, Enchanté(e), Ça va ? – Comment allez-vous ?, Bien (merci), Avec
+plaisir !
+
+**After the first unit, grammar.** Past unit 0, classroom A1.1 courses teach grammar alongside the
+phrases. Geneva's portfolio is mostly grammar exercises: "être" and "avoir" in the present, the
+gender of nationalities, articles, possessives, prepositions with towns and countries, "-er" verbs,
+telling the time. Its first dialogue is enrolling at a cycling club ("Quel est votre nom ?" "Mon nom
+est Berger." "Quelle est votre nationalité ?" "Je suis suisse." … "Merci Madame, au revoir !" "Au
+revoir Monsieur, bonne journée !"), with the verb "être" to fill in.
+
+**Courses for migrants.** The FLI framework builds courses around everyday situations, "notamment"
+(in particular): service exchanges (with administrations, social services, and as a customer:
+"fonctionnaire/usager, vendeur/client"); exchanges with people with no set roles (neighbours, friends,
+family, passing encounters); work; and messages heard with no chance to reply (public announcements,
+voicemail). It calls A1.1 "une étape très symbolique" (a very symbolic step), "une première marche
+importante" (an important first step). fide likewise teaches through scenarios from everyday life,
+chosen with the learners.
+
+**Pre-A1 in fide.** fide has no descriptors or training material for a level below A1. Its rating
+grid and reference films start at A1 ("Les 24 films illustrent des performances linguistiques à
+partir du niveau A1"), and its test is for A1 to B1, where "<A1" is only a result below the lowest
+level.
+
+**For every language.** These are French courses, but most of what they teach first is a task any
+language has: greeting and taking leave, how are you, introducing yourself and spelling your name,
+numbers, the day and date, and asking for help in class. What changes from one language to another is
+inside the tasks: whether there's a formal "you" ("tu" and "vous" in French), greeting customs (a
+handshake or a kiss on the cheek), the alphabet (Latin letters, or another script to learn), and how
+numbers are built (French "soixante-dix", "quatre-vingts").
+
 ## Open questions
 
 **From this research, for later decisions:**
