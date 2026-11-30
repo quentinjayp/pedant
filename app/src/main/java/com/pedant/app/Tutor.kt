@@ -173,8 +173,10 @@ class Tutor(context: Context, modelFile: File) {
     /** Gives back the translation instructions' memory, when nothing will be translated for now (Free talk). */
     @Synchronized
     fun dropTranslation() {
+        val had = translating != null
         translating?.second?.close()
         translating = null
+        if (had) NativeMemory.giveBack()
     }
 
     /**
@@ -248,7 +250,10 @@ class Tutor(context: Context, modelFile: File) {
             making.await()
         } catch (e: CancellationException) {
             // Stopped while it was being set up: it's closed once it's ready, without waiting here.
-            setup.launch { runCatching { making.await().close() } }
+            setup.launch {
+                runCatching { making.await().close() }
+                NativeMemory.giveBack()
+            }
             throw e
         }
         lookupConversation = conv
@@ -269,7 +274,10 @@ class Tutor(context: Context, modelFile: File) {
         } finally {
             timing.done()
             lookupConversation = null
-            setup.launch { Profile.section("Gemma: close a one-off conversation") { conv.close() } }
+            setup.launch {
+                Profile.section("Gemma: close a one-off conversation") { conv.close() }
+                NativeMemory.giveBack()
+            }
         }
     }
 

@@ -36,7 +36,7 @@ target_include_directories(espeak-ng INTERFACE
 )
 
 if(ANDROID)
-  add_library(pedant_espeak SHARED jni.c phonemize.c)
+  add_library(pedant_espeak SHARED jni.c phonemize.c memory.c)
   target_link_libraries(pedant_espeak PRIVATE espeak-ng log)
   target_link_options(pedant_espeak PRIVATE "-Wl,--exclude-libs,ALL")
 else()

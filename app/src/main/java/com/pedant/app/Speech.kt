@@ -200,8 +200,10 @@ class SpeechToText(private val store: ModelStore, private val onEvent: (String) 
     @Synchronized
     fun release() {
         expecting = false
+        val had = recognizer != null
         recognizer?.release()
         recognizer = null
+        if (had) NativeMemory.giveBack()
     }
 }
 
@@ -272,9 +274,11 @@ class SoundRecognizer(
 
     @Synchronized
     fun release() {
+        val had = recognizer != null
         recognizer?.release()
         recognizer = null
         longest = 0.0
+        if (had) NativeMemory.giveBack()
     }
 
     companion object {
@@ -401,7 +405,10 @@ class TextToSpeech(
         }
     }
 
-    fun release() = tts.release()
+    fun release() {
+        tts.release()
+        NativeMemory.giveBack()
+    }
 
     companion object {
         /** ZIPA symbols written differently in Piper's IPA. */

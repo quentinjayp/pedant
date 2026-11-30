@@ -29,6 +29,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **Downloads:** the models are downloaded on first run from Hugging Face, not bundled in the APK. The exception is Silero VAD (under 1 MB), which tells when the learner has stopped talking.
 - **Memory:**
   - The speech recognizer loads only while the learner talks, and not for a word tried in the practice window, which only ZIPA hears.
+  - When a model or a Gemma conversation is given back, the memory it freed is given back to the phone straight away. The memory allocator otherwise keeps it for a while: the speech recognizer's 358 MB took 5–10 s to reach the phone, while Gemma was already translating.
   - ZIPA is released after long audio, and isn't loaded in Free talk, which doesn't grade sounds (something there that needs it, such as the quiz, loads it then).
   - Gemma keeps no spare copy of the conversation: it used to keep the conversation's start, so starting the same choices again was faster.
   - Gemma keeps the translation instructions read, once, and copies them for each translation, so it doesn't read them (and their examples) again each time. It reads them as the conversation opens, while the opening plays, not while the learner talks, when the speech recognizer needs the phone. Not in Free talk, which doesn't translate.
