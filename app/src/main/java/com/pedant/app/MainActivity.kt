@@ -679,7 +679,8 @@ private fun PartsTestSetting(vm: AppViewModel) {
         Text(
             "Loads Gemma, Piper, the speech recognizer and ZIPA one at a time and measures the memory each adds and " +
                 "how long each takes. It also times Gemma translating with and without its copy of the translation " +
-                "instructions, and a reply of a few sentences as a conversation makes one. It takes a few minutes and " +
+                "instructions, a reply of a few sentences as a conversation makes one, and the reply's translation with " +
+                "and without a copy of its instructions. It takes a few minutes and " +
                 "stops a conversation under way.",
             fontSize = 13.sp,
             color = Pastel.InkSoft,

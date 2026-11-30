@@ -19,6 +19,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
@@ -173,9 +174,11 @@ class Tutor(context: Context, modelFile: File) {
     /** Gives back the translation instructions' memory, when nothing will be translated for now (Free talk). */
     @Synchronized
     fun dropTranslation() {
-        val had = translating != null
+        val had = translating != null || replyTranslating != null
         translating?.second?.close()
         translating = null
+        replyTranslating?.second?.close()
+        replyTranslating = null
         if (had) NativeMemory.giveBack()
     }
 
@@ -186,6 +189,54 @@ class Tutor(context: Context, modelFile: File) {
      */
     suspend fun translateReply(language: Language, reply: String, onText: (String) -> Unit): String =
         ask("Gemma: translate the reply", Instructions.replyTranslate(language, own), reply, onText)
+
+    // ---- Only for the parts test (see PartsTest), to measure before anything here is used ----
+
+    /**
+     * The reply translation's instructions, read by Gemma and kept, as [translating] is for the
+     * learner's lines; copied for each reply by [translateReplyCopied].
+     */
+    private var replyTranslating: Pair<String, Conversation>? = null
+
+    @Synchronized
+    private fun replyTranslation(language: Language): Conversation {
+        val instruction = Instructions.replyTranslate(language, own)
+        return replyTranslating?.takeIf { it.first == instruction }?.second ?: run {
+            replyTranslating?.second?.close()
+            Profile.section("Gemma: read the reply translation instructions") {
+                engine.createConversation(oneOff(instruction, prefill = true))
+            }.also { replyTranslating = instruction to it }
+        }
+    }
+
+    /** Has Gemma read the reply translation's instructions and keep them. */
+    suspend fun prepareReplyTranslation(language: Language) {
+        withContext(oneAtATime) { replyTranslation(language) }
+    }
+
+    /** [translateReply] from a copy of its instructions, already read. */
+    suspend fun translateReplyCopied(language: Language, reply: String, onText: (String) -> Unit): String =
+        askIn("Gemma: translate the reply (copied)", reply, onText) { replyTranslation(language).clone() }
+
+    /**
+     * Has Gemma write one word, in a throwaway copy of the translation instructions, then stops:
+     * writing uses part of its model that reading doesn't, which the first translation would
+     * otherwise read from storage.
+     */
+    suspend fun writeOneWord(language: Language, register: Register) {
+        val conv = withContext(oneAtATime) { translation(language, register).clone() }
+        try {
+            Profile.section("Gemma: write one word") {
+                conv.sendMessageAsync(Message.user("Hello.")).flowOn(Dispatchers.Default).first()
+            }
+        } finally {
+            conv.cancelProcess()
+            setup.launch {
+                conv.close()
+                NativeMemory.giveBack()
+            }
+        }
+    }
 
 
     /** The one-off conversation in progress (a lookup or translation), so it can be stopped. */
@@ -322,6 +373,7 @@ class Tutor(context: Context, modelFile: File) {
         runBlocking { checkNotNull(setup.coroutineContext[Job]).children.toList().joinAll() }
         conversation?.close()
         translating?.second?.close()
+        replyTranslating?.second?.close()
         engine.close()
     }
 

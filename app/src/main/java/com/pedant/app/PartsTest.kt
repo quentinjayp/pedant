@@ -32,6 +32,9 @@ class PartsTest(
     /** The phrase Gemma translated last, for its reply. */
     private var phrase = ""
 
+    /** The last reply of a few sentences, for the reply translation's comparison. */
+    private var lastReply = ""
+
     /**
      * The app's memory: in memory (RSS), its own working memory within that, and swapped out; what
      * its native code (the models) has allocated, which memory freed but kept for reuse doesn't hide;
@@ -107,6 +110,10 @@ class PartsTest(
             measure("Gemma: read the conversation's instructions", starting)
             val (_, preparing) = timed { tutor.prepareTranslation(language, Register.Formal) }
             measure("Gemma: read the translation instructions, kept", preparing)
+            // Brings in the part of Gemma's model used for writing, before the first translation
+            // (which, in earlier runs, read 770-990 MB of model and gave its first word after 2.1-2.4 s).
+            val (_, warming) = timed { tutor.writeOneWord(language, Register.Formal) }
+            measure("Gemma: write one throwaway word", warming)
             // Alternated, so neither comes first every time.
             repeat(ROUNDS) { round ->
                 translate(tutor, copied = true, round)
@@ -117,6 +124,13 @@ class PartsTest(
             // A reply of a few sentences, as the app makes one, with Piper and ZIPA loaded.
             replyPart(tutor, "pool on", onnx = null)
             replyPart(tutor, "pool off", onnx = OnnxSettings.noPool(context.cacheDir))
+            // The reply's translation, with and without a kept copy of its instructions.
+            val (_, preparingReply) = timed { tutor.prepareReplyTranslation(language) }
+            measure("Gemma: read the reply translation instructions, kept", preparingReply)
+            repeat(ROUNDS) { round ->
+                translateReply(tutor, copied = true, round)
+                translateReply(tutor, copied = false, round)
+            }
         } finally {
             tutor.close()
         }
@@ -190,6 +204,7 @@ class PartsTest(
                 sentences.close()
             }
             val written = SystemClock.elapsedRealtime()
+            lastReply = reply
             // The reply's translation, while Piper finishes, as in the app.
             val translated = async(Dispatchers.Default) {
                 tutor.translateReply(language, reply) { sample() }
@@ -259,6 +274,19 @@ class PartsTest(
             it.release()
             measure("Piper: given back")
         }
+    }
+
+    /** Translates the last reply into the learner's own language, with or without the kept copy. */
+    private suspend fun translateReply(tutor: Tutor, copied: Boolean, round: Int) {
+        val reply = lastReply.ifBlank { phrase }
+        val start = SystemClock.elapsedRealtime()
+        var first = 0L
+        val onText: (String) -> Unit = { if (first == 0L) first = SystemClock.elapsedRealtime() }
+        if (copied) tutor.translateReplyCopied(language, reply, onText) else tutor.translateReply(language, reply, onText)
+        val done = (SystemClock.elapsedRealtime() - start) / 1000.0
+        val firstWord = if (first == 0L) "no words" else "first word after %.1f s".format((first - start) / 1000.0)
+        note("Gemma: translate the reply ${if (copied) "with" else "without"} the copy, ${round + 1} of $ROUNDS: $firstWord, done in %.1f s.".format(done))
+        measure("  Afterwards")
     }
 
     /** Translates [SENTENCE], with or without the copy, noting when Gemma's first word came. */
