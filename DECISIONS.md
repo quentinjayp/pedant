@@ -17,6 +17,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **Language model:** Gemma 4, run with LiteRT-LM on the CPU. The GPU option was removed: on the test phone the CPU was faster and more responsive.
   - **E2B** is the default for new installs.
   - **E4B** can be downloaded and selected in Settings. Its description says it gives better replies, translations and word meanings, and that it needs more memory, is slower, and can make the app close on some phones.
+  - Memory is saved elsewhere, not by moving to E2B: E4B barely manages the Independent band, and E2B, not yet tested, gave poor translations in spot checks.
 - **Speech recognition:** Meta Omnilingual ASR CTC 300M, for the words.
   - Whisper was rejected because it corrects grammar.
   - Vosk was rejected because it snaps to the closest word it knows ("mead").
