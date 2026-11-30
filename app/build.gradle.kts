@@ -98,8 +98,8 @@ dependencies {
 
 // Robolectric's copies of Android, fetched by Gradle and kept in its cache, not downloaded by
 // Robolectric as the tests start: that download often failed in CI, and kept failing for the whole
-// runner. Robolectric reads them offline from build/robolectric. Android 14 for the tests set to it
-// (@Config(sdk = [34])); Android 15, the app's target SDK, for the others.
+// runner. Robolectric reads them offline from build/robolectric. Android 14, which the tests run on
+// (@Config(sdk = [34])), and Android 15, the app's target SDK, which Robolectric asks for as well.
 val robolectricAndroid: Configuration by configurations.creating { isTransitive = false }
 
 dependencies {
