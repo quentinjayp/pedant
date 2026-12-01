@@ -986,7 +986,7 @@ private fun <T> SegmentedChoice(
 /** Basic or Independent. */
 @Composable
 private fun BandChoice(vm: AppViewModel, modifier: Modifier = Modifier, track: Color = Pastel.White.copy(alpha = 0.85f)) =
-    SegmentedChoice(Band.entries, vm.band, { it.title }, vm::chooseBand, modifier, track)
+    SegmentedChoice(vm.bandsOffered, vm.band, { it.title }, vm::chooseBand, modifier, track)
 
 /** Repeat word, Repeat phrase or Free talk. */
 @Composable
@@ -1005,8 +1005,11 @@ private fun ConversationSettings(vm: AppViewModel, onClose: () -> Unit) {
         SmallLabel("Mode", Pastel.InkSoft)
         ModeChoice(vm, track = Pastel.SurfaceContainer)
         Text(vm.mode.about, fontSize = 12.sp, color = Pastel.InkSoft)
-        SmallLabel("Style", Pastel.InkSoft)
-        RegisterChoice(vm, track = Pastel.SurfaceContainer)
+        // Only for a language with a formal "you" in use; the others are held in the casual register.
+        if (vm.language?.formal != false) {
+            SmallLabel("Style", Pastel.InkSoft)
+            RegisterChoice(vm, track = Pastel.SurfaceContainer)
+        }
         SmallLabel("The phrase to say", Pastel.InkSoft)
         PhraseGuide.entries.forEach { guide ->
             ChoiceChip(guide.title, vm.phraseGuide == guide, { vm.choosePhraseGuide(guide) }, Modifier.fillMaxWidth(), Pastel.SurfaceLow)
@@ -1078,6 +1081,31 @@ internal fun LanguageScreen(vm: AppViewModel) {
         },
     ) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 14.dp, bottom = 16.dp)) {
+            // The language first: the style and the levels offered follow it.
+            val language = vm.newLanguage
+            LaunchedEffect(language) { vm.fitBandToLanguage() }
+            SmallLabel("Language", Pastel.InkSoft, Modifier.padding(horizontal = 20.dp))
+            Spacer(Modifier.height(6.dp))
+            SearchDropdown(
+                vm.languagesToLearn,
+                language,
+                placeholder = "Choose a language",
+                title = { it.englishName },
+                detail = { it.nativeName },
+                searchText = { "${it.englishName} ${it.nativeName} ${it.code}" },
+                onChoose = vm::chooseNewLanguage,
+                modifier = Modifier.padding(horizontal = 16.dp),
+                enabled = vm.progress == null,
+            )
+            Spacer(Modifier.height(12.dp))
+            // Formal / Casual, only for a language with a formal "you" in use (French "vous"); a
+            // language without one (English, Swedish) is held in the casual register.
+            if (language?.formal == true) {
+                SmallLabel("Style", Pastel.InkSoft, Modifier.padding(horizontal = 20.dp))
+                Spacer(Modifier.height(6.dp))
+                RegisterChoice(vm, Modifier.padding(horizontal = 16.dp))
+                Spacer(Modifier.height(12.dp))
+            }
             SmallLabel("Level", Pastel.InkSoft, Modifier.padding(horizontal = 20.dp))
             Spacer(Modifier.height(6.dp))
             BandChoice(vm, Modifier.padding(horizontal = 16.dp))
@@ -1092,10 +1120,6 @@ internal fun LanguageScreen(vm: AppViewModel) {
             Spacer(Modifier.height(6.dp))
             ModeChoice(vm, Modifier.padding(horizontal = 16.dp))
             Spacer(Modifier.height(12.dp))
-            SmallLabel("Style", Pastel.InkSoft, Modifier.padding(horizontal = 20.dp))
-            Spacer(Modifier.height(6.dp))
-            RegisterChoice(vm, Modifier.padding(horizontal = 16.dp))
-            Spacer(Modifier.height(12.dp))
             SmallLabel("Scenario", Pastel.InkSoft, Modifier.padding(horizontal = 20.dp))
             Spacer(Modifier.height(6.dp))
             SearchDropdown(
@@ -1108,7 +1132,6 @@ internal fun LanguageScreen(vm: AppViewModel) {
                 onChoose = vm::chooseScenario,
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
-            val language = vm.newLanguage
             val note = when (val c = vm.scenarioChoice) {
                 ScenarioChoice.None -> Scenario.None.situation
                 ScenarioChoice.Random -> "One of the ${vm.band.title} scenarios, drawn at random when you start."
@@ -1131,20 +1154,6 @@ internal fun LanguageScreen(vm: AppViewModel) {
                     }
                 }
             }
-            Spacer(Modifier.height(12.dp))
-            SmallLabel("Language", Pastel.InkSoft, Modifier.padding(horizontal = 20.dp))
-            Spacer(Modifier.height(6.dp))
-            SearchDropdown(
-                vm.languagesToLearn,
-                language,
-                placeholder = "Choose a language",
-                title = { it.englishName },
-                detail = { it.nativeName },
-                searchText = { "${it.englishName} ${it.nativeName} ${it.code}" },
-                onChoose = vm::chooseNewLanguage,
-                modifier = Modifier.padding(horizontal = 16.dp),
-                enabled = vm.progress == null,
-            )
             Spacer(Modifier.height(16.dp))
             CtaButton(
                 "Start",

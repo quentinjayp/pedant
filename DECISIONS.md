@@ -86,6 +86,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - Getting a failed phrase right there closes the window and marks the phrase as right.
   - Only the latest try keeps its recording.
 - **Formal / Casual:** a per-conversation setting, in the conversation settings (the gear). Casual has its own opening.
+  - Only for a language with a formal "you" in use (16 of the 21 learned, e.g. French tu and vous). English, Swedish, Danish, Norwegian and Swahili have none in use, so the choice isn't shown for them, and they're held in the casual register (languages.json's formal).
 - **How the phrase is given:** voice and text, voice only, or text only (never neither), set in the conversation settings.
 - **Scenarios:** each band's own (see Levels and scenarios), or No Scenario.
   - The chosen scenario's card is above the conversation: labelled "Scenario" (like the chat's "Tutor"), with its title and the footer's chevron, opening to where it takes place, the situation and what the learner does.
@@ -168,7 +169,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **Mockups:** used for style only. They add no functionality (no streaks).
 - **Logo:** the capital P from Potta One, in white, with an even shadow on all sides, on a vibrant three-way gradient (violet top left, cyan top right, orange at the bottom). The logo is vibrant; the app is pastel.
 - **Home page:** Continue conversation (greyed out when there's none), New conversation and Settings. The Settings button says only "Settings".
-- **New conversation:** the mode's description at the top; below it, the whole page scrolls: Level, Mode, Style, Scenario, Language, then Start.
+- **New conversation:** the mode's description at the top; below it, the whole page scrolls: Language, Style (only for a language with a formal "you"), Level, Mode, Scenario, then Start. The language comes first because the style and the levels offered follow it (Czech only at Basic).
   - **Dropdowns:** a choice with more than three options is a dropdown, with a search box at the top of its menu. Scenario and Language are.
   - **Language:** chosen, then started with Start, and remembered for the next conversation.
 - **Loading:** an estimated loading bar. The app opens without a loading screen while the models load behind it. Gemma and ZIPA load side by side.

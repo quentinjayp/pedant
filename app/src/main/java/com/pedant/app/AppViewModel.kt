@@ -350,17 +350,28 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * The language chosen in New conversation, remembered for the next one: null until one is
-     * chosen, when it's now the learner's own language, or when it isn't offered at the band.
+     * chosen, or when it's now the learner's own language or isn't offered at any band. It's chosen
+     * first, and the bands offered follow it ([bandsOffered]).
      */
     private var newLanguageSetting by mutableStateOf(LANGUAGES.firstOrNull { it.code == uiPrefs.getString("newLanguage", null) })
-    val newLanguage: Language? get() = newLanguageSetting?.takeIf { it.code != ownSetting.code && band in it.bands }
+    val newLanguage: Language? get() = newLanguageSetting?.takeIf { it.code != ownSetting.code && it.bands.isNotEmpty() }
 
-    /** The languages New conversation offers at the band: every one offered at it but the learner's own. */
-    val languagesToLearn: List<Language> get() = LANGUAGES.filter { it.code != ownSetting.code && band in it.bands }
+    /** The languages New conversation offers: every one offered at a band, but the learner's own. */
+    val languagesToLearn: List<Language> get() = LANGUAGES.filter { it.code != ownSetting.code && it.bands.isNotEmpty() }
+
+    /** The bands New conversation offers: the chosen language's (Czech only at Basic), or all of them. */
+    val bandsOffered: List<Band> get() = Band.entries.filter { b -> newLanguage?.let { b in it.bands } ?: true }
 
     fun chooseNewLanguage(lang: Language) {
         newLanguageSetting = lang
         uiPrefs.edit().putString("newLanguage", lang.code).apply()
+        fitBandToLanguage()
+    }
+
+    /** Moves the band to one the chosen language is offered at, if it isn't offered at this one. */
+    fun fitBandToLanguage() {
+        val offered = bandsOffered
+        if (band !in offered) offered.firstOrNull()?.let(::chooseBand)
     }
 
     /** The learner's own language in the conversation on screen. */
@@ -682,6 +693,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Starts a new conversation in [lang]; the saved one is replaced once this one is under way. */
     fun pickLanguage(lang: Language) {
         if (!scenarioReady) return
+        fitBandToLanguage()
+        // A language with no formal "you" in use (English, Swedish) is held in the casual register.
+        if (!lang.formal) register = Register.Casual
         scenario = chosenScenario()
         startSession(lang, resume = null)
     }

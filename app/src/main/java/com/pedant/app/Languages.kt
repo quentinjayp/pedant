@@ -28,6 +28,11 @@ data class Language(
     val bands: Set<Band> = Band.entries.toSet(),
     /** Whether it's offered as the learner's own language (languages.json's own). */
     val ownOffered: Boolean = true,
+    /**
+     * Whether it has a formal "you" in use (French "vous"), so Formal / Casual is offered for it
+     * (languages.json's formal). Without one (English, Swedish), it's held in the casual register.
+     */
+    val formal: Boolean = true,
 ) {
     /** The language's English name after "a" or "an", as Gemma's instructions put it ("an English", "a French"). */
     val withArticle: String get() = (if (englishName.first() in "AEIO") "an " else "a ") + englishName
@@ -71,6 +76,7 @@ fun loadLanguages(context: Context) {
                 (0 until a.length()).mapNotNull { i -> Band.entries.firstOrNull { it.name == a.getString(i) } }.toSet()
             } ?: Band.entries.toSet(),
             ownOffered = o.optBoolean("own", true),
+            formal = o.optBoolean("formal", true),
         )
     }
 }
