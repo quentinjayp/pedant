@@ -242,7 +242,8 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
 - **Formal and informal** are taught and quizzed only for a language with a formal "you"
   (languages.json's formal).
 - **Gendered languages** (languages.json's gendered) teach both forms ("enchanté" and "enchantée"),
-  rather than asking the learner's gender.
+  rather than asking the learner's gender. When learners say something about themselves, either form
+  counts, in a lesson or a quiz.
 - **No review schedule** to track: the quizzes show what hasn't stuck.
 
 ## Development
