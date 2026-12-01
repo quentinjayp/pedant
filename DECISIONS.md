@@ -245,6 +245,12 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
   rather than asking the learner's gender. When learners say something about themselves, either form
   counts, in a lesson or a quiz.
 - **No review schedule** to track: the quizzes show what hasn't stuck.
+- **Inspired by the research, written fresh:** the topics, their order and the way lessons run come
+  from the courses and frameworks researched; ideas like these, and common phrases ("Bonjour", "Je
+  m'appelle…"), are free to use. The courses' own material isn't copied: their dialogues, characters,
+  exercises, illustrations and recordings. The lessons' phrases, explanations and exchanges are
+  written for Pedant, as the scenarios and openings were. Pedant doesn't prepare for or grant any
+  certification (DELF, DILF, Cambridge), and doesn't present itself as doing so.
 
 ## Development
 
