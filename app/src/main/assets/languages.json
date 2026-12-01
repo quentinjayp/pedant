@@ -1,8 +1,9 @@
 {
-  "_about": "The languages the app can hold a conversation in: those supported by Gemma 4, Omnilingual ASR, ZIPA and Piper together. Read by the app (Languages.kt) and by the tools (tools/app_languages.py). piperVoice is the voice that speaks the language; espeakVoice is the espeak-ng voice it reads text with (its .onnx.json's espeak.voice); ttsRewrites fix text espeak-ng misreads, applied before it reads any. articles are the articles a singular noun takes, one per gender, for the quiz's article question (only for languages whose articles show a noun's gender). finalConsonants marks a language that drops most final consonants by rules a learner has to know (French), for the quiz's said-or-silent question. capitalNouns marks a language whose nouns are written with a capital wherever they are (German), so the quiz doesn't lower-case a sentence's first word. Arabic was removed: it's written without most vowels, so its expected sounds (espeak-ng's) are often guesses, and the app teaches and judges by sounds. Mandarin and Vietnamese were removed: their tones are part of saying a word right, and the app doesn't hear pitch, so it can't tell when a tone is wrong. bands lists the bands the language is offered at, to learn; without it, every band. Slovak, Slovenian, Hungarian and Romanian are offered at none, and Czech only at Basic: in the band evals (evals/bands/judgments.md) Gemma wrote them with errors in nearly every reply. They stay here for saved conversations. own false marks a language not offered as the learner's own (Gemma would write its translations and notes in it): the same five, Czech included, since translations and notes run as long as Independent's replies. formal false marks a language with no formal \"you\" in use (English; Swedish, Danish and Norwegian, where it's old-fashioned; Swahili), so New conversation and the conversation's settings don't offer Formal / Casual for it, and it's held in the formal register; without it, the language has one (French tu and vous).",
+  "_about": "The languages the app can hold a conversation in: those supported by Gemma 4, Omnilingual ASR, ZIPA and Piper together. Read by the app (Languages.kt) and by the tools (tools/app_languages.py). piperVoice is the voice that speaks the language; espeakVoice is the espeak-ng voice it reads text with (its .onnx.json's espeak.voice); ttsRewrites fix text espeak-ng misreads, applied before it reads any. articles are the articles a singular noun takes, one per gender, for the quiz's article question (only for languages whose articles show a noun's gender). finalConsonants marks a language that drops most final consonants by rules a learner has to know (French), for the quiz's said-or-silent question. capitalNouns marks a language whose nouns are written with a capital wherever they are (German), so the quiz doesn't lower-case a sentence's first word. Arabic was removed: it's written without most vowels, so its expected sounds (espeak-ng's) are often guesses, and the app teaches and judges by sounds. Mandarin and Vietnamese were removed: their tones are part of saying a word right, and the app doesn't hear pitch, so it can't tell when a tone is wrong. bands lists the bands the language is offered at, to learn; without it, every band. Slovak, Slovenian, Hungarian and Romanian are offered at none, and Czech only at Basic: in the band evals (evals/bands/judgments.md) Gemma wrote them with errors in nearly every reply. They stay here for saved conversations. own false marks a language not offered as the learner's own (Gemma would write its translations and notes in it): the same five, Czech included, since translations and notes run as long as Independent's replies. formal false marks a language with no formal \"you\" in use (English; Swedish, Danish and Norwegian, where it's old-fashioned; Swahili), so New conversation and the conversation's settings don't offer Formal / Casual for it, and it's held in the formal register; without it, the language has one (French tu and vous). gendered marks a language where what the speakers say about themselves takes their gender (gender agreement with the speaker: French \"enchanté\" or \"enchantée\", Portuguese \"obrigado\" or \"obrigada\"), for the lessons to come; without it, it doesn't (English, and German, whose nouns have gender but whose speakers' words don't change).",
   "languages": [
     {
       "code": "cs",
+      "gendered": true,
       "englishName": "Czech",
       "nativeName": "Čeština",
       "piperVoice": "cs_CZ-jirka-medium",
@@ -39,6 +40,7 @@
     },
     {
       "code": "el",
+      "gendered": true,
       "englishName": "Greek",
       "nativeName": "Ελληνικά",
       "piperVoice": "el_GR-rapunzelina-low",
@@ -59,6 +61,7 @@
     },
     {
       "code": "es",
+      "gendered": true,
       "englishName": "Spanish",
       "nativeName": "Español",
       "piperVoice": "es_ES-davefx-medium",
@@ -77,6 +80,7 @@
     },
     {
       "code": "fr",
+      "gendered": true,
       "englishName": "French",
       "nativeName": "Français",
       "piperVoice": "fr_FR-siwis-medium",
@@ -96,6 +100,7 @@
     },
     {
       "code": "hi",
+      "gendered": true,
       "englishName": "Hindi",
       "nativeName": "हिन्दी",
       "piperVoice": "hi_IN-pratham-medium",
@@ -119,6 +124,7 @@
     },
     {
       "code": "it",
+      "gendered": true,
       "englishName": "Italian",
       "nativeName": "Italiano",
       "piperVoice": "it_IT-paola-medium",
@@ -154,6 +160,7 @@
     },
     {
       "code": "pl",
+      "gendered": true,
       "englishName": "Polish",
       "nativeName": "Polski",
       "piperVoice": "pl_PL-gosia-medium",
@@ -161,6 +168,7 @@
     },
     {
       "code": "pt",
+      "gendered": true,
       "englishName": "Portuguese",
       "nativeName": "Português",
       "piperVoice": "pt_BR-faber-medium",
@@ -172,6 +180,7 @@
     },
     {
       "code": "ro",
+      "gendered": true,
       "englishName": "Romanian",
       "nativeName": "Română",
       "piperVoice": "ro_RO-mihai-medium",
@@ -185,6 +194,7 @@
     },
     {
       "code": "ru",
+      "gendered": true,
       "englishName": "Russian",
       "nativeName": "Русский",
       "piperVoice": "ru_RU-irina-medium",
@@ -192,6 +202,7 @@
     },
     {
       "code": "sk",
+      "gendered": true,
       "englishName": "Slovak",
       "nativeName": "Slovenčina",
       "piperVoice": "sk_SK-lili-medium",
@@ -201,6 +212,7 @@
     },
     {
       "code": "sl",
+      "gendered": true,
       "englishName": "Slovenian",
       "nativeName": "Slovenščina",
       "piperVoice": "sl_SI-artur-medium",
@@ -210,6 +222,7 @@
     },
     {
       "code": "sr",
+      "gendered": true,
       "englishName": "Serbian",
       "nativeName": "Srpski",
       "piperVoice": "sr_RS-serbski_institut-medium",
@@ -244,6 +257,7 @@
     },
     {
       "code": "uk",
+      "gendered": true,
       "englishName": "Ukrainian",
       "nativeName": "Українська",
       "piperVoice": "uk_UA-tetiana-high",

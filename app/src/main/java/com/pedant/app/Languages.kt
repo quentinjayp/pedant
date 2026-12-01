@@ -33,6 +33,12 @@ data class Language(
      * (languages.json's formal). Without one (English, Swedish), it's held in the formal register.
      */
     val formal: Boolean = true,
+    /**
+     * Whether what speakers say about themselves takes their gender (gender agreement with the
+     * speaker: French "enchanté" / "enchantée"), languages.json's gendered. Not used yet: for the
+     * lessons to come.
+     */
+    val gendered: Boolean = false,
 ) {
     /** The language's English name after "a" or "an", as Gemma's instructions put it ("an English", "a French"). */
     val withArticle: String get() = (if (englishName.first() in "AEIO") "an " else "a ") + englishName
@@ -77,6 +83,7 @@ fun loadLanguages(context: Context) {
             } ?: Band.entries.toSet(),
             ownOffered = o.optBoolean("own", true),
             formal = o.optBoolean("formal", true),
+            gendered = o.optBoolean("gendered"),
         )
     }
 }

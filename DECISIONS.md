@@ -87,6 +87,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - Only the latest try keeps its recording.
 - **Formal / Casual:** a per-conversation setting, in the conversation settings (the gear). Casual has its own opening.
   - Only for a language with a formal "you" in use (16 of the 21 learned, e.g. French tu and vous). English, Swedish, Danish, Norwegian and Swahili have none in use, so the choice isn't shown for them, and they're held in the formal register (languages.json's formal).
+- **Gendered languages:** languages.json's gendered marks a language where what speakers say about themselves takes their gender (gender agreement with the speaker: French "enchanté" / "enchantée"): French, Spanish, Portuguese, Italian, Greek, Polish, Russian, Ukrainian, Czech, Serbian and Hindi (and Romanian, Slovak and Slovenian, disabled for now). Not used yet: for the lessons to come. Grammatical gender of nouns (German has it, with no agreement with the speaker) would be a separate flag if something needs it.
 - **How the phrase is given:** voice and text, voice only, or text only (never neither), set in the conversation settings.
 - **Scenarios:** each band's own (see Levels and scenarios), or No Scenario.
   - The chosen scenario's card is above the conversation: labelled "Scenario" (like the chat's "Tutor"), with its title and the footer's chevron, opening to where it takes place, the situation and what the learner does.
