@@ -229,7 +229,11 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 Decided in discussion, for "Investigate LLM and/or non-LLM backed guided lessons for pre-A1" on the
 roadmap. Research: docs/research/bands.md, Pre-A1.
 
-- **Lessons, grouped into topics,** introducing things in the order courses do.
+- **Lessons, grouped into topics,** introducing things in the order courses do. Fifteen topics, from
+  the research's sources (the classroom ones left out): greeting and taking leave; polite words;
+  introducing yourself; how are you; numbers; days and time; buying and asking for things; when you
+  don't understand; what is it?; how you feel; finding your way; accepting and refusing; likes and
+  free time; family; health and the body.
 - **The learner hears a phrase and says it back,** rather than saying it in their own language first.
   The phrases are written ahead for each language, so a lesson needs no Gemma; Gemma isn't ruled out,
   it's used where it's needed.
@@ -241,9 +245,11 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
   that aren't among the phrases taught.
 - **Formal and informal** are taught and quizzed only for a language with a formal "you"
   (languages.json's formal).
-- **Gendered languages** (languages.json's gendered) teach both forms ("enchanté" and "enchantée"),
-  rather than asking the learner's gender. When learners say something about themselves, either form
-  counts, in a lesson or a quiz.
+- **Personal statements,** about the learners themselves (their name, age, where they're from, how
+  they feel), are translated by Gemma in the lesson, from what the learners say about themselves in
+  their own language, as Repeat word does; in a gendered language (languages.json's gendered) that
+  gives them the form for their own gender ("enchanté" or "enchantée"), without the app asking it.
+  When learners say something about themselves, either form counts, in a lesson or a quiz.
 - **No review schedule** to track: the quizzes show what hasn't stuck.
 - **Inspired by the research, written fresh:** the topics, their order and the way lessons run come
   from the courses and frameworks researched; ideas like these, and common phrases ("Bonjour", "Je
