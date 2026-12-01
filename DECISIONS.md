@@ -245,11 +245,14 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
   that aren't among the phrases taught.
 - **Formal and informal** are taught and quizzed only for a language with a formal "you"
   (languages.json's formal).
-- **Personal statements,** about the learners themselves (their name, age, where they're from, how
-  they feel), are translated by Gemma in the lesson, from what the learners say about themselves in
-  their own language, as Repeat word does; in a gendered language (languages.json's gendered) that
-  gives them the form for their own gender ("enchanté" or "enchantée"), without the app asking it.
-  When learners say something about themselves, either form counts, in a lesson or a quiz.
+- **Personal statements,** about the learners themselves:
+  - **Content only they know** (their name, age, where they're from) is translated by Gemma in the
+    lesson, from what they say about themselves in their own language, as Repeat word does.
+  - **Fixed phrases with a form for each gender** in a gendered language (languages.json's gendered),
+    like "enchanté / enchantée" or "je suis fatigué / fatiguée", are written ahead: both forms are
+    shown, with a note that either can be said, and whichever the learner says is graded. The app
+    doesn't ask their gender.
+  - Either form counts, in a lesson or a quiz.
 - **No review schedule** to track: the quizzes show what hasn't stuck.
 - **Inspired by the research, written fresh:** the topics, their order and the way lessons run come
   from the courses and frameworks researched; ideas like these, and common phrases ("Bonjour", "Je
