@@ -30,7 +30,7 @@ data class Language(
     val ownOffered: Boolean = true,
     /**
      * Whether it has a formal "you" in use (French "vous"), so Formal / Casual is offered for it
-     * (languages.json's formal). Without one (English, Swedish), it's held in the casual register.
+     * (languages.json's formal). Without one (English, Swedish), it's held in the formal register.
      */
     val formal: Boolean = true,
 ) {

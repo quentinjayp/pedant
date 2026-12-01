@@ -694,8 +694,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun pickLanguage(lang: Language) {
         if (!scenarioReady) return
         fitBandToLanguage()
-        // A language with no formal "you" in use (English, Swedish) is held in the casual register.
-        if (!lang.formal) register = Register.Casual
+        // A language with no formal "you" in use (English, Swedish) is held in the formal register.
+        if (!lang.formal) register = Register.Formal
         scenario = chosenScenario()
         startSession(lang, resume = null)
     }

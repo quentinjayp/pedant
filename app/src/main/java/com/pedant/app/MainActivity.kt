@@ -1005,7 +1005,7 @@ private fun ConversationSettings(vm: AppViewModel, onClose: () -> Unit) {
         SmallLabel("Mode", Pastel.InkSoft)
         ModeChoice(vm, track = Pastel.SurfaceContainer)
         Text(vm.mode.about, fontSize = 12.sp, color = Pastel.InkSoft)
-        // Only for a language with a formal "you" in use; the others are held in the casual register.
+        // Only for a language with a formal "you" in use; the others are held in the formal register.
         if (vm.language?.formal != false) {
             SmallLabel("Style", Pastel.InkSoft)
             RegisterChoice(vm, track = Pastel.SurfaceContainer)
@@ -1099,7 +1099,7 @@ internal fun LanguageScreen(vm: AppViewModel) {
             )
             Spacer(Modifier.height(12.dp))
             // Formal / Casual, only for a language with a formal "you" in use (French "vous"); a
-            // language without one (English, Swedish) is held in the casual register.
+            // language without one (English, Swedish) is held in the formal register.
             if (language?.formal == true) {
                 SmallLabel("Style", Pastel.InkSoft, Modifier.padding(horizontal = 20.dp))
                 Spacer(Modifier.height(6.dp))

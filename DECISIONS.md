@@ -86,7 +86,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - Getting a failed phrase right there closes the window and marks the phrase as right.
   - Only the latest try keeps its recording.
 - **Formal / Casual:** a per-conversation setting, in the conversation settings (the gear). Casual has its own opening.
-  - Only for a language with a formal "you" in use (16 of the 21 learned, e.g. French tu and vous). English, Swedish, Danish, Norwegian and Swahili have none in use, so the choice isn't shown for them, and they're held in the casual register (languages.json's formal).
+  - Only for a language with a formal "you" in use (16 of the 21 learned, e.g. French tu and vous). English, Swedish, Danish, Norwegian and Swahili have none in use, so the choice isn't shown for them, and they're held in the formal register (languages.json's formal).
 - **How the phrase is given:** voice and text, voice only, or text only (never neither), set in the conversation settings.
 - **Scenarios:** each band's own (see Levels and scenarios), or No Scenario.
   - The chosen scenario's card is above the conversation: labelled "Scenario" (like the chat's "Tutor"), with its title and the footer's chevron, opening to where it takes place, the situation and what the learner does.
