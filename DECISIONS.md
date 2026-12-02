@@ -229,6 +229,10 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 Decided in discussion, for "Investigate LLM and/or non-LLM backed guided lessons for pre-A1" on the
 roadmap. Research: docs/research/bands.md, Pre-A1.
 
+- **A level below Basic,** chosen in New conversation's Level after the language.
+- **Exercises shaped like the courses':** listen and choose the meaning, match questions with answers,
+  complete an exchange, put words in order, hear and pick, formal or informal. The shapes are borrowed;
+  the content is written for Pedant.
 - **Lessons, grouped into topics,** introducing things in the order courses do. Fifteen topics, from
   the research's sources (the classroom ones left out): greeting and taking leave; polite words;
   introducing yourself; how are you; numbers; days and time; buying and asking for things; when you
