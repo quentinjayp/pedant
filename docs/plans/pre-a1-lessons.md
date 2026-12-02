@@ -15,9 +15,11 @@ first, and then recalls it in a quiz.
 
 ## Where lessons live
 
-**Beside conversations, not inside them.** Lessons are a sibling of conversations: their own entry on
-the home page, beside New conversation and Continue. A lesson's page has the language first, then the
-topics and their lessons. Conversations and their levels (Basic, Independent) are unchanged.
+**Beside conversations, not inside them.** Lessons are a sibling of conversations, with their own
+entries on the home page, which then has, in order: Continue conversation, Conversation, Continue
+lesson, Lessons (and Settings). Continue lesson goes back to the lesson last left unfinished. The
+Lessons page has the language first, then the topics and their lessons. Conversations and their
+levels (Basic, Independent) are unchanged.
 
 ## How a lesson runs
 
@@ -207,8 +209,9 @@ Progress: a small file per language, beside the saved conversation, listing the 
 
 ### C. The app
 
-6. **Lessons beside conversations:** a Lessons entry on the home page, beside New conversation and
-   Continue; the language first, then the topics and their lessons, with done ones marked.
+6. **Lessons beside conversations:** the home page's Continue conversation, Conversation, Continue
+   lesson and Lessons; the Lessons page with the language first, then the topics and their lessons,
+   with done ones marked; Continue lesson back to the lesson last left unfinished.
 7. **A lesson:** the steps above, reusing Repeat word's listening, word by word and grading, with both
    forms for a gendered phrase and Gemma for a personal one; then its exercises.
 8. **A lesson's quiz:** free recall, graded as above.

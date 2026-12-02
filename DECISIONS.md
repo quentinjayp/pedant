@@ -229,8 +229,9 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 Decided in discussion, for "Investigate LLM and/or non-LLM backed guided lessons for pre-A1" on the
 roadmap. Research: docs/research/bands.md, Pre-A1.
 
-- **Beside conversations, not a level of them:** lessons have their own entry on the home page, beside
-  New conversation and Continue; conversations and their levels are unchanged.
+- **Beside conversations, not a level of them:** the home page will have, in order, Continue
+  conversation, Conversation, Continue lesson and Lessons (then Settings); conversations and their
+  levels are unchanged.
 - **Exercises shaped like the courses':** listen and choose the meaning, match questions with answers,
   complete an exchange, put words in order, hear and pick, formal or informal. The shapes are borrowed;
   the content is written for Pedant.
