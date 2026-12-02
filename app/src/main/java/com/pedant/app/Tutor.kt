@@ -270,6 +270,17 @@ class Tutor(context: Context, modelFile: File) {
     suspend fun quizArticles(language: Language, own: Language, sentence: String): String =
         ask("Gemma: quiz articles", Instructions.quizArticles(language, own), sentence)
 
+    /**
+     * For a lesson: what the learner said about themselves in [own] ([said]: "My name is Sam"),
+     * translated into [language] as a Basic translation is. Returns the raw answer; see [parseSay].
+     */
+    suspend fun translateForLesson(language: Language, own: Language, said: String, onText: (String) -> Unit = {}): String =
+        ask("Gemma: translate a lesson line", Instructions.translate(language, Register.Formal, own, Band.Basic), said, onText)
+
+    /** For a lesson's quiz: whether [said] (in [language]) does [task]. Returns the raw answer; see [LessonMaker.judged]. */
+    suspend fun judgeLessonAnswer(language: Language, own: Language, task: String, said: String): String =
+        ask("Gemma: judge a lesson answer", Instructions.lessonJudge(language, own), "Task: $task\nWhat they said: $said")
+
     /** Explains every word of [sentence] at once. Returns the raw answer; see [parseSentenceLookup]. */
     suspend fun lookUpSentence(language: Language, sentence: String): String =
         ask("Gemma: look up a sentence", Instructions.sentenceLookup(language, own), sentence)

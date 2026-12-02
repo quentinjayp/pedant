@@ -199,6 +199,8 @@ class MainActivity : ComponentActivity() {
                         Screen.Conversation -> vm.walk?.let { WordWalkScreen(vm, it) } ?: ConversationScreen(vm)
                         Screen.Settings -> SettingsScreen(vm)
                         Screen.Quiz -> vm.quiz?.let { QuizScreen(vm, it) }
+                        Screen.Lessons -> LessonsScreen(vm)
+                        Screen.Lesson -> vm.lessonRun?.let { LessonScreen(vm, it) }
                     }
                     vm.quizOffer?.let { QuizOfferDialog(vm, it) }
                 }
@@ -551,7 +553,10 @@ private fun ModelLoadingNotice(vm: AppViewModel) {
 @Composable
 private fun HomeScreen(vm: AppViewModel) {
     AppScreen(header = { HeaderTitle("Pedant", "Ready to speak?") }) {
-        Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
             BatteryNotice()
             ModelLoadingNotice(vm)
             HomeButton(
@@ -571,6 +576,24 @@ private fun HomeScreen(vm: AppViewModel) {
                 ink = Pastel.PrimaryInk,
                 enabled = true,
                 onClick = vm::startNewConversation,
+            )
+            HomeButton(
+                mark = "▶",
+                title = "Continue lesson",
+                subtitle = vm.continueLessonSummary ?: "No lesson yet",
+                color = Pastel.Violet,
+                ink = Pastel.VioletInk,
+                enabled = vm.continueLessonSummary != null,
+                onClick = vm::continueLesson,
+            )
+            HomeButton(
+                mark = "☰\uFE0E",
+                title = "Lessons",
+                subtitle = "Everyday phrases, topic by topic",
+                color = Pastel.Yellow,
+                ink = Pastel.YellowDark,
+                enabled = true,
+                onClick = vm::openLessons,
             )
             HomeButton(
                 mark = "⚙\uFE0E",
@@ -1161,24 +1184,30 @@ internal fun LanguageScreen(vm: AppViewModel) {
                 modifier = Modifier.padding(horizontal = 16.dp),
                 enabled = language != null && vm.scenarioReady && vm.progress == null,
             )
-            vm.progress?.let {
-                BackHandler(onBack = vm::cancelVoiceDownload)
-                Column(
-                    Modifier
-                        .padding(start = 16.dp, end = 16.dp, top = 10.dp)
-                        .fillMaxWidth()
-                        .card(Pastel.PrimaryContainer, Pastel.Primary, RoundedCornerShape(20.dp))
-                        .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 4.dp),
-                ) {
-                    Text("Downloading the voice…", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Pastel.PrimaryInk)
-                    Spacer(Modifier.height(8.dp))
-                    ProgressBlock(it)
-                    LinkButton("Cancel", vm::cancelVoiceDownload)
-                }
-            }
-            vm.error?.let { PeachNotice(it, Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp)) }
+            VoiceDownload(vm)
         }
     }
+}
+
+/** The voice downloading before a conversation or lesson starts, with Cancel; and what went wrong, if anything did. */
+@Composable
+private fun VoiceDownload(vm: AppViewModel) {
+    vm.progress?.let {
+        BackHandler(onBack = vm::cancelVoiceDownload)
+        Column(
+            Modifier
+                .padding(start = 16.dp, end = 16.dp, top = 10.dp)
+                .fillMaxWidth()
+                .card(Pastel.PrimaryContainer, Pastel.Primary, RoundedCornerShape(20.dp))
+                .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 4.dp),
+        ) {
+            Text("Downloading the voice…", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Pastel.PrimaryInk)
+            Spacer(Modifier.height(8.dp))
+            ProgressBlock(it)
+            LinkButton("Cancel", vm::cancelVoiceDownload)
+        }
+    }
+    vm.error?.let { PeachNotice(it, Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp)) }
 }
 
 /**
@@ -2707,7 +2736,13 @@ private fun TileState.ink(): Color = when (this) {
 
 /** A multiple-choice question: what's asked (shown, or said by the voice) and its options. */
 @Composable
-private fun ChoiceBody(vm: AppViewModel, question: ChoiceQuestion, answer: QuizAnswer.Chosen?, idle: Boolean) {
+private fun ChoiceBody(
+    vm: AppViewModel,
+    question: ChoiceQuestion,
+    answer: QuizAnswer.Chosen?,
+    idle: Boolean,
+    onChoose: (Int) -> Unit = { vm.answerQuiz(QuizAnswer.Chosen(it)) },
+) {
     val spoken = question.spoken
     if (spoken != null) {
         HearButtons("Hear it:", onHear = { slow -> vm.hearWord(spoken, slow) })
@@ -2737,7 +2772,7 @@ private fun ChoiceBody(vm: AppViewModel, question: ChoiceQuestion, answer: QuizA
             modifier = Modifier
                 .fillMaxWidth()
                 .quizTile(state)
-                .clickable(enabled = answer == null && idle) { vm.answerQuiz(QuizAnswer.Chosen(i)) }
+                .clickable(enabled = answer == null && idle) { onChoose(i) }
                 .padding(horizontal = 16.dp, vertical = 14.dp),
         )
     }
@@ -3069,5 +3104,341 @@ private fun FinalsBody(question: FinalsQuestion, answered: Set<Int>?, onCheck: (
                 )
             }
         }
+    }
+}
+
+// ---- Lessons --------------------------------------------------------------------------------
+
+/** The Lessons page: the language first, then the topics and their lessons, done ones ticked. */
+@Composable
+internal fun LessonsScreen(vm: AppViewModel) {
+    BackHandler(onBack = vm::goHome)
+    AppScreen(
+        header = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                BackButton(vm::goHome)
+                Text("Lessons", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                "Everyday phrases for a first start: hear each one, say it, then say it from memory.",
+                fontSize = 13.sp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Pastel.White.copy(alpha = 0.8f))
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+            )
+        },
+    ) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 14.dp, bottom = 16.dp)) {
+            val language = vm.lessonLanguage
+            SmallLabel("Language", Pastel.InkSoft, Modifier.padding(horizontal = 20.dp))
+            Spacer(Modifier.height(6.dp))
+            SearchDropdown(
+                vm.languagesToLearn,
+                language,
+                placeholder = "Choose a language",
+                title = { it.englishName },
+                detail = { it.nativeName },
+                searchText = { "${it.englishName} ${it.nativeName} ${it.code}" },
+                onChoose = vm::chooseLessonLanguage,
+                modifier = Modifier.padding(horizontal = 16.dp),
+                enabled = vm.progress == null,
+            )
+            VoiceDownload(vm)
+            if (language != null) {
+                Lessons.topics.forEachIndexed { i, topic ->
+                    val lessons = Lessons.offered(language, topic.lessons)
+                    Spacer(Modifier.height(16.dp))
+                    SmallLabel("${i + 1}. ${topic.title}", Pastel.InkSoft, Modifier.padding(horizontal = 20.dp))
+                    Spacer(Modifier.height(6.dp))
+                    Column(
+                        Modifier.padding(horizontal = 16.dp).fillMaxWidth().card(Pastel.White, shape = RoundedCornerShape(20.dp)),
+                    ) {
+                        lessons.forEachIndexed { j, lesson ->
+                            if (j > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Pastel.SurfaceContainer))
+                            LessonRow(lesson, done = lesson.id in vm.lessonsDone, enabled = vm.progress == null) {
+                                vm.startLesson(language, lesson)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A lesson on the Lessons page: its title and how many phrases it has, ticked once it's done. */
+@Composable
+private fun LessonRow(lesson: Lesson, done: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable(enabled = enabled, onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(
+            Modifier.size(24.dp).clip(CircleShape).background(if (done) Pastel.Right else Pastel.SurfaceContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (done) Text("✓", color = Pastel.White, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+        }
+        Column(Modifier.weight(1f)) {
+            Text(lesson.title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Pastel.Ink)
+            val n = lesson.phrases.size
+            Text(if (n == 1) "1 phrase" else "$n phrases", fontSize = 12.sp, color = Pastel.InkSoft)
+        }
+        Text("›", color = Pastel.InkSoft, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+/** A lesson under way: a page at a time, a phrase to learn, an exercise or a quiz question, then done. */
+@Composable
+internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
+    BackHandler(onBack = vm::leaveLesson)
+    val idle = vm.busy == Busy.Idle
+    val step = run.step
+    AppScreen(
+        header = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                BackButton(vm::leaveLesson)
+                Column(Modifier.weight(1f)) {
+                    SmallLabel("Lesson · ${run.language.englishName}", Pastel.InkSoft)
+                    Text(run.lesson.title, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+                }
+                if (!run.finished) {
+                    Text("${run.position + 1} of ${run.steps.size}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Pastel.InkSoft)
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            ProgressBar(if (run.steps.isEmpty()) 1f else run.position.toFloat() / run.steps.size)
+        },
+        dock = { LessonDock(vm, run, idle) },
+    ) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            vm.lessonError?.let { PeachNotice(it) }
+            when (step) {
+                null -> {
+                    Text(
+                        "Lesson done",
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = Pastel.Ink,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
+                    )
+                    Text(
+                        "“${run.lesson.title}” is ticked on the Lessons page.",
+                        fontSize = 14.sp,
+                        color = Pastel.InkSoft,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                is LessonStep.Learn -> LearnBody(vm, step.item, vm.learning, idle)
+                is LessonStep.Exercise -> {
+                    val question = step.question
+                    val answer = vm.lessonAnswer
+                    SmallLabel(question.kind.title, Pastel.VioletDark)
+                    when (question) {
+                        is ChoiceQuestion -> ChoiceBody(vm, question, answer as? QuizAnswer.Chosen, idle) { vm.answerLesson(QuizAnswer.Chosen(it)) }
+                        is OrderQuestion -> DragToOrder(question, (answer as? QuizAnswer.Ordered)?.order) { vm.answerLesson(QuizAnswer.Ordered(it)) }
+                        is MatchQuestion -> MatchBody(question, answered = answer != null) { vm.answerLesson(QuizAnswer.Matched) }
+                        else -> Unit
+                    }
+                    if (answer != null) QuizVerdict(isRight(question, answer))
+                }
+                is LessonStep.Recall -> RecallBody(vm, step, vm.recalled, idle)
+            }
+        }
+    }
+}
+
+/** The lesson's dock: what to do now, the talk button where something's to be said, or Next. */
+@Composable
+private fun ColumnScope.LessonDock(vm: AppViewModel, run: AppViewModel.LessonRun, idle: Boolean) {
+    @Composable
+    fun line(text: String) = Text(text, fontSize = 12.sp, color = Pastel.InkSoft, modifier = Modifier.padding(vertical = 6.dp))
+    val busyText = vm.status.text.ifEmpty { vm.busy.label }
+    val next = @Composable { CtaButton("Next", vm::nextLessonStep, Modifier.padding(vertical = 4.dp), enabled = idle) }
+    when (val step = run.step) {
+        null -> {
+            if (Lessons.next(run.language, run.lesson) != null) {
+                CtaButton("Next lesson", vm::startNextLesson, Modifier.padding(vertical = 4.dp))
+            }
+            LinkButton("All lessons", vm::leaveLesson)
+        }
+        is LessonStep.Learn -> {
+            val l = vm.learning
+            if (l?.stage == AppViewModel.LearnStage.Learned) {
+                next()
+            } else {
+                line(
+                    when {
+                        !idle -> busyText
+                        l == null -> ""
+                        l.stage == AppViewModel.LearnStage.Yours -> "Tap the button and say it in ${vm.own.englishName}"
+                        l.stage == AppViewModel.LearnStage.Words -> "Tap the button and say “${l.word.joinToString(" / ") { it.word }}”"
+                        else -> "Tap the button and say the whole phrase"
+                    },
+                )
+                MicButton(vm, onStart = vm::startLessonTalking)
+            }
+        }
+        is LessonStep.Exercise -> if (vm.lessonAnswer != null) next() else line(
+            when (step.question) {
+                is OrderQuestion -> "Drag the words into order, then check"
+                is MatchQuestion -> "Tap one, then the one it goes with"
+                else -> if (idle) "Pick an answer" else busyText
+            },
+        )
+        is LessonStep.Recall -> if (vm.recalled != null) next() else {
+            line(if (idle) "Tap the button and say it" else busyText)
+            MicButton(vm, onStart = vm::startLessonTalking)
+        }
+    }
+}
+
+/**
+ * A phrase to learn: what it is and means, with its labels (formal or casual; both gendered forms,
+ * either to be said), then where it's up to: the learner's own version of a personal one, the word
+ * to say, or the whole phrase.
+ */
+@Composable
+private fun ColumnScope.LearnBody(vm: AppViewModel, item: LessonItem, l: AppViewModel.Learning?, idle: Boolean) {
+    val stage = l?.stage
+    SmallLabel("New phrase", Pastel.InkSoft)
+    val gendered = (l?.forms ?: item.forms).size > 1
+    if (item.register != null || gendered) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            item.register?.let { Tag(it.title) }
+            if (gendered) Tag("Masculine / feminine", Pastel.PinkContainer, Pastel.PinkDark)
+        }
+        when (item.register) {
+            Register.Formal -> Text("Formal: to someone you don't know, or to be polite.", fontSize = 13.sp, color = Pastel.InkSoft)
+            Register.Casual -> Text("Casual: to friends, family and children.", fontSize = 13.sp, color = Pastel.InkSoft)
+            null -> Unit
+        }
+        if (gendered) Text("Two forms: say either one.", fontSize = 13.sp, color = Pastel.InkSoft)
+    }
+    // The phrase: in the word-by-word stage, the words done in green and the one to say picked out;
+    // after a try at the whole phrase, its words marked right or wrong.
+    val forms = l?.forms ?: item.forms
+    forms.forEach { form ->
+        val result = l?.result?.takeIf { l.resultForm == form }
+        val sameWords = l != null && l.words.map { it.size }.distinct().size == 1
+        TappableText(
+            form,
+            fontSize = 26.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color = Pastel.PrimaryInk,
+            highlight = l?.position?.takeIf { stage == AppViewModel.LearnStage.Words && (sameWords || form == forms.first()) },
+            right = when {
+                result != null -> result.words.indices.filter { result.words[it].passed }.toSet()
+                stage == AppViewModel.LearnStage.Words -> (0 until l.position).toSet()
+                else -> emptySet()
+            },
+            wrong = result?.let { r -> r.words.indices.filter { !r.words[it].passed }.toSet() }.orEmpty(),
+            onWord = { w, _, _ -> if (idle && '…' !in form) vm.hearWord(w, slow = false) },
+        )
+    }
+    Text("“${item.meaning}”", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Pastel.PrimaryDark)
+    l?.yours?.let { Text("You said: “$it”", fontSize = 13.sp, color = Pastel.InkSoft) }
+    if (stage == AppViewModel.LearnStage.Yours) {
+        Column(
+            Modifier.fillMaxWidth().card(Pastel.VioletContainer, Pastel.Violet, RoundedCornerShape(18.dp)).padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            SmallLabel("Make it yours", Pastel.VioletDark)
+            item.personal?.let { Text(it, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Pastel.VioletInk) }
+            Text(
+                "Say it about yourself in ${vm.own.englishName}, starting “${item.meaning}”. The tutor translates it.",
+                fontSize = 13.sp,
+                color = Pastel.VioletInk,
+            )
+        }
+        Box(Modifier.align(Alignment.CenterHorizontally)) { LinkButton("Skip this phrase", vm::skipLessonPhrase) }
+    } else if (l != null && l.words.isNotEmpty()) {
+        HearButtons("Hear it:", onHear = vm::hearLessonPhrase)
+    }
+    if (stage == AppViewModel.LearnStage.Words && l.word.isNotEmpty()) {
+        Column(
+            Modifier.fillMaxWidth().card(Pastel.SurfaceLow, shape = RoundedCornerShape(18.dp)).padding(14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            SmallLabel("Word by word · ${l.position + 1} of ${l.wordCount}", Pastel.InkSoft)
+            Text(
+                l.word.joinToString(" / ") { it.word },
+                fontSize = 36.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = Pastel.PrimaryInk,
+                textAlign = TextAlign.Center,
+            )
+            HearButtons("Hear the word:", onHear = vm::hearLessonWord)
+            if (l.heard.isNotEmpty()) {
+                SoundBox("Heard", l.heard, Pastel.VioletContainer, Pastel.VioletDark, Modifier.fillMaxWidth(), enabled = idle, onPlay = { vm.saySounds(l.heard) })
+            }
+            if (l.fails >= AppViewModel.SKIP_AFTER_FAILS) LinkButton("Skip this word", vm::skipLessonWord)
+        }
+    }
+    if (stage == AppViewModel.LearnStage.Whole && l.fails >= AppViewModel.SKIP_AFTER_FAILS) {
+        Box(Modifier.align(Alignment.CenterHorizontally)) { LinkButton("Skip this phrase", vm::skipLessonPhrase) }
+    }
+    if (stage == AppViewModel.LearnStage.Learned && l.result?.passed == true) QuizVerdict(true)
+    (vm.lessonNote ?: l?.note)?.let {
+        Text(it, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Pastel.InkSoft, modifier = Modifier.align(Alignment.CenterHorizontally))
+    }
+}
+
+/**
+ * A quiz question: the task, said from memory. Once answered: right or not, what was heard, and
+ * if it wasn't right, the phrases that would have done it.
+ */
+@Composable
+private fun RecallBody(vm: AppViewModel, recall: LessonStep.Recall, r: AppViewModel.Recalled?, idle: Boolean) {
+    SmallLabel(if (recall.again) "Say it from memory · again" else "Say it from memory", Pastel.VioletDark)
+    Text(recall.prompt.prompt, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = Pastel.PrimaryInk)
+    vm.lessonNote?.let { Text(it, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Pastel.InkSoft) }
+    if (r == null) return
+    QuizVerdict(r.right)
+    val result = r.result
+    if (result != null && r.phrase != null) {
+        Column(
+            Modifier.fillMaxWidth().card(Pastel.SurfaceLow, shape = RoundedCornerShape(18.dp)).padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            SmallLabel("You said", Pastel.InkSoft)
+            TappableText(
+                r.phrase,
+                fontSize = 19.sp,
+                fontWeight = FontWeight.Bold,
+                color = Pastel.PrimaryInk,
+                right = result.words.indices.filter { result.words[it].passed }.toSet(),
+                wrong = result.words.indices.filter { !result.words[it].passed }.toSet(),
+                onWord = { w, _, _ -> if (idle) vm.hearWord(w, slow = false) },
+            )
+        }
+    } else {
+        Text("Heard: “${r.heard}”", fontSize = 13.sp, color = Pastel.InkSoft)
+    }
+    if (!r.right) {
+        val answers = recall.answers.filter { '…' !in it }
+        if (answers.isNotEmpty()) {
+            SmallLabel("You could say", Pastel.InkSoft)
+            answers.forEach { answer ->
+                Row(
+                    Modifier.fillMaxWidth().card(Pastel.White, shape = RoundedCornerShape(14.dp)).padding(start = 14.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(answer, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Pastel.PrimaryInk, modifier = Modifier.weight(1f))
+                    PillButton("▶", { vm.hearLessonAnswer(answer) }, enabled = idle)
+                }
+            }
+        }
+        if (!recall.again) Text("It's asked again at the end of the lesson.", fontSize = 13.sp, color = Pastel.InkSoft)
     }
 }

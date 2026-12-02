@@ -22,6 +22,8 @@ enum class QuizKind(val title: String, val needsGemma: Boolean) {
     Mistake("Spot the mistake", true),
     /** Only in languages that drop most final consonants (French); see [Language.finalConsonants]. */
     Finals("Said or silent?", false),
+    /** The lessons only: which form to say to a friend, in a language with a formal "you". */
+    Register("Formal or casual?", false),
 }
 
 /** "Le or la?", "Der, die or das?": the title of an article question in a language with [articles]. */

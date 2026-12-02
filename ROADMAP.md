@@ -35,7 +35,12 @@ separate from the language level (see Levels and scenarios), and every mode work
   graded on them.
 - **Investigate tracking words said right and wrong over time.** Whether keeping how often each word
   is said right or wrong (for example in a SQLite table of attempts) would show useful trends.
-- **Investigate LLM and/or non-LLM backed guided lessons for pre-A1.**
+- **Investigate how reliably Gemma judges a lesson's quiz answers.** A small eval: prompts, with
+  answers that do the task and answers that don't, in several languages (docs/plans/pre-a1-lessons.md,
+  task 4).
+- **Investigate where the weather goes in the lessons.** It's in one source (LMU's course, unit 5)
+  and has no topic.
+- **Investigate a quiz for each topic,** mixing its lessons' prompts once they're done.
 
 ## Languages
 

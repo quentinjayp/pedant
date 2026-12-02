@@ -46,8 +46,8 @@ jobs:
             Install pedant.apk on an Android phone (allow installs from unknown sources).
 
   quiz-tests:
-    # The quiz's unit tests (QuizTest) and screenshots of its screens drawn on the JVM
-    # (QuizScreenshotTest), published with the test report on the "screenshots" pre-release as
+    # The quiz's and the lessons' unit tests (QuizTest, LessonsTest) and screenshots of their screens
+    # drawn on the JVM (QuizScreenshotTest, LessonScreenshotTest), published with the test report on the "screenshots" pre-release as
     # screenshots.zip. Never fails the run: it's there to be looked at.
     runs-on: ubuntu-latest
     continue-on-error: true
@@ -70,7 +70,7 @@ jobs:
         run: |
           set -o pipefail
           for attempt in 1 2 3; do
-            if ./gradlew --no-daemon :app:testDebugUnitTest --tests 'com.pedant.app.Quiz*' --tests 'com.pedant.app.WordMeaning*' --tests 'com.pedant.app.NewConversation*' -Proborazzi.test.record=true 2>&1 | tee test-run.log; then
+            if ./gradlew --no-daemon :app:testDebugUnitTest --tests 'com.pedant.app.Quiz*' --tests 'com.pedant.app.WordMeaning*' --tests 'com.pedant.app.NewConversation*' --tests 'com.pedant.app.Lesson*' -Proborazzi.test.record=true 2>&1 | tee test-run.log; then
               exit 0
             fi
             if ! grep -q MavenArtifactFetcher test-run.log; then

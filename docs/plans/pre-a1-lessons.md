@@ -1,9 +1,9 @@
 # Plan: Pre-A1 lessons
 
 The plan for ROADMAP.md's "Investigate LLM and/or non-LLM backed guided lessons for pre-A1", broken
-into tasks. Nothing is built yet. It follows the decisions in DECISIONS.md, "Pre-A1 lessons (not
-built)", and the research in docs/research/bands.md, "Pre-A1". Where this plan goes further than those
-decisions, it says so: those parts are proposals, for review.
+into tasks. Built, but for task 4 (see Tasks). It follows the decisions in DECISIONS.md, "Pre-A1
+lessons", whose "As built" lists the judgement calls made in building it, and the research in
+docs/research/bands.md, "Pre-A1".
 
 ## Context
 
@@ -185,7 +185,7 @@ The meaning shown with a phrase is the same phrase in the learner's own language
 so a phrase is written once for each language and serves both as something to say and as a meaning.
 Prompts and labels are in English, as the rest of the app is.
 
-Progress: a small file per language, beside the saved conversation, listing the lessons done.
+Progress: the lessons done, per language, and the place to continue, in the app's preferences ("lessons").
 
 ## Tasks
 
@@ -195,33 +195,33 @@ Progress: a small file per language, beside the saved conversation, listing the 
 2. **The English source.** **Done.** Every phrase, label, personal instruction, reply and quiz prompt,
    in `app/src/main/assets/lessons.json`: 15 topics, 43 lessons, 169 phrases, in common everyday
    wording written for Pedant.
-3. **Each language's phrases,** written by Claude in a session for the languages learned, following
-   each language's flags (formal, gendered) and what that language marks, then audited, as the
-   openings were. Fresh wording, not the courses' (see DECISIONS.md).
+3. **Each language's phrases.** **Done,** for the 21 languages learned, in
+   `app/src/main/assets/lessons/<code>.json`, following each language's flags (formal, gendered).
+   Fresh wording, not the courses' (see DECISIONS.md). Not yet audited by a speaker.
 
 ### B. Gemma
 
-4. **Gemma as the quiz's judge, tested first.** A small eval in a session: prompts, with answers that
+4. **Gemma as the quiz's judge, tested.** Not done: the quiz uses it untested (on the roadmap). A small eval in a session: prompts, with answers that
    do the task and answers that don't, in several languages, judged by Gemma and checked by Claude.
    The quiz relies on it only if it's reliable.
-5. **Personal phrases:** the learner's own line translated, as Repeat word translates now, with the
+5. **Personal phrases.** **Done:** the learner's own line translated, as Repeat word translates now, with the
    language's band set to Basic.
 
 ### C. The app
 
-6. **Lessons beside conversations:** the home page's Continue conversation, New conversation,
+6. **Done.** **Lessons beside conversations:** the home page's Continue conversation, New conversation,
    Continue lesson and Lessons; the Lessons page with the language first, then the topics and their lessons,
    with done ones marked; Continue lesson back to the lesson last left unfinished.
-7. **A lesson:** the steps above, reusing Repeat word's listening, word by word and grading, with both
+7. **Done.** **A lesson:** the steps above, reusing Repeat word's listening, word by word and grading, with both
    forms for a gendered phrase and Gemma for a personal one; then its exercises.
-8. **A lesson's quiz:** free recall, graded as above.
-9. **Progress:** done lessons, per language.
-10. **Memory:** Gemma loaded only when a lesson needs it (a personal phrase, or judging an answer not
-    taught), so most lessons run without it.
+8. **Done.** **A lesson's quiz:** free recall, graded as above.
+9. **Done.** **Progress:** done lessons, per language.
+10. **Memory:** not done. Gemma loads as the app starts, as it does for conversations, so it's there
+    for a personal phrase or judging an answer not taught.
 
 ### D. Tests and docs
 
-11. **Tests and docs:** unit tests for reading `lessons.json` and for grading a quiz answer;
+11. **Done** (LessonsTest, LessonScreenshotTest). **Tests and docs:** unit tests for reading `lessons.json` and for grading a quiz answer;
     screenshots of the Lessons page, a lesson and its quiz; DECISIONS.md and ROADMAP.md updated.
 
 ## Open questions

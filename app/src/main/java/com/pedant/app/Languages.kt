@@ -35,8 +35,8 @@ data class Language(
     val formal: Boolean = true,
     /**
      * Whether what speakers say about themselves takes their gender (gender agreement with the
-     * speaker: French "enchanté" / "enchantée"), languages.json's gendered. Not used yet: for the
-     * lessons to come.
+     * speaker: French "enchanté" / "enchantée"), languages.json's gendered: the lessons' phrases have
+     * both forms only in these languages.
      */
     val gendered: Boolean = false,
 ) {
