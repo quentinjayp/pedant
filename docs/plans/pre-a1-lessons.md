@@ -15,8 +15,9 @@ first, and then recalls it in a quiz.
 
 ## Where lessons live
 
-**A level below Basic.** In New conversation, after the language, Level offers the lessons' level below
-Basic and Independent. Chosen, it shows the topics and their lessons instead of Mode and Scenario.
+**Beside conversations, not inside them.** Lessons are a sibling of conversations: their own entry on
+the home page, beside New conversation and Continue. A lesson's page has the language first, then the
+topics and their lessons. Conversations and their levels (Basic, Independent) are unchanged.
 
 ## How a lesson runs
 
@@ -206,8 +207,8 @@ Progress: a small file per language, beside the saved conversation, listing the 
 
 ### C. The app
 
-6. **Lessons as a level below Basic:** in New conversation, after the language; chosen, it shows the
-   topics and their lessons, with done ones marked, in place of Mode and Scenario.
+6. **Lessons beside conversations:** a Lessons entry on the home page, beside New conversation and
+   Continue; the language first, then the topics and their lessons, with done ones marked.
 7. **A lesson:** the steps above, reusing Repeat word's listening, word by word and grading, with both
    forms for a gendered phrase and Gemma for a personal one; then its exercises.
 8. **A lesson's quiz:** free recall, graded as above.
@@ -222,6 +223,5 @@ Progress: a small file per language, beside the saved conversation, listing the 
 
 ## Open questions
 
-- **The level's name,** in the Level choice beside Basic and Independent.
 - **Where the weather goes:** it's in one source (LMU's course, unit 5) and has no topic.
 - **A topic's quiz:** whether a topic also has a quiz mixing its lessons' prompts, once they're done.
