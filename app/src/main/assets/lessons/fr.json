@@ -1,0 +1,258 @@
+{
+ "language": "Français",
+ "phrases": {
+  "hello": "Bonjour.",
+  "good-morning": "Bonjour.",
+  "good-afternoon": "Bon après-midi.",
+  "good-evening": "Bonsoir.",
+  "goodbye": "Au revoir.",
+  "see-you-later": "À tout à l'heure.",
+  "see-you-tomorrow": "À demain.",
+  "have-a-nice-day": "Bonne journée.",
+  "hi": "Salut !",
+  "bye": "Salut, à plus !",
+  "hello-formal": "Bonjour, madame.",
+  "goodbye-formal": "Au revoir, monsieur.",
+  "please": "S'il vous plaît.",
+  "thank-you": "Merci.",
+  "thank-you-very-much": "Merci beaucoup.",
+  "youre-welcome": "De rien.",
+  "sorry": [
+   "Désolé.",
+   "Désolée."
+  ],
+  "excuse-me": "Excusez-moi.",
+  "yes": "Oui.",
+  "no": "Non.",
+  "yes-please": "Oui, s'il vous plaît.",
+  "no-thank-you": "Non, merci.",
+  "my-name-is": "Je m'appelle …",
+  "whats-your-name": {
+   "informal": "Tu t'appelles comment ?",
+   "formal": "Comment vous appelez-vous ?"
+  },
+  "pleased-to-meet-you": [
+   "Enchanté.",
+   "Enchantée."
+  ],
+  "me-too": "Moi aussi.",
+  "im-from": "Je viens de …",
+  "i-live-in": "J'habite à …",
+  "where-are-you-from": {
+   "informal": "Tu viens d'où ?",
+   "formal": "D'où venez-vous ?"
+  },
+  "how-do-you-spell-it": "Ça s'écrit comment ?",
+  "can-you-spell-it": {
+   "informal": "Tu peux l'épeler, s'il te plaît ?",
+   "formal": "Vous pouvez l'épeler, s'il vous plaît ?"
+  },
+  "im-years-old": "J'ai … ans.",
+  "how-old-are-you": {
+   "informal": "Tu as quel âge ?",
+   "formal": "Quel âge avez-vous ?"
+  },
+  "how-are-you": {
+   "informal": "Ça va ?",
+   "formal": "Comment allez-vous ?"
+  },
+  "fine-thanks": "Je vais bien, merci.",
+  "not-bad": "Pas mal.",
+  "and-you": {
+   "informal": "Et toi ?",
+   "formal": "Et vous ?"
+  },
+  "n0": "Zéro.",
+  "n1": "Un.",
+  "n2": "Deux.",
+  "n3": "Trois.",
+  "n4": "Quatre.",
+  "n5": "Cinq.",
+  "n6": "Six.",
+  "n7": "Sept.",
+  "n8": "Huit.",
+  "n9": "Neuf.",
+  "n10": "Dix.",
+  "n11": "Onze.",
+  "n12": "Douze.",
+  "n15": "Quinze.",
+  "n20": "Vingt.",
+  "n21": "Vingt et un.",
+  "n30": "Trente.",
+  "n40": "Quarante.",
+  "n50": "Cinquante.",
+  "n60": "Soixante.",
+  "n70": "Soixante-dix.",
+  "n80": "Quatre-vingts.",
+  "n90": "Quatre-vingt-dix.",
+  "n100": "Cent.",
+  "my-number-is": "Mon numéro, c'est le …",
+  "whats-your-number": {
+   "informal": "C'est quoi, ton numéro ?",
+   "formal": "Quel est votre numéro de téléphone ?"
+  },
+  "it-costs": "Ça coûte cinq euros.",
+  "it-costs-cents": "C'est deux euros cinquante.",
+  "monday": "Lundi.",
+  "tuesday": "Mardi.",
+  "wednesday": "Mercredi.",
+  "thursday": "Jeudi.",
+  "friday": "Vendredi.",
+  "saturday": "Samedi.",
+  "sunday": "Dimanche.",
+  "today": "Aujourd'hui.",
+  "tomorrow": "Demain.",
+  "what-day-is-it": "On est quel jour aujourd'hui ?",
+  "what-time-is-it": "Quelle heure est-il ?",
+  "its-three": "Il est trois heures.",
+  "its-half-past-three": "Il est trois heures et demie.",
+  "january": "Janvier.",
+  "february": "Février.",
+  "march": "Mars.",
+  "april": "Avril.",
+  "may": "Mai.",
+  "june": "Juin.",
+  "july": "Juillet.",
+  "august": "Août.",
+  "september": "Septembre.",
+  "october": "Octobre.",
+  "november": "Novembre.",
+  "december": "Décembre.",
+  "whats-the-date": "On est le combien aujourd'hui ?",
+  "my-birthday-is": "Mon anniversaire, c'est le …",
+  "id-like-bread": "Je voudrais du pain, s'il vous plaît.",
+  "do-you-have-water": {
+   "informal": "Tu as de l'eau ?",
+   "formal": "Vous avez de l'eau ?"
+  },
+  "how-much-is-it": "C'est combien ?",
+  "how-much-are-they": "Ils coûtent combien ?",
+  "too-expensive": "C'est trop cher.",
+  "a-coffee": "Un café, s'il vous plaît.",
+  "some-water": "De l'eau, s'il vous plaît.",
+  "table-for-two": "Une table pour deux, s'il vous plaît.",
+  "the-bill": "L'addition, s'il vous plaît.",
+  "red": "Rouge.",
+  "blue": "Bleu.",
+  "green": "Vert.",
+  "black": "Noir.",
+  "white": "Blanc.",
+  "in-blue": {
+   "informal": "Tu l'as en bleu ?",
+   "formal": "Vous l'avez en bleu ?"
+  },
+  "bigger": "Une taille au-dessus, s'il vous plaît.",
+  "smaller": "Une taille en dessous, s'il vous plaît.",
+  "i-dont-understand": "Je ne comprends pas.",
+  "sorry-question": "Pardon ?",
+  "i-dont-know": "Je ne sais pas.",
+  "repeat-that": {
+   "informal": "Tu peux répéter, s'il te plaît ?",
+   "formal": "Vous pouvez répéter, s'il vous plaît ?"
+  },
+  "more-slowly": "Plus lentement, s'il vous plaît.",
+  "how-do-you-say": "Comment on dit ça en français ?",
+  "what-does-it-mean": "Qu'est-ce que ça veut dire ?",
+  "can-you-help-me": {
+   "informal": "Tu peux m'aider, s'il te plaît ?",
+   "formal": "Vous pouvez m'aider, s'il vous plaît ?"
+  },
+  "im-lost": [
+   "Je suis perdu.",
+   "Je suis perdue."
+  ],
+  "what-is-this": "Qu'est-ce que c'est ?",
+  "whats-that-called": "Comment ça s'appelle ?",
+  "its-a-key": "C'est une clé.",
+  "im-tired": [
+   "Je suis fatigué.",
+   "Je suis fatiguée."
+  ],
+  "im-happy": [
+   "Je suis content.",
+   "Je suis contente."
+  ],
+  "im-cold": "J'ai froid.",
+  "im-hot": "J'ai chaud.",
+  "im-hungry": "J'ai faim.",
+  "im-thirsty": "J'ai soif.",
+  "im-sick": "Je suis malade.",
+  "i-dont-feel-well": "Je ne me sens pas bien.",
+  "where-is-the-station": "Où est la gare ?",
+  "where-are-the-toilets": "Où sont les toilettes ?",
+  "is-it-far": "C'est loin ?",
+  "turn-left": {
+   "informal": "Tourne à gauche.",
+   "formal": "Tournez à gauche."
+  },
+  "turn-right": {
+   "informal": "Tourne à droite.",
+   "formal": "Tournez à droite."
+  },
+  "straight-on": "Tout droit.",
+  "here": "Ici.",
+  "there": "Là-bas.",
+  "ok": "D'accord.",
+  "of-course": "Bien sûr.",
+  "with-pleasure": "Avec plaisir.",
+  "sorry-i-cant": [
+   "Désolé, je ne peux pas.",
+   "Désolée, je ne peux pas."
+  ],
+  "wait": {
+   "informal": "Attends !",
+   "formal": "Attendez !"
+  },
+  "stop": {
+   "informal": "Arrête !",
+   "formal": "Arrêtez !"
+  },
+  "come-here": {
+   "informal": "Viens ici !",
+   "formal": "Venez ici !"
+  },
+  "look": {
+   "informal": "Regarde !",
+   "formal": "Regardez !"
+  },
+  "i-like-music": "J'aime la musique.",
+  "i-dont-like-rain": "Je n'aime pas la pluie.",
+  "i-love-football": "J'adore le foot.",
+  "what-do-you-like": {
+   "informal": "Qu'est-ce que tu aimes ?",
+   "formal": "Qu'est-ce que vous aimez ?"
+  },
+  "do-you-like-music": {
+   "informal": "Tu aimes la musique ?",
+   "formal": "Vous aimez la musique ?"
+  },
+  "this-is-my-mother": "C'est ma mère.",
+  "this-is-my-father": "C'est mon père.",
+  "i-have-a-brother": "J'ai un frère.",
+  "i-have-a-sister": "J'ai une sœur.",
+  "i-have-two-children": "J'ai deux enfants.",
+  "do-you-have-children": {
+   "informal": "Tu as des enfants ?",
+   "formal": "Vous avez des enfants ?"
+  },
+  "brothers-and-sisters": {
+   "informal": "Tu as des frères et sœurs ?",
+   "formal": "Vous avez des frères et sœurs ?"
+  },
+  "head": "La tête.",
+  "arm": "Le bras.",
+  "leg": "La jambe.",
+  "stomach": "Le ventre.",
+  "back": "Le dos.",
+  "hand": "La main.",
+  "my-head-hurts": "J'ai mal à la tête.",
+  "my-stomach-hurts": "J'ai mal au ventre.",
+  "it-hurts-here": "J'ai mal ici.",
+  "i-need-a-doctor": "J'ai besoin d'un médecin.",
+  "where-is-the-pharmacy": "Où est la pharmacie ?",
+  "call-an-ambulance": {
+   "informal": "Appelle une ambulance !",
+   "formal": "Appelez une ambulance !"
+  }
+ }
+}

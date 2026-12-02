@@ -1,5 +1,5 @@
 {
- "_about": "The Pre-A1 lessons (docs/plans/pre-a1-lessons.md; DECISIONS.md, Pre-A1 lessons): fifteen topics in the order courses teach them, each with its lessons. Only the English source so far: each language's phrases are written from it (the plan's task 3). Common, everyday phrases, written for Pedant: the topics and their order are drawn from the research (docs/research/bands.md, Pre-A1), and nothing is copied from the courses' dialogues, characters or exercises. A phrase: id; en, the English source. register (informal or formal) marks a phrase taught as one register, in a lesson only for languages with a formal \"you\" (formalLanguagesOnly). addressed marks a phrase said to someone: in a language with a formal \"you\" (languages.json's formal) it's written in both forms, informal and formal, each labelled. aboutSelf marks a phrase the speaker says about themselves: in a gendered language (languages.json's gendered) it's written in both forms where the language's phrase takes the speaker's gender, and either counts. personal is the instruction for a phrase learners say about themselves in their own language, which Gemma translates; its en is the model (\"My name is …\"). {language} is the language learned, {own} the learner's own language, {currency} the currency where the language is spoken. note is for whoever writes a language's phrases. alphabet marks a lesson that also teaches the language's letters, said as when spelling. replies lists the phrases that answer a phrase (\"How are you?\": \"I'm fine, thank you.\"), in any lesson, for the exercises that complete an exchange or match questions with answers. A quiz question: prompt, asked with nothing shown and answered from memory; answers, the phrases that do it (any other answer is judged by Gemma). A question with number ([lowest, highest]), phone, price, time or months asks for a number, phone number, price, time or month the app chooses and shows.",
+ "_about": "The Pre-A1 lessons (docs/plans/pre-a1-lessons.md; DECISIONS.md, Pre-A1 lessons): fifteen topics in the order courses teach them, each with its lessons. Only the English source so far: each language's phrases are written from it (the plan's task 3). Common, everyday phrases, written for Pedant: the topics and their order are drawn from the research (docs/research/bands.md, Pre-A1), and nothing is copied from the courses' dialogues, characters or exercises. A phrase: id; en, the English source. register (informal or formal) marks a phrase taught as one register, in a lesson only for languages with a formal \"you\" (formalLanguagesOnly). addressed marks a phrase said to someone: in a language with a formal \"you\" (languages.json's formal) it's written in both forms, informal and formal, each labelled. aboutSelf marks a phrase the speaker says about themselves: in a gendered language (languages.json's gendered) it's written in both forms where the language's phrase takes the speaker's gender, and either counts. personal is the instruction for a phrase learners say about themselves in their own language, which Gemma translates; its en is the model (\"My name is …\"). {language} is the language learned, by name. note is for whoever writes a language's phrases. replies lists the phrases that answer a phrase (\"How are you?\": \"I'm fine, thank you.\"), in any lesson, for the exercises that complete an exchange or match questions with answers. A quiz question: prompt, asked with nothing shown and answered from memory; answers, the phrases that do it (any other answer is judged by Gemma). Each language's phrases are in lessons/<code>.json: a phrase's text; for an addressed phrase in a language with a formal \"you\", {\"informal\": …, \"formal\": …}; for an aboutSelf phrase that takes the speaker's gender (marked aboutSelf, or any other the language genders, like Portuguese \"obrigado\" and \"obrigada\"), [one form, the other form]; for a personal phrase, the model with … where the learner's own words go. A language without a formal \"you\" leaves out the lessons for formal languages only.",
  "topics": [
   {
    "id": "greetings",
@@ -358,7 +358,6 @@
     {
      "id": "spelling",
      "title": "Spelling",
-     "alphabet": true,
      "phrases": [
       {
        "id": "how-do-you-spell-it",
@@ -534,10 +533,21 @@
      ],
      "quiz": [
       {
-       "prompt": "Say this number: {number}",
-       "number": [
-        0,
-        10
+       "prompt": "Say the number seven.",
+       "answers": [
+        "n7"
+       ]
+      },
+      {
+       "prompt": "Say the number three.",
+       "answers": [
+        "n3"
+       ]
+      },
+      {
+       "prompt": "Say zero.",
+       "answers": [
+        "n0"
        ]
       }
      ]
@@ -602,10 +612,21 @@
      ],
      "quiz": [
       {
-       "prompt": "Say this number: {number}",
-       "number": [
-        11,
-        100
+       "prompt": "Say the number twenty.",
+       "answers": [
+        "n20"
+       ]
+      },
+      {
+       "prompt": "Say the number fifty.",
+       "answers": [
+        "n50"
+       ]
+      },
+      {
+       "prompt": "Say a hundred.",
+       "answers": [
+        "n100"
        ]
       }
      ]
@@ -634,10 +655,6 @@
        "answers": [
         "whats-your-number"
        ]
-      },
-      {
-       "prompt": "Say this phone number: {phone}",
-       "phone": true
       }
      ]
     },
@@ -647,18 +664,21 @@
      "phrases": [
       {
        "id": "it-costs",
-       "en": "It costs five {currency}.",
-       "note": "{currency} is the currency where the language is spoken."
+       "en": "It costs five euros.",
+       "note": "In the currency where the language is spoken."
       },
       {
        "id": "it-costs-cents",
-       "en": "It's two {currency} fifty."
+       "en": "It's two euros fifty.",
+       "note": "In the currency where the language is spoken."
       }
      ],
      "quiz": [
       {
-       "prompt": "Say this price: {price}",
-       "price": true
+       "prompt": "Say that something costs five.",
+       "answers": [
+        "it-costs"
+       ]
       }
      ]
     }
@@ -763,8 +783,10 @@
        ]
       },
       {
-       "prompt": "Say this time: {time}",
-       "time": true
+       "prompt": "Say it's three o'clock.",
+       "answers": [
+        "its-three"
+       ]
       }
      ]
     },
@@ -838,8 +860,10 @@
        ]
       },
       {
-       "prompt": "Say a month.",
-       "months": true
+       "prompt": "Say the first month of the year.",
+       "answers": [
+        "january"
+       ]
       }
      ]
     }
@@ -1070,7 +1094,7 @@
      "phrases": [
       {
        "id": "how-do-you-say",
-       "en": "How do you say “thank you” in {language}?"
+       "en": "How do you say that in {language}?"
       },
       {
        "id": "what-does-it-mean",
@@ -1106,9 +1130,9 @@
        ]
       },
       {
-       "id": "do-you-speak",
-       "en": "Do you speak {own}?",
-       "addressed": true
+       "id": "im-lost",
+       "en": "I'm lost.",
+       "aboutSelf": true
       }
      ],
      "quiz": [
@@ -1119,9 +1143,9 @@
        ]
       },
       {
-       "prompt": "Ask if someone speaks {own}.",
+       "prompt": "Say you're lost.",
        "answers": [
-        "do-you-speak"
+        "im-lost"
        ]
       }
      ]

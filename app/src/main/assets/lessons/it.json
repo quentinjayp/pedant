@@ -1,0 +1,252 @@
+{
+ "language": "Italiano",
+ "phrases": {
+  "hello": "Salve.",
+  "good-morning": "Buongiorno.",
+  "good-afternoon": "Buon pomeriggio.",
+  "good-evening": "Buonasera.",
+  "goodbye": "Arrivederci.",
+  "see-you-later": "A dopo.",
+  "see-you-tomorrow": "A domani.",
+  "have-a-nice-day": "Buona giornata.",
+  "hi": "Ciao!",
+  "bye": "Ciao ciao!",
+  "hello-formal": "Buongiorno, signora.",
+  "goodbye-formal": "Arrivederla, signore.",
+  "please": "Per favore.",
+  "thank-you": "Grazie.",
+  "thank-you-very-much": "Grazie mille.",
+  "youre-welcome": "Prego.",
+  "sorry": "Mi dispiace.",
+  "excuse-me": "Scusi.",
+  "yes": "Sì.",
+  "no": "No.",
+  "yes-please": "Sì, grazie.",
+  "no-thank-you": "No, grazie.",
+  "my-name-is": "Mi chiamo …",
+  "whats-your-name": {
+   "informal": "Come ti chiami?",
+   "formal": "Come si chiama?"
+  },
+  "pleased-to-meet-you": "Piacere.",
+  "me-too": "Piacere mio.",
+  "im-from": "Sono di …",
+  "i-live-in": "Abito a …",
+  "where-are-you-from": {
+   "informal": "Di dove sei?",
+   "formal": "Di dov'è?"
+  },
+  "how-do-you-spell-it": "Come si scrive?",
+  "can-you-spell-it": {
+   "informal": "Puoi fare lo spelling, per favore?",
+   "formal": "Può fare lo spelling, per favore?"
+  },
+  "im-years-old": "Ho … anni.",
+  "how-old-are-you": {
+   "informal": "Quanti anni hai?",
+   "formal": "Quanti anni ha?"
+  },
+  "how-are-you": {
+   "informal": "Come stai?",
+   "formal": "Come sta?"
+  },
+  "fine-thanks": "Sto bene, grazie.",
+  "not-bad": "Non c'è male.",
+  "and-you": {
+   "informal": "E tu?",
+   "formal": "E Lei?"
+  },
+  "n0": "Zero.",
+  "n1": "Uno.",
+  "n2": "Due.",
+  "n3": "Tre.",
+  "n4": "Quattro.",
+  "n5": "Cinque.",
+  "n6": "Sei.",
+  "n7": "Sette.",
+  "n8": "Otto.",
+  "n9": "Nove.",
+  "n10": "Dieci.",
+  "n11": "Undici.",
+  "n12": "Dodici.",
+  "n15": "Quindici.",
+  "n20": "Venti.",
+  "n21": "Ventuno.",
+  "n30": "Trenta.",
+  "n40": "Quaranta.",
+  "n50": "Cinquanta.",
+  "n60": "Sessanta.",
+  "n70": "Settanta.",
+  "n80": "Ottanta.",
+  "n90": "Novanta.",
+  "n100": "Cento.",
+  "my-number-is": "Il mio numero è …",
+  "whats-your-number": {
+   "informal": "Qual è il tuo numero di telefono?",
+   "formal": "Qual è il Suo numero di telefono?"
+  },
+  "it-costs": "Costa cinque euro.",
+  "it-costs-cents": "Sono due euro e cinquanta.",
+  "monday": "Lunedì.",
+  "tuesday": "Martedì.",
+  "wednesday": "Mercoledì.",
+  "thursday": "Giovedì.",
+  "friday": "Venerdì.",
+  "saturday": "Sabato.",
+  "sunday": "Domenica.",
+  "today": "Oggi.",
+  "tomorrow": "Domani.",
+  "what-day-is-it": "Che giorno è oggi?",
+  "what-time-is-it": "Che ore sono?",
+  "its-three": "Sono le tre.",
+  "its-half-past-three": "Sono le tre e mezza.",
+  "january": "Gennaio.",
+  "february": "Febbraio.",
+  "march": "Marzo.",
+  "april": "Aprile.",
+  "may": "Maggio.",
+  "june": "Giugno.",
+  "july": "Luglio.",
+  "august": "Agosto.",
+  "september": "Settembre.",
+  "october": "Ottobre.",
+  "november": "Novembre.",
+  "december": "Dicembre.",
+  "whats-the-date": "Quanti ne abbiamo oggi?",
+  "my-birthday-is": "Il mio compleanno è il …",
+  "id-like-bread": "Vorrei del pane, per favore.",
+  "do-you-have-water": {
+   "informal": "Hai dell'acqua?",
+   "formal": "Ha dell'acqua?"
+  },
+  "how-much-is-it": "Quanto costa?",
+  "how-much-are-they": "Quanto costano?",
+  "too-expensive": "È troppo caro.",
+  "a-coffee": "Un caffè, per favore.",
+  "some-water": "Dell'acqua, per favore.",
+  "table-for-two": "Un tavolo per due, per favore.",
+  "the-bill": "Il conto, per favore.",
+  "red": "Rosso.",
+  "blue": "Blu.",
+  "green": "Verde.",
+  "black": "Nero.",
+  "white": "Bianco.",
+  "in-blue": {
+   "informal": "Ce l'hai in blu?",
+   "formal": "Ce l'ha in blu?"
+  },
+  "bigger": "Una taglia più grande, per favore.",
+  "smaller": "Una taglia più piccola, per favore.",
+  "i-dont-understand": "Non capisco.",
+  "sorry-question": "Come?",
+  "i-dont-know": "Non lo so.",
+  "repeat-that": {
+   "informal": "Puoi ripetere, per favore?",
+   "formal": "Può ripetere, per favore?"
+  },
+  "more-slowly": "Più piano, per favore.",
+  "how-do-you-say": "Come si dice in italiano?",
+  "what-does-it-mean": "Che cosa vuol dire?",
+  "can-you-help-me": {
+   "informal": "Mi aiuti, per favore?",
+   "formal": "Mi può aiutare, per favore?"
+  },
+  "im-lost": [
+   "Mi sono perso.",
+   "Mi sono persa."
+  ],
+  "what-is-this": "Che cos'è?",
+  "whats-that-called": "Come si chiama?",
+  "its-a-key": "È una chiave.",
+  "im-tired": [
+   "Sono stanco.",
+   "Sono stanca."
+  ],
+  "im-happy": [
+   "Sono contento.",
+   "Sono contenta."
+  ],
+  "im-cold": "Ho freddo.",
+  "im-hot": "Ho caldo.",
+  "im-hungry": "Ho fame.",
+  "im-thirsty": "Ho sete.",
+  "im-sick": [
+   "Sono malato.",
+   "Sono malata."
+  ],
+  "i-dont-feel-well": "Non mi sento bene.",
+  "where-is-the-station": "Dov'è la stazione?",
+  "where-are-the-toilets": "Dove sono i bagni?",
+  "is-it-far": "È lontano?",
+  "turn-left": {
+   "informal": "Gira a sinistra.",
+   "formal": "Giri a sinistra."
+  },
+  "turn-right": {
+   "informal": "Gira a destra.",
+   "formal": "Giri a destra."
+  },
+  "straight-on": "Sempre dritto.",
+  "here": "Qui.",
+  "there": "Lì.",
+  "ok": "Va bene.",
+  "of-course": "Certo.",
+  "with-pleasure": "Con piacere.",
+  "sorry-i-cant": "Mi dispiace, non posso.",
+  "wait": {
+   "informal": "Aspetta!",
+   "formal": "Aspetti!"
+  },
+  "stop": {
+   "informal": "Fermati!",
+   "formal": "Si fermi!"
+  },
+  "come-here": {
+   "informal": "Vieni qui!",
+   "formal": "Venga qui!"
+  },
+  "look": {
+   "informal": "Guarda!",
+   "formal": "Guardi!"
+  },
+  "i-like-music": "Mi piace la musica.",
+  "i-dont-like-rain": "Non mi piace la pioggia.",
+  "i-love-football": "Adoro il calcio.",
+  "what-do-you-like": {
+   "informal": "Che cosa ti piace?",
+   "formal": "Che cosa Le piace?"
+  },
+  "do-you-like-music": {
+   "informal": "Ti piace la musica?",
+   "formal": "Le piace la musica?"
+  },
+  "this-is-my-mother": "Questa è mia madre.",
+  "this-is-my-father": "Questo è mio padre.",
+  "i-have-a-brother": "Ho un fratello.",
+  "i-have-a-sister": "Ho una sorella.",
+  "i-have-two-children": "Ho due figli.",
+  "do-you-have-children": {
+   "informal": "Hai figli?",
+   "formal": "Ha figli?"
+  },
+  "brothers-and-sisters": {
+   "informal": "Hai fratelli o sorelle?",
+   "formal": "Ha fratelli o sorelle?"
+  },
+  "head": "La testa.",
+  "arm": "Il braccio.",
+  "leg": "La gamba.",
+  "stomach": "La pancia.",
+  "back": "La schiena.",
+  "hand": "La mano.",
+  "my-head-hurts": "Mi fa male la testa.",
+  "my-stomach-hurts": "Mi fa male la pancia.",
+  "it-hurts-here": "Mi fa male qui.",
+  "i-need-a-doctor": "Ho bisogno di un medico.",
+  "where-is-the-pharmacy": "Dov'è la farmacia?",
+  "call-an-ambulance": {
+   "informal": "Chiama un'ambulanza!",
+   "formal": "Chiami un'ambulanza!"
+  }
+ }
+}

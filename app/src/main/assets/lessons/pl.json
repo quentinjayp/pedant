@@ -1,0 +1,300 @@
+{
+ "language": "Polski",
+ "phrases": {
+  "hello": "Dzień dobry.",
+  "good-morning": "Dzień dobry.",
+  "good-afternoon": "Dzień dobry.",
+  "good-evening": "Dobry wieczór.",
+  "goodbye": "Do widzenia.",
+  "see-you-later": "Do zobaczenia.",
+  "see-you-tomorrow": "Do jutra.",
+  "have-a-nice-day": "Miłego dnia.",
+  "hi": "Cześć!",
+  "bye": "Na razie!",
+  "hello-formal": "Dzień dobry pani.",
+  "goodbye-formal": "Do widzenia panu.",
+  "please": "Proszę.",
+  "thank-you": "Dziękuję.",
+  "thank-you-very-much": "Dziękuję bardzo.",
+  "youre-welcome": "Proszę bardzo.",
+  "sorry": "Przepraszam.",
+  "excuse-me": "Przepraszam bardzo.",
+  "yes": "Tak.",
+  "no": "Nie.",
+  "yes-please": "Tak, poproszę.",
+  "no-thank-you": "Nie, dziękuję.",
+  "my-name-is": "Nazywam się …",
+  "whats-your-name": {
+   "informal": "Jak masz na imię?",
+   "formal": [
+    "Jak się pan nazywa?",
+    "Jak się pani nazywa?"
+   ]
+  },
+  "pleased-to-meet-you": "Miło mi.",
+  "me-too": "Mnie też.",
+  "im-from": "Jestem z …",
+  "i-live-in": "Mieszkam w …",
+  "where-are-you-from": {
+   "informal": "Skąd jesteś?",
+   "formal": [
+    "Skąd pan jest?",
+    "Skąd pani jest?"
+   ]
+  },
+  "how-do-you-spell-it": "Jak to się pisze?",
+  "can-you-spell-it": {
+   "informal": "Możesz przeliterować?",
+   "formal": [
+    "Może pan przeliterować?",
+    "Może pani przeliterować?"
+   ]
+  },
+  "im-years-old": "Mam … lat.",
+  "how-old-are-you": {
+   "informal": "Ile masz lat?",
+   "formal": [
+    "Ile pan ma lat?",
+    "Ile pani ma lat?"
+   ]
+  },
+  "how-are-you": {
+   "informal": "Jak się masz?",
+   "formal": [
+    "Jak się pan ma?",
+    "Jak się pani ma?"
+   ]
+  },
+  "fine-thanks": "Dobrze, dziękuję.",
+  "not-bad": "Nieźle.",
+  "and-you": {
+   "informal": "A ty?",
+   "formal": [
+    "A pan?",
+    "A pani?"
+   ]
+  },
+  "n0": "Zero.",
+  "n1": "Jeden.",
+  "n2": "Dwa.",
+  "n3": "Trzy.",
+  "n4": "Cztery.",
+  "n5": "Pięć.",
+  "n6": "Sześć.",
+  "n7": "Siedem.",
+  "n8": "Osiem.",
+  "n9": "Dziewięć.",
+  "n10": "Dziesięć.",
+  "n11": "Jedenaście.",
+  "n12": "Dwanaście.",
+  "n15": "Piętnaście.",
+  "n20": "Dwadzieścia.",
+  "n21": "Dwadzieścia jeden.",
+  "n30": "Trzydzieści.",
+  "n40": "Czterdzieści.",
+  "n50": "Pięćdziesiąt.",
+  "n60": "Sześćdziesiąt.",
+  "n70": "Siedemdziesiąt.",
+  "n80": "Osiemdziesiąt.",
+  "n90": "Dziewięćdziesiąt.",
+  "n100": "Sto.",
+  "my-number-is": "Mój numer telefonu to …",
+  "whats-your-number": {
+   "informal": "Jaki masz numer telefonu?",
+   "formal": [
+    "Jaki ma pan numer telefonu?",
+    "Jaki ma pani numer telefonu?"
+   ]
+  },
+  "it-costs": "To kosztuje pięć złotych.",
+  "it-costs-cents": "Dwa złote pięćdziesiąt.",
+  "monday": "Poniedziałek.",
+  "tuesday": "Wtorek.",
+  "wednesday": "Środa.",
+  "thursday": "Czwartek.",
+  "friday": "Piątek.",
+  "saturday": "Sobota.",
+  "sunday": "Niedziela.",
+  "today": "Dzisiaj.",
+  "tomorrow": "Jutro.",
+  "what-day-is-it": "Jaki dziś jest dzień?",
+  "what-time-is-it": "Która jest godzina?",
+  "its-three": "Jest trzecia.",
+  "its-half-past-three": "Jest wpół do czwartej.",
+  "january": "Styczeń.",
+  "february": "Luty.",
+  "march": "Marzec.",
+  "april": "Kwiecień.",
+  "may": "Maj.",
+  "june": "Czerwiec.",
+  "july": "Lipiec.",
+  "august": "Sierpień.",
+  "september": "Wrzesień.",
+  "october": "Październik.",
+  "november": "Listopad.",
+  "december": "Grudzień.",
+  "whats-the-date": "Którego jest dzisiaj?",
+  "my-birthday-is": "Mam urodziny …",
+  "id-like-bread": "Poproszę chleb.",
+  "do-you-have-water": {
+   "informal": "Masz wodę?",
+   "formal": [
+    "Czy ma pan wodę?",
+    "Czy ma pani wodę?"
+   ]
+  },
+  "how-much-is-it": "Ile to kosztuje?",
+  "how-much-are-they": "Ile one kosztują?",
+  "too-expensive": "To jest za drogie.",
+  "a-coffee": "Kawę poproszę.",
+  "some-water": "Wodę poproszę.",
+  "table-for-two": "Stolik dla dwóch osób, proszę.",
+  "the-bill": "Rachunek poproszę.",
+  "red": "Czerwony.",
+  "blue": "Niebieski.",
+  "green": "Zielony.",
+  "black": "Czarny.",
+  "white": "Biały.",
+  "in-blue": {
+   "informal": "Masz to w kolorze niebieskim?",
+   "formal": [
+    "Czy ma pan to w kolorze niebieskim?",
+    "Czy ma pani to w kolorze niebieskim?"
+   ]
+  },
+  "bigger": "Poproszę większy rozmiar.",
+  "smaller": "Poproszę mniejszy rozmiar.",
+  "i-dont-understand": "Nie rozumiem.",
+  "sorry-question": "Słucham?",
+  "i-dont-know": "Nie wiem.",
+  "repeat-that": {
+   "informal": "Możesz powtórzyć?",
+   "formal": [
+    "Może pan powtórzyć?",
+    "Może pani powtórzyć?"
+   ]
+  },
+  "more-slowly": "Wolniej, proszę.",
+  "how-do-you-say": "Jak to się mówi po polsku?",
+  "what-does-it-mean": "Co to znaczy?",
+  "can-you-help-me": {
+   "informal": "Możesz mi pomóc?",
+   "formal": [
+    "Może mi pan pomóc?",
+    "Może mi pani pomóc?"
+   ]
+  },
+  "im-lost": [
+   "Zgubiłem się.",
+   "Zgubiłam się."
+  ],
+  "what-is-this": "Co to jest?",
+  "whats-that-called": "Jak to się nazywa?",
+  "its-a-key": "To jest klucz.",
+  "im-tired": [
+   "Jestem zmęczony.",
+   "Jestem zmęczona."
+  ],
+  "im-happy": [
+   "Jestem szczęśliwy.",
+   "Jestem szczęśliwa."
+  ],
+  "im-cold": "Jest mi zimno.",
+  "im-hot": "Jest mi gorąco.",
+  "im-hungry": [
+   "Jestem głodny.",
+   "Jestem głodna."
+  ],
+  "im-thirsty": "Chce mi się pić.",
+  "im-sick": [
+   "Jestem chory.",
+   "Jestem chora."
+  ],
+  "i-dont-feel-well": "Źle się czuję.",
+  "where-is-the-station": "Gdzie jest dworzec?",
+  "where-are-the-toilets": "Gdzie jest toaleta?",
+  "is-it-far": "Czy to daleko?",
+  "turn-left": {
+   "informal": "Skręć w lewo.",
+   "formal": "Proszę skręcić w lewo."
+  },
+  "turn-right": {
+   "informal": "Skręć w prawo.",
+   "formal": "Proszę skręcić w prawo."
+  },
+  "straight-on": "Prosto.",
+  "here": "Tutaj.",
+  "there": "Tam.",
+  "ok": "Dobrze.",
+  "of-course": "Oczywiście.",
+  "with-pleasure": "Z przyjemnością.",
+  "sorry-i-cant": "Przepraszam, nie mogę.",
+  "wait": {
+   "informal": "Czekaj!",
+   "formal": "Proszę poczekać!"
+  },
+  "stop": {
+   "informal": "Stój!",
+   "formal": "Proszę się zatrzymać!"
+  },
+  "come-here": {
+   "informal": "Chodź tu!",
+   "formal": "Proszę tu podejść!"
+  },
+  "look": {
+   "informal": "Patrz!",
+   "formal": "Proszę spojrzeć!"
+  },
+  "i-like-music": "Lubię muzykę.",
+  "i-dont-like-rain": "Nie lubię deszczu.",
+  "i-love-football": "Uwielbiam piłkę nożną.",
+  "what-do-you-like": {
+   "informal": "Co lubisz?",
+   "formal": [
+    "Co pan lubi?",
+    "Co pani lubi?"
+   ]
+  },
+  "do-you-like-music": {
+   "informal": "Lubisz muzykę?",
+   "formal": [
+    "Czy pan lubi muzykę?",
+    "Czy pani lubi muzykę?"
+   ]
+  },
+  "this-is-my-mother": "To jest moja mama.",
+  "this-is-my-father": "To jest mój tata.",
+  "i-have-a-brother": "Mam brata.",
+  "i-have-a-sister": "Mam siostrę.",
+  "i-have-two-children": "Mam dwoje dzieci.",
+  "do-you-have-children": {
+   "informal": "Masz dzieci?",
+   "formal": [
+    "Czy ma pan dzieci?",
+    "Czy ma pani dzieci?"
+   ]
+  },
+  "brothers-and-sisters": {
+   "informal": "Masz rodzeństwo?",
+   "formal": [
+    "Czy ma pan rodzeństwo?",
+    "Czy ma pani rodzeństwo?"
+   ]
+  },
+  "head": "Głowa.",
+  "arm": "Ręka.",
+  "leg": "Noga.",
+  "stomach": "Brzuch.",
+  "back": "Plecy.",
+  "hand": "Dłoń.",
+  "my-head-hurts": "Boli mnie głowa.",
+  "my-stomach-hurts": "Boli mnie brzuch.",
+  "it-hurts-here": "Boli mnie tutaj.",
+  "i-need-a-doctor": "Potrzebuję lekarza.",
+  "where-is-the-pharmacy": "Gdzie jest apteka?",
+  "call-an-ambulance": {
+   "informal": "Zadzwoń po karetkę!",
+   "formal": "Proszę wezwać karetkę!"
+  }
+ }
+}

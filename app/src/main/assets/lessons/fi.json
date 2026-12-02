@@ -1,0 +1,240 @@
+{
+ "language": "Suomi",
+ "phrases": {
+  "hello": "Hei.",
+  "good-morning": "Hyvää huomenta.",
+  "good-afternoon": "Hyvää iltapäivää.",
+  "good-evening": "Hyvää iltaa.",
+  "goodbye": "Hei hei.",
+  "see-you-later": "Nähdään myöhemmin.",
+  "see-you-tomorrow": "Nähdään huomenna.",
+  "have-a-nice-day": "Hyvää päivänjatkoa.",
+  "hi": "Moi!",
+  "bye": "Moikka!",
+  "hello-formal": "Hyvää päivää.",
+  "goodbye-formal": "Näkemiin.",
+  "please": "Ole kiltti.",
+  "thank-you": "Kiitos.",
+  "thank-you-very-much": "Kiitos paljon.",
+  "youre-welcome": "Ole hyvä.",
+  "sorry": "Anteeksi.",
+  "excuse-me": "Suokaa anteeksi.",
+  "yes": "Kyllä.",
+  "no": "Ei.",
+  "yes-please": "Kyllä, kiitos.",
+  "no-thank-you": "Ei, kiitos.",
+  "my-name-is": "Nimeni on …",
+  "whats-your-name": {
+   "informal": "Mikä sinun nimesi on?",
+   "formal": "Mikä teidän nimenne on?"
+  },
+  "pleased-to-meet-you": "Hauska tutustua.",
+  "me-too": "Samoin.",
+  "im-from": "Olen kotoisin …",
+  "i-live-in": "Asun …",
+  "where-are-you-from": {
+   "informal": "Mistä sinä olet kotoisin?",
+   "formal": "Mistä te olette kotoisin?"
+  },
+  "how-do-you-spell-it": "Miten se kirjoitetaan?",
+  "can-you-spell-it": {
+   "informal": "Voitko tavata sen?",
+   "formal": "Voitteko tavata sen?"
+  },
+  "im-years-old": "Olen … vuotta vanha.",
+  "how-old-are-you": {
+   "informal": "Kuinka vanha sinä olet?",
+   "formal": "Kuinka vanha te olette?"
+  },
+  "how-are-you": {
+   "informal": "Mitä kuuluu?",
+   "formal": "Mitä teille kuuluu?"
+  },
+  "fine-thanks": "Hyvää, kiitos.",
+  "not-bad": "Ei hassumpaa.",
+  "and-you": {
+   "informal": "Entä sinulle?",
+   "formal": "Entä teille?"
+  },
+  "n0": "Nolla.",
+  "n1": "Yksi.",
+  "n2": "Kaksi.",
+  "n3": "Kolme.",
+  "n4": "Neljä.",
+  "n5": "Viisi.",
+  "n6": "Kuusi.",
+  "n7": "Seitsemän.",
+  "n8": "Kahdeksan.",
+  "n9": "Yhdeksän.",
+  "n10": "Kymmenen.",
+  "n11": "Yksitoista.",
+  "n12": "Kaksitoista.",
+  "n15": "Viisitoista.",
+  "n20": "Kaksikymmentä.",
+  "n21": "Kaksikymmentäyksi.",
+  "n30": "Kolmekymmentä.",
+  "n40": "Neljäkymmentä.",
+  "n50": "Viisikymmentä.",
+  "n60": "Kuusikymmentä.",
+  "n70": "Seitsemänkymmentä.",
+  "n80": "Kahdeksankymmentä.",
+  "n90": "Yhdeksänkymmentä.",
+  "n100": "Sata.",
+  "my-number-is": "Puhelinnumeroni on …",
+  "whats-your-number": {
+   "informal": "Mikä sinun puhelinnumerosi on?",
+   "formal": "Mikä teidän puhelinnumeronne on?"
+  },
+  "it-costs": "Se maksaa viisi euroa.",
+  "it-costs-cents": "Kaksi euroa viisikymmentä.",
+  "monday": "Maanantai.",
+  "tuesday": "Tiistai.",
+  "wednesday": "Keskiviikko.",
+  "thursday": "Torstai.",
+  "friday": "Perjantai.",
+  "saturday": "Lauantai.",
+  "sunday": "Sunnuntai.",
+  "today": "Tänään.",
+  "tomorrow": "Huomenna.",
+  "what-day-is-it": "Mikä päivä tänään on?",
+  "what-time-is-it": "Paljonko kello on?",
+  "its-three": "Kello on kolme.",
+  "its-half-past-three": "Kello on puoli neljä.",
+  "january": "Tammikuu.",
+  "february": "Helmikuu.",
+  "march": "Maaliskuu.",
+  "april": "Huhtikuu.",
+  "may": "Toukokuu.",
+  "june": "Kesäkuu.",
+  "july": "Heinäkuu.",
+  "august": "Elokuu.",
+  "september": "Syyskuu.",
+  "october": "Lokakuu.",
+  "november": "Marraskuu.",
+  "december": "Joulukuu.",
+  "whats-the-date": "Monesko päivä tänään on?",
+  "my-birthday-is": "Syntymäpäiväni on …",
+  "id-like-bread": "Saisinko leipää?",
+  "do-you-have-water": {
+   "informal": "Onko sinulla vettä?",
+   "formal": "Onko teillä vettä?"
+  },
+  "how-much-is-it": "Paljonko se maksaa?",
+  "how-much-are-they": "Paljonko ne maksavat?",
+  "too-expensive": "Se on liian kallis.",
+  "a-coffee": "Yksi kahvi, kiitos.",
+  "some-water": "Vettä, kiitos.",
+  "table-for-two": "Pöytä kahdelle, kiitos.",
+  "the-bill": "Lasku, kiitos.",
+  "red": "Punainen.",
+  "blue": "Sininen.",
+  "green": "Vihreä.",
+  "black": "Musta.",
+  "white": "Valkoinen.",
+  "in-blue": {
+   "informal": "Onko sinulla tätä sinisenä?",
+   "formal": "Onko teillä tätä sinisenä?"
+  },
+  "bigger": "Yksi koko isompi, kiitos.",
+  "smaller": "Yksi koko pienempi, kiitos.",
+  "i-dont-understand": "En ymmärrä.",
+  "sorry-question": "Anteeksi kuinka?",
+  "i-dont-know": "En tiedä.",
+  "repeat-that": {
+   "informal": "Voitko toistaa?",
+   "formal": "Voitteko toistaa?"
+  },
+  "more-slowly": "Hitaammin, kiitos.",
+  "how-do-you-say": "Miten se sanotaan suomeksi?",
+  "what-does-it-mean": "Mitä se tarkoittaa?",
+  "can-you-help-me": {
+   "informal": "Voitko auttaa minua?",
+   "formal": "Voitteko auttaa minua?"
+  },
+  "im-lost": "Olen eksynyt.",
+  "what-is-this": "Mikä tämä on?",
+  "whats-that-called": "Mikä tuo on nimeltään?",
+  "its-a-key": "Se on avain.",
+  "im-tired": "Olen väsynyt.",
+  "im-happy": "Olen iloinen.",
+  "im-cold": "Minulla on kylmä.",
+  "im-hot": "Minulla on kuuma.",
+  "im-hungry": "Minulla on nälkä.",
+  "im-thirsty": "Minulla on jano.",
+  "im-sick": "Olen sairas.",
+  "i-dont-feel-well": "Minulla on huono olo.",
+  "where-is-the-station": "Missä asema on?",
+  "where-are-the-toilets": "Missä vessa on?",
+  "is-it-far": "Onko se kaukana?",
+  "turn-left": {
+   "informal": "Käänny vasemmalle.",
+   "formal": "Kääntykää vasemmalle."
+  },
+  "turn-right": {
+   "informal": "Käänny oikealle.",
+   "formal": "Kääntykää oikealle."
+  },
+  "straight-on": "Suoraan eteenpäin.",
+  "here": "Täällä.",
+  "there": "Tuolla.",
+  "ok": "Okei.",
+  "of-course": "Totta kai.",
+  "with-pleasure": "Mielelläni.",
+  "sorry-i-cant": "Valitettavasti en voi.",
+  "wait": {
+   "informal": "Odota!",
+   "formal": "Odottakaa!"
+  },
+  "stop": {
+   "informal": "Pysähdy!",
+   "formal": "Pysähtykää!"
+  },
+  "come-here": {
+   "informal": "Tule tänne!",
+   "formal": "Tulkaa tänne!"
+  },
+  "look": {
+   "informal": "Katso!",
+   "formal": "Katsokaa!"
+  },
+  "i-like-music": "Pidän musiikista.",
+  "i-dont-like-rain": "En pidä sateesta.",
+  "i-love-football": "Rakastan jalkapalloa.",
+  "what-do-you-like": {
+   "informal": "Mistä sinä pidät?",
+   "formal": "Mistä te pidätte?"
+  },
+  "do-you-like-music": {
+   "informal": "Pidätkö musiikista?",
+   "formal": "Pidättekö musiikista?"
+  },
+  "this-is-my-mother": "Tämä on äitini.",
+  "this-is-my-father": "Tämä on isäni.",
+  "i-have-a-brother": "Minulla on veli.",
+  "i-have-a-sister": "Minulla on sisko.",
+  "i-have-two-children": "Minulla on kaksi lasta.",
+  "do-you-have-children": {
+   "informal": "Onko sinulla lapsia?",
+   "formal": "Onko teillä lapsia?"
+  },
+  "brothers-and-sisters": {
+   "informal": "Onko sinulla sisaruksia?",
+   "formal": "Onko teillä sisaruksia?"
+  },
+  "head": "Pää.",
+  "arm": "Käsivarsi.",
+  "leg": "Jalka.",
+  "stomach": "Vatsa.",
+  "back": "Selkä.",
+  "hand": "Käsi.",
+  "my-head-hurts": "Päätäni särkee.",
+  "my-stomach-hurts": "Vatsaani sattuu.",
+  "it-hurts-here": "Tähän sattuu.",
+  "i-need-a-doctor": "Tarvitsen lääkärin.",
+  "where-is-the-pharmacy": "Missä on apteekki?",
+  "call-an-ambulance": {
+   "informal": "Soita ambulanssi!",
+   "formal": "Soittakaa ambulanssi!"
+  }
+ }
+}

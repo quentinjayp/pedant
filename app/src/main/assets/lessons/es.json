@@ -1,0 +1,255 @@
+{
+ "language": "Español",
+ "phrases": {
+  "hello": "Hola.",
+  "good-morning": "Buenos días.",
+  "good-afternoon": "Buenas tardes.",
+  "good-evening": "Buenas noches.",
+  "goodbye": "Adiós.",
+  "see-you-later": "Hasta luego.",
+  "see-you-tomorrow": "Hasta mañana.",
+  "have-a-nice-day": "Que tenga un buen día.",
+  "hi": "¡Hola!",
+  "bye": "¡Chao!",
+  "hello-formal": "Buenos días, señora.",
+  "goodbye-formal": "Adiós, señor.",
+  "please": "Por favor.",
+  "thank-you": "Gracias.",
+  "thank-you-very-much": "Muchas gracias.",
+  "youre-welcome": "De nada.",
+  "sorry": "Lo siento.",
+  "excuse-me": "Perdone.",
+  "yes": "Sí.",
+  "no": "No.",
+  "yes-please": "Sí, por favor.",
+  "no-thank-you": "No, gracias.",
+  "my-name-is": "Me llamo …",
+  "whats-your-name": {
+   "informal": "¿Cómo te llamas?",
+   "formal": "¿Cómo se llama usted?"
+  },
+  "pleased-to-meet-you": [
+   "Encantado.",
+   "Encantada."
+  ],
+  "me-too": "Igualmente.",
+  "im-from": "Soy de …",
+  "i-live-in": "Vivo en …",
+  "where-are-you-from": {
+   "informal": "¿De dónde eres?",
+   "formal": "¿De dónde es usted?"
+  },
+  "how-do-you-spell-it": "¿Cómo se escribe?",
+  "can-you-spell-it": {
+   "informal": "¿Puedes deletrearlo, por favor?",
+   "formal": "¿Puede deletrearlo, por favor?"
+  },
+  "im-years-old": "Tengo … años.",
+  "how-old-are-you": {
+   "informal": "¿Cuántos años tienes?",
+   "formal": "¿Cuántos años tiene usted?"
+  },
+  "how-are-you": {
+   "informal": "¿Qué tal?",
+   "formal": "¿Cómo está usted?"
+  },
+  "fine-thanks": "Estoy bien, gracias.",
+  "not-bad": "No está mal.",
+  "and-you": {
+   "informal": "¿Y tú?",
+   "formal": "¿Y usted?"
+  },
+  "n0": "Cero.",
+  "n1": "Uno.",
+  "n2": "Dos.",
+  "n3": "Tres.",
+  "n4": "Cuatro.",
+  "n5": "Cinco.",
+  "n6": "Seis.",
+  "n7": "Siete.",
+  "n8": "Ocho.",
+  "n9": "Nueve.",
+  "n10": "Diez.",
+  "n11": "Once.",
+  "n12": "Doce.",
+  "n15": "Quince.",
+  "n20": "Veinte.",
+  "n21": "Veintiuno.",
+  "n30": "Treinta.",
+  "n40": "Cuarenta.",
+  "n50": "Cincuenta.",
+  "n60": "Sesenta.",
+  "n70": "Setenta.",
+  "n80": "Ochenta.",
+  "n90": "Noventa.",
+  "n100": "Cien.",
+  "my-number-is": "Mi número es el …",
+  "whats-your-number": {
+   "informal": "¿Cuál es tu número de teléfono?",
+   "formal": "¿Cuál es su número de teléfono?"
+  },
+  "it-costs": "Cuesta cinco euros.",
+  "it-costs-cents": "Son dos euros con cincuenta.",
+  "monday": "Lunes.",
+  "tuesday": "Martes.",
+  "wednesday": "Miércoles.",
+  "thursday": "Jueves.",
+  "friday": "Viernes.",
+  "saturday": "Sábado.",
+  "sunday": "Domingo.",
+  "today": "Hoy.",
+  "tomorrow": "Mañana.",
+  "what-day-is-it": "¿Qué día es hoy?",
+  "what-time-is-it": "¿Qué hora es?",
+  "its-three": "Son las tres.",
+  "its-half-past-three": "Son las tres y media.",
+  "january": "Enero.",
+  "february": "Febrero.",
+  "march": "Marzo.",
+  "april": "Abril.",
+  "may": "Mayo.",
+  "june": "Junio.",
+  "july": "Julio.",
+  "august": "Agosto.",
+  "september": "Septiembre.",
+  "october": "Octubre.",
+  "november": "Noviembre.",
+  "december": "Diciembre.",
+  "whats-the-date": "¿Qué fecha es hoy?",
+  "my-birthday-is": "Mi cumpleaños es el …",
+  "id-like-bread": "Quería pan, por favor.",
+  "do-you-have-water": {
+   "informal": "¿Tienes agua?",
+   "formal": "¿Tiene agua?"
+  },
+  "how-much-is-it": "¿Cuánto cuesta?",
+  "how-much-are-they": "¿Cuánto cuestan?",
+  "too-expensive": "Es demasiado caro.",
+  "a-coffee": "Un café, por favor.",
+  "some-water": "Agua, por favor.",
+  "table-for-two": "Una mesa para dos, por favor.",
+  "the-bill": "La cuenta, por favor.",
+  "red": "Rojo.",
+  "blue": "Azul.",
+  "green": "Verde.",
+  "black": "Negro.",
+  "white": "Blanco.",
+  "in-blue": {
+   "informal": "¿Lo tienes en azul?",
+   "formal": "¿Lo tiene en azul?"
+  },
+  "bigger": "Una talla más grande, por favor.",
+  "smaller": "Una talla más pequeña, por favor.",
+  "i-dont-understand": "No entiendo.",
+  "sorry-question": "¿Perdón?",
+  "i-dont-know": "No sé.",
+  "repeat-that": {
+   "informal": "¿Puedes repetir, por favor?",
+   "formal": "¿Puede repetir, por favor?"
+  },
+  "more-slowly": "Más despacio, por favor.",
+  "how-do-you-say": "¿Cómo se dice esto en español?",
+  "what-does-it-mean": "¿Qué significa eso?",
+  "can-you-help-me": {
+   "informal": "¿Me ayudas, por favor?",
+   "formal": "¿Me puede ayudar, por favor?"
+  },
+  "im-lost": [
+   "Estoy perdido.",
+   "Estoy perdida."
+  ],
+  "what-is-this": "¿Qué es esto?",
+  "whats-that-called": "¿Cómo se llama eso?",
+  "its-a-key": "Es una llave.",
+  "im-tired": [
+   "Estoy cansado.",
+   "Estoy cansada."
+  ],
+  "im-happy": [
+   "Estoy contento.",
+   "Estoy contenta."
+  ],
+  "im-cold": "Tengo frío.",
+  "im-hot": "Tengo calor.",
+  "im-hungry": "Tengo hambre.",
+  "im-thirsty": "Tengo sed.",
+  "im-sick": [
+   "Estoy enfermo.",
+   "Estoy enferma."
+  ],
+  "i-dont-feel-well": "No me encuentro bien.",
+  "where-is-the-station": "¿Dónde está la estación?",
+  "where-are-the-toilets": "¿Dónde están los servicios?",
+  "is-it-far": "¿Está lejos?",
+  "turn-left": {
+   "informal": "Gira a la izquierda.",
+   "formal": "Gire a la izquierda."
+  },
+  "turn-right": {
+   "informal": "Gira a la derecha.",
+   "formal": "Gire a la derecha."
+  },
+  "straight-on": "Todo recto.",
+  "here": "Aquí.",
+  "there": "Allí.",
+  "ok": "Vale.",
+  "of-course": "Claro.",
+  "with-pleasure": "Con mucho gusto.",
+  "sorry-i-cant": "Lo siento, no puedo.",
+  "wait": {
+   "informal": "¡Espera!",
+   "formal": "¡Espere!"
+  },
+  "stop": {
+   "informal": "¡Para!",
+   "formal": "¡Pare!"
+  },
+  "come-here": {
+   "informal": "¡Ven aquí!",
+   "formal": "¡Venga aquí!"
+  },
+  "look": {
+   "informal": "¡Mira!",
+   "formal": "¡Mire!"
+  },
+  "i-like-music": "Me gusta la música.",
+  "i-dont-like-rain": "No me gusta la lluvia.",
+  "i-love-football": "Me encanta el fútbol.",
+  "what-do-you-like": {
+   "informal": "¿Qué te gusta?",
+   "formal": "¿Qué le gusta?"
+  },
+  "do-you-like-music": {
+   "informal": "¿Te gusta la música?",
+   "formal": "¿Le gusta la música?"
+  },
+  "this-is-my-mother": "Esta es mi madre.",
+  "this-is-my-father": "Este es mi padre.",
+  "i-have-a-brother": "Tengo un hermano.",
+  "i-have-a-sister": "Tengo una hermana.",
+  "i-have-two-children": "Tengo dos hijos.",
+  "do-you-have-children": {
+   "informal": "¿Tienes hijos?",
+   "formal": "¿Tiene hijos?"
+  },
+  "brothers-and-sisters": {
+   "informal": "¿Tienes hermanos?",
+   "formal": "¿Tiene hermanos?"
+  },
+  "head": "La cabeza.",
+  "arm": "El brazo.",
+  "leg": "La pierna.",
+  "stomach": "El estómago.",
+  "back": "La espalda.",
+  "hand": "La mano.",
+  "my-head-hurts": "Me duele la cabeza.",
+  "my-stomach-hurts": "Me duele el estómago.",
+  "it-hurts-here": "Me duele aquí.",
+  "i-need-a-doctor": "Necesito un médico.",
+  "where-is-the-pharmacy": "¿Dónde está la farmacia?",
+  "call-an-ambulance": {
+   "informal": "¡Llama a una ambulancia!",
+   "formal": "¡Llame a una ambulancia!"
+  }
+ }
+}

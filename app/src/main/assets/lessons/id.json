@@ -1,0 +1,240 @@
+{
+ "language": "Bahasa Indonesia",
+ "phrases": {
+  "hello": "Halo.",
+  "good-morning": "Selamat pagi.",
+  "good-afternoon": "Selamat siang.",
+  "good-evening": "Selamat malam.",
+  "goodbye": "Selamat tinggal.",
+  "see-you-later": "Sampai nanti.",
+  "see-you-tomorrow": "Sampai besok.",
+  "have-a-nice-day": "Selamat beraktivitas.",
+  "hi": "Hai!",
+  "bye": "Dah!",
+  "hello-formal": "Selamat pagi, Bu.",
+  "goodbye-formal": "Sampai jumpa, Pak.",
+  "please": "Tolong.",
+  "thank-you": "Terima kasih.",
+  "thank-you-very-much": "Terima kasih banyak.",
+  "youre-welcome": "Sama-sama.",
+  "sorry": "Maaf.",
+  "excuse-me": "Permisi.",
+  "yes": "Ya.",
+  "no": "Tidak.",
+  "yes-please": "Ya, boleh.",
+  "no-thank-you": "Tidak, terima kasih.",
+  "my-name-is": "Nama saya …",
+  "whats-your-name": {
+   "informal": "Siapa namamu?",
+   "formal": "Siapa nama Anda?"
+  },
+  "pleased-to-meet-you": "Senang berkenalan.",
+  "me-too": "Saya juga.",
+  "im-from": "Saya dari …",
+  "i-live-in": "Saya tinggal di …",
+  "where-are-you-from": {
+   "informal": "Kamu dari mana?",
+   "formal": "Anda dari mana?"
+  },
+  "how-do-you-spell-it": "Bagaimana mengejanya?",
+  "can-you-spell-it": {
+   "informal": "Kamu bisa mengejanya?",
+   "formal": "Anda bisa mengejanya?"
+  },
+  "im-years-old": "Umur saya … tahun.",
+  "how-old-are-you": {
+   "informal": "Umurmu berapa?",
+   "formal": "Umur Anda berapa?"
+  },
+  "how-are-you": {
+   "informal": "Gimana kabarmu?",
+   "formal": "Apa kabar?"
+  },
+  "fine-thanks": "Baik, terima kasih.",
+  "not-bad": "Lumayan.",
+  "and-you": {
+   "informal": "Kalau kamu?",
+   "formal": "Kalau Anda?"
+  },
+  "n0": "Nol.",
+  "n1": "Satu.",
+  "n2": "Dua.",
+  "n3": "Tiga.",
+  "n4": "Empat.",
+  "n5": "Lima.",
+  "n6": "Enam.",
+  "n7": "Tujuh.",
+  "n8": "Delapan.",
+  "n9": "Sembilan.",
+  "n10": "Sepuluh.",
+  "n11": "Sebelas.",
+  "n12": "Dua belas.",
+  "n15": "Lima belas.",
+  "n20": "Dua puluh.",
+  "n21": "Dua puluh satu.",
+  "n30": "Tiga puluh.",
+  "n40": "Empat puluh.",
+  "n50": "Lima puluh.",
+  "n60": "Enam puluh.",
+  "n70": "Tujuh puluh.",
+  "n80": "Delapan puluh.",
+  "n90": "Sembilan puluh.",
+  "n100": "Seratus.",
+  "my-number-is": "Nomor telepon saya …",
+  "whats-your-number": {
+   "informal": "Nomor teleponmu berapa?",
+   "formal": "Nomor telepon Anda berapa?"
+  },
+  "it-costs": "Harganya lima ribu rupiah.",
+  "it-costs-cents": "Dua ribu lima ratus rupiah.",
+  "monday": "Senin.",
+  "tuesday": "Selasa.",
+  "wednesday": "Rabu.",
+  "thursday": "Kamis.",
+  "friday": "Jumat.",
+  "saturday": "Sabtu.",
+  "sunday": "Minggu.",
+  "today": "Hari ini.",
+  "tomorrow": "Besok.",
+  "what-day-is-it": "Hari ini hari apa?",
+  "what-time-is-it": "Jam berapa sekarang?",
+  "its-three": "Jam tiga.",
+  "its-half-past-three": "Jam setengah empat.",
+  "january": "Januari.",
+  "february": "Februari.",
+  "march": "Maret.",
+  "april": "April.",
+  "may": "Mei.",
+  "june": "Juni.",
+  "july": "Juli.",
+  "august": "Agustus.",
+  "september": "September.",
+  "october": "Oktober.",
+  "november": "November.",
+  "december": "Desember.",
+  "whats-the-date": "Hari ini tanggal berapa?",
+  "my-birthday-is": "Ulang tahun saya tanggal …",
+  "id-like-bread": "Saya mau roti.",
+  "do-you-have-water": {
+   "informal": "Kamu punya air?",
+   "formal": "Anda punya air?"
+  },
+  "how-much-is-it": "Berapa harganya?",
+  "how-much-are-they": "Berapa harga semuanya?",
+  "too-expensive": "Terlalu mahal.",
+  "a-coffee": "Minta kopi satu.",
+  "some-water": "Minta air putih.",
+  "table-for-two": "Meja untuk dua orang.",
+  "the-bill": "Minta bonnya.",
+  "red": "Merah.",
+  "blue": "Biru.",
+  "green": "Hijau.",
+  "black": "Hitam.",
+  "white": "Putih.",
+  "in-blue": {
+   "informal": "Kamu punya yang biru?",
+   "formal": "Anda punya yang biru?"
+  },
+  "bigger": "Ukuran yang lebih besar.",
+  "smaller": "Ukuran yang lebih kecil.",
+  "i-dont-understand": "Saya tidak mengerti.",
+  "sorry-question": "Maaf?",
+  "i-dont-know": "Saya tidak tahu.",
+  "repeat-that": {
+   "informal": "Kamu bisa ulangi?",
+   "formal": "Anda bisa ulangi?"
+  },
+  "more-slowly": "Tolong lebih pelan.",
+  "how-do-you-say": "Apa bahasa Indonesianya?",
+  "what-does-it-mean": "Apa artinya?",
+  "can-you-help-me": {
+   "informal": "Kamu bisa bantu saya?",
+   "formal": "Anda bisa bantu saya?"
+  },
+  "im-lost": "Saya tersesat.",
+  "what-is-this": "Ini apa?",
+  "whats-that-called": "Itu namanya apa?",
+  "its-a-key": "Itu kunci.",
+  "im-tired": "Saya capek.",
+  "im-happy": "Saya senang.",
+  "im-cold": "Saya kedinginan.",
+  "im-hot": "Saya kepanasan.",
+  "im-hungry": "Saya lapar.",
+  "im-thirsty": "Saya haus.",
+  "im-sick": "Saya sakit.",
+  "i-dont-feel-well": "Saya tidak enak badan.",
+  "where-is-the-station": "Stasiunnya di mana?",
+  "where-are-the-toilets": "Toiletnya di mana?",
+  "is-it-far": "Jauh?",
+  "turn-left": {
+   "informal": "Belok kiri.",
+   "formal": "Silakan belok kiri."
+  },
+  "turn-right": {
+   "informal": "Belok kanan.",
+   "formal": "Silakan belok kanan."
+  },
+  "straight-on": "Lurus saja.",
+  "here": "Di sini.",
+  "there": "Di sana.",
+  "ok": "Oke.",
+  "of-course": "Tentu.",
+  "with-pleasure": "Dengan senang hati.",
+  "sorry-i-cant": "Maaf, saya tidak bisa.",
+  "wait": {
+   "informal": "Tunggu!",
+   "formal": "Mohon tunggu!"
+  },
+  "stop": {
+   "informal": "Berhenti!",
+   "formal": "Mohon berhenti!"
+  },
+  "come-here": {
+   "informal": "Sini!",
+   "formal": "Silakan ke sini!"
+  },
+  "look": {
+   "informal": "Lihat!",
+   "formal": "Silakan lihat!"
+  },
+  "i-like-music": "Saya suka musik.",
+  "i-dont-like-rain": "Saya tidak suka hujan.",
+  "i-love-football": "Saya suka sekali sepak bola.",
+  "what-do-you-like": {
+   "informal": "Kamu suka apa?",
+   "formal": "Anda suka apa?"
+  },
+  "do-you-like-music": {
+   "informal": "Kamu suka musik?",
+   "formal": "Anda suka musik?"
+  },
+  "this-is-my-mother": "Ini ibu saya.",
+  "this-is-my-father": "Ini ayah saya.",
+  "i-have-a-brother": "Saya punya saudara laki-laki.",
+  "i-have-a-sister": "Saya punya saudara perempuan.",
+  "i-have-two-children": "Saya punya dua anak.",
+  "do-you-have-children": {
+   "informal": "Kamu punya anak?",
+   "formal": "Anda punya anak?"
+  },
+  "brothers-and-sisters": {
+   "informal": "Kamu punya saudara?",
+   "formal": "Anda punya saudara?"
+  },
+  "head": "Kepala.",
+  "arm": "Lengan.",
+  "leg": "Kaki.",
+  "stomach": "Perut.",
+  "back": "Punggung.",
+  "hand": "Tangan.",
+  "my-head-hurts": "Kepala saya sakit.",
+  "my-stomach-hurts": "Perut saya sakit.",
+  "it-hurts-here": "Sakit di sini.",
+  "i-need-a-doctor": "Saya perlu dokter.",
+  "where-is-the-pharmacy": "Apotek di mana?",
+  "call-an-ambulance": {
+   "informal": "Panggil ambulans!",
+   "formal": "Tolong panggilkan ambulans!"
+  }
+ }
+}

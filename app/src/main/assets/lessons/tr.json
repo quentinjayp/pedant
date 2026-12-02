@@ -1,0 +1,240 @@
+{
+ "language": "Türkçe",
+ "phrases": {
+  "hello": "Merhaba.",
+  "good-morning": "Günaydın.",
+  "good-afternoon": "İyi günler.",
+  "good-evening": "İyi akşamlar.",
+  "goodbye": "Hoşça kalın.",
+  "see-you-later": "Sonra görüşürüz.",
+  "see-you-tomorrow": "Yarın görüşürüz.",
+  "have-a-nice-day": "İyi günler dilerim.",
+  "hi": "Selam!",
+  "bye": "Hoşça kal!",
+  "hello-formal": "Merhaba, hanımefendi.",
+  "goodbye-formal": "İyi günler, beyefendi.",
+  "please": "Lütfen.",
+  "thank-you": "Teşekkür ederim.",
+  "thank-you-very-much": "Çok teşekkür ederim.",
+  "youre-welcome": "Rica ederim.",
+  "sorry": "Özür dilerim.",
+  "excuse-me": "Afedersiniz.",
+  "yes": "Evet.",
+  "no": "Hayır.",
+  "yes-please": "Evet, lütfen.",
+  "no-thank-you": "Hayır, teşekkürler.",
+  "my-name-is": "Benim adım …",
+  "whats-your-name": {
+   "informal": "Adın ne?",
+   "formal": "Adınız ne?"
+  },
+  "pleased-to-meet-you": "Memnun oldum.",
+  "me-too": "Ben de.",
+  "im-from": "Ben …'liyim.",
+  "i-live-in": "…'da yaşıyorum.",
+  "where-are-you-from": {
+   "informal": "Nerelisin?",
+   "formal": "Nerelisiniz?"
+  },
+  "how-do-you-spell-it": "Nasıl yazılıyor?",
+  "can-you-spell-it": {
+   "informal": "Harf harf söyler misin?",
+   "formal": "Harf harf söyler misiniz?"
+  },
+  "im-years-old": "… yaşındayım.",
+  "how-old-are-you": {
+   "informal": "Kaç yaşındasın?",
+   "formal": "Kaç yaşındasınız?"
+  },
+  "how-are-you": {
+   "informal": "Nasılsın?",
+   "formal": "Nasılsınız?"
+  },
+  "fine-thanks": "İyiyim, teşekkürler.",
+  "not-bad": "Fena değil.",
+  "and-you": {
+   "informal": "Ya sen?",
+   "formal": "Ya siz?"
+  },
+  "n0": "Sıfır.",
+  "n1": "Bir.",
+  "n2": "İki.",
+  "n3": "Üç.",
+  "n4": "Dört.",
+  "n5": "Beş.",
+  "n6": "Altı.",
+  "n7": "Yedi.",
+  "n8": "Sekiz.",
+  "n9": "Dokuz.",
+  "n10": "On.",
+  "n11": "On bir.",
+  "n12": "On iki.",
+  "n15": "On beş.",
+  "n20": "Yirmi.",
+  "n21": "Yirmi bir.",
+  "n30": "Otuz.",
+  "n40": "Kırk.",
+  "n50": "Elli.",
+  "n60": "Altmış.",
+  "n70": "Yetmiş.",
+  "n80": "Seksen.",
+  "n90": "Doksan.",
+  "n100": "Yüz.",
+  "my-number-is": "Telefon numaram …",
+  "whats-your-number": {
+   "informal": "Telefon numaran ne?",
+   "formal": "Telefon numaranız ne?"
+  },
+  "it-costs": "Fiyatı beş lira.",
+  "it-costs-cents": "İki lira elli kuruş.",
+  "monday": "Pazartesi.",
+  "tuesday": "Salı.",
+  "wednesday": "Çarşamba.",
+  "thursday": "Perşembe.",
+  "friday": "Cuma.",
+  "saturday": "Cumartesi.",
+  "sunday": "Pazar.",
+  "today": "Bugün.",
+  "tomorrow": "Yarın.",
+  "what-day-is-it": "Bugün günlerden ne?",
+  "what-time-is-it": "Saat kaç?",
+  "its-three": "Saat üç.",
+  "its-half-past-three": "Saat üç buçuk.",
+  "january": "Ocak.",
+  "february": "Şubat.",
+  "march": "Mart.",
+  "april": "Nisan.",
+  "may": "Mayıs.",
+  "june": "Haziran.",
+  "july": "Temmuz.",
+  "august": "Ağustos.",
+  "september": "Eylül.",
+  "october": "Ekim.",
+  "november": "Kasım.",
+  "december": "Aralık.",
+  "whats-the-date": "Bugün ayın kaçı?",
+  "my-birthday-is": "Doğum günüm …",
+  "id-like-bread": "Ekmek istiyorum, lütfen.",
+  "do-you-have-water": {
+   "informal": "Suyun var mı?",
+   "formal": "Suyunuz var mı?"
+  },
+  "how-much-is-it": "Bu ne kadar?",
+  "how-much-are-they": "Bunlar ne kadar?",
+  "too-expensive": "Çok pahalı.",
+  "a-coffee": "Bir kahve, lütfen.",
+  "some-water": "Su, lütfen.",
+  "table-for-two": "İki kişilik bir masa, lütfen.",
+  "the-bill": "Hesap, lütfen.",
+  "red": "Kırmızı.",
+  "blue": "Mavi.",
+  "green": "Yeşil.",
+  "black": "Siyah.",
+  "white": "Beyaz.",
+  "in-blue": {
+   "informal": "Sende bunun mavisi var mı?",
+   "formal": "Sizde bunun mavisi var mı?"
+  },
+  "bigger": "Bir beden büyüğü, lütfen.",
+  "smaller": "Bir beden küçüğü, lütfen.",
+  "i-dont-understand": "Anlamıyorum.",
+  "sorry-question": "Efendim?",
+  "i-dont-know": "Bilmiyorum.",
+  "repeat-that": {
+   "informal": "Tekrar eder misin?",
+   "formal": "Tekrar eder misiniz?"
+  },
+  "more-slowly": "Daha yavaş, lütfen.",
+  "how-do-you-say": "Bu Türkçede nasıl denir?",
+  "what-does-it-mean": "Bu ne demek?",
+  "can-you-help-me": {
+   "informal": "Bana yardım eder misin?",
+   "formal": "Bana yardım eder misiniz?"
+  },
+  "im-lost": "Kayboldum.",
+  "what-is-this": "Bu ne?",
+  "whats-that-called": "Bunun adı ne?",
+  "its-a-key": "Bu bir anahtar.",
+  "im-tired": "Yorgunum.",
+  "im-happy": "Mutluyum.",
+  "im-cold": "Üşüyorum.",
+  "im-hot": "Sıcakladım.",
+  "im-hungry": "Acıktım.",
+  "im-thirsty": "Susadım.",
+  "im-sick": "Hastayım.",
+  "i-dont-feel-well": "Kendimi iyi hissetmiyorum.",
+  "where-is-the-station": "İstasyon nerede?",
+  "where-are-the-toilets": "Tuvalet nerede?",
+  "is-it-far": "Uzak mı?",
+  "turn-left": {
+   "informal": "Sola dön.",
+   "formal": "Sola dönün."
+  },
+  "turn-right": {
+   "informal": "Sağa dön.",
+   "formal": "Sağa dönün."
+  },
+  "straight-on": "Dümdüz.",
+  "here": "Burada.",
+  "there": "Orada.",
+  "ok": "Tamam.",
+  "of-course": "Tabii.",
+  "with-pleasure": "Memnuniyetle.",
+  "sorry-i-cant": "Üzgünüm, yapamam.",
+  "wait": {
+   "informal": "Bekle!",
+   "formal": "Bekleyin!"
+  },
+  "stop": {
+   "informal": "Dur!",
+   "formal": "Durun!"
+  },
+  "come-here": {
+   "informal": "Buraya gel!",
+   "formal": "Buraya gelin!"
+  },
+  "look": {
+   "informal": "Bak!",
+   "formal": "Bakın!"
+  },
+  "i-like-music": "Müziği severim.",
+  "i-dont-like-rain": "Yağmuru sevmem.",
+  "i-love-football": "Futbola bayılırım.",
+  "what-do-you-like": {
+   "informal": "Neleri seversin?",
+   "formal": "Neleri seversiniz?"
+  },
+  "do-you-like-music": {
+   "informal": "Müziği sever misin?",
+   "formal": "Müziği sever misiniz?"
+  },
+  "this-is-my-mother": "Bu benim annem.",
+  "this-is-my-father": "Bu benim babam.",
+  "i-have-a-brother": "Bir erkek kardeşim var.",
+  "i-have-a-sister": "Bir kız kardeşim var.",
+  "i-have-two-children": "İki çocuğum var.",
+  "do-you-have-children": {
+   "informal": "Çocuğun var mı?",
+   "formal": "Çocuğunuz var mı?"
+  },
+  "brothers-and-sisters": {
+   "informal": "Kardeşin var mı?",
+   "formal": "Kardeşiniz var mı?"
+  },
+  "head": "Baş.",
+  "arm": "Kol.",
+  "leg": "Bacak.",
+  "stomach": "Karın.",
+  "back": "Sırt.",
+  "hand": "El.",
+  "my-head-hurts": "Başım ağrıyor.",
+  "my-stomach-hurts": "Karnım ağrıyor.",
+  "it-hurts-here": "Burası ağrıyor.",
+  "i-need-a-doctor": "Doktora ihtiyacım var.",
+  "where-is-the-pharmacy": "Eczane nerede?",
+  "call-an-ambulance": {
+   "informal": "Ambulans çağır!",
+   "formal": "Ambulans çağırın!"
+  }
+ }
+}

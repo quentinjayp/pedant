@@ -1,0 +1,261 @@
+{
+ "language": "Čeština",
+ "phrases": {
+  "hello": "Dobrý den.",
+  "good-morning": "Dobré ráno.",
+  "good-afternoon": "Dobré odpoledne.",
+  "good-evening": "Dobrý večer.",
+  "goodbye": "Na shledanou.",
+  "see-you-later": "Uvidíme se později.",
+  "see-you-tomorrow": "Uvidíme se zítra.",
+  "have-a-nice-day": "Hezký den.",
+  "hi": "Ahoj!",
+  "bye": "Čau!",
+  "hello-formal": "Dobrý den, paní Nováková.",
+  "goodbye-formal": "Na shledanou, pane Nováku.",
+  "please": "Prosím.",
+  "thank-you": "Děkuji.",
+  "thank-you-very-much": "Děkuji moc.",
+  "youre-welcome": "Není zač.",
+  "sorry": "Promiňte.",
+  "excuse-me": "Prosím vás.",
+  "yes": "Ano.",
+  "no": "Ne.",
+  "yes-please": "Ano, prosím.",
+  "no-thank-you": "Ne, děkuji.",
+  "my-name-is": "Jmenuji se …",
+  "whats-your-name": {
+   "informal": "Jak se jmenuješ?",
+   "formal": "Jak se jmenujete?"
+  },
+  "pleased-to-meet-you": "Těší mě.",
+  "me-too": "Mě také.",
+  "im-from": "Jsem z …",
+  "i-live-in": "Bydlím v …",
+  "where-are-you-from": {
+   "informal": "Odkud jsi?",
+   "formal": "Odkud jste?"
+  },
+  "how-do-you-spell-it": "Jak se to píše?",
+  "can-you-spell-it": {
+   "informal": "Můžeš to hláskovat?",
+   "formal": "Můžete to hláskovat?"
+  },
+  "im-years-old": "Je mi … let.",
+  "how-old-are-you": {
+   "informal": "Kolik ti je let?",
+   "formal": "Kolik je vám let?"
+  },
+  "how-are-you": {
+   "informal": "Jak se máš?",
+   "formal": "Jak se máte?"
+  },
+  "fine-thanks": "Dobře, děkuji.",
+  "not-bad": "Ujde to.",
+  "and-you": {
+   "informal": "A ty?",
+   "formal": "A vy?"
+  },
+  "n0": "Nula.",
+  "n1": "Jedna.",
+  "n2": "Dva.",
+  "n3": "Tři.",
+  "n4": "Čtyři.",
+  "n5": "Pět.",
+  "n6": "Šest.",
+  "n7": "Sedm.",
+  "n8": "Osm.",
+  "n9": "Devět.",
+  "n10": "Deset.",
+  "n11": "Jedenáct.",
+  "n12": "Dvanáct.",
+  "n15": "Patnáct.",
+  "n20": "Dvacet.",
+  "n21": "Dvacet jedna.",
+  "n30": "Třicet.",
+  "n40": "Čtyřicet.",
+  "n50": "Padesát.",
+  "n60": "Šedesát.",
+  "n70": "Sedmdesát.",
+  "n80": "Osmdesát.",
+  "n90": "Devadesát.",
+  "n100": "Sto.",
+  "my-number-is": "Moje telefonní číslo je …",
+  "whats-your-number": {
+   "informal": "Jaké máš telefonní číslo?",
+   "formal": "Jaké máte telefonní číslo?"
+  },
+  "it-costs": "Stojí to pět korun.",
+  "it-costs-cents": "Dvě koruny padesát.",
+  "monday": "Pondělí.",
+  "tuesday": "Úterý.",
+  "wednesday": "Středa.",
+  "thursday": "Čtvrtek.",
+  "friday": "Pátek.",
+  "saturday": "Sobota.",
+  "sunday": "Neděle.",
+  "today": "Dnes.",
+  "tomorrow": "Zítra.",
+  "what-day-is-it": "Jaký je dnes den?",
+  "what-time-is-it": "Kolik je hodin?",
+  "its-three": "Jsou tři hodiny.",
+  "its-half-past-three": "Je půl čtvrté.",
+  "january": "Leden.",
+  "february": "Únor.",
+  "march": "Březen.",
+  "april": "Duben.",
+  "may": "Květen.",
+  "june": "Červen.",
+  "july": "Červenec.",
+  "august": "Srpen.",
+  "september": "Září.",
+  "october": "Říjen.",
+  "november": "Listopad.",
+  "december": "Prosinec.",
+  "whats-the-date": "Kolikátého je dnes?",
+  "my-birthday-is": "Narozeniny mám …",
+  "id-like-bread": [
+   "Chtěl bych chleba, prosím.",
+   "Chtěla bych chleba, prosím."
+  ],
+  "do-you-have-water": {
+   "informal": "Máš vodu?",
+   "formal": "Máte vodu?"
+  },
+  "how-much-is-it": "Kolik to stojí?",
+  "how-much-are-they": "Kolik stojí tyhle?",
+  "too-expensive": "To je moc drahé.",
+  "a-coffee": "Jednu kávu, prosím.",
+  "some-water": "Vodu, prosím.",
+  "table-for-two": "Stůl pro dva, prosím.",
+  "the-bill": "Účet, prosím.",
+  "red": "Červený.",
+  "blue": "Modrý.",
+  "green": "Zelený.",
+  "black": "Černý.",
+  "white": "Bílý.",
+  "in-blue": {
+   "informal": "Máš to v modré?",
+   "formal": "Máte to v modré?"
+  },
+  "bigger": "O číslo větší, prosím.",
+  "smaller": "O číslo menší, prosím.",
+  "i-dont-understand": "Nerozumím.",
+  "sorry-question": "Prosím?",
+  "i-dont-know": "Nevím.",
+  "repeat-that": {
+   "informal": "Můžeš to zopakovat?",
+   "formal": "Můžete to zopakovat?"
+  },
+  "more-slowly": "Pomaleji, prosím.",
+  "how-do-you-say": "Jak se to řekne česky?",
+  "what-does-it-mean": "Co to znamená?",
+  "can-you-help-me": {
+   "informal": "Můžeš mi pomoct?",
+   "formal": "Můžete mi pomoct?"
+  },
+  "im-lost": [
+   "Ztratil jsem se.",
+   "Ztratila jsem se."
+  ],
+  "what-is-this": "Co je to?",
+  "whats-that-called": "Jak se tomu říká?",
+  "its-a-key": "To je klíč.",
+  "im-tired": [
+   "Jsem unavený.",
+   "Jsem unavená."
+  ],
+  "im-happy": [
+   "Jsem šťastný.",
+   "Jsem šťastná."
+  ],
+  "im-cold": "Je mi zima.",
+  "im-hot": "Je mi horko.",
+  "im-hungry": "Mám hlad.",
+  "im-thirsty": "Mám žízeň.",
+  "im-sick": [
+   "Jsem nemocný.",
+   "Jsem nemocná."
+  ],
+  "i-dont-feel-well": "Není mi dobře.",
+  "where-is-the-station": "Kde je nádraží?",
+  "where-are-the-toilets": "Kde jsou toalety?",
+  "is-it-far": "Je to daleko?",
+  "turn-left": {
+   "informal": "Zahni doleva.",
+   "formal": "Zahněte doleva."
+  },
+  "turn-right": {
+   "informal": "Zahni doprava.",
+   "formal": "Zahněte doprava."
+  },
+  "straight-on": "Rovně.",
+  "here": "Tady.",
+  "there": "Tam.",
+  "ok": "Dobře.",
+  "of-course": "Samozřejmě.",
+  "with-pleasure": "S radostí.",
+  "sorry-i-cant": "Promiňte, nemůžu.",
+  "wait": {
+   "informal": "Počkej!",
+   "formal": "Počkejte!"
+  },
+  "stop": {
+   "informal": "Stůj!",
+   "formal": "Stůjte!"
+  },
+  "come-here": {
+   "informal": "Pojď sem!",
+   "formal": "Pojďte sem!"
+  },
+  "look": {
+   "informal": "Podívej!",
+   "formal": "Podívejte!"
+  },
+  "i-like-music": [
+   "Mám rád hudbu.",
+   "Mám ráda hudbu."
+  ],
+  "i-dont-like-rain": [
+   "Nemám rád déšť.",
+   "Nemám ráda déšť."
+  ],
+  "i-love-football": "Zbožňuju fotbal.",
+  "what-do-you-like": {
+   "informal": "Co tě baví?",
+   "formal": "Co vás baví?"
+  },
+  "do-you-like-music": {
+   "informal": "Líbí se ti hudba?",
+   "formal": "Líbí se vám hudba?"
+  },
+  "this-is-my-mother": "To je moje máma.",
+  "this-is-my-father": "To je můj táta.",
+  "i-have-a-brother": "Mám bratra.",
+  "i-have-a-sister": "Mám sestru.",
+  "i-have-two-children": "Mám dvě děti.",
+  "do-you-have-children": {
+   "informal": "Máš děti?",
+   "formal": "Máte děti?"
+  },
+  "brothers-and-sisters": {
+   "informal": "Máš sourozence?",
+   "formal": "Máte sourozence?"
+  },
+  "head": "Hlava.",
+  "arm": "Paže.",
+  "leg": "Noha.",
+  "stomach": "Břicho.",
+  "back": "Záda.",
+  "hand": "Ruka.",
+  "my-head-hurts": "Bolí mě hlava.",
+  "my-stomach-hurts": "Bolí mě břicho.",
+  "it-hurts-here": "Bolí mě tady.",
+  "i-need-a-doctor": "Potřebuji lékaře.",
+  "where-is-the-pharmacy": "Kde je lékárna?",
+  "call-an-ambulance": {
+   "informal": "Zavolej sanitku!",
+   "formal": "Zavolejte sanitku!"
+  }
+ }
+}

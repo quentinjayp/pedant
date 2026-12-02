@@ -1,0 +1,240 @@
+{
+ "language": "Nederlands",
+ "phrases": {
+  "hello": "Hallo.",
+  "good-morning": "Goedemorgen.",
+  "good-afternoon": "Goedemiddag.",
+  "good-evening": "Goedenavond.",
+  "goodbye": "Tot ziens.",
+  "see-you-later": "Tot straks.",
+  "see-you-tomorrow": "Tot morgen.",
+  "have-a-nice-day": "Fijne dag nog.",
+  "hi": "Hoi!",
+  "bye": "Doei!",
+  "hello-formal": "Goedemorgen, mevrouw.",
+  "goodbye-formal": "Tot ziens, meneer.",
+  "please": "Alstublieft.",
+  "thank-you": "Dank u.",
+  "thank-you-very-much": "Dank u wel.",
+  "youre-welcome": "Graag gedaan.",
+  "sorry": "Sorry.",
+  "excuse-me": "Pardon.",
+  "yes": "Ja.",
+  "no": "Nee.",
+  "yes-please": "Ja, graag.",
+  "no-thank-you": "Nee, dank u.",
+  "my-name-is": "Ik heet …",
+  "whats-your-name": {
+   "informal": "Hoe heet je?",
+   "formal": "Hoe heet u?"
+  },
+  "pleased-to-meet-you": "Aangenaam.",
+  "me-too": "Insgelijks.",
+  "im-from": "Ik kom uit …",
+  "i-live-in": "Ik woon in …",
+  "where-are-you-from": {
+   "informal": "Waar kom je vandaan?",
+   "formal": "Waar komt u vandaan?"
+  },
+  "how-do-you-spell-it": "Hoe schrijf je dat?",
+  "can-you-spell-it": {
+   "informal": "Kun je dat spellen, alsjeblieft?",
+   "formal": "Kunt u dat spellen, alstublieft?"
+  },
+  "im-years-old": "Ik ben … jaar.",
+  "how-old-are-you": {
+   "informal": "Hoe oud ben je?",
+   "formal": "Hoe oud bent u?"
+  },
+  "how-are-you": {
+   "informal": "Hoe gaat het met je?",
+   "formal": "Hoe gaat het met u?"
+  },
+  "fine-thanks": "Goed, dank je.",
+  "not-bad": "Niet slecht.",
+  "and-you": {
+   "informal": "En met jou?",
+   "formal": "En met u?"
+  },
+  "n0": "Nul.",
+  "n1": "Een.",
+  "n2": "Twee.",
+  "n3": "Drie.",
+  "n4": "Vier.",
+  "n5": "Vijf.",
+  "n6": "Zes.",
+  "n7": "Zeven.",
+  "n8": "Acht.",
+  "n9": "Negen.",
+  "n10": "Tien.",
+  "n11": "Elf.",
+  "n12": "Twaalf.",
+  "n15": "Vijftien.",
+  "n20": "Twintig.",
+  "n21": "Eenentwintig.",
+  "n30": "Dertig.",
+  "n40": "Veertig.",
+  "n50": "Vijftig.",
+  "n60": "Zestig.",
+  "n70": "Zeventig.",
+  "n80": "Tachtig.",
+  "n90": "Negentig.",
+  "n100": "Honderd.",
+  "my-number-is": "Mijn nummer is …",
+  "whats-your-number": {
+   "informal": "Wat is je telefoonnummer?",
+   "formal": "Wat is uw telefoonnummer?"
+  },
+  "it-costs": "Het kost vijf euro.",
+  "it-costs-cents": "Twee euro vijftig.",
+  "monday": "Maandag.",
+  "tuesday": "Dinsdag.",
+  "wednesday": "Woensdag.",
+  "thursday": "Donderdag.",
+  "friday": "Vrijdag.",
+  "saturday": "Zaterdag.",
+  "sunday": "Zondag.",
+  "today": "Vandaag.",
+  "tomorrow": "Morgen.",
+  "what-day-is-it": "Welke dag is het vandaag?",
+  "what-time-is-it": "Hoe laat is het?",
+  "its-three": "Het is drie uur.",
+  "its-half-past-three": "Het is half vier.",
+  "january": "Januari.",
+  "february": "Februari.",
+  "march": "Maart.",
+  "april": "April.",
+  "may": "Mei.",
+  "june": "Juni.",
+  "july": "Juli.",
+  "august": "Augustus.",
+  "september": "September.",
+  "october": "Oktober.",
+  "november": "November.",
+  "december": "December.",
+  "whats-the-date": "De hoeveelste is het vandaag?",
+  "my-birthday-is": "Ik ben jarig op …",
+  "id-like-bread": "Ik wil graag brood.",
+  "do-you-have-water": {
+   "informal": "Heb je water?",
+   "formal": "Heeft u water?"
+  },
+  "how-much-is-it": "Hoeveel kost het?",
+  "how-much-are-they": "Hoeveel kosten ze?",
+  "too-expensive": "Het is te duur.",
+  "a-coffee": "Een koffie, alstublieft.",
+  "some-water": "Water, alstublieft.",
+  "table-for-two": "Een tafel voor twee, alstublieft.",
+  "the-bill": "De rekening, alstublieft.",
+  "red": "Rood.",
+  "blue": "Blauw.",
+  "green": "Groen.",
+  "black": "Zwart.",
+  "white": "Wit.",
+  "in-blue": {
+   "informal": "Heb je het in het blauw?",
+   "formal": "Heeft u het in het blauw?"
+  },
+  "bigger": "Een maat groter, alstublieft.",
+  "smaller": "Een maat kleiner, alstublieft.",
+  "i-dont-understand": "Ik begrijp het niet.",
+  "sorry-question": "Pardon?",
+  "i-dont-know": "Ik weet het niet.",
+  "repeat-that": {
+   "informal": "Kun je dat herhalen?",
+   "formal": "Kunt u dat herhalen?"
+  },
+  "more-slowly": "Langzamer, alstublieft.",
+  "how-do-you-say": "Hoe zeg je dat in het Nederlands?",
+  "what-does-it-mean": "Wat betekent dat?",
+  "can-you-help-me": {
+   "informal": "Kun je me helpen?",
+   "formal": "Kunt u me helpen?"
+  },
+  "im-lost": "Ik ben verdwaald.",
+  "what-is-this": "Wat is dit?",
+  "whats-that-called": "Hoe heet dat?",
+  "its-a-key": "Het is een sleutel.",
+  "im-tired": "Ik ben moe.",
+  "im-happy": "Ik ben blij.",
+  "im-cold": "Ik heb het koud.",
+  "im-hot": "Ik heb het warm.",
+  "im-hungry": "Ik heb honger.",
+  "im-thirsty": "Ik heb dorst.",
+  "im-sick": "Ik ben ziek.",
+  "i-dont-feel-well": "Ik voel me niet lekker.",
+  "where-is-the-station": "Waar is het station?",
+  "where-are-the-toilets": "Waar zijn de toiletten?",
+  "is-it-far": "Is het ver?",
+  "turn-left": {
+   "informal": "Ga naar links.",
+   "formal": "Gaat u naar links."
+  },
+  "turn-right": {
+   "informal": "Ga naar rechts.",
+   "formal": "Gaat u naar rechts."
+  },
+  "straight-on": "Rechtdoor.",
+  "here": "Hier.",
+  "there": "Daar.",
+  "ok": "Oké.",
+  "of-course": "Natuurlijk.",
+  "with-pleasure": "Graag.",
+  "sorry-i-cant": "Sorry, ik kan niet.",
+  "wait": {
+   "informal": "Wacht!",
+   "formal": "Wacht u even!"
+  },
+  "stop": {
+   "informal": "Stop!",
+   "formal": "Stopt u!"
+  },
+  "come-here": {
+   "informal": "Kom hier!",
+   "formal": "Komt u hier!"
+  },
+  "look": {
+   "informal": "Kijk!",
+   "formal": "Kijkt u!"
+  },
+  "i-like-music": "Ik hou van muziek.",
+  "i-dont-like-rain": "Ik hou niet van regen.",
+  "i-love-football": "Ik ben gek op voetbal.",
+  "what-do-you-like": {
+   "informal": "Waar hou je van?",
+   "formal": "Waar houdt u van?"
+  },
+  "do-you-like-music": {
+   "informal": "Hou je van muziek?",
+   "formal": "Houdt u van muziek?"
+  },
+  "this-is-my-mother": "Dit is mijn moeder.",
+  "this-is-my-father": "Dit is mijn vader.",
+  "i-have-a-brother": "Ik heb een broer.",
+  "i-have-a-sister": "Ik heb een zus.",
+  "i-have-two-children": "Ik heb twee kinderen.",
+  "do-you-have-children": {
+   "informal": "Heb je kinderen?",
+   "formal": "Heeft u kinderen?"
+  },
+  "brothers-and-sisters": {
+   "informal": "Heb je broers of zussen?",
+   "formal": "Heeft u broers of zussen?"
+  },
+  "head": "Het hoofd.",
+  "arm": "De arm.",
+  "leg": "Het been.",
+  "stomach": "De buik.",
+  "back": "De rug.",
+  "hand": "De hand.",
+  "my-head-hurts": "Ik heb hoofdpijn.",
+  "my-stomach-hurts": "Ik heb buikpijn.",
+  "it-hurts-here": "Het doet hier pijn.",
+  "i-need-a-doctor": "Ik heb een dokter nodig.",
+  "where-is-the-pharmacy": "Waar is de apotheek?",
+  "call-an-ambulance": {
+   "informal": "Bel een ambulance!",
+   "formal": "Belt u een ambulance!"
+  }
+ }
+}

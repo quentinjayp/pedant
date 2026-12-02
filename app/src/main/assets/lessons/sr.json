@@ -1,0 +1,261 @@
+{
+ "language": "Srpski",
+ "phrases": {
+  "hello": "Zdravo.",
+  "good-morning": "Dobro jutro.",
+  "good-afternoon": "Dobar dan.",
+  "good-evening": "Dobro veče.",
+  "goodbye": "Doviđenja.",
+  "see-you-later": "Vidimo se kasnije.",
+  "see-you-tomorrow": "Vidimo se sutra.",
+  "have-a-nice-day": "Prijatan dan.",
+  "hi": "Ćao!",
+  "bye": "Ćao, ćao!",
+  "hello-formal": "Dobar dan, gospođo.",
+  "goodbye-formal": "Doviđenja, gospodine.",
+  "please": "Molim.",
+  "thank-you": "Hvala.",
+  "thank-you-very-much": "Hvala puno.",
+  "youre-welcome": "Nema na čemu.",
+  "sorry": "Izvinite.",
+  "excuse-me": "Oprostite.",
+  "yes": "Da.",
+  "no": "Ne.",
+  "yes-please": "Da, molim.",
+  "no-thank-you": "Ne, hvala.",
+  "my-name-is": "Zovem se …",
+  "whats-your-name": {
+   "informal": "Kako se zoveš?",
+   "formal": "Kako se zovete?"
+  },
+  "pleased-to-meet-you": "Drago mi je.",
+  "me-too": "I meni.",
+  "im-from": "Ja sam iz …",
+  "i-live-in": "Živim u …",
+  "where-are-you-from": {
+   "informal": "Odakle si?",
+   "formal": "Odakle ste?"
+  },
+  "how-do-you-spell-it": "Kako se to piše?",
+  "can-you-spell-it": {
+   "informal": "Možeš li da sričeš?",
+   "formal": "Možete li da sričete?"
+  },
+  "im-years-old": "Imam … godina.",
+  "how-old-are-you": {
+   "informal": "Koliko imaš godina?",
+   "formal": "Koliko imate godina?"
+  },
+  "how-are-you": {
+   "informal": "Kako si?",
+   "formal": "Kako ste?"
+  },
+  "fine-thanks": "Dobro, hvala.",
+  "not-bad": "Nije loše.",
+  "and-you": {
+   "informal": "A ti?",
+   "formal": "A Vi?"
+  },
+  "n0": "Nula.",
+  "n1": "Jedan.",
+  "n2": "Dva.",
+  "n3": "Tri.",
+  "n4": "Četiri.",
+  "n5": "Pet.",
+  "n6": "Šest.",
+  "n7": "Sedam.",
+  "n8": "Osam.",
+  "n9": "Devet.",
+  "n10": "Deset.",
+  "n11": "Jedanaest.",
+  "n12": "Dvanaest.",
+  "n15": "Petnaest.",
+  "n20": "Dvadeset.",
+  "n21": "Dvadeset jedan.",
+  "n30": "Trideset.",
+  "n40": "Četrdeset.",
+  "n50": "Pedeset.",
+  "n60": "Šezdeset.",
+  "n70": "Sedamdeset.",
+  "n80": "Osamdeset.",
+  "n90": "Devedeset.",
+  "n100": "Sto.",
+  "my-number-is": "Moj broj telefona je …",
+  "whats-your-number": {
+   "informal": "Koji je tvoj broj telefona?",
+   "formal": "Koji je Vaš broj telefona?"
+  },
+  "it-costs": "Košta pet dinara.",
+  "it-costs-cents": "Dva dinara i pedeset para.",
+  "monday": "Ponedeljak.",
+  "tuesday": "Utorak.",
+  "wednesday": "Sreda.",
+  "thursday": "Četvrtak.",
+  "friday": "Petak.",
+  "saturday": "Subota.",
+  "sunday": "Nedelja.",
+  "today": "Danas.",
+  "tomorrow": "Sutra.",
+  "what-day-is-it": "Koji je danas dan?",
+  "what-time-is-it": "Koliko je sati?",
+  "its-three": "Tri sata je.",
+  "its-half-past-three": "Pola četiri je.",
+  "january": "Januar.",
+  "february": "Februar.",
+  "march": "Mart.",
+  "april": "April.",
+  "may": "Maj.",
+  "june": "Jun.",
+  "july": "Jul.",
+  "august": "Avgust.",
+  "september": "Septembar.",
+  "october": "Oktobar.",
+  "november": "Novembar.",
+  "december": "Decembar.",
+  "whats-the-date": "Koji je danas datum?",
+  "my-birthday-is": "Rođendan mi je …",
+  "id-like-bread": [
+   "Želeo bih hleb, molim.",
+   "Želela bih hleb, molim."
+  ],
+  "do-you-have-water": {
+   "informal": "Imaš li vode?",
+   "formal": "Imate li vode?"
+  },
+  "how-much-is-it": "Koliko košta?",
+  "how-much-are-they": "Koliko koštaju?",
+  "too-expensive": "Previše je skupo.",
+  "a-coffee": "Jednu kafu, molim.",
+  "some-water": "Vodu, molim.",
+  "table-for-two": "Sto za dvoje, molim.",
+  "the-bill": "Račun, molim.",
+  "red": "Crveni.",
+  "blue": "Plavi.",
+  "green": "Zeleni.",
+  "black": "Crni.",
+  "white": "Beli.",
+  "in-blue": {
+   "informal": "Imaš li ovo u plavoj boji?",
+   "formal": "Imate li ovo u plavoj boji?"
+  },
+  "bigger": "Veći broj, molim.",
+  "smaller": "Manji broj, molim.",
+  "i-dont-understand": "Ne razumem.",
+  "sorry-question": "Molim?",
+  "i-dont-know": "Ne znam.",
+  "repeat-that": {
+   "informal": "Možeš li da ponoviš?",
+   "formal": "Možete li da ponovite?"
+  },
+  "more-slowly": "Sporije, molim.",
+  "how-do-you-say": "Kako se to kaže na srpskom?",
+  "what-does-it-mean": "Šta to znači?",
+  "can-you-help-me": {
+   "informal": "Možeš li da mi pomogneš?",
+   "formal": "Možete li da mi pomognete?"
+  },
+  "im-lost": [
+   "Izgubio sam se.",
+   "Izgubila sam se."
+  ],
+  "what-is-this": "Šta je ovo?",
+  "whats-that-called": "Kako se to zove?",
+  "its-a-key": "To je ključ.",
+  "im-tired": [
+   "Umoran sam.",
+   "Umorna sam."
+  ],
+  "im-happy": [
+   "Srećan sam.",
+   "Srećna sam."
+  ],
+  "im-cold": "Hladno mi je.",
+  "im-hot": "Vruće mi je.",
+  "im-hungry": [
+   "Gladan sam.",
+   "Gladna sam."
+  ],
+  "im-thirsty": [
+   "Žedan sam.",
+   "Žedna sam."
+  ],
+  "im-sick": [
+   "Bolestan sam.",
+   "Bolesna sam."
+  ],
+  "i-dont-feel-well": "Nije mi dobro.",
+  "where-is-the-station": "Gde je stanica?",
+  "where-are-the-toilets": "Gde je toalet?",
+  "is-it-far": "Da li je daleko?",
+  "turn-left": {
+   "informal": "Skreni levo.",
+   "formal": "Skrenite levo."
+  },
+  "turn-right": {
+   "informal": "Skreni desno.",
+   "formal": "Skrenite desno."
+  },
+  "straight-on": "Pravo.",
+  "here": "Ovde.",
+  "there": "Tamo.",
+  "ok": "U redu.",
+  "of-course": "Naravno.",
+  "with-pleasure": "Sa zadovoljstvom.",
+  "sorry-i-cant": "Izvinite, ne mogu.",
+  "wait": {
+   "informal": "Čekaj!",
+   "formal": "Čekajte!"
+  },
+  "stop": {
+   "informal": "Stani!",
+   "formal": "Stanite!"
+  },
+  "come-here": {
+   "informal": "Dođi ovamo!",
+   "formal": "Dođite ovamo!"
+  },
+  "look": {
+   "informal": "Gledaj!",
+   "formal": "Gledajte!"
+  },
+  "i-like-music": "Volim muziku.",
+  "i-dont-like-rain": "Ne volim kišu.",
+  "i-love-football": "Obožavam fudbal.",
+  "what-do-you-like": {
+   "informal": "Šta voliš?",
+   "formal": "Šta volite?"
+  },
+  "do-you-like-music": {
+   "informal": "Da li voliš muziku?",
+   "formal": "Da li volite muziku?"
+  },
+  "this-is-my-mother": "Ovo je moja mama.",
+  "this-is-my-father": "Ovo je moj tata.",
+  "i-have-a-brother": "Imam brata.",
+  "i-have-a-sister": "Imam sestru.",
+  "i-have-two-children": "Imam dvoje dece.",
+  "do-you-have-children": {
+   "informal": "Imaš li dece?",
+   "formal": "Imate li dece?"
+  },
+  "brothers-and-sisters": {
+   "informal": "Imaš li braće i sestara?",
+   "formal": "Imate li braće i sestara?"
+  },
+  "head": "Glava.",
+  "arm": "Ruka.",
+  "leg": "Noga.",
+  "stomach": "Stomak.",
+  "back": "Leđa.",
+  "hand": "Šaka.",
+  "my-head-hurts": "Boli me glava.",
+  "my-stomach-hurts": "Boli me stomak.",
+  "it-hurts-here": "Boli me ovde.",
+  "i-need-a-doctor": "Treba mi lekar.",
+  "where-is-the-pharmacy": "Gde je apoteka?",
+  "call-an-ambulance": {
+   "informal": "Pozovi hitnu pomoć!",
+   "formal": "Pozovite hitnu pomoć!"
+  }
+ }
+}
