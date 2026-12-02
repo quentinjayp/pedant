@@ -13,9 +13,14 @@ of greetings, names, numbers and days, then go on to everyday tasks. The lessons
 directly: the learner hears a phrase and says it back, rather than saying it in their own language
 first, and then recalls it in a quiz.
 
+## Where lessons live
+
+**A level below Basic.** In New conversation, after the language, Level offers the lessons' level below
+Basic and Independent. Chosen, it shows the topics and their lessons instead of Mode and Scenario.
+
 ## How a lesson runs
 
-A lesson teaches a few phrases (two to five), one after another, then ends with its quiz.
+A lesson teaches a few phrases, one after another, then has a few exercises, then ends with its quiz.
 
 For each phrase:
 1. **What it means:** the phrase, and the same phrase in the learner's own language ("Bonsoir: Good
@@ -28,7 +33,18 @@ For each phrase:
    differs shows both forms, and either counts.
 4. **The whole phrase:** said and graded, as in Repeat word. Either gendered form counts.
 
-**Personal phrases** (your name, age, where you're from, your family) start differently: the lesson
+**Exercises,** after the phrases: shaped like the exercises courses use, made from the lesson's own
+phrases (the shapes are teaching methods, borrowed; the content is Pedant's):
+- **Listen and choose the meaning:** hear a phrase, pick its meaning in the learner's own language
+  (courses match recordings to pictures).
+- **Match questions with answers:** "How are you?" with "I'm fine, thank you" (a phrase's replies).
+- **Complete the exchange:** the tutor says a line, and the learner says a reply (a phrase's replies).
+- **Put the words in order,** as the quiz's question that drags words already does.
+- **Hear and pick:** a number, a letter, a day or a month heard, then picked.
+- **Formal or informal:** which would you say to a friend, and which to someone you don't know; only
+  for a language with a formal "you".
+
+**Personal phrases** (your name, age, where you're from) start differently: the lesson
 asks the learner to say it about themselves in their own language ("Say your name: My name is…"),
 Gemma translates it, as Repeat word does, and steps 2 to 4 follow with their own phrase.
 
@@ -149,7 +165,7 @@ gendered language; **(personal)** Gemma translates the learner's own version.
 2. **It hurts.** My … hurts; It hurts here. *Quiz:* Say your head hurts.
 3. **A doctor.** I need a doctor; Where is the pharmacy? *Quiz:* Ask for a doctor.
 
-That's 41 lessons.
+That's 43 lessons, with 169 phrases.
 
 ## The data
 
@@ -159,6 +175,8 @@ That's 41 lessons.
   forms; a formal-or-informal phrase has its label; a personal phrase has the instruction for what to
   say about yourself.
 - **Each lesson's quiz:** its prompts, and which phrases answer each.
+- **Each phrase's replies,** where it has any: the phrases that answer it, for the exchange and matching
+  exercises.
 
 The meaning shown with a phrase is the same phrase in the learner's own language, from the same table,
 so a phrase is written once for each language and serves both as something to say and as a meaning.
@@ -171,8 +189,9 @@ Progress: a small file per language, beside the saved conversation, listing the 
 ### A. Content
 
 1. **The lesson list.** This plan's topics and lessons, reviewed and changed as wanted.
-2. **The English source:** every phrase, label, personal instruction and quiz prompt, in
-   `lessons.json`.
+2. **The English source.** **Done.** Every phrase, label, personal instruction, reply and quiz prompt,
+   in `app/src/main/assets/lessons.json`: 15 topics, 43 lessons, 169 phrases, in common everyday
+   wording written for Pedant.
 3. **Each language's phrases,** written by Claude in a session for the languages learned, following
    each language's flags (formal, gendered) and what that language marks, then audited, as the
    openings were. Fresh wording, not the courses' (see DECISIONS.md).
@@ -187,10 +206,10 @@ Progress: a small file per language, beside the saved conversation, listing the 
 
 ### C. The app
 
-6. **Lessons on the home page:** a Lessons entry beside New conversation and Continue; the language
-   first, then the topics and their lessons, with done ones marked. (Proposal; see open questions.)
+6. **Lessons as a level below Basic:** in New conversation, after the language; chosen, it shows the
+   topics and their lessons, with done ones marked, in place of Mode and Scenario.
 7. **A lesson:** the steps above, reusing Repeat word's listening, word by word and grading, with both
-   forms for a gendered phrase and Gemma for a personal one.
+   forms for a gendered phrase and Gemma for a personal one; then its exercises.
 8. **A lesson's quiz:** free recall, graded as above.
 9. **Progress:** done lessons, per language.
 10. **Memory:** Gemma loaded only when a lesson needs it (a personal phrase, or judging an answer not
@@ -203,10 +222,6 @@ Progress: a small file per language, beside the saved conversation, listing the 
 
 ## Open questions
 
-- **Where lessons live:** a Lessons entry on the home page (proposed above), or a level below Basic in
-  New conversation.
-- **Practice beyond saying it back:** whether a lesson also has a short scripted exchange (the tutor's
-  line read by Piper, the learner answering with the phrase), or the reverse direction (the phrase in
-  the learner's own language shown, and the learner saying it), or whether the quiz covers both.
+- **The level's name,** in the Level choice beside Basic and Independent.
 - **Where the weather goes:** it's in one source (LMU's course, unit 5) and has no topic.
 - **A topic's quiz:** whether a topic also has a quiz mixing its lessons' prompts, once they're done.

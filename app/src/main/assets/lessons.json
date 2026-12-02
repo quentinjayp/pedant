@@ -1,0 +1,1683 @@
+{
+ "_about": "The Pre-A1 lessons (docs/plans/pre-a1-lessons.md; DECISIONS.md, Pre-A1 lessons): fifteen topics in the order courses teach them, each with its lessons. Only the English source so far: each language's phrases are written from it (the plan's task 3). Common, everyday phrases, written for Pedant: the topics and their order are drawn from the research (docs/research/bands.md, Pre-A1), and nothing is copied from the courses' dialogues, characters or exercises. A phrase: id; en, the English source. register (informal or formal) marks a phrase taught as one register, in a lesson only for languages with a formal \"you\" (formalLanguagesOnly). addressed marks a phrase said to someone: in a language with a formal \"you\" (languages.json's formal) it's written in both forms, informal and formal, each labelled. aboutSelf marks a phrase the speaker says about themselves: in a gendered language (languages.json's gendered) it's written in both forms where the language's phrase takes the speaker's gender, and either counts. personal is the instruction for a phrase learners say about themselves in their own language, which Gemma translates; its en is the model (\"My name is …\"). {language} is the language learned, {own} the learner's own language, {currency} the currency where the language is spoken. note is for whoever writes a language's phrases. alphabet marks a lesson that also teaches the language's letters, said as when spelling. replies lists the phrases that answer a phrase (\"How are you?\": \"I'm fine, thank you.\"), in any lesson, for the exercises that complete an exchange or match questions with answers. A quiz question: prompt, asked with nothing shown and answered from memory; answers, the phrases that do it (any other answer is judged by Gemma). A question with number ([lowest, highest]), phone, price, time or months asks for a number, phone number, price, time or month the app chooses and shows.",
+ "topics": [
+  {
+   "id": "greetings",
+   "title": "Greeting and taking leave",
+   "lessons": [
+    {
+     "id": "hello",
+     "title": "Hello",
+     "phrases": [
+      {
+       "id": "hello",
+       "en": "Hello.",
+       "replies": [
+        "hello"
+       ]
+      },
+      {
+       "id": "good-morning",
+       "en": "Good morning."
+      },
+      {
+       "id": "good-afternoon",
+       "en": "Good afternoon."
+      },
+      {
+       "id": "good-evening",
+       "en": "Good evening."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Give me a greeting.",
+       "answers": [
+        "hello",
+        "good-morning",
+        "good-afternoon",
+        "good-evening"
+       ]
+      },
+      {
+       "prompt": "Greet someone in the evening.",
+       "answers": [
+        "good-evening",
+        "hello"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "goodbye",
+     "title": "Goodbye",
+     "phrases": [
+      {
+       "id": "goodbye",
+       "en": "Goodbye.",
+       "replies": [
+        "goodbye",
+        "see-you-later"
+       ]
+      },
+      {
+       "id": "see-you-later",
+       "en": "See you later."
+      },
+      {
+       "id": "see-you-tomorrow",
+       "en": "See you tomorrow."
+      },
+      {
+       "id": "have-a-nice-day",
+       "en": "Have a nice day."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say goodbye.",
+       "answers": [
+        "goodbye",
+        "see-you-later",
+        "see-you-tomorrow"
+       ]
+      },
+      {
+       "prompt": "Wish someone a nice day.",
+       "answers": [
+        "have-a-nice-day"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "formal-informal",
+     "title": "Formal and informal",
+     "formalLanguagesOnly": true,
+     "phrases": [
+      {
+       "id": "hi",
+       "en": "Hi.",
+       "register": "informal"
+      },
+      {
+       "id": "bye",
+       "en": "Bye.",
+       "register": "informal"
+      },
+      {
+       "id": "hello-formal",
+       "en": "Hello.",
+       "register": "formal"
+      },
+      {
+       "id": "goodbye-formal",
+       "en": "Goodbye.",
+       "register": "formal"
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Greet a friend.",
+       "answers": [
+        "hi"
+       ]
+      },
+      {
+       "prompt": "Greet someone you don't know.",
+       "answers": [
+        "hello-formal"
+       ]
+      },
+      {
+       "prompt": "Say goodbye to a friend.",
+       "answers": [
+        "bye"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "polite",
+   "title": "Polite words",
+   "lessons": [
+    {
+     "id": "please-thanks",
+     "title": "Please and thank you",
+     "phrases": [
+      {
+       "id": "please",
+       "en": "Please."
+      },
+      {
+       "id": "thank-you",
+       "en": "Thank you.",
+       "replies": [
+        "youre-welcome"
+       ]
+      },
+      {
+       "id": "thank-you-very-much",
+       "en": "Thank you very much.",
+       "replies": [
+        "youre-welcome"
+       ]
+      },
+      {
+       "id": "youre-welcome",
+       "en": "You're welcome."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Thank someone.",
+       "answers": [
+        "thank-you",
+        "thank-you-very-much"
+       ]
+      },
+      {
+       "prompt": "Answer someone who thanks you.",
+       "answers": [
+        "youre-welcome"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sorry",
+     "title": "Sorry and excuse me",
+     "phrases": [
+      {
+       "id": "sorry",
+       "en": "Sorry."
+      },
+      {
+       "id": "excuse-me",
+       "en": "Excuse me.",
+       "note": "To get someone's attention."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Apologise.",
+       "answers": [
+        "sorry"
+       ]
+      },
+      {
+       "prompt": "Get someone's attention.",
+       "answers": [
+        "excuse-me"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "yes-no",
+     "title": "Yes and no",
+     "phrases": [
+      {
+       "id": "yes",
+       "en": "Yes."
+      },
+      {
+       "id": "no",
+       "en": "No."
+      },
+      {
+       "id": "yes-please",
+       "en": "Yes, please."
+      },
+      {
+       "id": "no-thank-you",
+       "en": "No, thank you."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Accept something politely.",
+       "answers": [
+        "yes-please"
+       ]
+      },
+      {
+       "prompt": "Turn something down politely.",
+       "answers": [
+        "no-thank-you"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "introducing",
+   "title": "Introducing yourself",
+   "lessons": [
+    {
+     "id": "name",
+     "title": "Your name",
+     "phrases": [
+      {
+       "id": "my-name-is",
+       "en": "My name is …",
+       "personal": "Say your name."
+      },
+      {
+       "id": "whats-your-name",
+       "en": "What's your name?",
+       "addressed": true,
+       "replies": [
+        "my-name-is"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say your name.",
+       "answers": [
+        "my-name-is"
+       ]
+      },
+      {
+       "prompt": "Ask someone's name.",
+       "answers": [
+        "whats-your-name"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pleased",
+     "title": "Pleased to meet you",
+     "phrases": [
+      {
+       "id": "pleased-to-meet-you",
+       "en": "Pleased to meet you.",
+       "aboutSelf": true,
+       "replies": [
+        "me-too"
+       ]
+      },
+      {
+       "id": "me-too",
+       "en": "Me too."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say you're pleased to meet someone.",
+       "answers": [
+        "pleased-to-meet-you"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "from",
+     "title": "Where you're from",
+     "phrases": [
+      {
+       "id": "im-from",
+       "en": "I'm from …",
+       "personal": "Say where you're from.",
+       "aboutSelf": true
+      },
+      {
+       "id": "i-live-in",
+       "en": "I live in …",
+       "personal": "Say where you live."
+      },
+      {
+       "id": "where-are-you-from",
+       "en": "Where are you from?",
+       "addressed": true,
+       "replies": [
+        "im-from"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say where you're from.",
+       "answers": [
+        "im-from"
+       ]
+      },
+      {
+       "prompt": "Ask where someone is from.",
+       "answers": [
+        "where-are-you-from"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spelling",
+     "title": "Spelling",
+     "alphabet": true,
+     "phrases": [
+      {
+       "id": "how-do-you-spell-it",
+       "en": "How do you spell it?"
+      },
+      {
+       "id": "can-you-spell-it",
+       "en": "Can you spell it, please?",
+       "addressed": true
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask how to spell something.",
+       "answers": [
+        "how-do-you-spell-it",
+        "can-you-spell-it"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "age",
+     "title": "Your age",
+     "phrases": [
+      {
+       "id": "im-years-old",
+       "en": "I'm … years old.",
+       "personal": "Say how old you are."
+      },
+      {
+       "id": "how-old-are-you",
+       "en": "How old are you?",
+       "addressed": true,
+       "replies": [
+        "im-years-old"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say how old you are.",
+       "answers": [
+        "im-years-old"
+       ]
+      },
+      {
+       "prompt": "Ask someone's age.",
+       "answers": [
+        "how-old-are-you"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how-are-you",
+   "title": "How are you",
+   "lessons": [
+    {
+     "id": "asking",
+     "title": "Asking",
+     "phrases": [
+      {
+       "id": "how-are-you",
+       "en": "How are you?",
+       "addressed": true,
+       "replies": [
+        "fine-thanks",
+        "not-bad"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask someone how they are.",
+       "answers": [
+        "how-are-you"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "answering",
+     "title": "Answering",
+     "phrases": [
+      {
+       "id": "fine-thanks",
+       "en": "I'm fine, thank you.",
+       "aboutSelf": true
+      },
+      {
+       "id": "not-bad",
+       "en": "Not bad."
+      },
+      {
+       "id": "and-you",
+       "en": "And you?",
+       "addressed": true
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say how you are.",
+       "answers": [
+        "fine-thanks",
+        "not-bad"
+       ]
+      },
+      {
+       "prompt": "Ask back.",
+       "answers": [
+        "and-you"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "title": "Numbers",
+   "lessons": [
+    {
+     "id": "zero-to-ten",
+     "title": "Zero to ten",
+     "phrases": [
+      {
+       "id": "n0",
+       "en": "zero"
+      },
+      {
+       "id": "n1",
+       "en": "one"
+      },
+      {
+       "id": "n2",
+       "en": "two"
+      },
+      {
+       "id": "n3",
+       "en": "three"
+      },
+      {
+       "id": "n4",
+       "en": "four"
+      },
+      {
+       "id": "n5",
+       "en": "five"
+      },
+      {
+       "id": "n6",
+       "en": "six"
+      },
+      {
+       "id": "n7",
+       "en": "seven"
+      },
+      {
+       "id": "n8",
+       "en": "eight"
+      },
+      {
+       "id": "n9",
+       "en": "nine"
+      },
+      {
+       "id": "n10",
+       "en": "ten"
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say this number: {number}",
+       "number": [
+        0,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "id": "eleven-to-hundred",
+     "title": "Eleven to a hundred",
+     "note": "Each language's tens and how it builds the numbers between them.",
+     "phrases": [
+      {
+       "id": "n11",
+       "en": "eleven"
+      },
+      {
+       "id": "n12",
+       "en": "twelve"
+      },
+      {
+       "id": "n15",
+       "en": "fifteen"
+      },
+      {
+       "id": "n20",
+       "en": "twenty"
+      },
+      {
+       "id": "n21",
+       "en": "twenty-one"
+      },
+      {
+       "id": "n30",
+       "en": "thirty"
+      },
+      {
+       "id": "n40",
+       "en": "forty"
+      },
+      {
+       "id": "n50",
+       "en": "fifty"
+      },
+      {
+       "id": "n60",
+       "en": "sixty"
+      },
+      {
+       "id": "n70",
+       "en": "seventy"
+      },
+      {
+       "id": "n80",
+       "en": "eighty"
+      },
+      {
+       "id": "n90",
+       "en": "ninety"
+      },
+      {
+       "id": "n100",
+       "en": "one hundred"
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say this number: {number}",
+       "number": [
+        11,
+        100
+       ]
+      }
+     ]
+    },
+    {
+     "id": "phone",
+     "title": "Phone numbers",
+     "phrases": [
+      {
+       "id": "my-number-is",
+       "en": "My phone number is …",
+       "personal": "Say a phone number."
+      },
+      {
+       "id": "whats-your-number",
+       "en": "What's your phone number?",
+       "addressed": true,
+       "replies": [
+        "my-number-is"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask for someone's phone number.",
+       "answers": [
+        "whats-your-number"
+       ]
+      },
+      {
+       "prompt": "Say this phone number: {phone}",
+       "phone": true
+      }
+     ]
+    },
+    {
+     "id": "prices",
+     "title": "Prices",
+     "phrases": [
+      {
+       "id": "it-costs",
+       "en": "It costs five {currency}.",
+       "note": "{currency} is the currency where the language is spoken."
+      },
+      {
+       "id": "it-costs-cents",
+       "en": "It's two {currency} fifty."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say this price: {price}",
+       "price": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "days-time",
+   "title": "Days and time",
+   "lessons": [
+    {
+     "id": "days",
+     "title": "Days",
+     "phrases": [
+      {
+       "id": "monday",
+       "en": "Monday"
+      },
+      {
+       "id": "tuesday",
+       "en": "Tuesday"
+      },
+      {
+       "id": "wednesday",
+       "en": "Wednesday"
+      },
+      {
+       "id": "thursday",
+       "en": "Thursday"
+      },
+      {
+       "id": "friday",
+       "en": "Friday"
+      },
+      {
+       "id": "saturday",
+       "en": "Saturday"
+      },
+      {
+       "id": "sunday",
+       "en": "Sunday"
+      },
+      {
+       "id": "today",
+       "en": "Today."
+      },
+      {
+       "id": "tomorrow",
+       "en": "Tomorrow."
+      },
+      {
+       "id": "what-day-is-it",
+       "en": "What day is it today?"
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask what day it is.",
+       "answers": [
+        "what-day-is-it"
+       ]
+      },
+      {
+       "prompt": "Say a day of the week.",
+       "answers": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "time",
+     "title": "The time",
+     "phrases": [
+      {
+       "id": "what-time-is-it",
+       "en": "What time is it?",
+       "replies": [
+        "its-three",
+        "its-half-past-three"
+       ]
+      },
+      {
+       "id": "its-three",
+       "en": "It's three o'clock."
+      },
+      {
+       "id": "its-half-past-three",
+       "en": "It's half past three."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask the time.",
+       "answers": [
+        "what-time-is-it"
+       ]
+      },
+      {
+       "prompt": "Say this time: {time}",
+       "time": true
+      }
+     ]
+    },
+    {
+     "id": "date",
+     "title": "The date",
+     "phrases": [
+      {
+       "id": "january",
+       "en": "January"
+      },
+      {
+       "id": "february",
+       "en": "February"
+      },
+      {
+       "id": "march",
+       "en": "March"
+      },
+      {
+       "id": "april",
+       "en": "April"
+      },
+      {
+       "id": "may",
+       "en": "May"
+      },
+      {
+       "id": "june",
+       "en": "June"
+      },
+      {
+       "id": "july",
+       "en": "July"
+      },
+      {
+       "id": "august",
+       "en": "August"
+      },
+      {
+       "id": "september",
+       "en": "September"
+      },
+      {
+       "id": "october",
+       "en": "October"
+      },
+      {
+       "id": "november",
+       "en": "November"
+      },
+      {
+       "id": "december",
+       "en": "December"
+      },
+      {
+       "id": "whats-the-date",
+       "en": "What's the date today?"
+      },
+      {
+       "id": "my-birthday-is",
+       "en": "My birthday is …",
+       "personal": "Say when your birthday is."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask the date.",
+       "answers": [
+        "whats-the-date"
+       ]
+      },
+      {
+       "prompt": "Say a month.",
+       "months": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buying",
+   "title": "Buying and asking for things",
+   "lessons": [
+    {
+     "id": "id-like",
+     "title": "I'd like",
+     "phrases": [
+      {
+       "id": "id-like-bread",
+       "en": "I'd like some bread, please."
+      },
+      {
+       "id": "do-you-have-water",
+       "en": "Do you have water?",
+       "addressed": true,
+       "replies": [
+        "yes",
+        "no"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask for something politely.",
+       "answers": [
+        "id-like-bread",
+        "do-you-have-water"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "how-much",
+     "title": "How much",
+     "phrases": [
+      {
+       "id": "how-much-is-it",
+       "en": "How much is it?",
+       "replies": [
+        "it-costs",
+        "it-costs-cents"
+       ]
+      },
+      {
+       "id": "how-much-are-they",
+       "en": "How much are they?"
+      },
+      {
+       "id": "too-expensive",
+       "en": "That's too expensive."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask the price.",
+       "answers": [
+        "how-much-is-it",
+        "how-much-are-they"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ordering",
+     "title": "Ordering food and drink",
+     "phrases": [
+      {
+       "id": "a-coffee",
+       "en": "A coffee, please."
+      },
+      {
+       "id": "some-water",
+       "en": "Some water, please."
+      },
+      {
+       "id": "table-for-two",
+       "en": "A table for two, please."
+      },
+      {
+       "id": "the-bill",
+       "en": "The bill, please."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Order a drink.",
+       "answers": [
+        "a-coffee",
+        "some-water"
+       ]
+      },
+      {
+       "prompt": "Ask for the bill.",
+       "answers": [
+        "the-bill"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "colours-sizes",
+     "title": "Colours and sizes",
+     "phrases": [
+      {
+       "id": "red",
+       "en": "Red."
+      },
+      {
+       "id": "blue",
+       "en": "Blue."
+      },
+      {
+       "id": "green",
+       "en": "Green."
+      },
+      {
+       "id": "black",
+       "en": "Black."
+      },
+      {
+       "id": "white",
+       "en": "White."
+      },
+      {
+       "id": "in-blue",
+       "en": "Do you have it in blue?",
+       "addressed": true
+      },
+      {
+       "id": "bigger",
+       "en": "A bigger size, please."
+      },
+      {
+       "id": "smaller",
+       "en": "A smaller size, please."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask for something in another colour.",
+       "answers": [
+        "in-blue"
+       ]
+      },
+      {
+       "prompt": "Ask for a bigger size.",
+       "answers": [
+        "bigger"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "not-understanding",
+   "title": "When you don't understand",
+   "lessons": [
+    {
+     "id": "dont-understand",
+     "title": "I don't understand",
+     "phrases": [
+      {
+       "id": "i-dont-understand",
+       "en": "I don't understand.",
+       "replies": [
+        "repeat-that",
+        "more-slowly"
+       ]
+      },
+      {
+       "id": "sorry-question",
+       "en": "Sorry?"
+      },
+      {
+       "id": "i-dont-know",
+       "en": "I don't know."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say you don't understand.",
+       "answers": [
+        "i-dont-understand",
+        "sorry-question"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "again",
+     "title": "Again, slowly",
+     "phrases": [
+      {
+       "id": "repeat-that",
+       "en": "Can you repeat that, please?",
+       "addressed": true
+      },
+      {
+       "id": "more-slowly",
+       "en": "More slowly, please."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask someone to say it again.",
+       "answers": [
+        "repeat-that"
+       ]
+      },
+      {
+       "prompt": "Ask someone to speak more slowly.",
+       "answers": [
+        "more-slowly"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "how-do-you-say",
+     "title": "How do you say…",
+     "phrases": [
+      {
+       "id": "how-do-you-say",
+       "en": "How do you say “thank you” in {language}?"
+      },
+      {
+       "id": "what-does-it-mean",
+       "en": "What does that mean?"
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask what something means.",
+       "answers": [
+        "what-does-it-mean"
+       ]
+      },
+      {
+       "prompt": "Ask how to say something.",
+       "answers": [
+        "how-do-you-say"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "help",
+     "title": "Help",
+     "phrases": [
+      {
+       "id": "can-you-help-me",
+       "en": "Can you help me, please?",
+       "addressed": true,
+       "replies": [
+        "of-course",
+        "yes"
+       ]
+      },
+      {
+       "id": "do-you-speak",
+       "en": "Do you speak {own}?",
+       "addressed": true
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask for help.",
+       "answers": [
+        "can-you-help-me"
+       ]
+      },
+      {
+       "prompt": "Ask if someone speaks {own}.",
+       "answers": [
+        "do-you-speak"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-is-it",
+   "title": "What is it?",
+   "lessons": [
+    {
+     "id": "what-is-this",
+     "title": "What is this?",
+     "phrases": [
+      {
+       "id": "what-is-this",
+       "en": "What is this?",
+       "replies": [
+        "its-a-key"
+       ]
+      },
+      {
+       "id": "whats-that-called",
+       "en": "What's that called?"
+      },
+      {
+       "id": "its-a-key",
+       "en": "It's a key."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask what something is.",
+       "answers": [
+        "what-is-this",
+        "whats-that-called"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feelings",
+   "title": "How you feel",
+   "lessons": [
+    {
+     "id": "tired-happy",
+     "title": "Tired, happy",
+     "phrases": [
+      {
+       "id": "im-tired",
+       "en": "I'm tired.",
+       "aboutSelf": true
+      },
+      {
+       "id": "im-happy",
+       "en": "I'm happy.",
+       "aboutSelf": true
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say you're tired.",
+       "answers": [
+        "im-tired"
+       ]
+      },
+      {
+       "prompt": "Say you're happy.",
+       "answers": [
+        "im-happy"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cold-hungry",
+     "title": "Cold, hungry",
+     "phrases": [
+      {
+       "id": "im-cold",
+       "en": "I'm cold.",
+       "aboutSelf": true
+      },
+      {
+       "id": "im-hot",
+       "en": "I'm hot.",
+       "aboutSelf": true
+      },
+      {
+       "id": "im-hungry",
+       "en": "I'm hungry.",
+       "aboutSelf": true
+      },
+      {
+       "id": "im-thirsty",
+       "en": "I'm thirsty.",
+       "aboutSelf": true
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say you're hungry.",
+       "answers": [
+        "im-hungry"
+       ]
+      },
+      {
+       "prompt": "Say you're cold.",
+       "answers": [
+        "im-cold"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sick",
+     "title": "Sick",
+     "phrases": [
+      {
+       "id": "im-sick",
+       "en": "I'm sick.",
+       "aboutSelf": true
+      },
+      {
+       "id": "i-dont-feel-well",
+       "en": "I don't feel well."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say you don't feel well.",
+       "answers": [
+        "im-sick",
+        "i-dont-feel-well"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "way",
+   "title": "Finding your way",
+   "lessons": [
+    {
+     "id": "where-is",
+     "title": "Where is…?",
+     "phrases": [
+      {
+       "id": "where-is-the-station",
+       "en": "Where is the station?"
+      },
+      {
+       "id": "where-are-the-toilets",
+       "en": "Where are the toilets?"
+      },
+      {
+       "id": "is-it-far",
+       "en": "Is it far?"
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask where the station is.",
+       "answers": [
+        "where-is-the-station"
+       ]
+      },
+      {
+       "prompt": "Ask if it's far.",
+       "answers": [
+        "is-it-far"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "directions",
+     "title": "Directions",
+     "phrases": [
+      {
+       "id": "turn-left",
+       "en": "Turn left.",
+       "addressed": true
+      },
+      {
+       "id": "turn-right",
+       "en": "Turn right.",
+       "addressed": true
+      },
+      {
+       "id": "straight-on",
+       "en": "Straight on."
+      },
+      {
+       "id": "here",
+       "en": "Here."
+      },
+      {
+       "id": "there",
+       "en": "There."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say “turn left”.",
+       "answers": [
+        "turn-left"
+       ]
+      },
+      {
+       "prompt": "Say “straight on”.",
+       "answers": [
+        "straight-on"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "accepting",
+   "title": "Accepting and refusing",
+   "lessons": [
+    {
+     "id": "agree-refuse",
+     "title": "Yes please, no thank you",
+     "phrases": [
+      {
+       "id": "ok",
+       "en": "OK."
+      },
+      {
+       "id": "of-course",
+       "en": "Of course."
+      },
+      {
+       "id": "with-pleasure",
+       "en": "With pleasure."
+      },
+      {
+       "id": "sorry-i-cant",
+       "en": "Sorry, I can't."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Agree to something.",
+       "answers": [
+        "ok",
+        "of-course",
+        "with-pleasure"
+       ]
+      },
+      {
+       "prompt": "Refuse politely.",
+       "answers": [
+        "sorry-i-cant"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "instructions",
+     "title": "Simple instructions",
+     "phrases": [
+      {
+       "id": "wait",
+       "en": "Wait!",
+       "addressed": true
+      },
+      {
+       "id": "stop",
+       "en": "Stop!",
+       "addressed": true
+      },
+      {
+       "id": "come-here",
+       "en": "Come here!",
+       "addressed": true
+      },
+      {
+       "id": "look",
+       "en": "Look!",
+       "addressed": true
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Tell someone to wait.",
+       "answers": [
+        "wait"
+       ]
+      },
+      {
+       "prompt": "Tell someone to look.",
+       "answers": [
+        "look"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "likes",
+   "title": "Likes and free time",
+   "lessons": [
+    {
+     "id": "i-like",
+     "title": "I like",
+     "phrases": [
+      {
+       "id": "i-like-music",
+       "en": "I like music."
+      },
+      {
+       "id": "i-dont-like-rain",
+       "en": "I don't like rain."
+      },
+      {
+       "id": "i-love-football",
+       "en": "I love football."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say something you like.",
+       "answers": [
+        "i-like-music",
+        "i-love-football"
+       ]
+      },
+      {
+       "prompt": "Say something you don't like.",
+       "answers": [
+        "i-dont-like-rain"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "and-you-likes",
+     "title": "And you?",
+     "phrases": [
+      {
+       "id": "what-do-you-like",
+       "en": "What do you like?",
+       "addressed": true
+      },
+      {
+       "id": "do-you-like-music",
+       "en": "Do you like music?",
+       "addressed": true
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask someone what they like.",
+       "answers": [
+        "what-do-you-like",
+        "do-you-like-music"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "title": "Family",
+   "lessons": [
+    {
+     "id": "my-family",
+     "title": "My family",
+     "phrases": [
+      {
+       "id": "this-is-my-mother",
+       "en": "This is my mother."
+      },
+      {
+       "id": "this-is-my-father",
+       "en": "This is my father."
+      },
+      {
+       "id": "i-have-a-brother",
+       "en": "I have a brother."
+      },
+      {
+       "id": "i-have-a-sister",
+       "en": "I have a sister."
+      },
+      {
+       "id": "i-have-two-children",
+       "en": "I have two children."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say who's in your family.",
+       "answers": [
+        "i-have-a-brother",
+        "i-have-a-sister",
+        "i-have-two-children"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "asking-family",
+     "title": "Asking about family",
+     "phrases": [
+      {
+       "id": "do-you-have-children",
+       "en": "Do you have children?",
+       "addressed": true,
+       "replies": [
+        "i-have-two-children"
+       ]
+      },
+      {
+       "id": "brothers-and-sisters",
+       "en": "Do you have brothers or sisters?",
+       "addressed": true
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask about someone's family.",
+       "answers": [
+        "do-you-have-children",
+        "brothers-and-sisters"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "title": "Health and the body",
+   "lessons": [
+    {
+     "id": "body",
+     "title": "The body",
+     "note": "Each with the article the language gives it, where it has one.",
+     "phrases": [
+      {
+       "id": "head",
+       "en": "Head."
+      },
+      {
+       "id": "arm",
+       "en": "Arm."
+      },
+      {
+       "id": "leg",
+       "en": "Leg."
+      },
+      {
+       "id": "stomach",
+       "en": "Stomach."
+      },
+      {
+       "id": "back",
+       "en": "Back."
+      },
+      {
+       "id": "hand",
+       "en": "Hand."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Name a part of the body.",
+       "answers": [
+        "head",
+        "arm",
+        "leg",
+        "stomach",
+        "back",
+        "hand"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "it-hurts",
+     "title": "It hurts",
+     "phrases": [
+      {
+       "id": "my-head-hurts",
+       "en": "My head hurts."
+      },
+      {
+       "id": "my-stomach-hurts",
+       "en": "My stomach hurts."
+      },
+      {
+       "id": "it-hurts-here",
+       "en": "It hurts here."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say your head hurts.",
+       "answers": [
+        "my-head-hurts"
+       ]
+      },
+      {
+       "prompt": "Say where it hurts.",
+       "answers": [
+        "it-hurts-here",
+        "my-head-hurts",
+        "my-stomach-hurts"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "doctor",
+     "title": "A doctor",
+     "phrases": [
+      {
+       "id": "i-need-a-doctor",
+       "en": "I need a doctor."
+      },
+      {
+       "id": "where-is-the-pharmacy",
+       "en": "Where is the pharmacy?"
+      },
+      {
+       "id": "call-an-ambulance",
+       "en": "Call an ambulance!",
+       "addressed": true
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Ask for a doctor.",
+       "answers": [
+        "i-need-a-doctor"
+       ]
+      },
+      {
+       "prompt": "Ask where the pharmacy is.",
+       "answers": [
+        "where-is-the-pharmacy"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
