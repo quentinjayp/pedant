@@ -230,7 +230,7 @@ Decided in discussion, for "Investigate LLM and/or non-LLM backed guided lessons
 roadmap. Research: docs/research/bands.md, Pre-A1.
 
 - **Beside conversations, not a level of them:** the home page will have, in order, Continue
-  conversation, Conversation, Continue lesson and Lessons (then Settings); conversations and their
+  conversation, New conversation, Continue lesson and Lessons (then Settings); conversations and their
   levels are unchanged.
 - **Exercises shaped like the courses':** listen and choose the meaning, match questions with answers,
   complete an exchange, put words in order, hear and pick, formal or informal. The shapes are borrowed;
