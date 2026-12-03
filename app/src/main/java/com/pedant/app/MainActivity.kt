@@ -62,6 +62,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.safeDrawing
@@ -114,6 +115,8 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.geometry.RoundRect
@@ -904,7 +907,7 @@ private fun HomeButton(
             .clip(RoundedCornerShape(24.dp))
             .background(if (enabled) Pastel.White.copy(alpha = 0.5f).compositeOver(color) else Pastel.SurfaceContainer)
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 18.dp),
+            .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -915,9 +918,28 @@ private fun HomeButton(
             // In the button's own colour, on white; the white Settings button's in its ink.
             icon(if (enabled && color != Pastel.White) iconColor else content)
         }
-        Column(Modifier.weight(1f)) {
-            Text(title, color = content, fontSize = 18.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.02).em)
-            subtitle?.let { Text(it, color = content.copy(alpha = 0.7f), fontSize = 13.sp, lineHeight = 16.sp) }
+        // The space above the title's capitals and below the subtitle's descenders is trimmed, and the
+        // lines raised a little (the typeface sits low in its line), so the text sits in the middle of
+        // the button, level with the mark.
+        Column(Modifier.weight(1f).offset(y = (-2.5).dp)) {
+            Text(
+                title,
+                color = content,
+                fontSize = 18.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = (-0.02).em,
+                style = LocalTextStyle.current.copy(lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.FirstLineTop)),
+            )
+            subtitle?.let {
+                Text(
+                    it,
+                    color = content.copy(alpha = 0.7f),
+                    fontSize = 13.sp,
+                    lineHeight = 16.sp,
+                    style = LocalTextStyle.current.copy(lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.LastLineBottom)),
+                )
+            }
         }
         Text("›", color = content, fontSize = 24.sp, fontWeight = FontWeight.Bold)
     }
