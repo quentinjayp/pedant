@@ -126,6 +126,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -571,7 +572,7 @@ internal fun HomeScreen(vm: AppViewModel) {
             BatteryNotice()
             ModelLoadingNotice(vm)
             HomeButton(
-                mark = "▶",
+                icon = { PlayIcon(it, Modifier.size(18.dp)) },
                 title = "Continue conversation",
                 subtitle = vm.continueSummary ?: "No conversation yet",
                 color = Pastel.Cta,
@@ -580,7 +581,6 @@ internal fun HomeScreen(vm: AppViewModel) {
                 onClick = vm::continueConversation,
             )
             HomeButton(
-                mark = "",
                 icon = { PlusIcon(it, Modifier.size(18.dp)) },
                 title = "New conversation",
                 subtitle = "Pick a scenario and language",
@@ -590,7 +590,7 @@ internal fun HomeScreen(vm: AppViewModel) {
                 onClick = vm::startNewConversation,
             )
             HomeButton(
-                mark = "▶",
+                icon = { PlayIcon(it, Modifier.size(18.dp)) },
                 title = "Continue lesson",
                 subtitle = vm.continueLessonSummary ?: "No lesson yet",
                 color = Pastel.Cta,
@@ -599,7 +599,7 @@ internal fun HomeScreen(vm: AppViewModel) {
                 onClick = vm::continueLesson,
             )
             HomeButton(
-                mark = "☰\uFE0E",
+                icon = { MenuIcon(it, Modifier.size(18.dp)) },
                 title = "Lessons",
                 subtitle = "Everyday phrases, topic by topic",
                 color = Pastel.Violet,
@@ -608,7 +608,6 @@ internal fun HomeScreen(vm: AppViewModel) {
                 onClick = vm::openLessons,
             )
             HomeButton(
-                mark = "",
                 icon = { GearIcon(it, Modifier.size(20.dp)) },
                 title = "Settings",
                 subtitle = null,
@@ -885,15 +884,14 @@ private fun BatteryNotice() {
  */
 @Composable
 private fun HomeButton(
-    mark: String,
+    /** The mark, drawn in the colour it's given. */
+    icon: @Composable (Color) -> Unit,
     title: String,
     subtitle: String?,
     color: Color,
     ink: Color,
     enabled: Boolean,
     onClick: () -> Unit,
-    /** Drawn in place of [mark], in the colour it's given. */
-    icon: (@Composable (Color) -> Unit)? = null,
 ) {
     val content = if (enabled) ink else Pastel.Outline
     Row(
@@ -907,10 +905,11 @@ private fun HomeButton(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Box(
-            Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(if (enabled) color else Pastel.White.copy(alpha = 0.6f)),
+            Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(Pastel.White.copy(alpha = if (enabled) 1f else 0.6f)),
             contentAlignment = Alignment.Center,
         ) {
-            if (icon != null) icon(content) else Text(mark, color = content, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            // In the button's own colour, on white; the white Settings button's in its ink.
+            icon(if (enabled && color != Pastel.White) color else content)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, color = content, fontSize = 18.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.02).em)
@@ -1618,6 +1617,35 @@ private fun MicIcon(color: Color, modifier: Modifier = Modifier) {
             style = Stroke(stroke, cap = StrokeCap.Round),
         )
         drawLine(color, Offset(w * 0.5f, h * 0.72f), Offset(w * 0.5f, h * 0.92f), stroke, StrokeCap.Round)
+    }
+}
+
+/** A play triangle, pointing right, with rounded corners; nudged right so it looks centred. */
+@Composable
+private fun PlayIcon(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val triangle = Path().apply {
+            moveTo(w * 0.22f, h * 0.1f)
+            lineTo(w * 0.92f, h * 0.5f)
+            lineTo(w * 0.22f, h * 0.9f)
+            close()
+        }
+        drawPath(triangle, color)
+        drawPath(triangle, color, style = Stroke(w * 0.12f, join = StrokeJoin.Round))
+    }
+}
+
+/** Three thick bars with round ends: a list. */
+@Composable
+private fun MenuIcon(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val stroke = size.height * 0.16f
+        val inset = stroke / 2
+        for (y in listOf(0.18f, 0.5f, 0.82f)) {
+            drawLine(color, Offset(inset, size.height * y), Offset(size.width - inset, size.height * y), stroke, StrokeCap.Round)
+        }
     }
 }
 
