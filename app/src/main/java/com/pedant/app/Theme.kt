@@ -85,6 +85,9 @@ val Jakarta = FontFamily(
     },
 )
 
+/** Potta One, the logo's typeface, for the app's name: cut down to the Latin letters. */
+val Potta = FontFamily(Font(R.font.potta_one))
+
 /** Material's type scale, in [Jakarta]. */
 private val JakartaTypography = Typography().run {
     fun TextStyle.jakarta() = copy(fontFamily = Jakarta)

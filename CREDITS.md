@@ -3,7 +3,8 @@
 Third-party work Pedant uses, and the licenses it's used under.
 
 - **Logo:** the capital P from [Potta One](https://fonts.google.com/specimen/Potta+One), by the
-  Potta Project Authors. SIL Open Font License 1.1; see
+  Potta Project Authors. The app's name at the top of the page is in Potta One too, bundled with the
+  app with only its Latin letters kept. SIL Open Font License 1.1; see
   [licenses/PottaOne-OFL.txt](licenses/PottaOne-OFL.txt).
 - **Typeface:** [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans), by the
   Plus Jakarta Sans Project Authors, bundled with the app. SIL Open Font License 1.1; see

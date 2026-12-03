@@ -324,13 +324,16 @@ private fun LogoTile() {
     }
 }
 
-/** A title block for a header: a small label over a large title, beside the app's mark. */
+/**
+ * A title block for a header: the app's name (in Potta One, the logo's typeface) over a large title,
+ * beside the app's mark.
+ */
 @Composable
 private fun HeaderTitle(label: String, title: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         LogoTile()
         Column {
-            SmallLabel(label)
+            Text(label, fontFamily = Potta, fontSize = 16.sp, color = Pastel.PrimaryDark)
             Text(title, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = Pastel.Ink)
         }
     }
