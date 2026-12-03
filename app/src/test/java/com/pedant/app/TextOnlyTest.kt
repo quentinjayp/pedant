@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
@@ -84,7 +85,7 @@ class TextOnlyTest {
     @Test
     fun modeMenu() {
         show()
-        compose.onNodeWithText("⚙︎").performClick()
+        compose.onNodeWithContentDescription("Conversation settings").performClick()
         compose.onNodeWithText("Text only").performClick()
         capture("02-mode-menu")
     }

@@ -114,6 +114,12 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.graphics.Matrix
+import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.PathEffect
@@ -601,7 +607,8 @@ internal fun HomeScreen(vm: AppViewModel) {
                 onClick = vm::openLessons,
             )
             HomeButton(
-                mark = "⚙\uFE0E",
+                mark = "",
+                icon = { GearIcon(it, Modifier.size(20.dp)) },
                 title = "Settings",
                 subtitle = null,
                 color = Pastel.White,
@@ -884,6 +891,8 @@ private fun HomeButton(
     ink: Color,
     enabled: Boolean,
     onClick: () -> Unit,
+    /** Drawn in place of [mark], in the colour it's given. */
+    icon: (@Composable (Color) -> Unit)? = null,
 ) {
     val content = if (enabled) ink else Pastel.Outline
     Row(
@@ -900,7 +909,7 @@ private fun HomeButton(
             Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(if (enabled) color else Pastel.White.copy(alpha = 0.6f)),
             contentAlignment = Alignment.Center,
         ) {
-            Text(mark, color = content, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            if (icon != null) icon(content) else Text(mark, color = content, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, color = content, fontSize = 18.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.02).em)
@@ -1096,7 +1105,7 @@ private fun ScenarioHeader(scenario: Scenario, language: Language?) {
 @Composable
 private fun GearButton(onClick: () -> Unit) {
     RoundButton(onClick) {
-        Text("⚙\uFE0E", fontSize = 18.sp, color = Pastel.Ink)
+        GearIcon(Pastel.Ink, Modifier.size(20.dp).semantics { contentDescription = "Conversation settings" })
     }
 }
 
@@ -1608,6 +1617,31 @@ private fun MicIcon(color: Color, modifier: Modifier = Modifier) {
             style = Stroke(stroke, cap = StrokeCap.Round),
         )
         drawLine(color, Offset(w * 0.5f, h * 0.72f), Offset(w * 0.5f, h * 0.92f), stroke, StrokeCap.Round)
+    }
+}
+
+/** A gear, for settings: a solid wheel with eight broad teeth and a hole in the middle. */
+@Composable
+private fun GearIcon(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val c = center
+        val r = size.minDimension / 2
+        val teeth = Path()
+        for (i in 0 until 8) {
+            val tooth = Path().apply {
+                addRoundRect(RoundRect(c.x - r * 0.17f, c.y - r, c.x + r * 0.17f, c.y, CornerRadius(r * 0.06f)))
+                transform(Matrix().apply {
+                    translate(c.x, c.y)
+                    rotateZ(i * 45f)
+                    translate(-c.x, -c.y)
+                })
+            }
+            teeth.op(teeth, tooth, PathOperation.Union)
+        }
+        val wheel = Path().apply { addOval(Rect(c, r * 0.74f)) }
+        val hole = Path().apply { addOval(Rect(c, r * 0.3f)) }
+        val gear = Path().apply { op(teeth, wheel, PathOperation.Union) }
+        drawPath(Path().apply { op(gear, hole, PathOperation.Difference) }, color)
     }
 }
 
