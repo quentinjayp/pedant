@@ -73,7 +73,7 @@ data class SavedConversation(
 
         private fun chatItem(o: JSONObject): ChatItem = when (o.getString("type")) {
             "user" -> ChatItem.User(o.getString("text"))
-            "spoken" -> ChatItem.Spoken(o.getString("text"))
+            "spoken" -> ChatItem.Spoken(o.getString("text"), o.optBoolean("typed"))
             "tutor" -> ChatItem.Tutor(o.getString("reply"), o.optStringOrNull("english"))
             "say" -> ChatItem.Say(o.getString("english"), o.getString("phrase"))
             "attempt" -> ChatItem.Attempt(
@@ -132,7 +132,7 @@ data class SavedConversation(
 
     private fun json(item: ChatItem): JSONObject = when (item) {
         is ChatItem.User -> JSONObject().put("type", "user").put("text", item.text)
-        is ChatItem.Spoken -> JSONObject().put("type", "spoken").put("text", item.text)
+        is ChatItem.Spoken -> JSONObject().put("type", "spoken").put("text", item.text).put("typed", item.typed)
         is ChatItem.Tutor -> JSONObject().put("type", "tutor").put("reply", item.reply)
             .put("english", item.english)
         is ChatItem.Say -> JSONObject().put("type", "say").put("english", item.english).put("phrase", item.phrase)

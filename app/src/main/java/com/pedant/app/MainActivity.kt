@@ -1011,10 +1011,20 @@ private fun <T> SegmentedChoice(
 private fun BandChoice(vm: AppViewModel, modifier: Modifier = Modifier, track: Color = Pastel.White.copy(alpha = 0.85f)) =
     SegmentedChoice(vm.bandsOffered, vm.band, { it.title }, vm::chooseBand, modifier, track)
 
-/** Repeat word, Repeat phrase or Free talk. */
+/** Repeat word, Repeat phrase, Free talk or Text only. */
 @Composable
-private fun ModeChoice(vm: AppViewModel, modifier: Modifier = Modifier, track: Color = Pastel.White.copy(alpha = 0.85f)) =
-    SegmentedChoice(Mode.entries, vm.mode, { it.title }, vm::chooseMode, modifier, track)
+private fun ModeChoice(vm: AppViewModel, modifier: Modifier = Modifier, background: Color = Pastel.White.copy(alpha = 0.9f)) =
+    SearchDropdown(
+        Mode.entries,
+        vm.mode,
+        placeholder = "Choose a mode",
+        title = { it.title },
+        searchText = { it.title },
+        onChoose = vm::chooseMode,
+        modifier = modifier,
+        searchable = false,
+        background = background,
+    )
 
 /** Formal or casual. */
 @Composable
@@ -1026,7 +1036,7 @@ private fun RegisterChoice(vm: AppViewModel, modifier: Modifier = Modifier, trac
 private fun ConversationSettings(vm: AppViewModel, onClose: () -> Unit) {
     PopupCard("Conversation settings", onClose) {
         SmallLabel("Mode", Pastel.InkSoft)
-        ModeChoice(vm, track = Pastel.SurfaceContainer)
+        ModeChoice(vm, background = Pastel.SurfaceContainer)
         Text(vm.mode.about, fontSize = 12.sp, color = Pastel.InkSoft)
         // Only for a language with a formal "you" in use; the others are held in the formal register.
         if (vm.language?.formal != false) {
@@ -1244,7 +1254,8 @@ private fun ScenarioCard(
 
 /**
  * A choice among many [options]: a row showing the chosen one, which opens a menu of them under
- * it, with a search box at the top that narrows the menu to what matches, ignoring accents.
+ * it, with a search box at the top (if [searchable]) that narrows the menu to what matches,
+ * ignoring accents.
  */
 @Composable
 private fun <T> SearchDropdown(
@@ -1258,6 +1269,9 @@ private fun <T> SearchDropdown(
     /** A second, quieter text beside the title, like a language's own name for itself. */
     detail: (T) -> String? = { null },
     enabled: Boolean = true,
+    /** Whether the menu has the search box, which a short list doesn't need. */
+    searchable: Boolean = true,
+    background: Color = Pastel.White.copy(alpha = 0.9f),
 ) {
     var open by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
@@ -1267,7 +1281,7 @@ private fun <T> SearchDropdown(
             Modifier
                 .fillMaxWidth()
                 .onSizeChanged { width = it.width }
-                .card(Pastel.White.copy(alpha = 0.9f), shape = RoundedCornerShape(16.dp))
+                .card(background, shape = RoundedCornerShape(16.dp))
                 .clickable(enabled = enabled) {
                     query = ""
                     open = true
@@ -1293,7 +1307,7 @@ private fun <T> SearchDropdown(
             shape = RoundedCornerShape(16.dp),
             containerColor = Pastel.White,
         ) {
-            OutlinedTextField(
+            if (searchable) OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
                 placeholder = { Text("Search", color = Pastel.InkSoft) },
@@ -1342,7 +1356,7 @@ private fun <T> SearchDropdown(
 // ---- Conversation ---------------------------------------------------------------------------
 
 @Composable
-private fun ConversationScreen(vm: AppViewModel) {
+internal fun ConversationScreen(vm: AppViewModel) {
     // The "finishing a reply" notice needs permission to show.
     val askNotifications = rememberNotificationPermission()
     LaunchedEffect(Unit) { askNotifications() }
@@ -1371,7 +1385,14 @@ private fun ConversationScreen(vm: AppViewModel) {
     BackHandler(onBack = vm::goHome)
     vm.practice?.let { PracticeWindow(vm, it) }
     vm.lookup?.let {
-        WordBubble(it, appBusy = vm.busy != Busy.Idle, own = vm.own, onLookUp = vm::lookUp, onHear = vm::hearWord, onClose = vm::closeLookup)
+        WordBubble(
+            it,
+            appBusy = vm.busy != Busy.Idle,
+            own = vm.own,
+            onLookUp = vm::lookUp,
+            onHear = if (vm.mode.speaks) vm::hearWord else null,
+            onClose = vm::closeLookup,
+        )
     }
     var settingsOpen by remember { mutableStateOf(false) }
     if (settingsOpen) ConversationSettings(vm) { settingsOpen = false }
@@ -1416,12 +1437,12 @@ private fun ConversationScreen(vm: AppViewModel) {
                 ChevronButton(Chevron.Down, vm::toggleDock, Modifier.size(28.dp))
             }
             HintLine(vm, Modifier.padding(top = 6.dp, bottom = 4.dp))
-            MicButton(vm)
+            if (vm.mode.speaks) MicButton(vm)
         },
         overlay = {
             // Folded away: the talk button alone, where it sits in the footer, and a chevron to unfold it.
             AnimatedVisibility(
-                floatingShown,
+                floatingShown && vm.mode.speaks,
                 Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp),
                 enter = fadeIn(tween(FOOTER_FADE_MS)),
                 exit = fadeOut(tween(FOOTER_FADE_MS)),
@@ -1466,7 +1487,7 @@ private fun ConversationScreen(vm: AppViewModel) {
                     is ChatItem.Spoken -> Bubble(
                         item.text,
                         mine = true,
-                        label = "You said in ${vm.language?.englishName ?: "the language"}",
+                        label = (if (item.typed) "You wrote in " else "You said in ") + (vm.language?.englishName ?: "the language"),
                         onWord = vm::openWord,
                     )
                     is ChatItem.Tutor -> if (item.reply.isNotEmpty()) {
@@ -2317,7 +2338,8 @@ private fun WordBubble(
     /** The learner's own language: English gets the "Sounds like" respelling. */
     own: Language,
     onLookUp: (word: String, sentence: String) -> Unit,
-    onHear: (String, Boolean) -> Unit,
+    /** Says a word, slowly or not; null where nothing is said (Text only). */
+    onHear: ((String, Boolean) -> Unit)?,
     onClose: () -> Unit,
 ) {
     val words = remember(lookup.sentence) { wordsOf(lookup.sentence) }
@@ -2330,7 +2352,7 @@ private fun WordBubble(
         if (words.isEmpty()) return
         position = Math.floorMod(i, words.size)
         onLookUp(words[position], lookup.sentence)
-        onHear(words[position], false)
+        onHear?.invoke(words[position], false)
     }
     PopupCard(
         "Word lookup",
@@ -2356,7 +2378,7 @@ private fun WordBubble(
     ) {
         // Scrolls on its own, so a long entry never pushes the rest of the bubble away.
         WordMeaning(lookup, appBusy, own, maxHeight = 240.dp)
-        Row(
+        if (onHear != null) Row(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Pastel.Bg)
                 .padding(horizontal = 14.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -2494,7 +2516,7 @@ private fun EditLineDialog(original: String, own: Language, onSave: (String) -> 
         titleContentColor = Pastel.Ink,
         shape = RoundedCornerShape(28.dp),
         title = { Text("Edit what you said", fontWeight = FontWeight.ExtraBold) },
-        text = { OwnLanguageField(text, { text = it }, own, Modifier.fillMaxWidth(), singleLine = false) },
+        text = { TypeField(text, { text = it }, own, Modifier.fillMaxWidth(), singleLine = false) },
         confirmButton = {
             PillButton("Translate again", { onSave(text) }, enabled = text.isNotBlank() && text.trim() != original)
         },
@@ -2503,9 +2525,10 @@ private fun EditLineDialog(original: String, own: Language, onSave: (String) -> 
 }
 
 @Composable
-private fun OwnLanguageField(
+private fun TypeField(
     value: String,
     onValueChange: (String) -> Unit,
+    /** The language to type in, named in the placeholder. */
     own: Language,
     modifier: Modifier = Modifier,
     singleLine: Boolean = true,
@@ -2528,22 +2551,29 @@ private fun OwnLanguageField(
 }
 
 /**
- * The English text box, or Hear again / Skip while practising a phrase. Free talk has no text box:
- * the learner speaks in the language.
+ * The text box in the learner's own language, or Hear again / Skip while practising a phrase. Free
+ * talk has no text box: the learner speaks in the language. Text only's is in the language.
  */
 @Composable
 private fun LearningControls(vm: AppViewModel) {
     if (vm.busy != Busy.Idle) return
     if (vm.drillPhrase == null && vm.mode == Mode.FreeTalk) return
+    // A phrase under way is skipped on the way into Text only (see AppViewModel.chooseMode).
+    if (vm.drillPhrase != null && vm.mode == Mode.TextOnly) return
     if (vm.drillPhrase == null) {
+        val textOnly = vm.mode == Mode.TextOnly
         var text by remember { mutableStateOf("") }
+        fun send() {
+            if (textOnly) vm.submitTyped(text) else vm.submitEnglish(text)
+            text = ""
+        }
         Row(
             Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            OwnLanguageField(text, { text = it }, vm.own, Modifier.weight(1f))
-            PillButton("Send", { vm.submitEnglish(text); text = "" }, enabled = text.isNotBlank())
+            TypeField(text, { text = it }, if (textOnly) vm.language ?: vm.own else vm.own, Modifier.weight(1f))
+            PillButton("Send", ::send, enabled = text.isNotBlank())
         }
     } else {
         // Skip sits outside the scrolling row so it's always on screen.

@@ -31,7 +31,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - The speech recognizer loads only while the learner talks, and not for a word tried in the practice window, which only ZIPA hears.
   - ONNX Runtime's memory pool is off for the speech recognizer, ZIPA and Piper. With it on, Piper and ZIPA held 859 MB after a little use, against 453 MB with it off, and Piper's grew by about 160 MB at each of its first runs; none was slower without it.
   - When a model or a Gemma conversation is given back, the memory it freed is given back to the phone straight away. The memory allocator otherwise keeps it for a while: the speech recognizer's 358 MB took 5–10 s to reach the phone, while Gemma was already translating.
-  - ZIPA is released after long audio, and isn't loaded in Free talk, which doesn't grade sounds (something there that needs it, such as the quiz, loads it then).
+  - ZIPA is released after long audio, and isn't loaded in Free talk or Text only, which don't grade sounds (something there that needs it, such as the quiz, loads it then).
   - ZIPA isn't loaded for the learner's own line, which isn't graded: the tap loads only the speech recognizer, and ZIPA loads once Gemma has written the translation, while Piper reads the phrase. In the parts test that made the translation 0.6–1.1 s faster (the tap pushed 6–20 MB of Gemma's model out instead of 326–556 MB), and the speech recognizer was ready after 1.1–1.2 s instead of 1.9–2.3 s; with a 3.8 s phrase, the expected sounds were still ready before Piper finished reading it. Taps for a try load both.
   - ZIPA is given back while Gemma replies, and loaded again at the next tap, alongside the speech recognizer, while the learner speaks. In the parts test, with ZIPA kept loaded, loading it pushed 713 MB of Gemma's model out, and a three-sentence reply was written by 7.6 s and translated by 15.4 s; with ZIPA given back, by 5.5 s and 11.5 s. At the tap the speech recognizer is then ready after 1.7 s instead of 1.1 s, and ZIPA after 2.3 s.
   - Gemma keeps no spare copy of the conversation: it used to keep the conversation's start, so starting the same choices again was faster.
@@ -71,11 +71,14 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   3. The learner repeats it until it's right.
   4. The tutor replies.
 - **Modes:**
-  - **Named for the help they give,** from the most to none: Repeat word, Repeat phrase and Free talk (Repeat word and Repeat phrase were Beginner and Intermediate).
+  - **Named for the help they give,** from the most to none: Repeat word, Repeat phrase, Free talk and Text only (Repeat word and Repeat phrase were Beginner and Intermediate). Chosen from a dropdown, in New conversation and the conversation's settings.
   - **Repeat word:** word by word first, on a full-screen page with the phrase at the top, each word's IPA, its "sounds like" respelling and its meaning. Skip is offered after 2 failed tries at a word. Then the whole phrase.
   - **Repeat phrase:** the whole phrase straight away.
   - **Free talk:** the learner says what they want in the language. What the speech recognizer heard is shown, its words tappable, and goes straight to the tutor, who replies. Nothing is repeated or graded, there's no text box, and the quiz isn't made from it.
     - The speech recognizer is Omnilingual 300M, as in the other modes. A long turn is recorded and heard whole; cutting it at pauses is on the roadmap, for if long turns fail.
+  - **Text only:** Free talk typed. The learner types in the language and the tutor replies in writing. The voice isn't downloaded or loaded (one left loaded is given back), and neither the speech recognizer nor ZIPA is loaded. Nothing is said: replies and tapped words aren't played, and the word lookup has no Hear it buttons. A word with no IPA from the dictionary or espeak-ng goes without one, rather than ZIPA's.
+    - **Switching modes in a conversation:** a phrase under way when Text only is chosen is skipped, as Skip does; one saved under way is skipped when the conversation is continued in Text only. Switching out of Text only loads the voice once the app is idle.
+    - **The quiz:** a quiz started in Text only has no "What did you hear?" or "Say it from memory" questions and goes without the voice. As in Free talk, a Text only conversation gives the quiz no phrases.
   - **Conversation-only mode:** removed.
 - **Skip:** offered after 2 failed tries at a phrase.
 - **Failed tries:** only the latest one is kept in the conversation.

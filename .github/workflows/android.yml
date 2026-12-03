@@ -70,7 +70,7 @@ jobs:
         run: |
           set -o pipefail
           for attempt in 1 2 3; do
-            if ./gradlew --no-daemon :app:testDebugUnitTest --tests 'com.pedant.app.Quiz*' --tests 'com.pedant.app.WordMeaning*' --tests 'com.pedant.app.NewConversation*' --tests 'com.pedant.app.Lesson*' -Proborazzi.test.record=true 2>&1 | tee test-run.log; then
+            if ./gradlew --no-daemon :app:testDebugUnitTest --tests 'com.pedant.app.Quiz*' --tests 'com.pedant.app.WordMeaning*' --tests 'com.pedant.app.NewConversation*' --tests 'com.pedant.app.Lesson*' --tests 'com.pedant.app.TextOnly*' -Proborazzi.test.record=true 2>&1 | tee test-run.log; then
               exit 0
             fi
             if ! grep -q MavenArtifactFetcher test-run.log; then

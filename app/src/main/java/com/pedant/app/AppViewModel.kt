@@ -92,7 +92,7 @@ sealed interface ChatItem {
     /** What the learner typed, in English. */
     data class User(val text: String) : ChatItem
     /** What the learner said in the language, as the speech recognizer heard it (Free talk). */
-    data class Spoken(val text: String) : ChatItem
+    data class Spoken(val text: String, val typed: Boolean = false) : ChatItem
     data class Tutor(val reply: String, val english: String? = null) : ChatItem
     /** The phrase to say, translated from what the learner wanted to say. */
     data class Say(val english: String, val phrase: String) : ChatItem
@@ -383,7 +383,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var own by mutableStateOf(ownSetting)
         private set
 
-    /** Beginner or Intermediate: how much help there is with each phrase. Remembered. */
+    /** How much help there is with each phrase, or none (Free talk, Text only). Remembered. */
     var mode by mutableStateOf(Mode.entries.firstOrNull { it.name == uiPrefs.getString("mode", null) } ?: Mode.Intermediate)
         private set
 
@@ -398,6 +398,32 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             language?.let { lang -> viewModelScope.launch(Dispatchers.Default) { prepareTranslation(lang) } }
         }
         if (!chosen.translatesAndGrades) tutor?.dropTranslation()
+        if (screen == Screen.Conversation) {
+            modeFit?.cancel()
+            modeFit = conversationScope.launch { fitVoiceToMode() }
+        }
+    }
+
+    /** The conversation being fitted to a newly chosen mode, once the app is idle. */
+    private var modeFit: Job? = null
+
+    /**
+     * Once the app is idle: into Text only, a phrase under way is skipped, since it can't be said;
+     * out of it, the voice is loaded, which Text only goes without.
+     */
+    private suspend fun fitVoiceToMode() {
+        snapshotFlow { busy }.first { it == Busy.Idle }
+        val lang = language ?: return
+        if (mode.speaks) {
+            if (tts != null && ttsVoice == lang.piperVoice) return
+            launchAction(Busy.Starting) {
+                step("Loading the voice…")
+                voiceFor(lang)?.let { loadVoice(lang, it) }
+            }
+        } else {
+            val d = drill ?: return
+            launchAction(Busy.Thinking) { skipPhrase(d) }
+        }
     }
 
     /**
@@ -529,6 +555,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         get() = when {
             busy != Busy.Idle -> status.text
             drillPhrase == null && mode == Mode.FreeTalk -> "Tap the button and say what you want in ${language?.englishName ?: "the language"}"
+            mode == Mode.TextOnly -> "Type what you want to say in ${language?.englishName ?: "the language"}"
             drillPhrase == null -> "Tap the button and say in ${own.englishName} what you want to say, or type it"
             else -> "Tap the button and say the phrase"
         }
@@ -823,7 +850,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * Opens a conversation in [lang]: a new one, or [resume] (the saved one). The page opens straight
-     * away; Gemma and the voice get ready behind it, and talking waits until they are.
+     * away; Gemma and the voice get ready behind it, and talking waits until they are. Text only goes
+     * without the voice: it isn't downloaded or loaded, and one left loaded is given back.
      */
     private fun startSession(lang: Language, resume: SavedConversation?) {
         error = null
@@ -831,7 +859,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             // Stop anything left from the last conversation before its voice is released.
             stopConversationWork()
             conversationScope.launch {
-                val voice = voiceFor(lang) ?: return@launch
+                val voice = if (mode.speaks) voiceFor(lang) ?: return@launch else null
+                if (voice == null) dropVoice()
                 // A continued conversation keeps the own language it started with; a new one takes the setting.
                 own = resume?.let { r -> LANGUAGES.firstOrNull { it.code == r.ownCode } } ?: ownSetting
                 quizOfferedAt = resume?.quizOfferedAt ?: 0
@@ -877,15 +906,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                                 prepareTranslation(lang)
                             }
                         }
-                        step("Loading the voice…")
-                        loadVoice(lang, voice)
+                        if (voice != null) {
+                            step("Loading the voice…")
+                            loadVoice(lang, voice)
+                        }
                         voiceLoaded = true
                         step(tutorStep)
                         when (start) {
                             is Start.Continue -> {
                                 // Back to the phrase being practised, with the tries made so far.
                                 modelsLoaded()
-                                start.saved.drillPhrase?.let { phrase ->
+                                // Text only can't say a phrase: one under way is skipped once Gemma is ready.
+                                if (voice == null) start.saved.drillPhrase?.let { phrase ->
+                                    gemmaReady.await()
+                                    chat += ChatItem.Note("Skipped")
+                                    phraseDone(phrase)
+                                }
+                                if (voice != null) start.saved.drillPhrase?.let { phrase ->
                                     step("Getting the phrase back…")
                                     drill = withContext(Dispatchers.Default) {
                                         val audio = checkNotNull(tts).synthesize(phrase)
@@ -907,7 +944,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                                 gemmaReady.await()
                             }
                             is Start.Opened -> {
-                                playOpening(start.key, voice, start.opening.reply)
+                                if (voice != null) playOpening(start.key, voice, start.opening.reply)
                                 busy = Busy.Starting
                                 step(tutorStep)
                                 gemmaReady.await()
@@ -965,6 +1002,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         screen = Screen.Conversation
         if (start is Start.Opened) chat += ChatItem.Tutor(start.opening.reply, start.opening.english)
         conversationScope.launch { checkDictionary(lang) }
+    }
+
+    /** Gives back the voice, if one is loaded. */
+    private suspend fun dropVoice() = withContext(Dispatchers.Default) {
+        tts?.release()
+        tts = null
+        ttsVoice = null
     }
 
     /** Loads [voice] for speaking [lang], unless it's the one already loaded. */
@@ -1241,7 +1285,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     d == null && mode == Mode.FreeTalk -> {
                         // Free talk: what was heard goes straight to the tutor, nothing to repeat.
                         val heard = withContext(Dispatchers.Default) { checkNotNull(stt).transcribe(audio.samples) }
-                        if (heard.isNotBlank()) freeTalk(heard)
+                        if (heard.isNotBlank()) freeTalk(heard, typed = false)
                     }
                     d == null -> {
                         // Waiting for English: only the words matter here.
@@ -1263,14 +1307,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The learner typed what they want to say. */
     fun submitEnglish(text: String) {
-        if (busy != Busy.Idle || drill != null || mode == Mode.FreeTalk || text.isBlank()) return
+        if (busy != Busy.Idle || drill != null || mode.talksFreely || text.isBlank()) return
         launchAction(Busy.Thinking) { translate(text.trim()) }
     }
 
-    /** Free talk: the learner said [heard] in the language, and the tutor answers it. */
-    private suspend fun freeTalk(heard: String) {
-        chat += ChatItem.Spoken(heard)
-        runTurn(Instructions.said(heard, register))
+    /** Text only: the learner typed [text] in the language. */
+    fun submitTyped(text: String) {
+        if (busy != Busy.Idle || drill != null || mode != Mode.TextOnly || text.isBlank()) return
+        launchAction(Busy.Thinking) { freeTalk(text.trim(), typed = true) }
+    }
+
+    /** Free talk or Text only: the learner said or [typed] [line] in the language, and the tutor answers it. */
+    private suspend fun freeTalk(line: String, typed: Boolean) {
+        chat += ChatItem.Spoken(line, typed)
+        runTurn(Instructions.said(line, register))
     }
 
     /** Plays the phrase again. */
@@ -1511,11 +1561,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * [word]'s IPA for the word bubble when the dictionary has none: espeak-ng's, as the voice is given
      * it (ZIPA's hearing of the voice mishears it: "mår" came out /voːl/); ZIPA's only if espeak-ng
-     * can't be used.
+     * can't be used, and not in Text only, which loads neither the voice nor ZIPA.
      */
-    private fun wordIpa(lang: Language, word: String): String {
+    private fun wordIpa(lang: Language, word: String): String? {
         return runCatching { Phonemizer.ipa(store.espeakData, lang.espeakVoice, lang.espeakText(word)) }.getOrNull()
-            ?: SoundRecognizer.display(wordSounds(word))
+            ?: if (mode.speaks) SoundRecognizer.display(wordSounds(word)) else null
     }
 
     /** Looks up one word on its own, for a tapped word the sentence lookup missed. */
@@ -1589,7 +1639,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** A word tapped in the conversation: opens its bubble and says it at normal speed. */
     fun openWord(word: String, sentence: String) {
         lookUp(word, sentence)
-        hearWord(word, slow = false)
+        if (mode.speaks) hearWord(word, slow = false)
     }
 
     fun closeLookup() {
@@ -1637,8 +1687,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun skip() {
         val d = drill ?: return
         if (busy != Busy.Idle) return
+        launchAction(Busy.Thinking) { skipPhrase(d) }
+    }
+
+    private suspend fun skipPhrase(d: Drill) {
         chat += ChatItem.Note("Skipped")
-        launchAction(Busy.Thinking) { phraseDone(d.phrase) }
+        phraseDone(d.phrase)
     }
 
     /** Hears the recording with both Omnilingual (words) and ZIPA (sounds), side by side. */
@@ -1992,11 +2046,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * sentence as soon as Gemma has finished writing it, so the voice starts while the rest is
      * still being written. Then, as its own step written while the reply plays, the English
      * translation of the reply, which isn't kept in Gemma's conversation memory.
-     * [saveOpening] (key, voice) saves the answer and its audio as the opening for those choices.
+     * [saveOpening] (key, voice) saves the answer and its audio as the opening for those choices (the
+     * answer alone with no voice). In Text only nothing is said.
      */
     private suspend fun runTurn(
         message: String,
-        saveOpening: Pair<String, String>? = null,
+        saveOpening: Pair<String, String?>? = null,
     ): Unit = Profile.section("Turn: Gemma's reply") {
         busy = Busy.Thinking
         step("The tutor is reading…")
@@ -2012,18 +2067,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         try {
             val lang = checkNotNull(language)
             var reply = ""
-            val voice = checkNotNull(tts)
+            val voice = if (mode.speaks) checkNotNull(tts) else null
             val spoken = mutableListOf<Audio>()
             var english: String? = null
             coroutineScope {
                 // The voice makes each finished sentence's audio while Gemma writes the next...
                 val sentences = Channel<String>(Channel.UNLIMITED)
                 val clips = Channel<Audio>(Channel.UNLIMITED)
-                launch(Dispatchers.Default) {
+                if (voice != null) launch(Dispatchers.Default) {
                     for (sentence in sentences) {
                         ensureActive()
                         clips.send(voice.synthesize(sentence.trim()))
                     }
+                    clips.close()
+                } else {
                     clips.close()
                 }
                 // ...and says them in order.
@@ -2033,7 +2090,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         busy = Busy.Speaking
                         step("Reading the reply…")
                         spoken += clip
-                        voice.play(clip)
+                        voice?.play(clip)
                     }
                 }
                 diagnostics.step = "Generating a reply with Gemma"
@@ -2083,10 +2140,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 extra.await()
             }
-            if (saveOpening != null && reply.isNotBlank() && spoken.isNotEmpty()) {
+            if (saveOpening != null && reply.isNotBlank()) {
                 openings.save(saveOpening.first, Opening(reply, english))
                 // The sentences' audio, joined into one.
-                openings.saveAudio(saveOpening.first, saveOpening.second, checkNotNull(joined(spoken)))
+                saveOpening.second?.takeIf { spoken.isNotEmpty() }?.let { openings.saveAudio(saveOpening.first, it, checkNotNull(joined(spoken))) }
             }
         } catch (e: CancellationException) {
             throw e
@@ -2409,12 +2466,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             conversationScope.launch {
                 busy = Busy.Starting
                 try {
-                    val voice = voiceFor(lang) ?: run {
+                    // Text only's quiz has nothing to hear, so it goes without the voice.
+                    val voice = if (checkNotNull(quiz).mode.speaks) voiceFor(lang) ?: run {
                         quizError = error
                         return@launch
-                    }
+                    } else null
                     modelsLoaded()
-                    loadVoice(lang, voice)
+                    if (voice != null) loadVoice(lang, voice) else dropVoice()
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Throwable) {
@@ -2466,6 +2524,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             .filter { it != QuizKind.Article || lang.articles.isNotEmpty() }
             .filter { it != QuizKind.Finals || lang.finalConsonants }
             .filter { it != QuizKind.Register }
+            // Nothing to hear or say after Text only.
+            .filter { q.mode.speaks || (it != QuizKind.Heard && it != QuizKind.Speak) }
             .filter { it != QuizKind.Match || asked[it] == null }
             .shuffled()
             .sortedBy { asked[it] ?: 0 }
@@ -2631,6 +2691,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             register = Register.Formal
             screen = Screen.PickLanguage
         }
+    }
+
+    /** For the screenshot tests: shows a conversation in [lang] of [items], in [chosen] mode. */
+    @androidx.annotation.VisibleForTesting
+    internal fun showConversationForTest(lang: Language, items: List<ChatItem>, chosen: Mode) {
+        mode = chosen
+        language = lang
+        chat.clear()
+        chat.addAll(items)
+        screen = Screen.Conversation
     }
 
     /** For the screenshot tests: shows [quiz] on [lang], with the question on screen answered [answer], or [offer] offered. */
