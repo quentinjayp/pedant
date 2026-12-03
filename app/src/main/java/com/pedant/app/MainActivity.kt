@@ -580,7 +580,8 @@ internal fun HomeScreen(vm: AppViewModel) {
                 onClick = vm::continueConversation,
             )
             HomeButton(
-                mark = "+",
+                mark = "",
+                icon = { PlusIcon(it, Modifier.size(18.dp)) },
                 title = "New conversation",
                 subtitle = "Pick a scenario and language",
                 color = Pastel.Primary,
@@ -1617,6 +1618,17 @@ private fun MicIcon(color: Color, modifier: Modifier = Modifier) {
             style = Stroke(stroke, cap = StrokeCap.Round),
         )
         drawLine(color, Offset(w * 0.5f, h * 0.72f), Offset(w * 0.5f, h * 0.92f), stroke, StrokeCap.Round)
+    }
+}
+
+/** A plus, drawn so it sits in the middle (the font's sits low): two thick bars with round ends. */
+@Composable
+private fun PlusIcon(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val stroke = size.minDimension * 0.22f
+        val inset = stroke / 2
+        drawLine(color, Offset(inset, center.y), Offset(size.width - inset, center.y), stroke, StrokeCap.Round)
+        drawLine(color, Offset(center.x, inset), Offset(center.x, size.height - inset), stroke, StrokeCap.Round)
     }
 }
 
