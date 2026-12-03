@@ -1,9 +1,16 @@
 package com.pedant.app
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontWeight
 
 /**
  * The app's soft pastel palette: a mist-blue canvas, pastel cyan as the main colour, pastel violet
@@ -66,6 +73,30 @@ object LogoColors {
     val Cyan = Color(0xFF00E4FF)
 }
 
+/**
+ * Plus Jakarta Sans, the app's typeface, bundled since the app works offline: one variable font,
+ * set to each weight the app uses. Scripts it lacks (Greek, Cyrillic, Devanagari, Chinese) are drawn
+ * in the phone's own font.
+ */
+@OptIn(ExperimentalTextApi::class)
+val Jakarta = FontFamily(
+    listOf(400, 500, 600, 700, 800).map { w ->
+        Font(R.font.plus_jakarta_sans, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w)))
+    },
+)
+
+/** Material's type scale, in [Jakarta]. */
+private val JakartaTypography = Typography().run {
+    fun TextStyle.jakarta() = copy(fontFamily = Jakarta)
+    Typography(
+        displayLarge = displayLarge.jakarta(), displayMedium = displayMedium.jakarta(), displaySmall = displaySmall.jakarta(),
+        headlineLarge = headlineLarge.jakarta(), headlineMedium = headlineMedium.jakarta(), headlineSmall = headlineSmall.jakarta(),
+        titleLarge = titleLarge.jakarta(), titleMedium = titleMedium.jakarta(), titleSmall = titleSmall.jakarta(),
+        bodyLarge = bodyLarge.jakarta(), bodyMedium = bodyMedium.jakarta(), bodySmall = bodySmall.jakarta(),
+        labelLarge = labelLarge.jakarta(), labelMedium = labelMedium.jakarta(), labelSmall = labelSmall.jakarta(),
+    )
+}
+
 @Composable
 fun PedantTheme(content: @Composable () -> Unit) {
     MaterialTheme(
@@ -96,6 +127,7 @@ fun PedantTheme(content: @Composable () -> Unit) {
             outline = Pastel.Outline,
             outlineVariant = Pastel.OutlineSoft,
         ),
+        typography = JakartaTypography,
         content = content,
     )
 }

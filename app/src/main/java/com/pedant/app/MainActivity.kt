@@ -143,6 +143,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -552,7 +553,7 @@ private fun ModelLoadingNotice(vm: AppViewModel) {
 
 /** The home page: continue the last conversation (when there is one) or start a new one. */
 @Composable
-private fun HomeScreen(vm: AppViewModel) {
+internal fun HomeScreen(vm: AppViewModel) {
     AppScreen(header = { HeaderTitle("Pedant", "Ready to speak?") }) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
@@ -898,9 +899,9 @@ private fun HomeButton(
         ) {
             Text(mark, color = content, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
-        Column(Modifier.weight(1f)) {
-            Text(title, color = content, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-            subtitle?.let { Text(it, color = content.copy(alpha = 0.9f), fontSize = 12.sp) }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, color = content, fontSize = 18.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.02).em)
+            subtitle?.let { Text(it, color = content.copy(alpha = 0.7f), fontSize = 13.sp, lineHeight = 16.sp) }
         }
         Text("›", color = content, fontSize = 24.sp, fontWeight = FontWeight.Bold)
     }

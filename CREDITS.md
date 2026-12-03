@@ -5,6 +5,9 @@ Third-party work Pedant uses, and the licenses it's used under.
 - **Logo:** the capital P from [Potta One](https://fonts.google.com/specimen/Potta+One), by the
   Potta Project Authors. SIL Open Font License 1.1; see
   [licenses/PottaOne-OFL.txt](licenses/PottaOne-OFL.txt).
+- **Typeface:** [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans), by the
+  Plus Jakarta Sans Project Authors, bundled with the app. SIL Open Font License 1.1; see
+  [licenses/PlusJakartaSans-OFL.txt](licenses/PlusJakartaSans-OFL.txt).
 - **Telling speech from silence:** [Silero VAD](https://github.com/snakers4/silero-vad), by the
   Silero Team, bundled with the app as packaged by sherpa-onnx. MIT License; see
   [licenses/SileroVAD-MIT.txt](licenses/SileroVAD-MIT.txt).
