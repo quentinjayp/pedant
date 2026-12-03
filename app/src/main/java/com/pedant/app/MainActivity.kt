@@ -564,9 +564,7 @@ private fun HomeScreen(vm: AppViewModel) {
                 mark = "▶",
                 title = "Continue conversation",
                 subtitle = vm.continueSummary ?: "No conversation yet",
-                // The light and dark of the other buttons the other way round.
-                color = ContinueLight,
-                tile = Pastel.Cta,
+                color = Pastel.Cta,
                 ink = Pastel.CtaInk,
                 enabled = vm.canContinue,
                 onClick = vm::continueConversation,
@@ -584,9 +582,7 @@ private fun HomeScreen(vm: AppViewModel) {
                 mark = "▶",
                 title = "Continue lesson",
                 subtitle = vm.continueLessonSummary ?: "No lesson yet",
-                // The light and dark of the other buttons the other way round.
-                color = ContinueLight,
-                tile = Pastel.Cta,
+                color = Pastel.Cta,
                 ink = Pastel.CtaInk,
                 enabled = vm.continueLessonSummary != null,
                 onClick = vm::continueLesson,
@@ -871,10 +867,10 @@ private fun BatteryNotice() {
     )
 }
 
-/** The Continue buttons' colour: the main action's orange, lightened as the other buttons' squares are. */
-private val ContinueLight = Pastel.White.copy(alpha = 0.5f).compositeOver(Pastel.Cta)
-
-/** A large home-page button with a mark, a title and, optionally, a line of explanation. */
+/**
+ * A large home-page button with a mark, a title and, optionally, a line of explanation: [color]
+ * lightened, with the mark's square in [color] itself.
+ */
 @Composable
 private fun HomeButton(
     mark: String,
@@ -884,22 +880,20 @@ private fun HomeButton(
     ink: Color,
     enabled: Boolean,
     onClick: () -> Unit,
-    /** The mark's square; a lighter shade of [color] if null. */
-    tile: Color? = null,
 ) {
     val content = if (enabled) ink else Pastel.Outline
     Row(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(if (enabled) color else Pastel.SurfaceContainer)
+            .background(if (enabled) Pastel.White.copy(alpha = 0.5f).compositeOver(color) else Pastel.SurfaceContainer)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Box(
-            Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(tile?.takeIf { enabled } ?: Pastel.White.copy(alpha = if (enabled) 0.5f else 0.6f)),
+            Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(if (enabled) color else Pastel.White.copy(alpha = 0.6f)),
             contentAlignment = Alignment.Center,
         ) {
             Text(mark, color = content, fontSize = 18.sp, fontWeight = FontWeight.Bold)
