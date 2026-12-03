@@ -34,6 +34,8 @@ object Pastel {
     val PrimaryDark = Color(0xFF09525E)
     val PrimaryContainer = Color(0xFFE0F9FD)
     val PrimaryInk = Color(0xFF063740)
+    /** The cyan deepened, for a mark on white. */
+    val Teal = Color(0xFF34BCD0)
 
     // Second colour: pastel violet.
     val Violet = Color(0xFFA89FF9)

@@ -583,11 +583,13 @@ internal fun HomeScreen(vm: AppViewModel) {
             HomeButton(
                 icon = { PlusIcon(it, Modifier.size(18.dp)) },
                 title = "New conversation",
-                subtitle = "Pick a scenario and language",
+                subtitle = "Scenario · Language",
                 color = Pastel.Primary,
                 ink = Pastel.PrimaryInk,
                 enabled = true,
                 onClick = vm::startNewConversation,
+                // Darker than the button's cyan, which is faint on white.
+                iconColor = Pastel.Teal,
             )
             HomeButton(
                 icon = { PlayIcon(it, Modifier.size(18.dp)) },
@@ -601,7 +603,7 @@ internal fun HomeScreen(vm: AppViewModel) {
             HomeButton(
                 icon = { MenuIcon(it, Modifier.size(18.dp)) },
                 title = "Lessons",
-                subtitle = "Everyday phrases, topic by topic",
+                subtitle = "Everyday phrases · By topic",
                 color = Pastel.Violet,
                 ink = Pastel.VioletInk,
                 enabled = true,
@@ -892,6 +894,8 @@ private fun HomeButton(
     ink: Color,
     enabled: Boolean,
     onClick: () -> Unit,
+    /** The mark's colour, if not [color]. */
+    iconColor: Color = color,
 ) {
     val content = if (enabled) ink else Pastel.Outline
     Row(
@@ -909,9 +913,9 @@ private fun HomeButton(
             contentAlignment = Alignment.Center,
         ) {
             // In the button's own colour, on white; the white Settings button's in its ink.
-            icon(if (enabled && color != Pastel.White) color else content)
+            icon(if (enabled && color != Pastel.White) iconColor else content)
         }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.weight(1f)) {
             Text(title, color = content, fontSize = 18.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.02).em)
             subtitle?.let { Text(it, color = content.copy(alpha = 0.7f), fontSize = 13.sp, lineHeight = 16.sp) }
         }
