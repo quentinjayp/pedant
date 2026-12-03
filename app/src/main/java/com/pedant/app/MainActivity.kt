@@ -581,8 +581,8 @@ private fun HomeScreen(vm: AppViewModel) {
                 mark = "▶",
                 title = "Continue lesson",
                 subtitle = vm.continueLessonSummary ?: "No lesson yet",
-                color = Pastel.Violet,
-                ink = Pastel.VioletInk,
+                color = Pastel.Cta,
+                ink = Pastel.CtaInk,
                 enabled = vm.continueLessonSummary != null,
                 onClick = vm::continueLesson,
             )
@@ -590,8 +590,8 @@ private fun HomeScreen(vm: AppViewModel) {
                 mark = "☰\uFE0E",
                 title = "Lessons",
                 subtitle = "Everyday phrases, topic by topic",
-                color = Pastel.Yellow,
-                ink = Pastel.YellowDark,
+                color = Pastel.Violet,
+                ink = Pastel.VioletInk,
                 enabled = true,
                 onClick = vm::openLessons,
             )
