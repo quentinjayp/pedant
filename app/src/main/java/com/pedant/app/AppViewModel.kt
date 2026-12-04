@@ -1054,6 +1054,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         screen = Screen.Home
     }
 
+    /** In setup, before the download starts: the Gemma model to download and use. */
+    fun chooseSetupGemma(model: Gemma) {
+        if (screen != Screen.Setup || progress != null) return
+        store.gemma = model
+        gemma = model
+    }
+
     /** Switches the tutor to [model] (already downloaded), loading it in place of the one in use. */
     fun selectGemma(model: Gemma) {
         if (model == gemma || model !in downloadedGemmas) return

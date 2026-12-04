@@ -22,7 +22,7 @@ data class HfFile(val repo: String, val path: String, val size: Long, val direct
 }
 
 /**
- * The Gemma models the tutor can run; chosen in Settings. [about] is shown there, and [setupSize]
+ * The Gemma models the tutor can run; chosen in setup, and in Settings. [about] is shown there, and [setupSize]
  * is the whole first download (this model plus the speech models).
  */
 enum class Gemma(val title: String, val repo: String, val dirName: String, val setupSize: String, val about: String?) {

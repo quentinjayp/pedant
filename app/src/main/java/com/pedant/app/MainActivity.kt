@@ -432,15 +432,33 @@ private fun PeachNotice(text: String, modifier: Modifier = Modifier) {
 // ---- Setup, loading and crash ---------------------------------------------------------------
 
 @Composable
-private fun SetupScreen(vm: AppViewModel) {
+internal fun SetupScreen(vm: AppViewModel) {
     AppScreen(header = { HeaderTitle("Pedant", "Set up") }) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text("Pedant runs entirely on your phone. First it needs to download its models (about ${vm.gemma.setupSize}):")
+            // The tutor's model: chosen here, as in Settings later.
+            Column(
+                Modifier.fillMaxWidth().card(Pastel.White, shape = RoundedCornerShape(20.dp)).padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                SearchDropdown(
+                    Gemma.entries,
+                    vm.gemma,
+                    placeholder = "Choose a model",
+                    title = { it.title },
+                    searchText = { it.title },
+                    onChoose = vm::chooseSetupGemma,
+                    enabled = vm.progress == null,
+                    searchable = false,
+                    background = Pastel.SurfaceContainer,
+                )
+                Text("the tutor: talks with you and explains", fontSize = 13.sp, color = Pastel.InkSoft)
+                vm.gemma.about?.let { Text(it, fontSize = 12.sp, color = Pastel.InkSoft) }
+            }
             listOf(
-                vm.gemma.title to "the tutor: talks with you and explains",
                 "Omnilingual ASR" to "hears the words you say",
                 "ZIPA" to "hears the sounds you make",
             ).forEach { (name, role) ->
