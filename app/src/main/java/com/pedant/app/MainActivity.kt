@@ -296,8 +296,8 @@ private fun Modifier.card(
 @Composable
 private fun HeaderTitle(label: String, title: String) {
     Column {
-        Text(label, fontFamily = Potta, fontSize = 16.sp, color = Pastel.PrimaryDark)
-        Text(title, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = Pastel.Ink)
+        Text(label, fontFamily = Potta, fontSize = 28.sp, color = Pastel.PrimaryDark)
+        Text(title, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Pastel.Ink)
     }
 }
 
