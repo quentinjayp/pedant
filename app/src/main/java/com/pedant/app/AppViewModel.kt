@@ -2747,6 +2747,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         lessonLanguage = lang
         lessonProgress.languageCode = lang.code
         lessonsDone = lessonProgress.done(lang.code)
+        if (screen == Screen.Lessons) startTourOnce()
+    }
+
+    /** The first time the Lessons page has a language: the tour of how lessons work opens by itself. */
+    private fun startTourOnce() {
+        if (lessonProgress.tourShown) return
+        val lang = lessonLanguage ?: return
+        val tour = Lessons.all.firstOrNull { it.tour } ?: return
+        lessonProgress.tourShown = true
+        startLesson(lang, tour)
     }
 
     /** What Continue lesson goes back to, for the home page ("French · Hello"), or null if there's none. */
@@ -2836,6 +2846,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         error = null
         lessonLanguage?.let { lessonsDone = lessonProgress.done(it.code) }
         screen = Screen.Lessons
+        startTourOnce()
     }
 
     /** From the home page: back to the lesson last left unfinished, or the next one. */
@@ -3145,6 +3156,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (lessonRun?.step !is LessonStep.Exercise || lessonAnswer != null) return
         lessonAnswer = answer
     }
+
+    /** What [item] is said as: the learner's own version of a personal phrase, once they've made one. */
+    fun lessonForms(item: LessonItem): List<String> = ownPhrases[item.phraseId]?.let(::listOf) ?: item.forms
 
     /** Says one of a quiz question's answers. */
     fun hearLessonAnswer(text: String) = hearWord(text, slow = false)

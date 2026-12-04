@@ -32,8 +32,12 @@ class LessonsTest {
 
     @Test
     fun theSourceHangsTogether() {
-        val ids = Lessons.all.flatMap { l -> l.phrases.map { it.id } }
+        val ids = Lessons.all.filterNot { it.tour }.flatMap { l -> l.phrases.map { it.id } }
         assertEquals("each phrase once", ids.size, ids.toSet().size)
+        val tour = Lessons.all.single { it.tour }
+        assertTrue("the tour is the first lesson", Lessons.all.first() == tour)
+        assertTrue("the tour's phrases are taught in other lessons", tour.phrases.all { it.id in ids })
+        for (lesson in Lessons.all) assertTrue("${lesson.id} says what it teaches", lesson.about.isNotBlank())
         for (lesson in Lessons.all) {
             assertTrue("${lesson.id} has a quiz", lesson.quiz.isNotEmpty())
             for (p in lesson.quiz) assertTrue("${lesson.id}: ${p.prompt}", p.answers.isNotEmpty() && p.answers.all { it in ids })
@@ -91,16 +95,28 @@ class LessonsTest {
     }
 
     @Test
-    fun aLessonIsItsPhrasesThenExercisesThenQuiz() {
+    fun aLessonIsItsOpeningThenPhrasesThenExercisesThenQuiz() {
         val hello = checkNotNull(Lessons.find("hello"))
         val steps = LessonMaker.steps(hello, lang("fr"), texts("fr"), texts("en"), Random(1))
         val kinds = steps.map { it::class }
-        assertEquals(kinds.sortedBy { listOf(LessonStep.Learn::class, LessonStep.Exercise::class, LessonStep.Recall::class).indexOf(it) }, kinds)
-        assertEquals(hello.phrases.size, steps.count { it is LessonStep.Learn })
+        assertEquals(LessonStep.Opening::class, kinds.first())
+        assertEquals(kinds.sortedBy { listOf(LessonStep.Opening::class, LessonStep.Learn::class, LessonStep.Exercise::class, LessonStep.Recall::class).indexOf(it) }, kinds)
+        // "Bonjour." is hello and good morning: taught once, with both meanings.
+        assertEquals(hello.phrases.size - 1, steps.count { it is LessonStep.Learn })
+        assertEquals("Hello. / Good morning.", steps.filterIsInstance<LessonStep.Learn>().single { it.item.forms == listOf("Bonjour.") }.item.meaning)
         assertTrue(steps.any { it is LessonStep.Exercise })
         assertEquals(hello.quiz.size, steps.count { it is LessonStep.Recall })
         val greeting = steps.filterIsInstance<LessonStep.Recall>().first()
         assertTrue("any of the lesson's greetings answers it", "Bonsoir." in greeting.answers)
+    }
+
+    @Test
+    fun exercisesRepeatTheirKindsWithoutTheSameKindTwiceInARow() {
+        val hello = checkNotNull(Lessons.find("hello"))
+        val questions = LessonMaker.steps(hello, lang("fr"), texts("fr"), texts("en"), Random(1)).mapNotNull { (it as? LessonStep.Exercise)?.question }
+        val kinds = questions.map { it.kind }
+        assertTrue("more than one of a kind", kinds.groupingBy { it }.eachCount().values.any { it > 1 })
+        assertTrue("never the same kind twice in a row", kinds.zipWithNext().none { (a, b) -> a == b })
     }
 
     @Test

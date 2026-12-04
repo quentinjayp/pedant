@@ -1,6 +1,32 @@
 {
- "_about": "The Pre-A1 lessons (docs/plans/pre-a1-lessons.md; DECISIONS.md, Pre-A1 lessons): fifteen topics in the order courses teach them, each with its lessons. Only the English source so far: each language's phrases are written from it (the plan's task 3). Common, everyday phrases, written for Pedant: the topics and their order are drawn from the research (docs/research/bands.md, Pre-A1), and nothing is copied from the courses' dialogues, characters or exercises. A phrase: id; en, the English source. register (informal or formal) marks a phrase taught as one register, in a lesson only for languages with a formal \"you\" (formalLanguagesOnly). addressed marks a phrase said to someone: in a language with a formal \"you\" (languages.json's formal) it's written in both forms, informal and formal, each labelled. aboutSelf marks a phrase the speaker says about themselves: in a gendered language (languages.json's gendered) it's written in both forms where the language's phrase takes the speaker's gender, and either counts. personal is the instruction for a phrase learners say about themselves in their own language, which Gemma translates; its en is the model (\"My name is …\"). {language} is the language learned, by name. note is for whoever writes a language's phrases. replies lists the phrases that answer a phrase (\"How are you?\": \"I'm fine, thank you.\"), in any lesson, for the exercises that complete an exchange or match questions with answers. A quiz question: prompt, asked with nothing shown and answered from memory; answers, the phrases that do it (any other answer is judged by Gemma). Each language's phrases are in lessons/<code>.json: a phrase's text; for an addressed phrase in a language with a formal \"you\", {\"informal\": …, \"formal\": …}; for an aboutSelf phrase that takes the speaker's gender (marked aboutSelf, or any other the language genders, like Portuguese \"obrigado\" and \"obrigada\"), [one form, the other form]; for a personal phrase, the model with … where the learner's own words go. A language without a formal \"you\" leaves out the lessons for formal languages only.",
+ "_about": "The Pre-A1 lessons (docs/plans/pre-a1-lessons.md; DECISIONS.md, Pre-A1 lessons): fifteen topics in the order courses teach them, each with its lessons, after Start here, whose one lesson (tour) is a tour of how lessons work, with tips at each stage. Only the English source so far: each language's phrases are written from it (the plan's task 3). Common, everyday phrases, written for Pedant: the topics and their order are drawn from the research (docs/research/bands.md, Pre-A1), and nothing is copied from the courses' dialogues, characters or exercises. A lesson's about says what it teaches, on its opening page. A phrase: id; en, the English source. register (informal or formal) marks a phrase taught as one register, in a lesson only for languages with a formal \"you\" (formalLanguagesOnly). addressed marks a phrase said to someone: in a language with a formal \"you\" (languages.json's formal) it's written in both forms, informal and formal, each labelled. aboutSelf marks a phrase the speaker says about themselves: in a gendered language (languages.json's gendered) it's written in both forms where the language's phrase takes the speaker's gender, and either counts. personal is the instruction for a phrase learners say about themselves in their own language, which Gemma translates; its en is the model (\"My name is …\"). {language} is the language learned, by name. note is for whoever writes a language's phrases. replies lists the phrases that answer a phrase (\"How are you?\": \"I'm fine, thank you.\"), in any lesson, for the exercises that complete an exchange or match questions with answers. A quiz question: prompt, asked with nothing shown and answered from memory; answers, the phrases that do it (any other answer is judged by Gemma). Each language's phrases are in lessons/<code>.json: a phrase's text; for an addressed phrase in a language with a formal \"you\", {\"informal\": …, \"formal\": …}; for an aboutSelf phrase that takes the speaker's gender (marked aboutSelf, or any other the language genders, like Portuguese \"obrigado\" and \"obrigada\"), [one form, the other form]; for a personal phrase, the model with … where the learner's own words go. A language without a formal \"you\" leaves out the lessons for formal languages only.",
  "topics": [
+  {
+   "id": "start",
+   "title": "Start here",
+   "lessons": [
+    {
+     "id": "intro",
+     "title": "How lessons work",
+     "tour": true,
+     "about": "A short tour of a lesson, with one phrase: hello. You hear it, say it, and see how you're graded.",
+     "phrases": [
+      {
+       "id": "hello",
+       "en": "Hello."
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Say hello.",
+       "answers": [
+        "hello"
+       ]
+      }
+     ]
+    }
+   ]
+  },
   {
    "id": "greetings",
    "title": "Greeting and taking leave",
@@ -8,6 +34,7 @@
     {
      "id": "hello",
      "title": "Hello",
+     "about": "Greetings for any time of day: what to say when you meet someone or walk into a shop.",
      "phrases": [
       {
        "id": "hello",
@@ -51,6 +78,7 @@
     {
      "id": "goodbye",
      "title": "Goodbye",
+     "about": "Ways to take leave, from a plain goodbye to wishing someone a nice day.",
      "phrases": [
       {
        "id": "goodbye",
@@ -93,6 +121,7 @@
     {
      "id": "formal-informal",
      "title": "Formal and informal",
+     "about": "The same greetings in two styles: casual for friends and family, formal for everyone else.",
      "formalLanguagesOnly": true,
      "phrases": [
       {
@@ -146,6 +175,7 @@
     {
      "id": "please-thanks",
      "title": "Please and thank you",
+     "about": "The polite words you'll use most: asking, thanking, and answering thanks.",
      "phrases": [
       {
        "id": "please",
@@ -189,6 +219,7 @@
     {
      "id": "sorry",
      "title": "Sorry and excuse me",
+     "about": "Apologising, and getting someone's attention politely.",
      "phrases": [
       {
        "id": "sorry",
@@ -218,6 +249,7 @@
     {
      "id": "yes-no",
      "title": "Yes and no",
+     "about": "Saying yes and no, and accepting or turning down an offer politely.",
      "phrases": [
       {
        "id": "yes",
@@ -260,6 +292,7 @@
     {
      "id": "name",
      "title": "Your name",
+     "about": "Saying your name and asking someone theirs. You say your own name.",
      "phrases": [
       {
        "id": "my-name-is",
@@ -293,6 +326,7 @@
     {
      "id": "pleased",
      "title": "Pleased to meet you",
+     "about": "What to say when you're introduced to someone, and how to answer.",
      "phrases": [
       {
        "id": "pleased-to-meet-you",
@@ -319,6 +353,7 @@
     {
      "id": "from",
      "title": "Where you're from",
+     "about": "Saying where you're from and where you live, and asking someone else.",
      "phrases": [
       {
        "id": "im-from",
@@ -358,6 +393,7 @@
     {
      "id": "spelling",
      "title": "Spelling",
+     "about": "Asking someone to spell a name or a word you didn't catch.",
      "phrases": [
       {
        "id": "how-do-you-spell-it",
@@ -382,6 +418,7 @@
     {
      "id": "age",
      "title": "Your age",
+     "about": "Saying how old you are, and asking someone's age.",
      "phrases": [
       {
        "id": "im-years-old",
@@ -421,6 +458,7 @@
     {
      "id": "asking",
      "title": "Asking",
+     "about": "Asking how someone is: one of the first things said after hello.",
      "phrases": [
       {
        "id": "how-are-you",
@@ -444,6 +482,7 @@
     {
      "id": "answering",
      "title": "Answering",
+     "about": "Answering “How are you?”, and asking it back.",
      "phrases": [
       {
        "id": "fine-thanks",
@@ -485,6 +524,7 @@
     {
      "id": "zero-to-ten",
      "title": "Zero to ten",
+     "about": "The numbers from zero to ten, which the bigger numbers are built on.",
      "phrases": [
       {
        "id": "n0",
@@ -555,6 +595,7 @@
     {
      "id": "eleven-to-hundred",
      "title": "Eleven to a hundred",
+     "about": "The numbers from eleven to a hundred: the teens and the tens.",
      "note": "Each language's tens and how it builds the numbers between them.",
      "phrases": [
       {
@@ -634,6 +675,7 @@
     {
      "id": "phone",
      "title": "Phone numbers",
+     "about": "Giving your phone number and asking for someone's.",
      "phrases": [
       {
        "id": "my-number-is",
@@ -661,6 +703,7 @@
     {
      "id": "prices",
      "title": "Prices",
+     "about": "Saying what something costs.",
      "phrases": [
       {
        "id": "it-costs",
@@ -691,6 +734,7 @@
     {
      "id": "days",
      "title": "Days",
+     "about": "The days of the week, today and tomorrow, and asking what day it is.",
      "phrases": [
       {
        "id": "monday",
@@ -757,6 +801,7 @@
     {
      "id": "time",
      "title": "The time",
+     "about": "Asking the time, and saying it on the hour and at half past.",
      "phrases": [
       {
        "id": "what-time-is-it",
@@ -793,6 +838,7 @@
     {
      "id": "date",
      "title": "The date",
+     "about": "The months, asking the date, and saying when your birthday is.",
      "phrases": [
       {
        "id": "january",
@@ -876,6 +922,7 @@
     {
      "id": "id-like",
      "title": "I'd like",
+     "about": "Asking politely for what you want in a shop.",
      "phrases": [
       {
        "id": "id-like-bread",
@@ -904,6 +951,7 @@
     {
      "id": "how-much",
      "title": "How much",
+     "about": "Asking what something costs, and saying it's too much.",
      "phrases": [
       {
        "id": "how-much-is-it",
@@ -935,6 +983,7 @@
     {
      "id": "ordering",
      "title": "Ordering food and drink",
+     "about": "Ordering in a café or restaurant, from a coffee to the bill.",
      "phrases": [
       {
        "id": "a-coffee",
@@ -972,6 +1021,7 @@
     {
      "id": "colours-sizes",
      "title": "Colours and sizes",
+     "about": "A few colours, and asking for something in another colour or size.",
      "phrases": [
       {
        "id": "red",
@@ -1031,6 +1081,7 @@
     {
      "id": "dont-understand",
      "title": "I don't understand",
+     "about": "What to say when you don't understand or don't know.",
      "phrases": [
       {
        "id": "i-dont-understand",
@@ -1062,6 +1113,7 @@
     {
      "id": "again",
      "title": "Again, slowly",
+     "about": "Asking someone to say it again, or more slowly.",
      "phrases": [
       {
        "id": "repeat-that",
@@ -1091,6 +1143,7 @@
     {
      "id": "how-do-you-say",
      "title": "How do you say…",
+     "about": "Asking what something means, or how to say it.",
      "phrases": [
       {
        "id": "how-do-you-say",
@@ -1119,6 +1172,7 @@
     {
      "id": "help",
      "title": "Help",
+     "about": "Asking for help, and saying you're lost.",
      "phrases": [
       {
        "id": "can-you-help-me",
@@ -1159,6 +1213,7 @@
     {
      "id": "what-is-this",
      "title": "What is this?",
+     "about": "Asking what something is called, and answering.",
      "phrases": [
       {
        "id": "what-is-this",
@@ -1195,6 +1250,7 @@
     {
      "id": "tired-happy",
      "title": "Tired, happy",
+     "about": "Saying how you feel: tired or happy.",
      "phrases": [
       {
        "id": "im-tired",
@@ -1225,6 +1281,7 @@
     {
      "id": "cold-hungry",
      "title": "Cold, hungry",
+     "about": "Saying you're cold, hot, hungry or thirsty.",
      "phrases": [
       {
        "id": "im-cold",
@@ -1265,6 +1322,7 @@
     {
      "id": "sick",
      "title": "Sick",
+     "about": "Saying you're ill or don't feel well.",
      "phrases": [
       {
        "id": "im-sick",
@@ -1295,6 +1353,7 @@
     {
      "id": "where-is",
      "title": "Where is…?",
+     "about": "Asking where a place is, and whether it's far.",
      "phrases": [
       {
        "id": "where-is-the-station",
@@ -1327,6 +1386,7 @@
     {
      "id": "directions",
      "title": "Directions",
+     "about": "Understanding and giving simple directions.",
      "phrases": [
       {
        "id": "turn-left",
@@ -1375,6 +1435,7 @@
     {
      "id": "agree-refuse",
      "title": "Yes please, no thank you",
+     "about": "Agreeing to something, gladly, or saying you can't.",
      "phrases": [
       {
        "id": "ok",
@@ -1413,6 +1474,7 @@
     {
      "id": "instructions",
      "title": "Simple instructions",
+     "about": "Short instructions you'll hear and use: wait, stop, come here, look.",
      "phrases": [
       {
        "id": "wait",
@@ -1459,6 +1521,7 @@
     {
      "id": "i-like",
      "title": "I like",
+     "about": "Saying what you like, love and don't like.",
      "phrases": [
       {
        "id": "i-like-music",
@@ -1492,6 +1555,7 @@
     {
      "id": "and-you-likes",
      "title": "And you?",
+     "about": "Asking someone what they like.",
      "phrases": [
       {
        "id": "what-do-you-like",
@@ -1523,6 +1587,7 @@
     {
      "id": "my-family",
      "title": "My family",
+     "about": "Introducing your family, and saying who's in it.",
      "phrases": [
       {
        "id": "this-is-my-mother",
@@ -1559,6 +1624,7 @@
     {
      "id": "asking-family",
      "title": "Asking about family",
+     "about": "Asking someone about their family.",
      "phrases": [
       {
        "id": "do-you-have-children",
@@ -1593,6 +1659,7 @@
     {
      "id": "body",
      "title": "The body",
+     "about": "Some parts of the body.",
      "note": "Each with the article the language gives it, where it has one.",
      "phrases": [
       {
@@ -1637,6 +1704,7 @@
     {
      "id": "it-hurts",
      "title": "It hurts",
+     "about": "Saying something hurts, and where.",
      "phrases": [
       {
        "id": "my-head-hurts",
@@ -1671,6 +1739,7 @@
     {
      "id": "doctor",
      "title": "A doctor",
+     "about": "Asking for a doctor or a pharmacy, and calling for help in an emergency.",
      "phrases": [
       {
        "id": "i-need-a-doctor",

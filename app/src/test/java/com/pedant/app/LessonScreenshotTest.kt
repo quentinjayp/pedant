@@ -78,7 +78,7 @@ class LessonScreenshotTest {
     @Test
     fun gendered() {
         val vm = AppViewModel(app)
-        val r = run(vm, "pleased") { 0 }
+        val r = run(vm, "pleased") { 1 }
         val item = (r.step as LessonStep.Learn).item
         val result = QuizSamples.result(item.forms[1])
         vm.showLessonForTest(
@@ -91,7 +91,7 @@ class LessonScreenshotTest {
     @Test
     fun yours() {
         val vm = AppViewModel(app)
-        val r = run(vm, "name") { 0 }
+        val r = run(vm, "name") { 1 }
         val item = (r.step as LessonStep.Learn).item
         vm.showLessonForTest(r, AppViewModel.Learning(item, item.forms, AppViewModel.LearnStage.Yours))
         draw("04-make-it-yours", vm)
@@ -124,5 +124,32 @@ class LessonScreenshotTest {
         val vm = AppViewModel(app)
         val r = run(vm, "hello") { it.size }
         draw("08-done", vm.also { it.showLessonForTest(r) })
+    }
+
+    @Test
+    fun opening() {
+        val vm = AppViewModel(app)
+        draw("09-opening", vm.also { it.showLessonForTest(run(vm, "hello") { 0 }) })
+    }
+
+    @Test
+    fun tourOpening() {
+        val vm = AppViewModel(app)
+        draw("10-tour-opening", vm.also { it.showLessonForTest(run(vm, "intro") { 0 }) })
+    }
+
+    @Test
+    fun tourPhrase() {
+        val vm = AppViewModel(app)
+        val r = run(vm, "intro") { 1 }
+        val item = (r.step as LessonStep.Learn).item
+        vm.showLessonForTest(r, AppViewModel.Learning(item, item.forms, AppViewModel.LearnStage.Whole, item.forms.map(::refWords)))
+        draw("11-tour-phrase", vm)
+    }
+
+    @Test
+    fun tourDone() {
+        val vm = AppViewModel(app)
+        draw("12-tour-done", vm.also { it.showLessonForTest(run(vm, "intro") { it.size }) })
     }
 }

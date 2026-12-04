@@ -272,7 +272,8 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
   certification (DELF, DILF, Cambridge), and doesn't present itself as doing so.
 - **As built** (judgement calls made in building it, open to change):
   - **The data:** assets/lessons.json (the English source: 15 topics, 43 lessons, 169 phrases, each
-    lesson's quiz prompts and which phrases answer them) and assets/lessons/<code>.json, each learned
+    lesson's quiz prompts and which phrases answer them, and a line on what each lesson teaches;
+    before them, Start here, with the tour) and assets/lessons/<code>.json, each learned
     language's phrases, written by Claude. Portuguese is Brazil's (the voice is), Spanish is Spain's,
     Serbian is in Latin script; prices are in the language's own currency, at the same amounts
     (Indonesian and Swahili in thousands, having no cents); Swahili tells the time in Swahili time
@@ -282,11 +283,21 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
     formal, each with its label.
   - **Meanings** are the same phrase in the learner's own language (Settings), from that language's
     phrases; English's if it has none.
-  - **A lesson's pages:** each phrase (heard, then word by word, then whole), then the exercises, then
-    the quiz. A phrase or a word can be skipped after two failed tries, as in word by word.
+  - **A lesson's pages:** an opening page (what the lesson teaches, its phrases' meanings, and how it
+    goes), each phrase (heard, then word by word, then whole), then the exercises, then the quiz,
+    then a summary (each phrase with its meaning, to hear again). A phrase or a word can be skipped
+    after two failed tries, as in word by word.
+  - **Phrases that are the same** in a language ("Bonjour." for hello and good morning) are taught
+    once in a lesson, with their meanings together ("Hello. / Good morning.").
+  - **The tour:** Start here's one lesson, How lessons work, teaches hello with a tip at each stage:
+    Normal and Slow, tapping a word, the talk button, how an answer is graded, word by word, the
+    quiz and the summary. It opens by itself the first time Lessons is opened with a language
+    chosen, once.
   - **The exercises:** hear a phrase and pick its meaning; hear a phrase and pick it out; match
     questions with their answers (or, in a lesson without exchanges, phrases with their meanings);
-    put a phrase's words in order; and, with a formal "you", which form to say to a friend. Complete
+    put a phrase's words in order; and, with a formal "you", which form to say to a friend. Up to
+    four of the first, two each of the second and fourth, one each of the others, mixed so that the
+    same kind doesn't come twice in a row unless nothing else is left. Complete
     the exchange isn't built: matching covers the lesson's exchanges. Exercises don't count towards
     a lesson being done.
   - **The quiz:** an answer within 60% of a taught phrase's letters (by edit distance, without accents

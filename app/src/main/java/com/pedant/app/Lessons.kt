@@ -17,6 +17,10 @@ data class LessonTopic(val id: String, val title: String, val lessons: List<Less
 data class Lesson(
     val id: String,
     val title: String,
+    /** What it teaches, on its opening page. */
+    val about: String,
+    /** The tour of how lessons work: tips at each stage. */
+    val tour: Boolean,
     /** Only for a language with a formal "you" (languages.json's formal): the formal and casual greetings. */
     val formalOnly: Boolean,
     val phrases: List<LessonPhrase>,
@@ -67,6 +71,8 @@ object Lessons {
                     Lesson(
                         lesson.getString("id"),
                         lesson.getString("title"),
+                        lesson.optString("about"),
+                        lesson.optBoolean("tour"),
                         lesson.optBoolean("formalLanguagesOnly"),
                         List(phrases.length()) { p ->
                             val o = phrases.getJSONObject(p)
@@ -172,6 +178,10 @@ data class LessonItem(
 
 /** What a lesson is made of, page by page. */
 sealed interface LessonStep {
+    /** What the lesson teaches and what's in it, before its first phrase. */
+    data object Opening : LessonStep
+
+
     /** A phrase to learn: its meaning, then said word by word, then whole. */
     data class Learn(val item: LessonItem) : LessonStep
 
@@ -187,7 +197,8 @@ object LessonMaker {
     /**
      * [lesson]'s phrases for [lang] ([texts]), with their meanings from [own] (the English source if
      * the own language has no phrases): a phrase said to someone, in a language with a formal "you",
-     * once for each register, casual first.
+     * once for each register, casual first. Phrases that are the same in [lang] (French "Bonjour"
+     * for both hello and good morning) are taught once, with both meanings.
      */
     fun items(lesson: Lesson, lang: Language, texts: LessonTexts, own: LessonTexts?): List<LessonItem> =
         lesson.phrases.flatMap { p ->
@@ -199,26 +210,29 @@ object LessonMaker {
                 LessonItem(p.id, register, forms, meaning, p.personal)
             }
         }
+            .groupBy { it.register to it.forms }.values
+            .map { same -> same.first().copy(meaning = same.map { it.meaning }.distinct().joinToString(" / ")) }
 
     /**
      * The exercises on [items], in the shapes courses use: hear a phrase and pick its meaning, pick
      * what was heard, match questions with their answers (or phrases with their meanings), put a
-     * phrase's words in order, and (with a formal "you") which form to say to a friend.
+     * phrase's words in order, and (with a formal "you") which form to say to a friend. Each kind
+     * is asked of several phrases where the lesson has them, and the kinds are mixed so the same
+     * kind doesn't come twice in a row.
      */
     fun exercises(lesson: Lesson, lang: Language, items: List<LessonItem>, texts: LessonTexts, random: Random): List<QuizQuestion> {
         val fixed = items.filter { it.personal == null }
-        val out = mutableListOf<QuizQuestion>()
-        // Hear a phrase, pick its meaning.
-        fixed.shuffled(random).firstOrNull()?.let { item ->
+        val kinds = mutableListOf<MutableList<QuizQuestion>>()
+        // Hear a phrase, pick its meaning: each phrase, up to MEANINGS of them.
+        kinds += fixed.shuffled(random).take(MEANINGS).mapNotNull { item ->
             val others = fixed.map { it.meaning }.filter { it != item.meaning }.distinct().shuffled(random).take(CHOICES - 1)
-            if (others.isNotEmpty()) out += QuizMaker.choice(QuizKind.PhraseMeaning, "", null, item.forms.first(), item.meaning, others, random)
-        }
+            if (others.isEmpty()) null else QuizMaker.choice(QuizKind.PhraseMeaning, "", null, item.forms.first(), item.meaning, others, random)
+        }.toMutableList()
         // Hear a phrase, pick it out from the others (numbers, days, months above all).
-        if (fixed.size >= CHOICES) {
-            val item = fixed.shuffled(random).first()
+        kinds += fixed.shuffled(random).take(HEARD).mapNotNull { item ->
             val others = fixed.map { it.forms.first() }.filter { it != item.forms.first() }.distinct().shuffled(random).take(CHOICES - 1)
-            if (others.size == CHOICES - 1) out += QuizMaker.choice(QuizKind.Heard, "", null, item.forms.first(), item.forms.first(), others, random)
-        }
+            if (others.size < MIN_HEARD_OTHERS) null else QuizMaker.choice(QuizKind.Heard, "", null, item.forms.first(), item.forms.first(), others, random)
+        }.toMutableList()
         // Match questions with their answers, or else phrases with their meanings.
         val exchanges = lesson.phrases.flatMap { p ->
             p.replies.mapNotNull { r ->
@@ -231,36 +245,57 @@ object LessonMaker {
             fixed.map { it.forms.first() to it.meaning }.distinctBy { it.first }.distinctBy { it.second }.shuffled(random).take(MATCH_PAIRS)
         if (pairs.size >= 2) {
             (1..20).map { pairs.indices.shuffled(random) }.firstOrNull { it != pairs.indices.toList() }?.let { order ->
-                out += MatchQuestion(pairs.map { it.first }, pairs.map { it.second }, order)
+                kinds += mutableListOf<QuizQuestion>(MatchQuestion(pairs.map { it.first }, pairs.map { it.second }, order))
             }
         }
-        // Put a phrase's words in order.
-        fixed.shuffled(random).firstNotNullOfOrNull { item ->
+        // Put a phrase's words in order: up to ORDERS phrases of more than one word.
+        kinds += fixed.shuffled(random).mapNotNull { item ->
             QuizMaker.order(QuizSource(item.forms.first(), item.meaning), ORDER_WORDS, lang.capitalNouns, random)
-        }?.let { out += it }
+        }.take(ORDERS).toMutableList()
         // To a friend, or to someone you don't know?
         if (lang.formal) {
             val byPhrase = items.groupBy { it.phraseId }.values.firstOrNull { forms -> forms.map { it.register }.toSet() == setOf(Register.Casual, Register.Formal) }
             val casual = byPhrase?.first { it.register == Register.Casual }
             val formal = byPhrase?.first { it.register == Register.Formal }
             if (casual != null && formal != null && casual.forms.first() != formal.forms.first()) {
-                out += QuizMaker.choice(QuizKind.Register, "Which would you say to a friend?", casual.meaning, null, casual.forms.first(), listOf(formal.forms.first()), random)
+                kinds += mutableListOf<QuizQuestion>(QuizMaker.choice(QuizKind.Register, "Which would you say to a friend?", casual.meaning, null, casual.forms.first(), listOf(formal.forms.first()), random))
             } else {
                 // The formal-and-casual lesson: its phrases are each in one register.
                 val c = items.filter { it.register == Register.Casual }.shuffled(random).firstOrNull()
                 val f = items.filter { it.register == Register.Formal }.shuffled(random).firstOrNull()
                 if (c != null && f != null) {
-                    out += QuizMaker.choice(QuizKind.Register, "Which would you say to a friend?", null, null, c.forms.first(), listOf(f.forms.first()), random)
+                    kinds += mutableListOf<QuizQuestion>(QuizMaker.choice(QuizKind.Register, "Which would you say to a friend?", null, null, c.forms.first(), listOf(f.forms.first()), random))
                 }
             }
+        }
+        return mixed(kinds.filter { it.isNotEmpty() }, random)
+    }
+
+    /**
+     * The questions of [kinds] (one list per kind) in one list: each time from the kind with the most
+     * left that isn't the last one's (at random among equals), so the same kind comes twice in a row
+     * only when nothing else is left.
+     */
+    private fun mixed(kinds: List<MutableList<QuizQuestion>>, random: Random): List<QuizQuestion> {
+        val left = kinds.map { it.toMutableList() }.toMutableList()
+        val out = mutableListOf<QuizQuestion>()
+        var last: MutableList<QuizQuestion>? = null
+        while (left.any { it.isNotEmpty() }) {
+            val open = left.filter { it.isNotEmpty() }
+            val choices = open.filter { it !== last }.ifEmpty { open }
+            val most = choices.maxOf { it.size }
+            val pick = choices.filter { it.size == most }.random(random)
+            out += pick.removeAt(0)
+            last = pick
         }
         return out
     }
 
-    /** A lesson's pages: its phrases, then its exercises, then its quiz. */
+    /** A lesson's pages: its opening, its phrases, then its exercises, then its quiz. */
     fun steps(lesson: Lesson, lang: Language, texts: LessonTexts, own: LessonTexts?, random: Random = Random(lesson.id.hashCode())): List<LessonStep> {
         val items = items(lesson, lang, texts, own)
-        return items.map { LessonStep.Learn(it) } +
+        return listOf(LessonStep.Opening) +
+            items.map { LessonStep.Learn(it) } +
             exercises(lesson, lang, items, texts, random).map { LessonStep.Exercise(it) } +
             lesson.quiz.map { prompt -> LessonStep.Recall(prompt, prompt.answers.flatMap { texts.allForms(it) }.distinct()) }
     }
@@ -301,6 +336,13 @@ object LessonMaker {
     fun judged(raw: String): Boolean = raw.trim().trimStart('*', '"', '\'').uppercase().startsWith("YES")
 
     private const val CHOICES = 4
+    /** The most phrases asked "what does it mean?" in a lesson. */
+    private const val MEANINGS = 4
+    /** The most phrases asked "what did you hear?", each with at least [MIN_HEARD_OTHERS] others to pick from. */
+    private const val HEARD = 2
+    private const val MIN_HEARD_OTHERS = 2
+    /** The most phrases put in order. */
+    private const val ORDERS = 2
     private const val MATCH_PAIRS = 5
     /** The longest phrase put in order, in words. */
     private const val ORDER_WORDS = 8
@@ -331,6 +373,11 @@ class LessonProgress(private val prefs: SharedPreferences) {
         set(value) {
             prefs.edit().apply { if (value == null) remove("place") else putString("place", "${value.code}:${value.lessonId}:${value.position}") }.apply()
         }
+
+    /** Whether the tour of how lessons work has opened by itself, which it does once. */
+    var tourShown: Boolean
+        get() = prefs.getBoolean("tour-shown", false)
+        set(value) = prefs.edit().putBoolean("tour-shown", value).apply()
 
     /** The language last chosen on the Lessons page. */
     var languageCode: String?
