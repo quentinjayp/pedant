@@ -297,7 +297,7 @@ private fun Modifier.card(
 private fun HeaderTitle(label: String, title: String) {
     Column {
         Text(label, fontFamily = Potta, fontSize = 28.sp, color = Pastel.PrimaryDark)
-        Text(title, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Pastel.Ink)
+        Text(title, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Pastel.VioletInk)
     }
 }
 
