@@ -172,6 +172,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **Palette:** soft pastel, with a mist-blue background, pastel cyan as the main colour, pastel violet as the second and pastel orange for the main action.
 - **Mockups:** used for style only. They add no functionality (no streaks).
 - **Logo:** the capital P from Potta One, in white, with an even shadow on all sides, on a vibrant three-way gradient (violet top left, cyan top right, orange at the bottom). The logo is vibrant; the app is pastel.
+- **Header:** the app's name, "Pedant", in Potta One over the page's title ("Ready to learn?" on the home page). The logo isn't shown in the app, only as its icon.
 - **Home page:** Continue conversation (greyed out when there's none), New conversation and Settings. The Settings button says only "Settings".
 - **New conversation:** the mode's description at the top; below it, the whole page scrolls: Language, Style (only for a language with a formal "you"), Level, Mode, Scenario, then Start. The language comes first because the style and the levels offered follow it (Czech only at Basic).
   - **Dropdowns:** a choice with more than three options is a dropdown, with a search box at the top of its menu. Scenario and Language are.

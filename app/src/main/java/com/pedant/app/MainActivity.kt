@@ -28,7 +28,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -64,7 +63,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -136,7 +134,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -295,57 +292,12 @@ private fun Modifier.card(
     borderWidth: Dp = 1.dp,
 ): Modifier = clip(shape).background(background).then(if (border != null) Modifier.border(borderWidth, border, shape) else Modifier)
 
-/**
- * The logo's background, as on the app icon: violet from the top left, cyan from the top right
- * and orange from the bottom, each radiating from its corner and blending in the middle.
- */
-private fun Modifier.logoBackground() = drawBehind {
-    val w = size.width
-    val h = size.height
-    // The icon's points, in its 108-unit drawing whose visible part is the middle 72.
-    fun at(x: Float, y: Float) = Offset((x - 18f) / 72f * w, (y - 18f) / 72f * h)
-    val radius = 70f / 72f * w
-    drawRect(LogoColors.Violet)
-    listOf(at(14f, 14f) to LogoColors.Violet, at(94f, 14f) to LogoColors.Cyan, at(54f, 94f) to LogoColors.Orange)
-        .forEach { (centre, colour) ->
-            drawRect(
-                Brush.radialGradient(
-                    0f to colour, 0.35f to colour, 1f to colour.copy(alpha = 0f),
-                    center = centre,
-                    radius = radius,
-                ),
-            )
-        }
-}
-
-/** The logo: the app icon's P (Potta One) on its gradient, cut to a rounded tile. */
-@Composable
-private fun LogoTile() {
-    Box(
-        Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).logoBackground(),
-        contentAlignment = Alignment.Center,
-    ) {
-        // The icon's drawing is 108 units with the visible part in the middle 72, as launchers show it.
-        Image(
-            painterResource(R.drawable.ic_launcher_foreground),
-            contentDescription = "Pedant",
-            modifier = Modifier.requiredSize(44.dp * 108 / 72),
-        )
-    }
-}
-
-/**
- * A title block for a header: the app's name (in Potta One, the logo's typeface) over a large title,
- * beside the app's mark.
- */
+/** A title block for a header: the app's name (in Potta One, the logo's typeface) over a large title. */
 @Composable
 private fun HeaderTitle(label: String, title: String) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        LogoTile()
-        Column {
-            Text(label, fontFamily = Potta, fontSize = 16.sp, color = Pastel.PrimaryDark)
-            Text(title, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = Pastel.Ink)
-        }
+    Column {
+        Text(label, fontFamily = Potta, fontSize = 16.sp, color = Pastel.PrimaryDark)
+        Text(title, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = Pastel.Ink)
     }
 }
 
@@ -567,7 +519,7 @@ private fun ModelLoadingNotice(vm: AppViewModel) {
 /** The home page: continue the last conversation (when there is one) or start a new one. */
 @Composable
 internal fun HomeScreen(vm: AppViewModel) {
-    AppScreen(header = { HeaderTitle("Pedant", "Ready to speak?") }) {
+    AppScreen(header = { HeaderTitle("Pedant", "Ready to learn?") }) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),

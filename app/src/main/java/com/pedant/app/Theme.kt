@@ -68,13 +68,6 @@ object Pastel {
     val YellowDark = Color(0xFF5C4A00)
 }
 
-/** The logo's own colours, brighter than the app's: orange, violet and cyan. */
-object LogoColors {
-    val Orange = Color(0xFFFF9A00)
-    val Violet = Color(0xFF1B00FF)
-    val Cyan = Color(0xFF00E4FF)
-}
-
 /**
  * Plus Jakarta Sans, the app's typeface, bundled since the app works offline: one variable font,
  * set to each weight the app uses. Scripts it lacks (Greek, Cyrillic, Devanagari, Chinese) are drawn
