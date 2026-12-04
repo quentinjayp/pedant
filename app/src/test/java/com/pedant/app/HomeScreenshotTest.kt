@@ -6,7 +6,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performClick
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -51,6 +54,16 @@ class HomeScreenshotTest {
                 Surface(Modifier.fillMaxSize(), color = Pastel.Bg, contentColor = Pastel.Ink) { SetupScreen(vm) }
             }
         }
+        compose.onNodeWithText("Download models").assertIsNotEnabled()
+        compose.onNodeWithText("Choose a language").performClick()
+        compose.onNodeWithText("Search").performTextInput("fren")
+        compose.onNodeWithText("French").performClick()
+        compose.onNodeWithText("Add a language").performClick()
+        compose.onNodeWithText("Search").performTextInput("swed")
+        compose.onNodeWithText("Swedish").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf("fr", "sv"), vm.setupLanguages.map { it.code })
+        compose.onNodeWithText("Download models").assertIsEnabled()
         compose.onNodeWithText(Gemma.E2B.title).performClick()
         compose.waitForIdle()
         captureScreenRoboImage("build/outputs/roborazzi/home/02-setup-menu.png")

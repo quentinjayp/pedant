@@ -565,16 +565,73 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (store.coreReady()) loadModels() else screen = Screen.Setup
     }
 
+    /** The languages chosen in setup, whose voices and dictionaries download with the models. */
+    var setupLanguages by mutableStateOf(listOf<Language>())
+        private set
+
+    fun addSetupLanguage(lang: Language) {
+        if (progress == null && lang !in setupLanguages && setupLanguages.size < SETUP_LANGUAGES) setupLanguages = setupLanguages + lang
+    }
+
+    fun removeSetupLanguage(lang: Language) {
+        if (progress == null) setupLanguages = setupLanguages - lang
+    }
+
+    /** Downloads the models, then the voice and dictionary of each language chosen in setup. */
     fun downloadCore() {
+        if (setupLanguages.isEmpty()) return
         error = null
         viewModelScope.launch {
             try {
                 withProgress("Downloading Pedant's models") { report -> store.downloadCore(report) }
+                for (lang in setupLanguages) {
+                    if (store.installedVoice(lang) == null) {
+                        withProgress("Downloading the ${lang.englishName} voice") { report -> store.downloadVoice(lang, report) }
+                    }
+                    setupDictionary(lang)
+                }
+                refreshVoicesOnPhone()
                 loadModels()
             } catch (e: Exception) {
                 error = "Download failed: ${e.message}"
             }
         }
+    }
+
+    /**
+     * Downloads [lang]'s dictionary in setup, if there's one published and it isn't on the phone.
+     * Without one (or a connection), it's left to download on first use, as it otherwise would.
+     */
+    private suspend fun setupDictionary(lang: Language) {
+        if (store.dictionaryVersion(lang) != null) return
+        val info = runCatching { store.latestDictionary(lang) }.onFailure { if (it is CancellationException) throw it }.getOrNull() ?: return
+        try {
+            withProgress("Downloading the ${lang.englishName} dictionary") { report ->
+                store.downloadDictionary(lang, info) { done, total -> report(done, total, "${lang.code}.db") }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            diagnostics.log("Dictionary: couldn't download ${lang.englishName} in setup (${e.message})")
+        }
+    }
+
+    /** The codes of the languages whose voices are on the phone. */
+    var voicesOnPhone by mutableStateOf(setOf<String>())
+        private set
+
+    private fun refreshVoicesOnPhone() {
+        voicesOnPhone = LANGUAGES.filter { store.installedVoice(it) != null }.map { it.code }.toSet()
+    }
+
+    /** New conversation's languages: those with their voice on the phone first. */
+    val newConversationLanguages: List<Language> get() = languagesToLearn.sortedBy { it.code !in voicesOnPhone }
+
+    /** Deletes [lang]'s voice and dictionary from the phone; they download again when it's next used. */
+    fun deleteLanguage(lang: Language) {
+        if (progress != null) return
+        store.deleteLanguage(lang)
+        refreshVoicesOnPhone()
     }
 
     /**
@@ -973,6 +1030,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun voiceFor(lang: Language): String? = try {
         store.installedVoice(lang)
             ?: withProgress("Downloading the ${lang.englishName} voice") { report -> store.downloadVoice(lang, report) }
+                .also { refreshVoicesOnPhone() }
     } catch (e: CancellationException) {
         throw e
     } catch (e: Throwable) {
@@ -2185,6 +2243,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private const val MIN_SPOKEN_CHARS = 20
 
 
+        /** How many languages can be chosen in setup. */
+        const val SETUP_LANGUAGES = 3
+
         /** Failed tries at a phrase before Skip is offered. */
         const val SKIP_AFTER_FAILS = 2
 
@@ -3239,9 +3300,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
         }
-        viewModelScope.launch(Dispatchers.IO) {
-            runCatching { store.deleteUnusedVoices() }
-            runCatching { openings.deleteOld() }
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                runCatching { store.deleteUnusedVoices() }
+                runCatching { openings.deleteOld() }
+            }
+            refreshVoicesOnPhone()
         }
         crashReport = diagnostics.takeCrashReport()
         when {

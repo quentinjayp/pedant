@@ -438,7 +438,11 @@ internal fun SetupScreen(vm: AppViewModel) {
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Pedant runs entirely on your phone. First it needs to download its models (about ${vm.gemma.setupSize}):")
+            Text(
+                "Pedant runs entirely on your phone. First it needs to download its models (about ${vm.gemma.setupSize}), " +
+                    "and a voice and a dictionary for each language you'll learn.",
+            )
+            SetupLanguages(vm)
             // The tutor's model: chosen here, as in Settings later.
             Column(
                 Modifier.fillMaxWidth().card(Pastel.White, shape = RoundedCornerShape(20.dp)).padding(14.dp),
@@ -479,9 +483,47 @@ internal fun SetupScreen(vm: AppViewModel) {
                 CtaButton("Download models", {
                     askNotifications()
                     vm.downloadCore()
-                })
+                }, enabled = vm.setupLanguages.isNotEmpty())
             }
             vm.error?.let { PeachNotice(it) }
+        }
+    }
+}
+
+/** Setup's languages to learn: up to [AppViewModel.SETUP_LANGUAGES], chosen from a searchable list. */
+@Composable
+private fun SetupLanguages(vm: AppViewModel) {
+    val idle = vm.progress == null
+    Column(
+        Modifier.fillMaxWidth().card(Pastel.White, shape = RoundedCornerShape(20.dp)).padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text("Languages to learn", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+        Text("Choose up to ${AppViewModel.SETUP_LANGUAGES}. Others can be added later.", fontSize = 13.sp, color = Pastel.InkSoft)
+        vm.setupLanguages.forEach { lang ->
+            Row(
+                Modifier.fillMaxWidth().card(Pastel.VioletContainer, shape = RoundedCornerShape(14.dp)).padding(start = 14.dp, end = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(lang.englishName, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Pastel.VioletInk, modifier = Modifier.weight(1f))
+                Text(lang.nativeName, fontSize = 13.sp, color = Pastel.InkSoft)
+                TextButton(onClick = { vm.removeSetupLanguage(lang) }, enabled = idle) {
+                    Text("✕", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Pastel.VioletInk, modifier = Modifier.semantics { contentDescription = "Remove ${lang.englishName}" })
+                }
+            }
+        }
+        if (vm.setupLanguages.size < AppViewModel.SETUP_LANGUAGES) {
+            SearchDropdown(
+                vm.languagesToLearn - vm.setupLanguages.toSet(),
+                null,
+                placeholder = if (vm.setupLanguages.isEmpty()) "Choose a language" else "Add a language",
+                title = { it.englishName },
+                detail = { it.nativeName },
+                searchText = { "${it.englishName} ${it.nativeName} ${it.code}" },
+                onChoose = vm::addSetupLanguage,
+                enabled = idle,
+                background = Pastel.SurfaceContainer,
+            )
         }
     }
 }
@@ -1141,8 +1183,10 @@ internal fun LanguageScreen(vm: AppViewModel) {
             LaunchedEffect(language) { vm.fitBandToLanguage() }
             SmallLabel("Language", Pastel.InkSoft, Modifier.padding(horizontal = 20.dp))
             Spacer(Modifier.height(6.dp))
+            // Languages with their voice on the phone come first, each with a trash can that
+            // deletes its voice and dictionary.
             SearchDropdown(
-                vm.languagesToLearn,
+                vm.newConversationLanguages,
                 language,
                 placeholder = "Choose a language",
                 title = { it.englishName },
@@ -1151,6 +1195,18 @@ internal fun LanguageScreen(vm: AppViewModel) {
                 onChoose = vm::chooseNewLanguage,
                 modifier = Modifier.padding(horizontal = 16.dp),
                 enabled = vm.progress == null,
+                action = { lang ->
+                    if (lang.code in vm.voicesOnPhone) {
+                        Box(
+                            Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .clickable { vm.deleteLanguage(lang) }
+                                .semantics { contentDescription = "Delete the ${lang.englishName} voice and dictionary" },
+                            contentAlignment = Alignment.Center,
+                        ) { TrashIcon(Pastel.InkSoft, Modifier.size(20.dp)) }
+                    }
+                },
             )
             Spacer(Modifier.height(12.dp))
             // Formal / Casual, only for a language with a formal "you" in use (French "vous"); a
@@ -1294,6 +1350,8 @@ private fun <T> SearchDropdown(
     /** Whether the menu has the search box, which a short list doesn't need. */
     searchable: Boolean = true,
     background: Color = Pastel.White.copy(alpha = 0.9f),
+    /** Something to tap at the end of an option's row in the menu, like a trash can. */
+    action: (@Composable (T) -> Unit)? = null,
 ) {
     var open by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
@@ -1362,6 +1420,7 @@ private fun <T> SearchDropdown(
                                 modifier = Modifier.weight(1f),
                             )
                             detail(option)?.let { Text(it, fontSize = 13.sp, color = Pastel.InkSoft) }
+                            action?.invoke(option)
                         }
                     },
                     onClick = {
@@ -1687,6 +1746,28 @@ private fun GearIcon(color: Color, modifier: Modifier = Modifier) {
         val hole = Path().apply { addOval(Rect(c, r * 0.3f)) }
         val gear = Path().apply { op(teeth, wheel, PathOperation.Union) }
         drawPath(Path().apply { op(gear, hole, PathOperation.Difference) }, color)
+    }
+}
+
+/** A trash can: a lid with a handle, over a bin with two slots. */
+@Composable
+private fun TrashIcon(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val stroke = w * 0.11f
+        // The handle and the lid.
+        drawRoundRect(color, Offset(w * 0.37f, h * 0.06f), Size(w * 0.26f, h * 0.14f), CornerRadius(stroke / 2))
+        drawRoundRect(color, Offset(w * 0.1f, h * 0.17f), Size(w * 0.8f, stroke), CornerRadius(stroke / 2))
+        // The bin, with two slots cut out of it.
+        val bin = Path().apply {
+            addRoundRect(RoundRect(w * 0.2f, h * 0.34f, w * 0.8f, h * 0.95f, CornerRadius(w * 0.1f)))
+        }
+        val slots = Path().apply {
+            addRoundRect(RoundRect(w * 0.37f, h * 0.45f, w * 0.37f + stroke * 0.8f, h * 0.84f, CornerRadius(stroke)))
+            addRoundRect(RoundRect(w * 0.63f - stroke * 0.8f, h * 0.45f, w * 0.63f, h * 0.84f, CornerRadius(stroke)))
+        }
+        drawPath(Path().apply { op(bin, slots, PathOperation.Difference) }, color)
     }
 }
 

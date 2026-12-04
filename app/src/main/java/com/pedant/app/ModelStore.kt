@@ -112,6 +112,13 @@ class ModelStore(context: Context) {
         dictionaryDir.listFiles()?.filter { it.name.substringBefore('.').substringBefore('-') !in codes }?.forEach { it.delete() }
     }
 
+    /** Deletes [language]'s voice and dictionary. espeak-ng's data, which every voice uses, stays. */
+    fun deleteLanguage(language: Language) {
+        voiceDir(language.piperVoice).deleteRecursively()
+        File(dictionaryDir, "${language.code}.db").delete()
+        File(dictionaryDir, "${language.code}.version").delete()
+    }
+
     /** [language]'s voice, if it's downloaded. */
     fun installedVoice(language: Language): String? =
         language.piperVoice.takeIf { isReady(voiceDir(it)) && isReady(espeakData) }

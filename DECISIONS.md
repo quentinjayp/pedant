@@ -180,6 +180,14 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **New conversation:** the mode's description at the top; below it, the whole page scrolls: Language, Style (only for a language with a formal "you"), Level, Mode, Scenario, then Start. The language comes first because the style and the levels offered follow it (Czech only at Basic).
   - **Dropdowns:** a choice with more than three options is a dropdown, with a search box at the top of its menu. Scenario and Language are.
   - **Language:** chosen, then started with Start, and remembered for the next conversation.
+  - **Languages on the phone** (their voice downloaded) are listed first, each with a trash can on
+    the right that deletes its voice and dictionary straight away, without asking. They download
+    again the next time the language is used.
+- **Setup:** the setup page asks first for the languages to learn: at least one and up to three,
+  from a searchable list. Their voices and dictionaries download after the models, so the first
+  conversation or lesson in them downloads nothing. Other languages' voices and dictionaries
+  download on first use. A dictionary that can't be downloaded in setup is left to download on
+  first use. The languages chosen aren't preselected anywhere.
 - **Loading:** an estimated loading bar. The app opens without a loading screen while the models load behind it. Gemma and ZIPA load side by side.
 - **Debug mode:** in Settings, off by default. Only with it on does the app record its steps and an event log, and report a crash the next time it opens: recording writes to storage before each step, which slows the app a little.
   - **Profiles:** with debug mode on (Android 15 and later), Settings can record a profile: Android's system trace of the app, with each of the app's steps as a named block and its memory, for up to three minutes. It's shared from the share sheet, to be read with Perfetto. Android limits how often an app may record.
