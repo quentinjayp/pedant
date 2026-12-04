@@ -292,7 +292,8 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
   - **The tour:** Start here's one lesson, How lessons work, teaches hello with a tip at each stage:
     Normal and Slow, tapping a word, the talk button, how an answer is graded, word by word, the
     quiz and the summary. It opens by itself the first time Lessons is opened with a language
-    chosen, once.
+    chosen, once: the Lessons page shows for 0.8 s, then the tour fades in over 0.7 s. The tour
+    fades in whenever it opens; other changes of screen are at once.
   - **The exercises:** hear a phrase and pick its meaning; hear a phrase and pick it out; match
     questions with their answers (or, in a lesson without exchanges, phrases with their meanings);
     put a phrase's words in order; and, with a formal "you", which form to say to a friend. Up to

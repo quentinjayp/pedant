@@ -2181,6 +2181,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         /** Failed tries at a phrase before Skip is offered. */
         const val SKIP_AFTER_FAILS = 2
 
+        /** How long the Lessons page shows before the tour of how lessons work fades in, in milliseconds. */
+        private const val TOUR_DELAY_MS = 800L
+
         /** Speaking rate for "Slow": 40% of normal speed. */
         private const val SLOW_SPEED = 0.4f
 
@@ -2750,13 +2753,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (screen == Screen.Lessons) startTourOnce()
     }
 
-    /** The first time the Lessons page has a language: the tour of how lessons work opens by itself. */
+    /**
+     * The first time the Lessons page has a language: the tour of how lessons work opens by itself,
+     * after the page has shown for [TOUR_DELAY_MS] (it then fades in), unless the page was left.
+     */
     private fun startTourOnce() {
         if (lessonProgress.tourShown) return
         val lang = lessonLanguage ?: return
         val tour = Lessons.all.firstOrNull { it.tour } ?: return
-        lessonProgress.tourShown = true
-        startLesson(lang, tour)
+        viewModelScope.launch {
+            delay(TOUR_DELAY_MS)
+            if (screen != Screen.Lessons || lessonProgress.tourShown || lessonLanguage != lang) return@launch
+            lessonProgress.tourShown = true
+            startLesson(lang, tour)
+        }
     }
 
     /** What Continue lesson goes back to, for the home page ("French · Hello"), or null if there's none. */

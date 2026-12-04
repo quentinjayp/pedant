@@ -19,8 +19,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -199,17 +201,21 @@ class MainActivity : ComponentActivity() {
                             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                         }
                     }
-                    when (vm.screen) {
-                        Screen.Setup -> SetupScreen(vm)
-                        Screen.Crashed -> CrashScreen(vm)
-                        Screen.Home -> HomeScreen(vm)
-                        Screen.PickLanguage -> LanguageScreen(vm)
-                        // Beginner's word-by-word step is a page of its own, in the conversation's place.
-                        Screen.Conversation -> vm.walk?.let { WordWalkScreen(vm, it) } ?: ConversationScreen(vm)
-                        Screen.Settings -> SettingsScreen(vm)
-                        Screen.Quiz -> vm.quiz?.let { QuizScreen(vm, it) }
-                        Screen.Lessons -> LessonsScreen(vm)
-                        Screen.Lesson -> vm.lessonRun?.let { LessonScreen(vm, it) }
+                    // The tour of how lessons work fades in; every other change of screen is at once.
+                    val fade = vm.screen == Screen.Lesson && vm.lessonRun?.lesson?.tour == true
+                    Crossfade(vm.screen, animationSpec = if (fade) tween(TOUR_FADE_MS) else snap(), label = "screen") { screen ->
+                        when (screen) {
+                            Screen.Setup -> SetupScreen(vm)
+                            Screen.Crashed -> CrashScreen(vm)
+                            Screen.Home -> HomeScreen(vm)
+                            Screen.PickLanguage -> LanguageScreen(vm)
+                            // Beginner's word-by-word step is a page of its own, in the conversation's place.
+                            Screen.Conversation -> vm.walk?.let { WordWalkScreen(vm, it) } ?: ConversationScreen(vm)
+                            Screen.Settings -> SettingsScreen(vm)
+                            Screen.Quiz -> vm.quiz?.let { QuizScreen(vm, it) }
+                            Screen.Lessons -> LessonsScreen(vm)
+                            Screen.Lesson -> vm.lessonRun?.let { LessonScreen(vm, it) }
+                        }
                     }
                     vm.quizOffer?.let { QuizOfferDialog(vm, it) }
                 }
@@ -219,6 +225,9 @@ class MainActivity : ComponentActivity() {
 }
 
 // ---- Shared pieces --------------------------------------------------------------------------
+
+/** How long the tour of how lessons work takes to fade in over the Lessons page, in milliseconds. */
+private const val TOUR_FADE_MS = 700
 
 private val HeaderShape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
 private val DockShape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)
