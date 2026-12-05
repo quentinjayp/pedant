@@ -294,17 +294,38 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
     formal, each with its label.
   - **Meanings** are the same phrase in the learner's own language (Settings), from that language's
     phrases; English's if it has none.
-  - **A lesson's pages:** an opening page (what the lesson teaches, its phrases' meanings, and how it
-    goes), each phrase (heard, then word by word, then whole), then the exercises, then the quiz,
-    then a summary (each phrase with its meaning, to hear again). A phrase or a word can be skipped
-    after two failed tries, as in word by word.
+  - **A lesson is a chat,** and a topic's lessons are one chat, per language: each lesson starts
+    below the last, under its title, and the chat can be scrolled back through. It's saved; a
+    lesson left partway goes back over the step it was left on. Its steps, in order:
+    - **The opening:** the tutor says what the lesson teaches, the phrases' meanings, and how it
+      goes; then Start.
+    - **Each phrase:** the tutor gives its meaning, and the phrase shows on a card with its IPA, an
+      English-style "sounds like" respelling, Normal and Slow, and its words to tap and hear; it's
+      said as it shows. Tips say whether it's formal or casual, and when it has two forms. Then word
+      by word (each word asked for by the tutor), then the whole phrase. Each try is the learner's
+      reply: what was heard for a word, a graded card for the phrase.
+    - **The exercises:** the tutor asks; the exercise shows below to answer; the answer is the
+      learner's reply, and the tutor says whether it's right.
+    - **The quiz:** the tutor asks; the answer is the learner's reply; a wrong answer gets a phrase
+      that would have done it, said, and the question asked again at the end.
+    - **The summary:** what was learned, each phrase with its meaning, to hear again.
+    - The tutor's lines show one at a time, each after a short "…". A phrase or a word can be
+      skipped after two failed tries.
+  - **The tutor's help is written in the style of the user's wording for the tour:** plain,
+    encouraging, saying what comes next ("No worries if you get it wrong: practise as many times as
+    you want."). Tip cards add context.
   - **Phrases that are the same** in a language ("Bonjour." for hello and good morning) are taught
     once in a lesson, with their meanings together ("Hello. / Good morning.").
-  - **The tour:** Start here's one lesson, How lessons work, teaches hello with a tip at each stage:
-    Normal and Slow, tapping a word, the talk button, how an answer is graded, word by word, the
-    quiz and the summary. It opens by itself the first time Lessons is opened with a language
-    chosen, once: the Lessons page shows for 0.8 s, then the tour fades in over 0.7 s. The tour
-    fades in whenever it opens; other changes of screen are at once.
+  - **The tour:** Start here's one lesson, How lessons work, teaches hello, in the user's wording:
+    "Lessons introduce a new word or phrase, one at a time." "For example, “Hello” in French is:"
+    the phrase, with its IPA and "sounds like", said as it shows. "Next, we'll have you say
+    “Bonjour”, and we'll grade how well you can pronounce it. No worries if you get it wrong:
+    practise as many times as you want." Each of its lines waits for Continue, and it's taught
+    whole, not word by word. Tips cover the talk button, Normal and Slow, tapping a word, the IPA,
+    the green and red words, skipping, word by word, the quiz and the chat. It opens by itself the
+    first time Lessons is opened with a language chosen, once: the Lessons page shows for 0.8 s,
+    then the tour fades in over 0.7 s. The tour fades in whenever it opens; other changes of
+    screen are at once.
   - **The exercises:** hear a phrase and pick its meaning; hear a phrase and pick it out; match
     questions with their answers (or, in a lesson without exchanges, phrases with their meanings);
     put a phrase's words in order; and, with a formal "you", which form to say to a friend. Up to

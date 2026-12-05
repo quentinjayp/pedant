@@ -76,11 +76,27 @@ data class SavedConversation(
             "spoken" -> ChatItem.Spoken(o.getString("text"), o.optBoolean("typed"))
             "tutor" -> ChatItem.Tutor(o.getString("reply"), o.optStringOrNull("english"))
             "say" -> ChatItem.Say(o.getString("english"), o.getString("phrase"))
-            "attempt" -> ChatItem.Attempt(
-                o.getString("heard"), o.getString("sounds"), attemptResult(o.getJSONObject("result")), o.getString("phrase"),
-            )
+            "attempt" -> attemptFromJson(o)
             else -> ChatItem.Note(o.getString("text"))
         }
+
+        /** A try, as [attemptJson] writes it (a lesson's chat keeps its tries the same way). */
+        internal fun attemptFromJson(o: JSONObject) = ChatItem.Attempt(
+            o.getString("heard"), o.getString("sounds"), attemptResult(o.getJSONObject("result")), o.getString("phrase"),
+        )
+
+        internal fun attemptJson(item: ChatItem.Attempt): JSONObject = JSONObject().put("type", "attempt")
+            .put("heard", item.heard).put("sounds", item.sounds).put("result", json(item.result)).put("phrase", item.phrase)
+
+        private fun json(r: AttemptResult) = JSONObject()
+            .put("wordScore", r.wordScore)
+            .put("soundScore", r.soundScore)
+            .put("passed", r.passed)
+            .put("words", JSONArray(r.words.map {
+                JSONObject().put("word", it.word).put("expected", JSONArray(it.expected)).put("reference", JSONArray(it.reference))
+                    .put("heard", it.heard)
+                    .put("score", it.score).put("heardWord", it.heardWord).put("passed", it.passed)
+            }))
 
         private fun attemptResult(o: JSONObject) = AttemptResult(
             wordScore = o.getDouble("wordScore"),
@@ -136,18 +152,7 @@ data class SavedConversation(
         is ChatItem.Tutor -> JSONObject().put("type", "tutor").put("reply", item.reply)
             .put("english", item.english)
         is ChatItem.Say -> JSONObject().put("type", "say").put("english", item.english).put("phrase", item.phrase)
-        is ChatItem.Attempt -> JSONObject().put("type", "attempt").put("heard", item.heard).put("sounds", item.sounds)
-            .put("result", json(item.result)).put("phrase", item.phrase)
+        is ChatItem.Attempt -> attemptJson(item)
         is ChatItem.Note -> JSONObject().put("type", "note").put("text", item.text)
     }
-
-    private fun json(r: AttemptResult) = JSONObject()
-        .put("wordScore", r.wordScore)
-        .put("soundScore", r.soundScore)
-        .put("passed", r.passed)
-        .put("words", JSONArray(r.words.map {
-            JSONObject().put("word", it.word).put("expected", JSONArray(it.expected)).put("reference", JSONArray(it.reference))
-                .put("heard", it.heard)
-                .put("score", it.score).put("heardWord", it.heardWord).put("passed", it.passed)
-        }))
 }

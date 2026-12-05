@@ -2246,6 +2246,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         /** How many languages can be chosen in setup. */
         const val SETUP_LANGUAGES = 3
 
+        /** The pause before each of the tutor's lines in a lesson, in milliseconds. */
+        private const val LESSON_LINE_MS = 450L
+
         /** Failed tries at a phrase before Skip is offered. */
         const val SKIP_AFTER_FAILS = 2
 
@@ -2908,8 +2911,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     var recalled by mutableStateOf<Recalled?>(null)
         private set
-    var lessonNote by mutableStateOf<String?>(null)
-        private set
     var lessonError by mutableStateOf<String?>(null)
         private set
 
@@ -2918,6 +2919,112 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The learner's own versions of the personal phrases made in this lesson, by phrase id, for its quiz. */
     private val ownPhrases = mutableMapOf<String, String>()
+
+    // ---- The lesson's chat: one per topic and language, its lessons one after another -----------
+
+    /** The chat of the lesson's topic: its lessons' lines so far. */
+    val lessonChat = mutableStateListOf<LessonLine>()
+
+    /** Where the page on screen starts in [lessonChat]: a lesson continued later goes back over that page. */
+    private var stepStart = 0
+
+    /** Whether the tutor is about to say something (the chat shows "…"). */
+    var lessonTyping by mutableStateOf(false)
+        private set
+
+    /** Lines held back until Continue is tapped (the tour's), and what happens once they've all shown. */
+    private val heldBeats = ArrayDeque<List<LessonLine>>()
+    private var afterBeats: (suspend () -> Unit)? = null
+
+    /** Whether lines are held back for Continue. */
+    var lessonHeld by mutableStateOf(false)
+        private set
+
+    /** Whether the page on screen has said all it has to say first, and waits on the learner. */
+    var lessonReady by mutableStateOf(false)
+        private set
+
+    private val lessonChatDir = File(app.filesDir, "lesson-chats")
+
+    /** Saves and loads the chats one at a time, in order. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val lessonChatIo = Dispatchers.IO.limitedParallelism(1)
+
+    private fun lessonChatFile(lang: Language, lesson: Lesson): File? =
+        Lessons.topicOf(lesson)?.let { LessonChat.file(lessonChatDir, lang.code, it.id) }
+
+    private fun saveLessonChat() {
+        val run = lessonRun ?: return
+        val file = lessonChatFile(run.language, run.lesson) ?: return
+        val chat = LessonChat(lessonChat.toList(), run.lesson.id, run.position, stepStart)
+        viewModelScope.launch(lessonChatIo) { runCatching { chat.save(file) } }
+    }
+
+    /** Shows [beats] of lines: the first now, each of the others when Continue is tapped; then [then]. */
+    private suspend fun tell(beats: List<List<LessonLine>>, then: (suspend () -> Unit)? = null) {
+        heldBeats.clear()
+        heldBeats.addAll(beats.drop(1))
+        afterBeats = then
+        beats.firstOrNull()?.let { show(it) }
+        endBeat()
+    }
+
+    private suspend fun endBeat() {
+        if (heldBeats.isNotEmpty()) {
+            lessonHeld = true
+        } else {
+            lessonHeld = false
+            afterBeats?.also { afterBeats = null }?.invoke()
+            lessonReady = true
+        }
+        saveLessonChat()
+    }
+
+    /** Continue: the next lines held back. */
+    fun continueLessonChat() {
+        if (busy != Busy.Idle || heldBeats.isEmpty()) return
+        val beat = heldBeats.removeFirst()
+        lessonHeld = false
+        launchAction(Busy.Preparing) {
+            show(beat)
+            endBeat()
+        }
+    }
+
+    /** Adds the tutor's [lines] to the chat one at a time, after a pause each ("…"); a phrase is said as it shows. */
+    private suspend fun show(lines: List<LessonLine>) {
+        for (line in lines) {
+            if (line !is LessonLine.Start) {
+                lessonTyping = true
+                try {
+                    delay(LESSON_LINE_MS)
+                } finally {
+                    lessonTyping = false
+                }
+            }
+            lessonChat += line
+            if (line is LessonLine.Phrase) sayForms(line.forms)
+        }
+    }
+
+    private suspend fun say(vararg lines: LessonLine) = show(lines.toList())
+
+    /** Says [forms], one after the other (a personal phrase's model, with its gap, isn't said). */
+    private suspend fun sayForms(forms: List<String>, slow: Boolean = false) {
+        val said = forms.filter { '…' !in it }
+        if (said.isEmpty()) return
+        busy = Busy.Speaking
+        withContext(Dispatchers.Default) { said.forEach { checkNotNull(tts).play(wordAudio(it, slow)) } }
+    }
+
+    /**
+     * Phrases quoted in the tutor's lines, without a full stop: "“Hello” or “Good morning”" for a
+     * meaning shared by two phrases that are the same ("Hello. / Good morning.").
+     */
+    private fun quoted(text: String) = text.split(" / ").joinToString(" or ") { "“${it.trim().removeSuffix(".")}”" }
+
+    private fun listed(items: List<String>) =
+        if (items.size <= 1) items.joinToString("") else items.dropLast(1).joinToString(", ") + " and " + items.last()
 
     /** From the home page: the Lessons page. */
     fun openLessons() {
@@ -2940,11 +3047,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         startLesson(lang, lesson, place.position)
     }
 
-    /** Starts [lesson] in [lang] at page [position]: the page opens once the voice is ready. */
+    /**
+     * Starts [lesson] in [lang] at page [position], in its topic's chat: below what's there, or, for
+     * the page that chat was left on, in its place. The page opens once the voice is ready.
+     */
     fun startLesson(lang: Language, lesson: Lesson, position: Int = 0) {
         if (progress != null) return
         error = null
         viewModelScope.launch {
+            val previous = lessonRun
             stopConversationWork()
             val app = getApplication<Application>()
             val ownLang = ownSetting
@@ -2956,17 +3067,27 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 return@launch
             }
             val steps = LessonMaker.steps(lesson, lang, texts, ownTexts)
+            val at = position.coerceIn(0, steps.size)
+            // The topic's chat: the one on screen if it's the same, else the saved one.
+            val sameChat = previous != null && previous.language == lang && Lessons.topicOf(previous.lesson) == Lessons.topicOf(lesson)
+            val saved = if (sameChat) null else lessonChatFile(lang, lesson)?.let { withContext(lessonChatIo) { LessonChat.load(it) } }
             conversationScope.launch {
                 val voice = voiceFor(lang) ?: return@launch
                 own = ownLang
                 language = lang
                 ownPhrases.clear()
                 lessonError = null
-                lessonRun = LessonRun(lang, lesson, steps, position.coerceIn(0, steps.size))
+                if (!sameChat) {
+                    lessonChat.clear()
+                    saved?.let { chat ->
+                        val resume = chat.lessonId == lesson.id && chat.position == at && chat.stepStart <= chat.lines.size
+                        lessonChat.addAll(if (resume) chat.lines.take(chat.stepStart) else chat.lines)
+                    }
+                }
+                lessonRun = LessonRun(lang, lesson, steps, at)
                 learning = null
                 lessonAnswer = null
                 recalled = null
-                lessonNote = null
                 savePlace()
                 screen = Screen.Lesson
                 busy = Busy.Starting
@@ -2993,8 +3114,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             stopConversationWork()
             savePlace()
+            saveLessonChat()
             lessonRun = null
             learning = null
+            lessonTyping = false
+            heldBeats.clear()
+            lessonHeld = false
             lessonLanguage?.let { lessonsDone = lessonProgress.done(it.code) }
             screen = Screen.Lessons
         }
@@ -3010,93 +3135,224 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         continueLessonSummary = lessonSummary()
     }
 
-    /** Gets the page on screen ready: the phrase's sounds, or what an exercise says first. */
+    /** Starts the page on screen: what the tutor says first, and the phrase's sounds or what an exercise plays. */
     private fun enterLessonStep() {
         val run = lessonRun ?: return
         learning = null
         lessonAnswer = null
         recalled = null
-        lessonNote = null
         lessonError = null
+        heldBeats.clear()
+        afterBeats = null
+        lessonHeld = false
+        lessonReady = false
+        stepStart = lessonChat.size
+        val tour = run.lesson.tour
         when (val page = run.step) {
+            LessonStep.Opening -> launchAction(Busy.Preparing) {
+                tell(listOf(listOf(LessonLine.Start(run.lesson.title)) + openingLines(run)))
+            }
             is LessonStep.Learn -> {
                 val item = page.item
-                val personal = item.personal != null
-                learning = Learning(item, item.forms, if (personal) LearnStage.Yours else LearnStage.Words)
-                if (!personal) launchAction(Busy.Preparing) { prepareLearning() }
+                val personal = item.personal
+                if (personal != null) {
+                    learning = Learning(item, item.forms, LearnStage.Yours)
+                    launchAction(Busy.Preparing) {
+                        tell(listOf(listOf(
+                            LessonLine.Tutor(
+                                "Now make it yours. ${personal.removeSuffix(".")} in ${own.englishName}, starting " +
+                                    "${quoted(item.meaning)}, and we'll translate it into ${run.language.englishName}.",
+                            ),
+                        )))
+                    }
+                } else {
+                    learning = Learning(item, item.forms, LearnStage.Words)
+                    val intro = (if (tour) "For example, " else "") + "${quoted(item.meaning)} in ${run.language.englishName} is:"
+                    launchAction(Busy.Preparing) { introducePhrase(item, item.forms, intro) }
+                }
             }
-            is LessonStep.Exercise -> (page.question as? ChoiceQuestion)?.spoken?.let { text ->
-                launchAction(Busy.Speaking) { withContext(Dispatchers.Default) { checkNotNull(tts).play(wordAudio(text)) } }
+            is LessonStep.Exercise -> launchAction(Busy.Preparing) {
+                val spoken = (page.question as? ChoiceQuestion)?.spoken
+                tell(listOf(listOf(LessonLine.Tutor(exercisePrompt(page.question), play = spoken))))
+                spoken?.let { sayForms(listOf(it)) }
             }
-            else -> Unit
+            is LessonStep.Recall -> launchAction(Busy.Preparing) {
+                val prompt = page.prompt.prompt
+                tell(listOf(
+                    when {
+                        page.again -> listOf(LessonLine.Tutor("Once more, from memory. $prompt"))
+                        tour -> listOf(
+                            LessonLine.Tutor("Lessons end with a question or two, answered from memory. $prompt"),
+                            LessonLine.Tip(
+                                "Nothing is shown, so say any phrase that does it. A wrong answer shows what you " +
+                                    "could say, and it's asked again at the end.",
+                            ),
+                        )
+                        else -> listOf(LessonLine.Tutor("From memory now. $prompt"))
+                    },
+                ))
+            }
+            null -> launchAction(Busy.Preparing) {
+                val learned = run.steps.filterIsInstance<LessonStep.Learn>().map { lessonForms(it.item) to it.item.meaning }
+                tell(listOf(
+                    listOfNotNull(
+                        LessonLine.Tutor(
+                            if (tour) "That's the tour. Every lesson ends with what you learned, to hear again:"
+                            else "That's the lesson done. Here's what you learned:",
+                        ),
+                        LessonLine.Learned(learned),
+                        if (tour) LessonLine.Tip("A topic's lessons follow on in one chat, so you can scroll back to anything you've learned.") else null,
+                    ),
+                ))
+            }
+        }
+        saveLessonChat()
+    }
+
+    /** What the tutor says as a lesson opens: what it teaches, and how it goes. The tour's is its first line. */
+    private fun openingLines(run: LessonRun): List<LessonLine> {
+        if (run.lesson.tour) return listOf(LessonLine.Tutor("Lessons introduce a new word or phrase, one at a time."))
+        val items = run.steps.filterIsInstance<LessonStep.Learn>().map { it.item }
+        val exercises = run.steps.count { it is LessonStep.Exercise }
+        val recalls = run.steps.count { it is LessonStep.Recall }
+        val meanings = items.map { quoted(it.meaning) }
+        val phrases = if (items.size == 1) "one phrase: ${meanings.first()}" else "${items.size} phrases: ${listed(meanings)}"
+        val after = listOfNotNull(
+            when (exercises) {
+                0 -> null
+                1 -> "an exercise to practise"
+                else -> "$exercises exercises to practise"
+            },
+            if (recalls == 1) "a question to answer from memory" else "$recalls questions to answer from memory",
+        )
+        return listOf(
+            LessonLine.Tutor(run.lesson.about),
+            LessonLine.Tutor("You'll learn $phrases."),
+            LessonLine.Tutor(
+                "For each one, you'll hear it, then say it, and we'll grade how well you pronounce it. " +
+                    "After that, ${listed(after)}.",
+            ),
+        )
+    }
+
+    /** What the tutor asks for an exercise. */
+    private fun exercisePrompt(q: QuizQuestion): String = when (q) {
+        is ChoiceQuestion -> when (q.kind) {
+            QuizKind.PhraseMeaning -> "Listen. What does it mean?"
+            QuizKind.Heard -> "Listen. Which one did you hear?"
+            else -> q.shown + (q.hint?.let { " To say ${quoted(it)}." } ?: "")
+        }
+        is OrderQuestion -> "Put the words in order" + (q.hint?.let { " to say ${quoted(it)}" } ?: "") + "."
+        is MatchQuestion -> "Match each one with the one it goes with."
+        else -> q.kind.title
+    }
+
+    /**
+     * Introduces a phrase to learn: [intro], what to know about it (formal or casual, its two forms),
+     * and the phrase with its IPA, said as it shows. Then it's made ready to try. The tour holds
+     * back its next lines (what happens next, and a tip) until Continue.
+     */
+    private suspend fun introducePhrase(item: LessonItem, forms: List<String>, intro: String) {
+        val run = lessonRun ?: return
+        val ipa = withContext(Dispatchers.Default) { forms.map { if ('…' in it) null else wordIpa(run.language, it) } }
+        val notes = listOfNotNull(
+            when (item.register) {
+                Register.Formal -> LessonLine.Tip("Formal: to someone you don't know, or to be polite.")
+                Register.Casual -> LessonLine.Tip("Casual: to friends, family and children.")
+                null -> null
+            },
+            if (forms.size > 1) LessonLine.Tip("Two forms: say either one.") else null,
+        )
+        val first = listOf(LessonLine.Tutor(intro)) + notes + LessonLine.Phrase(forms, ipa, item.register)
+        if (run.lesson.tour) {
+            tell(
+                listOf(
+                    first,
+                    listOf(
+                        LessonLine.Tutor(
+                            "Next, we'll have you say ${quoted(forms.first())}, and we'll grade how well you can pronounce it. " +
+                                "No worries if you get it wrong: practise as many times as you want.",
+                        ),
+                        LessonLine.Tip(
+                            "Tap the talk button, say it, and tap again to stop; it also stops when you go quiet. " +
+                                "To hear it again, tap Normal or Slow, or tap a word to hear just that word. The IPA " +
+                                "and “sounds like” under it show how it's said.",
+                        ),
+                    ),
+                ),
+            ) { prepareLearning(announce = false) }
+        } else {
+            tell(listOf(first)) { prepareLearning() }
         }
     }
 
-    /** Works out the phrase's expected sounds, word by word, says it, and starts on its first word (or the whole of a one-word phrase). */
-    private suspend fun prepareLearning() {
+    /**
+     * Works out the phrase's expected sounds, word by word, and starts on its first word (or the
+     * whole of a one-word phrase, or of any phrase in the tour), saying so when [announce]d.
+     */
+    private suspend fun prepareLearning(announce: Boolean = true) {
         val l = learning ?: return
         step("Getting the sounds ready…")
         val words = withContext(Dispatchers.Default) { l.forms.map { expectedSounds(it, wordAudio(it)) } }
-        val next = l.copy(words = words, stage = if ((words.firstOrNull()?.size ?: 0) > 1) LearnStage.Words else LearnStage.Whole, position = 0)
+        val byWord = lessonRun?.lesson?.tour != true && (words.firstOrNull()?.size ?: 0) > 1
+        val next = l.copy(words = words, stage = if (byWord) LearnStage.Words else LearnStage.Whole, position = 0)
         if (learning?.item != l.item) return
         learning = next
-        sayLessonPhrase()
-        if (next.stage == LearnStage.Words) sayLessonWord()
+        if (byWord) {
+            say(LessonLine.Tutor("Let's take it word by word. Say ${wordsNow(next)}.", play = next.word.firstOrNull()?.word))
+            sayLessonWord()
+        } else if (announce) {
+            say(LessonLine.Tutor("Now you say it, and we'll grade how well you pronounce it."))
+        }
     }
+
+    /** The word to say now, quoted: "“Bon”", or "“A” or “B”" where the forms differ. */
+    private fun wordsNow(l: Learning) = quoted(l.word.joinToString(" / ") { it.word })
 
     /** Says the phrase being learned: each form, one after the other. */
     private suspend fun sayLessonPhrase(slow: Boolean = false) {
         val l = learning ?: return
-        busy = Busy.Speaking
         step("Reading the phrase…")
-        withContext(Dispatchers.Default) { l.forms.forEach { checkNotNull(tts).play(wordAudio(it, slow)) } }
+        sayForms(l.forms, slow)
     }
 
     /** Says the word to say now, in each form. */
     private suspend fun sayLessonWord() {
         val words = learning?.takeIf { it.stage == LearnStage.Words }?.word ?: return
-        busy = Busy.Speaking
-        withContext(Dispatchers.Default) { words.forEach { checkNotNull(tts).play(wordAudio(it.word)) } }
+        sayForms(words.map { it.word })
     }
 
-    /** Plays the phrase being learned again. */
-    fun hearLessonPhrase(slow: Boolean) {
-        if (busy != Busy.Idle || learning == null) return
-        launchAction(Busy.Speaking) { sayLessonPhrase(slow) }
-    }
-
-    /** Says the word to say now again. */
-    fun hearLessonWord(slow: Boolean) {
-        val words = learning?.word ?: return
+    /** Plays [texts] (a phrase in the chat, its forms, or a word the tutor asked for) again. */
+    fun hearLesson(texts: List<String>, slow: Boolean = false) {
         if (busy != Busy.Idle) return
-        launchAction(Busy.Speaking) { withContext(Dispatchers.Default) { words.forEach { checkNotNull(tts).play(wordAudio(it.word, slow)) } } }
+        launchAction(Busy.Speaking) { sayForms(texts, slow) }
     }
 
     /** A tap on the lesson's talk button: what's said depends on the page and where it's up to. */
     fun startLessonTalking() {
-        if (busy != Busy.Idle) return
+        if (busy != Busy.Idle || lessonHeld) return
         val run = lessonRun ?: return
         lessonTalk = when (run.step) {
             is LessonStep.Learn -> when (learning?.stage) {
                 LearnStage.Yours -> LessonTalk.Yours
                 LearnStage.Words -> LessonTalk.Word
-                LearnStage.Whole -> LessonTalk.Whole
+                LearnStage.Whole -> LessonTalk.Whole.takeIf { learning?.words?.isNotEmpty() == true }
                 else -> null
             }
-            is LessonStep.Recall -> LessonTalk.Recall.takeIf { recalled?.right != true }
+            is LessonStep.Recall -> LessonTalk.Recall.takeIf { recalled == null }
             else -> null
         } ?: return
         startTalking()
     }
 
     private suspend fun lessonTry(talk: LessonTalk, audio: Audio) {
-        lessonNote = null
         when (talk) {
             LessonTalk.Yours -> makeYours(audio)
             LessonTalk.Word -> wordTry(audio)
             LessonTalk.Whole -> wholeTry(audio)
             LessonTalk.Recall -> recallTry(audio)
         }
+        saveLessonChat()
     }
 
     /** A personal phrase: what the learner said about themselves, translated by Gemma, becomes the phrase to learn. */
@@ -3105,47 +3361,54 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val lang = language ?: return
         val said = withContext(Dispatchers.Default) { checkNotNull(stt).transcribe(audio.samples) }.trim()
         if (said.isEmpty()) {
-            lessonNote = "Nothing was heard. Try again."
+            say(LessonLine.Tutor("Nothing was heard. Try again."))
             return
         }
+        lessonChat += LessonLine.Said(said)
         busy = Busy.Thinking
         step("The tutor is translating…")
         val phrase = Tutor.parseSay(checkNotNull(tutor).translateForLesson(lang, own, said)).trim()
         if (phrase.isEmpty()) {
             learning = l.copy(yours = said)
-            lessonNote = "Couldn't translate that. Try saying it another way."
+            say(LessonLine.Tutor("We couldn't translate that. Try saying it another way."))
             return
         }
         ownPhrases[l.item.phraseId] = phrase
         learning = l.copy(forms = listOf(phrase), yours = said, stage = LearnStage.Words)
-        prepareLearning()
+        introducePhrase(l.item, listOf(phrase), "In ${lang.englishName}, that's:")
     }
 
     /** A try at the word to say now: on to the next word if it's right (either form's, where they differ). */
     private suspend fun wordTry(audio: Audio) {
         val l = learning ?: return
         val (transcript, sounds) = hear(audio)
+        lessonChat += LessonLine.Said(transcript.ifBlank { "…" })
         val results = l.word.map { Matching.checkWordAlone(it, transcript, sounds) }
         if (results.any { it.passed }) {
-            nextLessonWord(l, "“${l.word.joinToString(" / ") { it.word }}” was right.")
+            nextLessonWord(l, "Good.")
         } else {
             val best = results.maxByOrNull { it.score }
-            learning = l.copy(
-                fails = l.fails + 1,
-                heard = best?.heard.orEmpty(),
-                note = "Not quite (sounds ${((best?.score ?: 0.0) * 100).roundToInt()}%). Listen and try again.",
+            learning = l.copy(fails = l.fails + 1, heard = best?.heard.orEmpty())
+            say(
+                LessonLine.Tutor(
+                    "Not quite: it sounded ${((best?.score ?: 0.0) * 100).roundToInt()}% right. Listen and try again.",
+                    play = l.word.firstOrNull()?.word,
+                ),
             )
             sayLessonWord()
         }
     }
 
     /** On to the next word; after the last, the whole phrase. */
-    private suspend fun nextLessonWord(l: Learning, note: String) {
+    private suspend fun nextLessonWord(l: Learning, lead: String) {
         if (l.position + 1 < l.wordCount) {
-            learning = l.copy(position = l.position + 1, fails = 0, heard = "", note = note)
+            val next = l.copy(position = l.position + 1, fails = 0, heard = "")
+            learning = next
+            say(LessonLine.Tutor("$lead Now say ${wordsNow(next)}.", play = next.word.firstOrNull()?.word))
             sayLessonWord()
         } else {
-            learning = l.copy(stage = LearnStage.Whole, fails = 0, heard = "", note = "Now the whole phrase.")
+            learning = l.copy(stage = LearnStage.Whole, fails = 0, heard = "")
+            say(LessonLine.Tutor("$lead Now the whole phrase: ${quoted(l.forms.joinToString(" / "))}.", play = l.forms.first()))
             sayLessonPhrase()
         }
     }
@@ -3154,14 +3417,21 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun skipLessonWord() {
         val l = learning?.takeIf { it.stage == LearnStage.Words } ?: return
         if (busy != Busy.Idle) return
-        launchAction(Busy.Speaking) { nextLessonWord(l, "Skipped “${l.word.joinToString(" / ") { it.word }}”.") }
+        launchAction(Busy.Speaking) {
+            nextLessonWord(l, "Let's move on.")
+            saveLessonChat()
+        }
     }
 
     /** Moves on from the phrase without getting it right (offered after [SKIP_AFTER_FAILS] failed tries). */
     fun skipLessonPhrase() {
         val l = learning ?: return
         if (busy != Busy.Idle) return
-        learning = l.copy(stage = LearnStage.Learned, note = "Skipped.")
+        learning = l.copy(stage = LearnStage.Learned)
+        launchAction(Busy.Preparing) {
+            say(LessonLine.Tutor("Let's move on. You can come back to it any time."))
+            saveLessonChat()
+        }
     }
 
     /** Grades what was heard against [phrase]: by words and sounds, then as it sounds (see [grade]). */
@@ -3171,9 +3441,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         return Matching.check(phrase, transcript, refWords, sounds, transcriptSounds.value)
     }
 
+    /** What a try sounded like, for its card: each word's sounds as heard. */
+    private fun heardText(result: AttemptResult) = result.words.map { it.heard }.filter { it.isNotEmpty() }.joinToString(" ")
+
     /** A try at the whole phrase: graded against each form, and right if it's right for either. */
     private suspend fun wholeTry(audio: Audio) {
         val l = learning ?: return
+        val tour = lessonRun?.lesson?.tour == true
         step("Checking how you said it…")
         val (transcript, sounds) = hear(audio)
         val graded = withContext(Dispatchers.Default) {
@@ -3182,10 +3456,26 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
         withContext(Dispatchers.Default) { zipa?.releaseIfGrown() }
         val (form, result) = graded.firstOrNull { it.second.passed } ?: graded.maxByOrNull { it.second.soundScore } ?: return
+        lessonChat += LessonLine.Tried(ChatItem.Attempt(transcript, heardText(result), result, form))
         if (result.passed) {
-            learning = l.copy(stage = LearnStage.Learned, result = result, resultForm = form, note = null)
+            learning = l.copy(stage = LearnStage.Learned, result = result, resultForm = form)
+            if (tour) {
+                say(
+                    LessonLine.Tutor("Well done! That's how each new phrase goes."),
+                    LessonLine.Tip("A longer phrase goes word by word first: you say each word, then the whole phrase."),
+                )
+            }
         } else {
-            learning = l.copy(fails = l.fails + 1, result = result, resultForm = form, note = "Not quite. Listen and try again.")
+            learning = l.copy(fails = l.fails + 1, result = result, resultForm = form)
+            say(LessonLine.Tutor("No worries: practise as many times as you want.", play = form))
+            if (tour && l.fails == 0) {
+                say(
+                    LessonLine.Tip(
+                        "Words in green were heard right; words in red weren't. After ${SKIP_AFTER_FAILS} tries " +
+                            "you can skip the phrase, or keep trying as long as you like.",
+                    ),
+                )
+            }
             sayLessonPhrase()
         }
     }
@@ -3193,8 +3483,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * A quiz answer: graded against the taught phrase it's closest to, if it's one of them; else
      * Gemma judges whether it does the task, and if it does, it's graded against what was heard.
-     * Not right: the phrases that would have done it are shown and said, and it's asked again at
-     * the end of the lesson (once).
+     * Not right: a phrase that would have done it is shown and said, and it's asked again at the
+     * end of the lesson (once).
      */
     private suspend fun recallTry(audio: Audio) {
         val run = lessonRun ?: return
@@ -3203,7 +3493,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         step("Checking your answer…")
         val (transcript, sounds) = hear(audio)
         if (transcript.isBlank()) {
-            lessonNote = "Nothing was heard. Try again."
+            say(LessonLine.Tutor("Nothing was heard. Try again."))
             return
         }
         val answers = recall.answers + recall.prompt.answers.mapNotNull { ownPhrases[it] }
@@ -3218,30 +3508,53 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 checkHeard(it, words, transcript, sounds, lazy { soundsOf(transcript) }).also { zipa?.releaseIfGrown() }
             }
         }
+        lessonChat += if (result != null && phrase != null) {
+            LessonLine.Tried(ChatItem.Attempt(transcript, heardText(result), result, phrase))
+        } else {
+            LessonLine.Said(transcript)
+        }
         val right = result?.passed == true
         recalled = Recalled(right, transcript, result, phrase)
-        if (!right) {
+        if (right) {
+            say(LessonLine.Tutor("Right."))
+        } else {
             if (!recall.again) lessonRun = run.copy(steps = run.steps + recall.copy(again = true))
-            recall.answers.firstOrNull { '…' !in it }?.let { first ->
-                busy = Busy.Speaking
-                withContext(Dispatchers.Default) { checkNotNull(tts).play(wordAudio(first)) }
-            }
+            val first = (recall.answers + recall.prompt.answers.mapNotNull { ownPhrases[it] }).firstOrNull { '…' !in it }
+            val again = if (recall.again) "" else " We'll come back to it at the end."
+            say(LessonLine.Tutor((first?.let { "Not quite. You could say ${quoted(it)}." } ?: "Not quite.") + again, play = first))
+            first?.let { sayForms(listOf(it)) }
         }
     }
 
-    /** Answers the exercise on screen; it can't be answered again. */
+    /** Answers the exercise on screen, as the learner's reply in the chat; it can't be answered again. */
     fun answerLesson(answer: QuizAnswer) {
-        if (lessonRun?.step !is LessonStep.Exercise || lessonAnswer != null) return
+        val q = (lessonRun?.step as? LessonStep.Exercise)?.question ?: return
+        if (lessonAnswer != null) return
         lessonAnswer = answer
+        lessonChat += LessonLine.Said(
+            when {
+                q is ChoiceQuestion && answer is QuizAnswer.Chosen -> q.options[answer.option]
+                q is OrderQuestion && answer is QuizAnswer.Ordered -> answer.order.joinToString(" ") { q.words[it] }
+                q is MatchQuestion -> q.words.indices.joinToString("\n") { "${q.words[it]} = ${q.meanings[it]}" }
+                else -> ""
+            },
+        )
+        val verdict = when {
+            isRight(q, answer) -> "Right."
+            q is ChoiceQuestion -> "Not quite. It's ${quoted(q.options[q.answer])}."
+            q is OrderQuestion -> "Not quite. It's ${quoted(q.words.joinToString(" "))}."
+            else -> "Not quite."
+        }
+        launchAction(Busy.Preparing) {
+            say(LessonLine.Tutor(verdict))
+            saveLessonChat()
+        }
     }
 
     /** What [item] is said as: the learner's own version of a personal phrase, once they've made one. */
     fun lessonForms(item: LessonItem): List<String> = ownPhrases[item.phraseId]?.let(::listOf) ?: item.forms
 
-    /** Says one of a quiz question's answers. */
-    fun hearLessonAnswer(text: String) = hearWord(text, slow = false)
-
-    /** On to the next page; after the last, the lesson is done. */
+    /** On to the next page; after the last, the lesson is done, and what it taught is shown. */
     fun nextLessonStep() {
         val run = lessonRun ?: return
         if (busy != Busy.Idle) return
@@ -3252,28 +3565,38 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             lessonsDone = lessonProgress.done(run.language.code)
             lessonProgress.place = Lessons.next(run.language, run.lesson)?.let { LessonProgress.Place(run.language.code, it.id, 0) }
             continueLessonSummary = lessonSummary()
-            learning = null
-            return
+        } else {
+            savePlace()
         }
-        savePlace()
         enterLessonStep()
     }
 
-    /** From a finished lesson: the next one. */
+    /** From a finished lesson: the next one, in the same chat if it's in the same topic. */
     fun startNextLesson() {
         val run = lessonRun ?: return
         val next = Lessons.next(run.language, run.lesson) ?: return leaveLesson()
         startLesson(run.language, next)
     }
 
-    /** For the screenshot tests: shows [run] with [learning] or [recalled] as given. */
+    /** For the screenshot tests: shows [run] with its chat so far, and [learning], [recalled] or [answer] as given. */
     @androidx.annotation.VisibleForTesting
-    internal fun showLessonForTest(run: LessonRun, learning: Learning? = null, recalled: Recalled? = null, answer: QuizAnswer? = null) {
+    internal fun showLessonForTest(
+        run: LessonRun,
+        chat: List<LessonLine> = emptyList(),
+        learning: Learning? = null,
+        recalled: Recalled? = null,
+        answer: QuizAnswer? = null,
+        held: Boolean = false,
+    ) {
         language = run.language
         lessonRun = run
+        lessonChat.clear()
+        lessonChat.addAll(chat)
         this.learning = learning
         this.recalled = recalled
         lessonAnswer = answer
+        lessonHeld = held
+        lessonReady = !held
         screen = Screen.Lesson
     }
 
