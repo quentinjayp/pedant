@@ -176,7 +176,7 @@ class LessonScreenshotTest {
         vm.showLessonForTest(
             r,
             listOf(
-                tutor("From memory now. ${(r.step as LessonStep.Recall).prompt.prompt}"),
+                tutor("From memory now, in French. ${(r.step as LessonStep.Recall).prompt.prompt}"),
                 LessonLine.Tried(ChatItem.Attempt("bonne nuit", "bɔn nɥi", result, "Bonne nuit.")),
                 tutor("Not quite. You could say “Bonsoir”. We'll come back to it at the end.", play = "Bonsoir."),
             ),

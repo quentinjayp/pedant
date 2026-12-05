@@ -18,7 +18,7 @@
      ],
      "quiz": [
       {
-       "prompt": "Say hello.",
+       "prompt": "Greet someone.",
        "answers": [
         "hello"
        ]
@@ -103,7 +103,7 @@
      ],
      "quiz": [
       {
-       "prompt": "Say goodbye.",
+       "prompt": "Someone is leaving. What do you say?",
        "answers": [
         "goodbye",
         "see-you-later",
@@ -159,7 +159,7 @@
        ]
       },
       {
-       "prompt": "Say goodbye to a friend.",
+       "prompt": "A friend is leaving. What do you say?",
        "answers": [
         "bye"
        ]
@@ -573,19 +573,19 @@
      ],
      "quiz": [
       {
-       "prompt": "Say the number seven.",
+       "prompt": "Say the number 7.",
        "answers": [
         "n7"
        ]
       },
       {
-       "prompt": "Say the number three.",
+       "prompt": "Say the number 3.",
        "answers": [
         "n3"
        ]
       },
       {
-       "prompt": "Say zero.",
+       "prompt": "Say the number 0.",
        "answers": [
         "n0"
        ]
@@ -653,19 +653,19 @@
      ],
      "quiz": [
       {
-       "prompt": "Say the number twenty.",
+       "prompt": "Say the number 20.",
        "answers": [
         "n20"
        ]
       },
       {
-       "prompt": "Say the number fifty.",
+       "prompt": "Say the number 50.",
        "answers": [
         "n50"
        ]
       },
       {
-       "prompt": "Say a hundred.",
+       "prompt": "Say the number 100.",
        "answers": [
         "n100"
        ]
@@ -828,7 +828,7 @@
        ]
       },
       {
-       "prompt": "Say it's three o'clock.",
+       "prompt": "It's 3:00. Tell someone the time.",
        "answers": [
         "its-three"
        ]
@@ -1413,13 +1413,13 @@
      ],
      "quiz": [
       {
-       "prompt": "Say “turn left”.",
+       "prompt": "Tell someone which way to turn: to the left.",
        "answers": [
         "turn-left"
        ]
       },
       {
-       "prompt": "Say “straight on”.",
+       "prompt": "Tell someone to keep going ahead.",
        "answers": [
         "straight-on"
        ]
@@ -1721,7 +1721,7 @@
      ],
      "quiz": [
       {
-       "prompt": "Say your head hurts.",
+       "prompt": "Your head hurts. Tell someone.",
        "answers": [
         "my-head-hurts"
        ]

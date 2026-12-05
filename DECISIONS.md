@@ -265,6 +265,9 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
 - **Quizzes are free recall:** a prompt ("Give me a greeting"), answered from memory and graded on
   pronunciation. Any answer that does the task counts, however rare or casual; Gemma judges answers
   that aren't among the phrases taught.
+  - **Prompts never give the English words to say,** so they aren't said in English: a task or a
+    situation ("Greet someone", "Someone is leaving. What do you say?"), numbers as digits ("Say the
+    number 7"), and the tutor names the language ("From memory now, in French.").
 - **Formal and informal** are taught and quizzed only for a language with a formal "you"
   (languages.json's formal).
 - **Personal statements,** about the learners themselves:

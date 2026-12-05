@@ -3148,17 +3148,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }
             is LessonStep.Recall -> launchAction(Busy.Preparing) {
                 val prompt = page.prompt.prompt
+                // The language is named, so the task isn't taken as English words to say.
+                val inLanguage = "in ${run.language.englishName}"
                 tell(listOf(
                     when {
-                        page.again -> listOf(LessonLine.Tutor("Once more, from memory. $prompt"))
+                        page.again -> listOf(LessonLine.Tutor("Once more, from memory, $inLanguage. $prompt"))
                         tour -> listOf(
-                            LessonLine.Tutor("Lessons end with a question or two, answered from memory. $prompt"),
+                            LessonLine.Tutor("Lessons end with a question or two, answered from memory $inLanguage. $prompt"),
                             LessonLine.Tip(
                                 "Nothing is shown, so say any phrase that does it. A wrong answer shows what you " +
                                     "could say, and it's asked again at the end.",
                             ),
                         )
-                        else -> listOf(LessonLine.Tutor("From memory now. $prompt"))
+                        else -> listOf(LessonLine.Tutor("From memory now, $inLanguage. $prompt"))
                     },
                 ))
             }
