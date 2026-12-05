@@ -790,8 +790,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * What the saved conversation is, for the home page ("French · Coffee with a friend · Casual"),
-     * or null if there's none to continue.
+     * What the saved conversation is, for the home page ("French · Casual"; the scenario is left
+     * out, being long), or null if there's none to continue.
      */
     var continueSummary by mutableStateOf(SavedConversation.load(app.filesDir)?.let(::summary))
         private set
@@ -799,13 +799,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Whether there is a saved conversation to continue. */
     val canContinue: Boolean get() = continueSummary != null
 
-    private fun summary(lang: Language?, scenario: Scenario, register: Register): String? = lang?.let {
-        listOfNotNull(it.englishName, scenario.title.takeIf { scenario != Scenario.None }, register.title).joinToString(" · ")
-    }
-
     /** [saved]'s summary; "Quiz: …" while its quiz is under way, since continuing goes back to the quiz. */
     private fun summary(saved: SavedConversation): String? =
-        summary(LANGUAGES.firstOrNull { it.code == saved.languageCode }, saved.scenario, saved.register)
+        LANGUAGES.firstOrNull { it.code == saved.languageCode }
+            ?.let { "${it.englishName} · ${saved.register.title}" }
             ?.let { if (saved.quiz?.finished == false) "Quiz: $it" else it }
 
     /** Continues the saved conversation exactly where it was left. */
