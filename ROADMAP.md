@@ -148,6 +148,15 @@ The band setting (Basic or Independent) is built (see DECISIONS.md); each band's
   Gemma can do. The evals would gain a third engine, "an OpenAI-style server at this address", so
   the learner's own model is measured the same way as Gemma. The same setting could take a cloud
   provider's address and key, for learners without a capable computer.
+- **Investigate memory-mapping the speech models' weights,** for phones with less memory. The
+  speech recognizer, ZIPA and Piper are loaded through sherpa-onnx, which gives ONNX Runtime the
+  model's path; ONNX Runtime loads the weights into its own memory (the speech recognizer's alone
+  is about 358 MB), which the phone can only swap out. Memory-mapped, they'd be pages of the file
+  that the phone can drop and read again. sherpa-onnx has no setting for it: it would take the
+  models in ONNX Runtime's own format and a change to sherpa-onnx's loading (a custom build), or
+  calling ONNX Runtime directly. Measure the saving with the parts test first. Gemma is already
+  read from its file this way, judging by the parts test, where loading the other models pushed
+  parts of Gemma's model out of memory.
 
 ## Conversations
 
