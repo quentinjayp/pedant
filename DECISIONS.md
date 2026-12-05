@@ -8,7 +8,9 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **Offline.** The models run on the phone.
 - **Android only.** iOS feasibility is a roadmap item.
 - **Open source.** GPL-3.0-or-later. espeak-ng is kept, which requires the app to be open source.
-- **Not gamified.** No streaks, milestones or "learned words" tracking. Learning is meant to be organic, through conversation, not a course.
+- **Gamified, with no monetization.** The app was first left without gamification, deliberately and for a time, so the
+  learning came first. Streaks, milestones, tracking the phrases said and whether each word in them was
+  right over time, and a test to pass a band are now open. How is being worked out.
 - **Technically correct.** What the app shows (sounds, meanings, rules) should be correct, since it's called Pedant.
 - **Partly deterministic.** Not 100% LLM-based: grading, sounds and dictionary lookups don't depend on Gemma.
 
@@ -173,7 +175,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 ## Look and feel
 
 - **Palette:** soft pastel, with a mist-blue background, pastel cyan as the main colour, pastel violet as the second and pastel orange for the main action.
-- **Mockups:** used for style only. They add no functionality (no streaks).
+- **Mockups:** used for style only. They add no functionality.
 - **Logo:** the capital P from Potta One, in white, with an even shadow on all sides, on a vibrant three-way gradient (violet top left, cyan top right, orange at the bottom). The logo is vibrant; the app is pastel.
 - **Header:** the app's name, "Pedant", in Potta One over the page's title ("Ready to learn?" on the home page). The logo isn't shown in the app, only as its icon.
 - **Home page:** Continue conversation (greyed out when there's none), New conversation and Settings. The Settings button says only "Settings".
