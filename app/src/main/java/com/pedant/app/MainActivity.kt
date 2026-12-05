@@ -235,6 +235,55 @@ private const val TOUR_FADE_MS = 700
 private val HeaderShape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
 private val DockShape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)
 
+/** A [SearchDropdown] of languages, by their English and their own names. */
+@Composable
+private fun LanguageDropdown(
+    options: List<Language>,
+    chosen: Language?,
+    onChoose: (Language) -> Unit,
+    modifier: Modifier = Modifier,
+    placeholder: String = "Choose a language",
+    enabled: Boolean = true,
+    background: Color = Pastel.White.copy(alpha = 0.9f),
+    action: (@Composable (Language) -> Unit)? = null,
+) = SearchDropdown(
+    options,
+    chosen,
+    placeholder = placeholder,
+    title = { it.englishName },
+    detail = { it.nativeName },
+    searchText = { "${it.englishName} ${it.nativeName} ${it.code}" },
+    onChoose = onChoose,
+    modifier = modifier,
+    enabled = enabled,
+    background = background,
+    action = action,
+)
+
+/** The text boxes' colours: white, outlined, cyan when typing in them. */
+@Composable
+private fun fieldColors() = OutlinedTextFieldDefaults.colors(
+    focusedContainerColor = Pastel.White,
+    unfocusedContainerColor = Pastel.White,
+    focusedBorderColor = Pastel.Primary,
+    unfocusedBorderColor = Pastel.OutlineSoft,
+    cursorColor = Pastel.PrimaryDark,
+)
+
+/** A short note in a page's header, on a pale card, like what a page is for. */
+@Composable
+private fun HeaderNote(text: String) {
+    Text(
+        text,
+        fontSize = 13.sp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(Pastel.White.copy(alpha = 0.8f))
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+    )
+}
+
 /**
  * A screen: a mist-coloured header that runs up behind the status bar, the content, and
  * optionally a mist-coloured dock at the bottom that rises with the keyboard.
@@ -516,14 +565,11 @@ private fun SetupLanguages(vm: AppViewModel) {
             }
         }
         if (vm.setupLanguages.size < AppViewModel.SETUP_LANGUAGES) {
-            SearchDropdown(
+            LanguageDropdown(
                 vm.languagesToLearn - vm.setupLanguages.toSet(),
                 null,
-                placeholder = if (vm.setupLanguages.isEmpty()) "Choose a language" else "Add a language",
-                title = { it.englishName },
-                detail = { it.nativeName },
-                searchText = { "${it.englishName} ${it.nativeName} ${it.code}" },
                 onChoose = vm::addSetupLanguage,
+                placeholder = if (vm.setupLanguages.isEmpty()) "Choose a language" else "Add a language",
                 enabled = idle,
                 background = Pastel.SurfaceContainer,
             )
@@ -1075,8 +1121,8 @@ private fun <T> SegmentedChoice(
 
 /** Basic or Independent. */
 @Composable
-private fun BandChoice(vm: AppViewModel, modifier: Modifier = Modifier, track: Color = Pastel.White.copy(alpha = 0.85f)) =
-    SegmentedChoice(vm.bandsOffered, vm.band, { it.title }, vm::chooseBand, modifier, track)
+private fun BandChoice(vm: AppViewModel, modifier: Modifier = Modifier) =
+    SegmentedChoice(vm.bandsOffered, vm.band, { it.title }, vm::chooseBand, modifier)
 
 /** Repeat word, Repeat phrase, Free talk or Text only. */
 @Composable
@@ -1169,15 +1215,7 @@ internal fun LanguageScreen(vm: AppViewModel) {
                 Text("New conversation", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
             }
             Spacer(Modifier.height(10.dp))
-            Text(
-                vm.mode.about,
-                fontSize = 13.sp,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Pastel.White.copy(alpha = 0.8f))
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-            )
+            HeaderNote(vm.mode.about)
         },
     ) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 14.dp, bottom = 16.dp)) {
@@ -1188,13 +1226,9 @@ internal fun LanguageScreen(vm: AppViewModel) {
             Spacer(Modifier.height(6.dp))
             // Languages with their voice on the phone come first, each with a trash can that
             // deletes its voice and dictionary.
-            SearchDropdown(
+            LanguageDropdown(
                 vm.newConversationLanguages,
                 language,
-                placeholder = "Choose a language",
-                title = { it.englishName },
-                detail = { it.nativeName },
-                searchText = { "${it.englishName} ${it.nativeName} ${it.code}" },
                 onChoose = vm::chooseNewLanguage,
                 modifier = Modifier.padding(horizontal = 16.dp),
                 enabled = vm.progress == null,
@@ -1396,13 +1430,7 @@ private fun <T> SearchDropdown(
                 placeholder = { Text("Search", color = Pastel.InkSoft) },
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = Pastel.White,
-                    unfocusedContainerColor = Pastel.White,
-                    focusedBorderColor = Pastel.Primary,
-                    unfocusedBorderColor = Pastel.OutlineSoft,
-                    cursorColor = Pastel.PrimaryDark,
-                ),
+                colors = fieldColors(),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
             )
             val words = Matching.normalize(query).split(' ').filter { it.isNotEmpty() }
@@ -2710,13 +2738,7 @@ private fun TypeField(
         placeholder = { Text("Type in ${own.englishName}", color = Pastel.InkSoft) },
         singleLine = singleLine,
         shape = RoundedCornerShape(16.dp),
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = Pastel.White,
-            unfocusedContainerColor = Pastel.White,
-            focusedBorderColor = Pastel.Primary,
-            unfocusedBorderColor = Pastel.OutlineSoft,
-            cursorColor = Pastel.PrimaryDark,
-        ),
+        colors = fieldColors(),
         modifier = modifier,
     )
 }
@@ -3325,28 +3347,16 @@ internal fun LessonsScreen(vm: AppViewModel) {
                 Text("Lessons", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
             }
             Spacer(Modifier.height(10.dp))
-            Text(
-                "Everyday phrases for a first start: hear each one, say it, then say it from memory.",
-                fontSize = 13.sp,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Pastel.White.copy(alpha = 0.8f))
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-            )
+            HeaderNote("Everyday phrases for a first start: hear each one, say it, then say it from memory.")
         },
     ) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 14.dp, bottom = 16.dp)) {
             val language = vm.lessonLanguage
             SmallLabel("Language", Pastel.InkSoft, Modifier.padding(horizontal = 20.dp))
             Spacer(Modifier.height(6.dp))
-            SearchDropdown(
+            LanguageDropdown(
                 vm.languagesToLearn,
                 language,
-                placeholder = "Choose a language",
-                title = { it.englishName },
-                detail = { it.nativeName },
-                searchText = { "${it.englishName} ${it.nativeName} ${it.code}" },
                 onChoose = vm::chooseLessonLanguage,
                 modifier = Modifier.padding(horizontal = 16.dp),
                 enabled = vm.progress == null,

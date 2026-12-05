@@ -3280,10 +3280,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun wordsNow(l: Learning) = quoted(l.word.joinToString(" / ") { it.word })
 
     /** Says the phrase being learned: each form, one after the other. */
-    private suspend fun sayLessonPhrase(slow: Boolean = false) {
+    private suspend fun sayLessonPhrase() {
         val l = learning ?: return
         step("Reading the phrase…")
-        sayForms(l.forms, slow)
+        sayForms(l.forms)
     }
 
     /** Says the word to say now, in each form. */
@@ -3548,14 +3548,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         startLesson(run.language, next)
     }
 
-    /** For the screenshot tests: shows [run] with its chat so far, and [learning], [recalled] or [answer] as given. */
+    /** For the screenshot tests: shows [run] with its chat so far, and [learning] and [recalled] as given. */
     @androidx.annotation.VisibleForTesting
     internal fun showLessonForTest(
         run: LessonRun,
         chat: List<LessonLine> = emptyList(),
         learning: Learning? = null,
         recalled: Boolean = false,
-        answer: QuizAnswer? = null,
         held: Boolean = false,
     ) {
         language = run.language
@@ -3564,7 +3563,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         lessonChat.addAll(chat)
         this.learning = learning
         this.recalled = recalled
-        lessonAnswer = answer
+        lessonAnswer = null
         lessonHeld = held
         lessonReady = !held
         screen = Screen.Lesson
