@@ -1715,6 +1715,29 @@ private fun MicIcon(color: Color, modifier: Modifier = Modifier) {
     }
 }
 
+/** A padlock: the shackle's arch over a rounded body, with a keyhole. */
+@Composable
+private fun LockIcon(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val stroke = w * 0.13f
+        drawArc(
+            color,
+            startAngle = 180f,
+            sweepAngle = 180f,
+            useCenter = false,
+            topLeft = Offset(w * 0.27f, h * 0.08f),
+            size = Size(w * 0.46f, h * 0.46f),
+            style = Stroke(stroke),
+        )
+        drawLine(color, Offset(w * 0.27f, h * 0.31f), Offset(w * 0.27f, h * 0.46f), stroke)
+        drawLine(color, Offset(w * 0.73f, h * 0.31f), Offset(w * 0.73f, h * 0.46f), stroke)
+        drawRoundRect(color, Offset(w * 0.14f, h * 0.44f), Size(w * 0.72f, h * 0.5f), CornerRadius(w * 0.1f))
+        drawCircle(Pastel.White, w * 0.07f, Offset(w * 0.5f, h * 0.66f))
+    }
+}
+
 /** A play triangle, pointing right, with rounded corners; nudged right so it looks centred. */
 @Composable
 private fun PlayIcon(color: Color, modifier: Modifier = Modifier) {
@@ -3439,33 +3462,49 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
         },
         dock = { LessonDock(vm, run, idle) },
     ) {
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            itemsIndexed(vm.lessonChat, key = { i, _ -> i }) { _, line ->
-                Box(Modifier.animateItem()) { LessonLineView(vm, line, idle) }
-            }
-            if (vm.lessonTyping) item(key = "typing") { TypingBubble(Modifier.animateItem()) }
-            if (exercise != null) {
-                item(key = "exercise-${run.position}") {
-                    Column(
-                        Modifier.animateItem().fillMaxWidth().card(Pastel.White, Pastel.OutlineSoft, RoundedCornerShape(22.dp)).padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        SmallLabel(exercise.question.kind.title, Pastel.VioletDark)
-                        when (val question = exercise.question) {
-                            is ChoiceQuestion -> ChoiceBody(vm, question, null, idle, showPrompt = false) { vm.answerLesson(QuizAnswer.Chosen(it)) }
-                            is OrderQuestion -> DragToOrder(question, null) { vm.answerLesson(QuizAnswer.Ordered(it)) }
-                            is MatchQuestion -> MatchBody(question, answered = false) { vm.answerLesson(QuizAnswer.Matched) }
-                            else -> Unit
+        // A question answered from memory can't be scrolled back to the phrases until it's answered.
+        val locked = run.step is LessonStep.Recall && !vm.recalled
+        Box(Modifier.fillMaxSize()) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                userScrollEnabled = !locked,
+            ) {
+                itemsIndexed(vm.lessonChat, key = { i, _ -> i }) { _, line ->
+                    Box(Modifier.animateItem()) { LessonLineView(vm, line, idle) }
+                }
+                if (vm.lessonTyping) item(key = "typing") { TypingBubble(Modifier.animateItem()) }
+                if (exercise != null) {
+                    item(key = "exercise-${run.position}") {
+                        Column(
+                            Modifier.animateItem().fillMaxWidth().card(Pastel.White, Pastel.OutlineSoft, RoundedCornerShape(22.dp)).padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            SmallLabel(exercise.question.kind.title, Pastel.VioletDark)
+                            when (val question = exercise.question) {
+                                is ChoiceQuestion -> ChoiceBody(vm, question, null, idle, showPrompt = false) { vm.answerLesson(QuizAnswer.Chosen(it)) }
+                                is OrderQuestion -> DragToOrder(question, null) { vm.answerLesson(QuizAnswer.Ordered(it)) }
+                                is MatchQuestion -> MatchBody(question, answered = false) { vm.answerLesson(QuizAnswer.Matched) }
+                                else -> Unit
+                            }
                         }
                     }
                 }
+                vm.lessonError?.let { item(key = "error") { PeachNotice(it) } }
             }
-            vm.lessonError?.let { item(key = "error") { PeachNotice(it) } }
+            if (locked) {
+                Box(
+                    Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = 8.dp)
+                        .card(Pastel.White, Pastel.OutlineSoft, CircleShape)
+                        .padding(7.dp),
+                ) {
+                    LockIcon(Pastel.InkSoft, Modifier.size(16.dp))
+                }
+            }
         }
     }
 }

@@ -168,6 +168,21 @@ class LessonScreenshotTest {
         draw("08-match", vm)
     }
 
+    /** Not answered yet: the chat can't be scrolled, and the padlock shows. */
+    @Test
+    fun recallLocked() {
+        val vm = AppViewModel(app)
+        val r = run(vm, "hello") { steps -> steps.indexOfLast { it is LessonStep.Recall } }
+        vm.showLessonForTest(
+            r,
+            listOf(
+                tutor("Right."),
+                tutor("From memory now, in French. ${(r.step as LessonStep.Recall).prompt.prompt}"),
+            ),
+        )
+        draw("09-quiz", vm)
+    }
+
     @Test
     fun recallWrong() {
         val vm = AppViewModel(app)
@@ -182,7 +197,7 @@ class LessonScreenshotTest {
             ),
             recalled = true,
         )
-        draw("09-quiz-wrong", vm)
+        draw("10-quiz-wrong", vm)
     }
 
     @Test
@@ -191,6 +206,6 @@ class LessonScreenshotTest {
         val r = run(vm, "hello") { it.size }
         val learned = r.steps.filterIsInstance<LessonStep.Learn>().map { it.item.forms to it.item.meaning }
         vm.showLessonForTest(r, listOf(tutor("Right."), tutor("That's the lesson done. Here's what you learned:"), LessonLine.Learned(learned)))
-        draw("10-done", vm)
+        draw("11-done", vm)
     }
 }

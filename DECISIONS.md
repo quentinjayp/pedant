@@ -268,6 +268,9 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
   - **Prompts never give the English words to say,** so they aren't said in English: a task or a
     situation ("Greet someone", "Someone is leaving. What do you say?"), numbers as digits ("Say the
     number 7"), and the tutor names the language ("From memory now, in French.").
+  - **The lesson's chat can't be scrolled** while a question is waiting for its answer, so the phrases
+    above can't be looked at; it can again once the question is answered, right or wrong. Lines
+    already on screen stay shown. A small padlock at the top of the chat shows while it's locked.
 - **Formal and informal** are taught and quizzed only for a language with a formal "you"
   (languages.json's formal).
 - **Personal statements,** about the learners themselves:
