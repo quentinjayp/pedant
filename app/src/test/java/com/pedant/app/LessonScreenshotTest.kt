@@ -107,7 +107,7 @@ class LessonScreenshotTest {
                 tutor("No worries: practise as many times as you want.", play = "Bonjour."),
                 LessonLine.Tip("Words in green were heard right; words in red weren't. After 2 tries you can skip the phrase, or keep trying as long as you like."),
             ),
-            AppViewModel.Learning(item, item.forms, AppViewModel.LearnStage.Whole, item.forms.map(::refWords), fails = 1, result = result, resultForm = "Bonjour."),
+            AppViewModel.Learning(item, item.forms, AppViewModel.LearnStage.Whole, item.forms.map(::refWords), fails = 1),
         )
         draw("04-tour-tried", vm)
     }
@@ -180,7 +180,7 @@ class LessonScreenshotTest {
                 LessonLine.Tried(ChatItem.Attempt("bonne nuit", "bɔn nɥi", result, "Bonne nuit.")),
                 tutor("Not quite. You could say “Bonsoir”. We'll come back to it at the end.", play = "Bonsoir."),
             ),
-            recalled = AppViewModel.Recalled(false, "bonne nuit", result, "Bonne nuit."),
+            recalled = true,
         )
         draw("09-quiz-wrong", vm)
     }

@@ -114,10 +114,6 @@ data class SavedConversation(
                 )
             },
         )
-
-        private fun JSONArray.objects() = (0 until length()).map { getJSONObject(it) }
-        private fun JSONArray.strings() = (0 until length()).map { getString(it) }
-        private fun JSONObject.optStringOrNull(name: String): String? = if (isNull(name)) null else optString(name)
     }
 
     /** Writes this conversation, replacing the saved one; a crash midway leaves the old one intact. */

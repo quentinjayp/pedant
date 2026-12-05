@@ -325,7 +325,7 @@ class ModelStore(context: Context) {
         val conn = open("https://huggingface.co/api/models/$repo/tree/main?recursive=true", 0)
         val body = conn.inputStream.use { it.readBytes().toString(Charsets.UTF_8) }
         val array = JSONArray(body)
-        return (0 until array.length()).map { array.getJSONObject(it) }
+        return array.objects()
             .filter { it.optString("type") == "file" }
             .map { obj ->
                 val lfs = obj.optJSONObject("lfs")

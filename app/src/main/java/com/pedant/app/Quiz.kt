@@ -176,20 +176,14 @@ data class Quiz(
 
         fun fromJson(o: JSONObject) = Quiz(
             mode = Mode.valueOf(o.getString("mode")),
-            phrases = o.getJSONArray("phrases").let { a ->
-                (0 until a.length()).map { a.getJSONObject(it).let { p -> QuizSource(p.getString("phrase"), p.getString("english")) } }
-            },
+            phrases = o.getJSONArray("phrases").objects().map { QuizSource(it.getString("phrase"), it.getString("english")) },
             plan = o.getJSONArray("plan").ints(),
-            questions = o.getJSONArray("questions").let { a -> (0 until a.length()).map { question(a.getJSONObject(it)) } },
+            questions = o.getJSONArray("questions").objects().map(::question),
             position = o.getInt("position"),
             // A quiz saved before the bands keeps the word limits its mode gave it.
             band = o.optString("band").let { b -> Band.entries.firstOrNull { it.name == b } }
                 ?: if (Mode.valueOf(o.getString("mode")) == Mode.Beginner) Band.Basic else Band.Independent,
         )
-
-        private fun JSONArray.ints() = (0 until length()).map { getInt(it) }
-        private fun JSONArray.strings() = (0 until length()).map { getString(it) }
-        private fun JSONObject.optStringOrNull(name: String): String? = if (isNull(name) || !has(name)) null else getString(name)
 
         private fun questionJson(q: QuizQuestion): JSONObject = when (q) {
             is ChoiceQuestion -> JSONObject().put("type", "choice").put("kind", q.kind.name).put("shown", q.shown)
@@ -227,7 +221,7 @@ data class Quiz(
 /** Making questions from what was said, and checking what Gemma suggests for them. */
 object QuizMaker {
     /** [text]'s sentences: split after a full stop, question mark or exclamation mark followed by a space. */
-    fun sentences(text: String): List<String> =
+    private fun sentences(text: String): List<String> =
         text.split(Regex("(?<=[.!?…])\\s+")).map { it.trim() }.filter { wordsOf(it).isNotEmpty() }
 
     /** Words the same but for case and curly apostrophes. */

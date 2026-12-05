@@ -53,28 +53,24 @@ data class LessonChat(val lines: List<LessonLine>, val lessonId: String?, val po
         fun load(file: File): LessonChat? = runCatching {
             if (!file.exists()) return null
             val o = JSONObject(file.readText())
-            val lines = o.getJSONArray("lines").let { a -> (0 until a.length()).map { line(a.getJSONObject(it)) } }
-            LessonChat(lines, if (o.isNull("lessonId")) null else o.optString("lessonId"), o.optInt("position"), o.optInt("stepStart"))
+            val lines = o.getJSONArray("lines").objects().map(::line)
+            LessonChat(lines, o.optStringOrNull("lessonId"), o.optInt("position"), o.optInt("stepStart"))
         }.getOrNull()
-
-        private fun strings(a: JSONArray) = (0 until a.length()).map { a.getString(it) }
 
         private fun line(o: JSONObject): LessonLine = when (o.getString("type")) {
             "start" -> LessonLine.Start(o.getString("title"))
             "tip" -> LessonLine.Tip(o.getString("text"))
             "phrase" -> LessonLine.Phrase(
-                strings(o.getJSONArray("forms")),
+                o.getJSONArray("forms").strings(),
                 o.getJSONArray("ipa").let { a -> (0 until a.length()).map { if (a.isNull(it)) null else a.getString(it) } },
-                if (o.isNull("register")) null else Register.entries.firstOrNull { it.name == o.optString("register") },
+                Register.entries.firstOrNull { it.name == o.optStringOrNull("register") },
             )
             "said" -> LessonLine.Said(o.getString("text"))
             "tried" -> LessonLine.Tried(SavedConversation.attemptFromJson(o.getJSONObject("attempt")))
             "learned" -> LessonLine.Learned(
-                o.getJSONArray("phrases").let { a ->
-                    (0 until a.length()).map { a.getJSONObject(it) }.map { strings(it.getJSONArray("forms")) to it.getString("meaning") }
-                },
+                o.getJSONArray("phrases").objects().map { it.getJSONArray("forms").strings() to it.getString("meaning") },
             )
-            else -> LessonLine.Tutor(o.getString("text"), if (o.isNull("play")) null else o.optString("play"))
+            else -> LessonLine.Tutor(o.getString("text"), o.optStringOrNull("play"))
         }
 
         private fun json(line: LessonLine): JSONObject = when (line) {

@@ -119,14 +119,12 @@ object Lessons {
     }.getOrNull()
 }
 
-private fun JSONArray?.strings(): List<String> = if (this == null) emptyList() else List(length()) { getString(it) }
-
 /**
  * One language's lesson phrases, by id: each a text, or both forms of a gendered one (the speaker's
  * gender, "Enchanté" / "Enchantée"), and for a phrase said to someone in a language with a formal
  * "you", a form for each register.
  */
-class LessonTexts(val language: String, private val phrases: Map<String, Map<Register?, List<String>>>) {
+class LessonTexts(private val phrases: Map<String, Map<Register?, List<String>>>) {
 
     /** [id]'s forms in [register] (null: its only register), or null if it has none there. */
     fun forms(id: String, register: Register? = null): List<String>? {
@@ -158,7 +156,7 @@ class LessonTexts(val language: String, private val phrases: Map<String, Map<Reg
                     else -> mapOf<Register?, List<String>>(null to forms(v))
                 }
             }
-            return LessonTexts(o.getString("language"), map)
+            return LessonTexts(map)
         }
     }
 }
@@ -301,7 +299,7 @@ object LessonMaker {
     }
 
     /** [text] for comparing what was said: lower case, without accents, punctuation or spacing. */
-    fun plain(text: String): String =
+    private fun plain(text: String): String =
         Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD).filter { it.isLetterOrDigit() }
 
     /**
@@ -318,7 +316,7 @@ object LessonMaker {
     }
 
     /** 1 for the same text, 0 for nothing alike: 1 - the edit distance over the longer length. */
-    fun similarity(a: String, b: String): Double {
+    private fun similarity(a: String, b: String): Double {
         if (a.isEmpty() && b.isEmpty()) return 1.0
         var prev = IntArray(b.length + 1) { it }
         for (i in 1..a.length) {

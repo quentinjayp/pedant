@@ -38,7 +38,7 @@ object Profile {
         runCatching {
             if (!Trace.isEnabled()) return cookie
             Trace.beginAsyncSection(name, cookie)
-            Trace.setCounter("Pedant memory (MB)", appMemoryMb())
+            Trace.setCounter("Pedant memory (MB)", residentBytes() / 1_000_000)
         }
         return cookie
     }
@@ -46,13 +46,12 @@ object Profile {
     fun end(name: String, cookie: Int) {
         runCatching { if (Trace.isEnabled()) Trace.endAsyncSection(name, cookie) }
     }
-
-    /** The app's resident memory, as Diagnostics reports it. */
-    private fun appMemoryMb(): Long {
-        val fields = File("/proc/self/statm").readText().trim().split(' ')
-        return fields[1].toLong() * Os.sysconf(OsConstants._SC_PAGESIZE) / 1_000_000
-    }
 }
+
+/** Memory the app is using right now (resident set size), in bytes; 0 if it can't be read. */
+internal fun residentBytes(): Long = runCatching {
+    File("/proc/self/statm").readText().trim().split(' ')[1].toLong() * Os.sysconf(OsConstants._SC_PAGESIZE)
+}.getOrDefault(0L)
 
 /**
  * Records a profile: Android's system trace of the app (every thread, the processor and memory,

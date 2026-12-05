@@ -118,7 +118,6 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.semantics.contentDescription
@@ -3635,7 +3634,7 @@ private fun ColumnScope.LessonDock(vm: AppViewModel, run: AppViewModel.LessonRun
                 else -> "Pick an answer"
             },
         )
-        is LessonStep.Recall -> if (vm.recalled != null) continueButton() else {
+        is LessonStep.Recall -> if (vm.recalled) continueButton() else {
             line(if (idle) "Tap the button and answer" else busyText)
             MicButton(vm, onStart = vm::startLessonTalking)
         }

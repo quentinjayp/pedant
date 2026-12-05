@@ -363,35 +363,33 @@ class TextToSpeech(
     /** Plays [audio] and returns once playback has finished. */
     fun play(audio: Audio) {
         if (audio.samples.isEmpty()) return
-        Profile.section("Piper: play") { playNow(audio) }
-    }
-
-    private fun playNow(audio: Audio) {
-        val track = AudioTrack.Builder()
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build(),
-            )
-            .setAudioFormat(
-                AudioFormat.Builder()
-                    .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
-                    .setSampleRate(audio.sampleRate)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                    .build(),
-            )
-            .setTransferMode(AudioTrack.MODE_STATIC)
-            .setBufferSizeInBytes(audio.samples.size * 4)
-            .build()
-        track.write(audio.samples, 0, audio.samples.size, AudioTrack.WRITE_BLOCKING)
-        stopRequested = false
-        track.play()
-        // Wait for playback to finish, checking often so stopPlayback() takes effect quickly.
-        val end = System.currentTimeMillis() + audio.samples.size * 1000L / audio.sampleRate + 150
-        while (!stopRequested && System.currentTimeMillis() < end) Thread.sleep(50)
-        track.stop()
-        track.release()
+        Profile.section("Piper: play") {
+            val track = AudioTrack.Builder()
+                .setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build(),
+                )
+                .setAudioFormat(
+                    AudioFormat.Builder()
+                        .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
+                        .setSampleRate(audio.sampleRate)
+                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                        .build(),
+                )
+                .setTransferMode(AudioTrack.MODE_STATIC)
+                .setBufferSizeInBytes(audio.samples.size * 4)
+                .build()
+            track.write(audio.samples, 0, audio.samples.size, AudioTrack.WRITE_BLOCKING)
+            stopRequested = false
+            track.play()
+            // Wait for playback to finish, checking often so stopPlayback() takes effect quickly.
+            val end = System.currentTimeMillis() + audio.samples.size * 1000L / audio.sampleRate + 150
+            while (!stopRequested && System.currentTimeMillis() < end) Thread.sleep(50)
+            track.stop()
+            track.release()
+        }
     }
 
     @Volatile private var stopRequested = false

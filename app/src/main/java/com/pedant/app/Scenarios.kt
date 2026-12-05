@@ -1,6 +1,7 @@
 package com.pedant.app
 
 import android.content.Context
+import org.json.JSONArray
 import org.json.JSONObject
 
 /** How formally Gemma speaks and translates: chosen for each conversation, changeable at any time. */
@@ -19,6 +20,9 @@ enum class Band(val title: String, val about: String) {
     Basic("Basic", "A1–A2: short sentences and everyday words. The tutor speaks simply and helps."),
     Independent("Independent", "B1–B2: connected sentences, opinions and reasons, and the less routine."),
 }
+
+/** The bands named in [names], leaving out any unknown. */
+internal fun bands(names: JSONArray): Set<Band> = names.strings().mapNotNull { n -> Band.entries.firstOrNull { it.name == n } }.toSet()
 
 /**
  * How much help the learner gets, from the most to none. In [Beginner] (Repeat word) they're taken
@@ -98,17 +102,13 @@ data class Scenario(
             fun read(o: JSONObject, offered: Boolean) = Scenario(
                 id = o.getString("id"),
                 title = o.getString("title"),
-                bands = if (!offered) emptySet() else o.getJSONArray("bands").let { a ->
-                    (0 until a.length()).mapNotNull { i -> Band.entries.firstOrNull { it.name == a.getString(i) } }.toSet()
-                },
+                bands = if (!offered) emptySet() else bands(o.getJSONArray("bands")),
                 situation = o.getString("situation"),
                 role = o.getString("role"),
-                prompts = o.optJSONArray("prompts")?.let { a -> (0 until a.length()).map(a::getString) }.orEmpty(),
+                prompts = o.optJSONArray("prompts").strings(),
                 settings = o.optJSONObject("settings")?.let { m -> m.keys().asSequence().associateWith(m::getString) }.orEmpty(),
             )
-            fun list(name: String, offered: Boolean) = json.optJSONArray(name)?.let { a ->
-                (0 until a.length()).map { read(a.getJSONObject(it), offered) }
-            }.orEmpty()
+            fun list(name: String, offered: Boolean) = json.optJSONArray(name)?.objects().orEmpty().map { read(it, offered) }
             all = list("scenarios", offered = true) + list("retired", offered = false)
         }
 

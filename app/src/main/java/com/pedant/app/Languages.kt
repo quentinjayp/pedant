@@ -75,12 +75,10 @@ fun loadLanguages(context: Context) {
                 rewrites!!.getJSONObject(r).let { Regex(it.getString("pattern")) to it.getString("replacement") }
             },
             espeakVoice = o.getString("espeakVoice"),
-            articles = o.optJSONArray("articles")?.let { a -> List(a.length()) { a.getString(it) } }.orEmpty(),
+            articles = o.optJSONArray("articles").strings(),
             finalConsonants = o.optBoolean("finalConsonants"),
             capitalNouns = o.optBoolean("capitalNouns"),
-            bands = o.optJSONArray("bands")?.let { a ->
-                (0 until a.length()).mapNotNull { i -> Band.entries.firstOrNull { it.name == a.getString(i) } }.toSet()
-            } ?: Band.entries.toSet(),
+            bands = o.optJSONArray("bands")?.let(::bands) ?: Band.entries.toSet(),
             ownOffered = o.optBoolean("own", true),
             formal = o.optBoolean("formal", true),
             gendered = o.optBoolean("gendered"),

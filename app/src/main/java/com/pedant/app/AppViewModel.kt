@@ -5,8 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.SystemClock
-import android.system.Os
-import android.system.OsConstants
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -480,8 +478,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var walk by mutableStateOf<WordWalk?>(null)
         private set
 
-    /** Whether the talking now under way is a try at the word-by-word step's word. */
-    private var walkTalking = false
+    /**
+     * What the talking under way is for, when it isn't the conversation's own line or phrase: a try
+     * in the practice window, at the word-by-word step's word, at a quiz question or in a lesson.
+     */
+    private sealed interface TalkFor {
+        data class Practice(val target: PracticeTarget) : TalkFor
+        data object Walk : TalkFor
+        data object Quiz : TalkFor
+        data class Lesson(val talk: LessonTalk) : TalkFor
+    }
+
+    private var talkFor: TalkFor? = null
 
     /** How the phrase to say is given: by voice, as text, or both. Remembered. */
     var phraseGuide by mutableStateOf(
@@ -688,11 +696,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private val loadPrefs = app.getSharedPreferences("loading", Context.MODE_PRIVATE)
 
-    /** Memory the app is using right now (resident set size), in bytes. */
-    private fun residentBytes(): Long = runCatching {
-        File("/proc/self/statm").readText().trim().split(' ')[1].toLong() * Os.sysconf(OsConstants._SC_PAGESIZE)
-    }.getOrDefault(0L)
-
     /** Loads one model, recording how long it took (the log adds the memory before and after). */
     private fun <T> timedLoad(name: String, load: () -> T): T {
         loadingStep = name
@@ -830,7 +833,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         currentConversation()?.let(::writeSaved)
     }
 
-    /** One write at a time, in order, so a later save never lands before an earlier one. */
+    /**
+     * Saves and loads (the conversation, the lessons' chats) one at a time, in order, so a later
+     * save never lands before an earlier one.
+     */
     @OptIn(ExperimentalCoroutinesApi::class)
     private val savingDispatcher = Dispatchers.IO.limitedParallelism(1)
 
@@ -970,13 +976,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                             is Start.Continue -> {
                                 // Back to the phrase being practised, with the tries made so far.
                                 modelsLoaded()
-                                // Text only can't say a phrase: one under way is skipped once Gemma is ready.
-                                if (voice == null) start.saved.drillPhrase?.let { phrase ->
-                                    gemmaReady.await()
-                                    chat += ChatItem.Note("Skipped")
-                                    phraseDone(phrase)
-                                }
-                                if (voice != null) start.saved.drillPhrase?.let { phrase ->
+                                start.saved.drillPhrase?.let { phrase ->
+                                    // Text only can't say a phrase: one under way is skipped once Gemma is ready.
+                                    if (voice == null) {
+                                        gemmaReady.await()
+                                        chat += ChatItem.Note("Skipped")
+                                        phraseDone(phrase)
+                                        return@let
+                                    }
                                     step("Getting the phrase back…")
                                     drill = withContext(Dispatchers.Default) {
                                         val audio = checkNotNull(tts).synthesize(phrase)
@@ -1202,11 +1209,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      */
     private suspend fun stopConversationWork() {
         practice = null
-        practiceTarget = null
         // The word-by-word step stays, so leaving the conversation saves the word reached.
-        walkTalking = false
-        quizTalking = false
-        lessonTalk = null
+        talkFor = null
         tutor?.cancelGeneration()
         // A question for the quiz may be being made.
         tutor?.cancelLookup()
@@ -1245,7 +1249,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         )
         // The speech recognizer loads while the learner talks, ready for when they've finished; not
         // for a word tried in the practice window, which only ZIPA hears.
-        val wordsHeard = practiceTarget != PracticeTarget.Word
+        val talk = talkFor
+        val wordsHeard = talk != TalkFor.Practice(PracticeTarget.Word)
         if (wordsHeard) stt?.expectSpeech()
         // So does ZIPA when this talk is a try, which it grades: at a word or phrase (the practice
         // window, word by word, the quiz) in any mode, or at the phrase under way. Not for the
@@ -1253,12 +1258,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // room as it translates, and loads once the translation is written (see [translate]). In the
         // parts test that made the translation 0.6-1.1 s faster, with the phrase's expected sounds
         // still ready before Piper had finished reading it.
-        val lessonTry = lessonTalk != null && lessonTalk != LessonTalk.Yours
-        val trying = practiceTarget != null || walkTalking || quizTalking || lessonTry
-        val graded = trying || (lessonTalk == null && mode.translatesAndGrades && drill != null)
+        val trying = talk != null && talk != TalkFor.Lesson(LessonTalk.Yours)
+        val graded = trying || (talk == null && mode.translatesAndGrades && drill != null)
         // What's said to be translated (no phrase under way): if Gemma hasn't read how to translate
         // (read as the conversation opened; a changed register needs reading again), it reads it now.
-        val toTranslate = mode.translatesAndGrades && drill == null && !trying && lessonTalk == null
+        val toTranslate = mode.translatesAndGrades && drill == null && talk == null
         val lang = language
         viewModelScope.launch(Dispatchers.Default) {
             if (wordsHeard) runCatching { stt?.warm() }
@@ -1297,10 +1301,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** A second tap before the microphone was ready: nothing is kept or heard. */
     fun cancelTalking() {
         if (busy != Busy.MicStarting) return
-        practiceTarget = null
-        walkTalking = false
-        quizTalking = false
-        lessonTalk = null
+        talkFor = null
         viewModelScope.launch {
             withContext(Dispatchers.Default) {
                 recorder.stop()
@@ -1331,19 +1332,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 val audio = withContext(Dispatchers.Default) { Audio(recorder.stop(), SAMPLE_RATE) }
                 val d = drill
-                val target = practiceTarget
-                practiceTarget = null
-                val walking = walkTalking
-                walkTalking = false
-                val quizzing = quizTalking
-                quizTalking = false
-                val lessonTalking = lessonTalk
-                lessonTalk = null
+                val talk = talkFor
+                talkFor = null
                 when {
-                    lessonTalking != null -> lessonTry(lessonTalking, audio)
-                    target != null -> practiceTry(target, audio)
-                    quizzing -> quizTry(audio)
-                    walking -> walkTry(audio)
+                    talk is TalkFor.Lesson -> lessonTry(talk.talk, audio)
+                    talk is TalkFor.Practice -> practiceTry(talk.target, audio)
+                    talk == TalkFor.Quiz -> quizTry(audio)
+                    talk == TalkFor.Walk -> walkTry(audio)
                     d == null && mode == Mode.FreeTalk -> {
                         // Free talk: what was heard goes straight to the tutor, nothing to repeat.
                         val heard = withContext(Dispatchers.Default) { checkNotNull(stt).transcribe(audio.samples) }
@@ -1785,10 +1780,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // ZIPA has heard all it will of this try; after a long one it gives its memory back before
         // Gemma answers.
         withContext(Dispatchers.Default) { zipa?.releaseIfGrown() }
-        return Graded(transcript, heardText, result, Recording(audio))
+        return Graded(transcript, heardText, result, audio)
     }
 
-    private class Graded(val transcript: String, val heardText: String, val result: AttemptResult, val recording: Recording)
+    private class Graded(val transcript: String, val heardText: String, val result: AttemptResult, val recording: Audio)
 
     /**
      * Translates what the learner wants to say and starts drilling it. The translation is said a
@@ -1924,7 +1919,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Starts recording a try at the word-by-word step's word. */
     fun startWalkTalking() {
         if (walk == null || busy != Busy.Idle) return
-        walkTalking = true
+        talkFor = TalkFor.Walk
         startTalking()
     }
 
@@ -2270,22 +2265,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- Practice window: an attempt word by word, with retries ---------------------------------
 
-    /** A recording of an attempt, to play back. */
-    class Recording(val audio: Audio)
-
     /**
      * The latest recording only: its attempt's place in [chat], the result it was graded as (so it
      * isn't shown with a different result) and the recording. Kept on the phone for Continue.
      */
-    private var lastRecording: Triple<Int, Int, Recording>? = null
+    private var lastRecording: Triple<Int, Int, Audio>? = null
     private val recordingFile get() = File(getApplication<Application>().filesDir, "last-attempt.bin")
 
-    private fun keepRecording(chatIndex: Int, recording: Recording, result: AttemptResult = (chat[chatIndex] as ChatItem.Attempt).result) {
+    private fun keepRecording(chatIndex: Int, recording: Audio, result: AttemptResult = (chat[chatIndex] as ChatItem.Attempt).result) {
         lastRecording = Triple(chatIndex, result.hashCode(), recording)
         val file = recordingFile
         viewModelScope.launch(Dispatchers.IO) {
             runCatching {
-                val a = recording.audio
+                val a = recording
                 val buf = ByteBuffer.allocate(12 + a.samples.size * 4).order(ByteOrder.LITTLE_ENDIAN)
                 buf.putInt(chatIndex).putInt(result.hashCode()).putInt(a.sampleRate)
                 buf.asFloatBuffer().put(a.samples)
@@ -2294,13 +2286,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private fun loadRecording(): Triple<Int, Int, Recording>? = runCatching {
+    private fun loadRecording(): Triple<Int, Int, Audio>? = runCatching {
         val buf = ByteBuffer.wrap(recordingFile.readBytes()).order(ByteOrder.LITTLE_ENDIAN)
         val index = buf.int
         val hash = buf.int
         val rate = buf.int
         val samples = FloatArray(buf.remaining() / 4).also { buf.asFloatBuffer().get(it) }
-        Triple(index, hash, Recording(Audio(samples, rate)))
+        Triple(index, hash, Audio(samples, rate))
     }.getOrNull()
 
     /** A word practised on its own in the window: the latest and best scores (percent) and what was heard. */
@@ -2328,17 +2320,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** What the next recording is for, when it's made in the practice window. */
     enum class PracticeTarget { Phrase, Word }
-    private var practiceTarget: PracticeTarget? = null
 
     /** The place in [chat] of the latest attempt: the only one whose recording is kept. */
     private fun latestAttemptIndex() = chat.indexOfLast { it is ChatItem.Attempt }
 
-    private fun recordingFor(p: Practice): Recording? =
+    private fun recordingFor(p: Practice): Audio? =
         lastRecording?.takeIf {
             it.first == p.chatIndex && it.first == latestAttemptIndex() && it.second == p.result.hashCode()
         }?.third
 
-    /** Opens the practice window for the attempt at [index], on its first wrong word. */
     /**
      * Opens the practice window for the try at [index], on the word at [position] (the first wrong
      * word if none is given), and says that word at normal speed.
@@ -2370,7 +2360,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Plays back the learner's whole try. */
     fun playMyRecording() {
         val p = practice ?: return
-        val clip = recordingFor(p)?.audio ?: return
+        val clip = recordingFor(p) ?: return
         if (busy != Busy.Idle) return
         launchAction(Busy.Speaking) { withContext(Dispatchers.Default) { checkNotNull(tts).play(clip) } }
     }
@@ -2378,7 +2368,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Starts recording in the practice window: the whole phrase again, or just the picked word. */
     fun startPracticeTalking(target: PracticeTarget) {
         if (practice == null || busy != Busy.Idle) return
-        practiceTarget = target
+        talkFor = TalkFor.Practice(target)
         startTalking()
     }
 
@@ -2465,9 +2455,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** How many phrases had been said when the quiz on the conversation on screen was last offered and taken or skipped. */
     private var quizOfferedAt = 0
-
-    /** Whether the talking now under way is an answer to a say-it-from-memory question. */
-    private var quizTalking = false
 
     /** The expected sounds of the say-it-from-memory question's phrase, worked out as it's shown. */
     private var quizRefWords: Pair<String, List<RefWord>>? = null
@@ -2787,7 +2774,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Starts recording the answer to a say-it-from-memory question. */
     fun startQuizTalking() {
         if (quiz?.current !is SpeakQuestion || quizAnswer != null || busy != Busy.Idle) return
-        quizTalking = true
+        talkFor = TalkFor.Quiz
         startTalking()
     }
 
@@ -2881,13 +2868,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val words: List<List<RefWord>> = emptyList(),
         val position: Int = 0,
         val fails: Int = 0,
-        val heard: String = "",
-        val note: String? = null,
-        /** The last try at the whole phrase, and which form it was graded against. */
-        val result: AttemptResult? = null,
-        val resultForm: String? = null,
-        /** What the learner said about themselves, in their own language, for a personal phrase. */
-        val yours: String? = null,
     ) {
         /** The word to say now: one, or one per form where the forms differ (either counts). */
         val word: List<RefWord>
@@ -2903,16 +2883,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var lessonAnswer by mutableStateOf<QuizAnswer?>(null)
         private set
 
-    /** How a quiz question was answered: right or not, what was heard, and the phrase it was graded against. */
-    data class Recalled(val right: Boolean, val heard: String, val result: AttemptResult?, val phrase: String?)
-
-    var recalled by mutableStateOf<Recalled?>(null)
+    /** Whether the quiz question on screen has been answered. */
+    var recalled by mutableStateOf(false)
         private set
     var lessonError by mutableStateOf<String?>(null)
         private set
 
     private enum class LessonTalk { Yours, Word, Whole, Recall }
-    private var lessonTalk: LessonTalk? = null
 
     /** The learner's own versions of the personal phrases made in this lesson, by phrase id, for its quiz. */
     private val ownPhrases = mutableMapOf<String, String>()
@@ -2943,10 +2920,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private val lessonChatDir = File(app.filesDir, "lesson-chats")
 
-    /** Saves and loads the chats one at a time, in order. */
-    @OptIn(ExperimentalCoroutinesApi::class)
-    private val lessonChatIo = Dispatchers.IO.limitedParallelism(1)
-
     private fun lessonChatFile(lang: Language, lesson: Lesson): File? =
         Lessons.topicOf(lesson)?.let { LessonChat.file(lessonChatDir, lang.code, it.id) }
 
@@ -2954,7 +2927,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val run = lessonRun ?: return
         val file = lessonChatFile(run.language, run.lesson) ?: return
         val chat = LessonChat(lessonChat.toList(), run.lesson.id, run.position, stepStart)
-        viewModelScope.launch(lessonChatIo) { runCatching { chat.save(file) } }
+        viewModelScope.launch(savingDispatcher) { runCatching { chat.save(file) } }
     }
 
     /** Shows [beats] of lines: the first now, each of the others when Continue is tapped; then [then]. */
@@ -3067,7 +3040,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val at = position.coerceIn(0, steps.size)
             // The topic's chat: the one on screen if it's the same, else the saved one.
             val sameChat = previous != null && previous.language == lang && Lessons.topicOf(previous.lesson) == Lessons.topicOf(lesson)
-            val saved = if (sameChat) null else lessonChatFile(lang, lesson)?.let { withContext(lessonChatIo) { LessonChat.load(it) } }
+            val saved = if (sameChat) null else lessonChatFile(lang, lesson)?.let { withContext(savingDispatcher) { LessonChat.load(it) } }
             conversationScope.launch {
                 val voice = voiceFor(lang) ?: return@launch
                 own = ownLang
@@ -3084,7 +3057,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 lessonRun = LessonRun(lang, lesson, steps, at)
                 learning = null
                 lessonAnswer = null
-                recalled = null
+                recalled = false
                 savePlace()
                 screen = Screen.Lesson
                 busy = Busy.Starting
@@ -3137,7 +3110,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val run = lessonRun ?: return
         learning = null
         lessonAnswer = null
-        recalled = null
+        recalled = false
         lessonError = null
         heldBeats.clear()
         afterBeats = null
@@ -3329,16 +3302,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun startLessonTalking() {
         if (busy != Busy.Idle || lessonHeld) return
         val run = lessonRun ?: return
-        lessonTalk = when (run.step) {
+        val talk = when (run.step) {
             is LessonStep.Learn -> when (learning?.stage) {
                 LearnStage.Yours -> LessonTalk.Yours
                 LearnStage.Words -> LessonTalk.Word
                 LearnStage.Whole -> LessonTalk.Whole.takeIf { learning?.words?.isNotEmpty() == true }
                 else -> null
             }
-            is LessonStep.Recall -> LessonTalk.Recall.takeIf { recalled == null }
+            is LessonStep.Recall -> LessonTalk.Recall.takeIf { !recalled }
             else -> null
         } ?: return
+        talkFor = TalkFor.Lesson(talk)
         startTalking()
     }
 
@@ -3366,12 +3340,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         step("The tutor is translating…")
         val phrase = Tutor.parseSay(checkNotNull(tutor).translateForLesson(lang, own, said)).trim()
         if (phrase.isEmpty()) {
-            learning = l.copy(yours = said)
             say(LessonLine.Tutor("We couldn't translate that. Try saying it another way."))
             return
         }
         ownPhrases[l.item.phraseId] = phrase
-        learning = l.copy(forms = listOf(phrase), yours = said, stage = LearnStage.Words)
+        learning = l.copy(forms = listOf(phrase), stage = LearnStage.Words)
         introducePhrase(l.item, listOf(phrase), "In ${lang.englishName}, that's:")
     }
 
@@ -3385,7 +3358,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             nextLessonWord(l, "Good.")
         } else {
             val best = results.maxByOrNull { it.score }
-            learning = l.copy(fails = l.fails + 1, heard = best?.heard.orEmpty())
+            learning = l.copy(fails = l.fails + 1)
             say(
                 LessonLine.Tutor(
                     "Not quite: it sounded ${((best?.score ?: 0.0) * 100).roundToInt()}% right. Listen and try again.",
@@ -3399,12 +3372,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** On to the next word; after the last, the whole phrase. */
     private suspend fun nextLessonWord(l: Learning, lead: String) {
         if (l.position + 1 < l.wordCount) {
-            val next = l.copy(position = l.position + 1, fails = 0, heard = "")
+            val next = l.copy(position = l.position + 1, fails = 0)
             learning = next
             say(LessonLine.Tutor("$lead Now say ${wordsNow(next)}.", play = next.word.firstOrNull()?.word))
             sayLessonWord()
         } else {
-            learning = l.copy(stage = LearnStage.Whole, fails = 0, heard = "")
+            learning = l.copy(stage = LearnStage.Whole, fails = 0)
             say(LessonLine.Tutor("$lead Now the whole phrase: ${quoted(l.forms.joinToString(" / "))}.", play = l.forms.first()))
             sayLessonPhrase()
         }
@@ -3455,7 +3428,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val (form, result) = graded.firstOrNull { it.second.passed } ?: graded.maxByOrNull { it.second.soundScore } ?: return
         lessonChat += LessonLine.Tried(ChatItem.Attempt(transcript, heardText(result), result, form))
         if (result.passed) {
-            learning = l.copy(stage = LearnStage.Learned, result = result, resultForm = form)
+            learning = l.copy(stage = LearnStage.Learned)
             if (tour) {
                 say(
                     LessonLine.Tutor("Well done! That's how each new phrase goes."),
@@ -3463,7 +3436,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 )
             }
         } else {
-            learning = l.copy(fails = l.fails + 1, result = result, resultForm = form)
+            learning = l.copy(fails = l.fails + 1)
             say(LessonLine.Tutor("No worries: practise as many times as you want.", play = form))
             if (tour && l.fails == 0) {
                 say(
@@ -3511,7 +3484,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             LessonLine.Said(transcript)
         }
         val right = result?.passed == true
-        recalled = Recalled(right, transcript, result, phrase)
+        recalled = true
         if (right) {
             say(LessonLine.Tutor("Right."))
         } else {
@@ -3581,7 +3554,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         run: LessonRun,
         chat: List<LessonLine> = emptyList(),
         learning: Learning? = null,
-        recalled: Recalled? = null,
+        recalled: Boolean = false,
         answer: QuizAnswer? = null,
         held: Boolean = false,
     ) {

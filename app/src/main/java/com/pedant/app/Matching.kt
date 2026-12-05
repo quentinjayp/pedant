@@ -32,7 +32,10 @@ data class WordResult(
 private data class WordSounds(
     val heard: String,
     val ratio: Double,
-)
+) {
+    /** How close the sounds were, 0 to 1. */
+    val score: Double get() = (1.0 - ratio).coerceIn(0.0, 1.0)
+}
 
 private data class SoundComparison(val score: Double, val words: List<WordSounds>)
 
@@ -114,19 +117,13 @@ object Matching {
             soundScore = sounds.score,
             passed = targetWords.isNotEmpty() && wrong.isEmpty(),
             words = refWords.mapIndexed { i, ref ->
-                val ws = sounds.words.getOrNull(i) ?: WordSounds("", 1.0)
-                WordResult(
-                    word = ref.word,
-                    expected = ref.shown,
-                    reference = ref.sounds,
-                    heard = ws.heard.replace("▁", ""),
-                    score = (1.0 - ws.ratio).coerceIn(0.0, 1.0),
-                    heardWord = heardFor.getOrNull(i),
-                    passed = i !in wrong,
-                )
+                wordResult(ref, sounds.words.getOrNull(i) ?: WordSounds("", 1.0), heardFor.getOrNull(i), passed = i !in wrong)
             },
         )
     }
+
+    private fun wordResult(ref: RefWord, ws: WordSounds, heardWord: String?, passed: Boolean) =
+        WordResult(ref.word, ref.shown, ref.sounds, ws.heard.replace("▁", ""), ws.score, heardWord, passed)
 
     /**
      * Scores one word said on its own against its expected sounds: how close the sounds were (0 to
@@ -134,7 +131,7 @@ object Matching {
      */
     fun checkWord(ref: RefWord, heardSounds: List<String>): Pair<Double, String> {
         val ws = compareBoth(listOf(ref), heardSounds.filter { it != "▁" }).words.first()
-        return (1.0 - ws.ratio).coerceIn(0.0, 1.0) to ws.heard
+        return ws.score to ws.heard
     }
 
     /**
@@ -148,15 +145,7 @@ object Matching {
         val ws = compareBoth(listOf(ref), heardSounds.filter { it != "▁" }, forgiveExtra = true).words.first()
         val heardWords = wordsOf(transcript)
         val heardIt = heardWords.any { wordCost(normalize(ref.word), normalize(it)) == 0.0 }
-        return WordResult(
-            word = ref.word,
-            expected = ref.shown,
-            reference = ref.sounds,
-            heard = ws.heard.replace("▁", ""),
-            score = (1.0 - ws.ratio).coerceIn(0.0, 1.0),
-            heardWord = heardWords.joinToString(" ").ifEmpty { null },
-            passed = heardIt || ws.ratio <= WORD_SOUND_LIMIT,
-        )
+        return wordResult(ref, ws, heardWords.joinToString(" ").ifEmpty { null }, passed = heardIt || ws.ratio <= WORD_SOUND_LIMIT)
     }
 
     /**
