@@ -131,26 +131,19 @@ class MicRecorder(private val assets: AssetManager) {
 }
 
 /** A sherpa-onnx recognizer for [model] using two threads, with ONNX Runtime set up by [onnx]. */
-private fun recognizer(model: OfflineModelConfig, onnx: OnnxSettings?) =
+private fun recognizer(model: OfflineModelConfig, onnx: OnnxSettings) =
     OfflineRecognizer(
-        config = OfflineRecognizerConfig(modelConfig = model.apply { numThreads = 2; provider = onnxProvider(onnx) }),
+        config = OfflineRecognizerConfig(modelConfig = model.apply { numThreads = 2; provider = onnx.provider }),
     )
 
 /**
- * ONNX Runtime settings for a sherpa-onnx model, read from [file] (sherpa-onnx's "cpu:<file>"
- * provider). [NO_POOL] turns ONNX Runtime's memory pool off, so a model frees its working memory
- * after each use instead of keeping the most it has needed; the parts test compares the two.
+ * ONNX Runtime's settings for the speech models, written to [dir] and read by sherpa-onnx (its
+ * "cpu:<file>" provider): its memory pool off, so a model frees its working memory after each use
+ * instead of keeping the most it has needed.
  */
-class OnnxSettings(val file: File) {
-    companion object {
-        /** The settings with the memory pool off, written to [dir]. */
-        fun noPool(dir: File): OnnxSettings = OnnxSettings(
-            File(dir, "onnx-no-pool.txt").apply { writeText("EnableCpuMemArena=0\nEnableMemPattern=0\n") },
-        )
-    }
+class OnnxSettings(dir: File) {
+    val provider = "cpu:" + File(dir, "onnx-no-pool.txt").apply { writeText("EnableCpuMemArena=0\nEnableMemPattern=0\n") }.path
 }
-
-private fun onnxProvider(onnx: OnnxSettings?): String = onnx?.let { "cpu:${it.file.path}" } ?: "cpu"
 
 /** Runs [recognizer] on [samples] and returns its result. */
 private fun OfflineRecognizer.recognize(samples: FloatArray, sampleRate: Int): OfflineRecognizerResult {
@@ -174,8 +167,7 @@ private fun OfflineRecognizer.recognize(samples: FloatArray, sampleRate: Int): O
 class SpeechToText(
     private val store: ModelStore,
     private val onEvent: (String) -> Unit = {},
-    /** ONNX Runtime's settings; null for its defaults. */
-    private val onnx: OnnxSettings? = null,
+    private val onnx: OnnxSettings,
 ) {
     private var recognizer: OfflineRecognizer? = null
 
@@ -244,8 +236,7 @@ class SoundRecognizer(
     private val onEvent: (String) -> Unit = {},
     /** Whether to load the model now: not in Free talk, which doesn't grade sounds. */
     loadNow: Boolean = true,
-    /** ONNX Runtime's settings; null for its defaults. */
-    private val onnx: OnnxSettings? = null,
+    private val onnx: OnnxSettings,
 ) {
     private var recognizer: OfflineRecognizer? = null
 
@@ -339,8 +330,7 @@ class TextToSpeech(
     voice: String,
     private val espeakText: (String) -> String,
     private val workDir: File,
-    /** ONNX Runtime's settings; null for its defaults. */
-    private val onnx: OnnxSettings? = null,
+    private val onnx: OnnxSettings,
 ) {
     private val modelPath = store.voiceModel(voice).path
     private val tokensPath = store.voiceTokens(voice).path
@@ -359,7 +349,7 @@ class TextToSpeech(
             model = OfflineTtsModelConfig(
                 vits = OfflineTtsVitsModelConfig(model = modelPath, tokens = tokensPath, dataDir = dataDir, lexicon = lexicon),
                 numThreads = 2,
-                provider = onnxProvider(onnx),
+                provider = onnx.provider,
             ),
         ),
     )

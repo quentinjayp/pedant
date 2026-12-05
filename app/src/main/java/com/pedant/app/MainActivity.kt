@@ -732,7 +732,7 @@ private fun ProfileSetting(vm: AppViewModel) {
     vm.profileProblem?.let { Text(it, fontSize = 13.sp, color = Pastel.InkSoft) }
 }
 
-/** The parts test: each part's memory and time, and Gemma with and without its copy; see PartsTest. */
+/** The parts test: each part's memory and time; see PartsTest. */
 @Composable
 private fun PartsTestSetting(vm: AppViewModel) {
     SmallLabel("Parts test", Pastel.InkSoft)
@@ -745,9 +745,9 @@ private fun PartsTestSetting(vm: AppViewModel) {
     ) {
         Text(
             "Loads Gemma, Piper, the speech recognizer and ZIPA one at a time and measures the memory each adds and " +
-                "how long each takes. It also times Gemma translating with and without its copy of the translation " +
-                "instructions, a reply of a few sentences as a conversation makes one, and the reply's translation with " +
-                "and without a copy of its instructions. It takes a few minutes and " +
+                "how long each takes. It also times Gemma translating, a reply of a few sentences as a conversation " +
+                "makes one, the reply's translation, and the learner's English line from the tap to the phrase's " +
+                "expected sounds. It takes a few minutes and " +
                 "stops a conversation under way.",
             fontSize = 13.sp,
             color = Pastel.InkSoft,
@@ -2027,7 +2027,7 @@ private fun PracticeWindow(vm: AppViewModel, p: AppViewModel.Practice) {
                 heardWord == null -> Tag("not heard", Pastel.SurfaceContainer, Pastel.InkSoft)
                 // Tapping it says the word that was heard.
                 heardOther -> Tag("▶ heard “$heardWord”", Pastel.CtaContainer, Pastel.CtaDark) {
-                    if (idle && heardWord != null) vm.hearWord(heardWord, false)
+                    if (idle) vm.hearWord(heardWord, false)
                 }
                 else -> Tag("word right, sounds off", Pastel.CtaContainer, Pastel.CtaDark)
             }

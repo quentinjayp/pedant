@@ -28,14 +28,8 @@ object Phonemizer {
      * can't be used.
      */
     @Synchronized
-    fun words(dataDir: File, voice: String, phrase: String, words: List<String>): List<List<String>>? {
-        if (!ready(dataDir)) return null
-        val whole = nativePhonemize(voice, phrase)?.split(SPACES)?.filter { it.isNotEmpty() } ?: return null
-        val each = if (whole.size == words.size) whole else words.map { w ->
-            nativePhonemize(voice, w)?.replace(SPACES, "") ?: return null
-        }
-        return each.map(::symbols)
-    }
+    fun words(dataDir: File, voice: String, phrase: String, words: List<String>): List<List<String>>? =
+        inPhrase(dataDir, voice, phrase, words.size) ?: words.map { alone(dataDir, voice, it) ?: return null }
 
     /**
      * Each word's sounds as espeak-ng reads [phrase] (with its liaisons, carried onto the end of the

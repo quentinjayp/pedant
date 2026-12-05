@@ -38,14 +38,6 @@ class OpeningCache(parent: File, private val assets: AssetManager) {
     fun save(key: String, opening: Opening) =
         write(File(dir, "$key.json"), JSONObject().put("reply", opening.reply).put("english", opening.english).toString().toByteArray())
 
-    /**
-     * Deletes what was saved under the old names (which had "Learning" in them, and the text as
-     * Gemma wrote it): nothing looks them up any more.
-     */
-    fun deleteOld() {
-        dir.listFiles()?.filter { "-Learning-" in it.name }?.forEach { it.delete() }
-    }
-
     /** The opening's audio in [voice], if saved. */
     fun audio(key: String, voice: String): Audio? {
         val file = File(dir, "$key-$voice.pcm").takeIf { it.exists() } ?: return null

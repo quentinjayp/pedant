@@ -129,7 +129,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * it on, Piper and ZIPA held 859 MB after a little use, against 453 MB with it off, and kept
      * growing (Piper by about 160 MB at each of its first runs); they were no slower without it.
      */
-    private val onnx by lazy { OnnxSettings.noPool(app.cacheDir) }
+    private val onnx by lazy { OnnxSettings(app.cacheDir) }
     private var stt: SpeechToText? = null
     private var zipa: SoundRecognizer? = null
     private var tts: TextToSpeech? = null
@@ -2397,7 +2397,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     r.passed != old.result.passed -> r.passed
                     else -> r.wordScore + r.soundScore > old.result.wordScore + old.result.soundScore
                 }
-                if (better && old != null) chat[p.chatIndex] = old.copy(heard = graded.transcript, sounds = graded.heardText, result = r)
+                if (better) chat[p.chatIndex] = old.copy(heard = graded.transcript, sounds = graded.heardText, result = r)
                 // Only the latest attempt keeps a recording, so retries of older ones aren't kept.
                 val latest = p.chatIndex == latestAttemptIndex()
                 if (latest) keepRecording(p.chatIndex, graded.recording, r)
@@ -3505,7 +3505,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 checkHeard(it, words, transcript, sounds, lazy { soundsOf(transcript) }).also { zipa?.releaseIfGrown() }
             }
         }
-        lessonChat += if (result != null && phrase != null) {
+        lessonChat += if (result != null) {
             LessonLine.Tried(ChatItem.Attempt(transcript, heardText(result), result, phrase))
         } else {
             LessonLine.Said(transcript)
@@ -3623,7 +3623,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
                 runCatching { store.deleteUnusedVoices() }
-                runCatching { openings.deleteOld() }
             }
             refreshVoicesOnPhone()
         }

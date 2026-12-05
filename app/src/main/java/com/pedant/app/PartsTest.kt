@@ -13,10 +13,9 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * A one-off test, run from Settings with debug mode on: each part of the app loaded on its own,
- * with the memory it adds and how long it takes, and Gemma's translation with and without the copy
- * of its read translation instructions, to see whether the copy saves Gemma reading them again.
- * Whatever the app had loaded is given back before it runs (by the caller) and loaded again after.
+ * A one-off test, run from Settings with debug mode on: each part of the app loaded and used as the
+ * app uses it, with the memory it adds and how long it takes. Whatever the app had loaded is given
+ * back before it runs (by the caller) and loaded again after.
  * [onLine] gets each line of the report as it's written.
  */
 class PartsTest(
@@ -27,6 +26,7 @@ class PartsTest(
     private val onLine: (String) -> Unit,
 ) {
     private val lines = mutableListOf<String>()
+    private val onnx = OnnxSettings(context.cacheDir)
     private var last = Memory.now()
 
     /** The phrase Gemma translated last, for its reply. */
@@ -110,62 +110,37 @@ class PartsTest(
             measure("Gemma: read the conversation's instructions", starting)
             val (_, preparing) = timed { tutor.prepareTranslation(language, Register.Formal) }
             measure("Gemma: read the translation instructions, kept", preparing)
-            // Brings in the part of Gemma's model used for writing, before the first translation
-            // (which, in earlier runs, read 770-990 MB of model and gave its first word after 2.1-2.4 s).
-            val (_, warming) = timed { tutor.writeOneWord(language, Register.Formal) }
-            measure("Gemma: write one throwaway word", warming)
-            // Alternated, so neither comes first every time.
-            repeat(ROUNDS) { round ->
-                translate(tutor, copied = true, round)
-                translate(tutor, copied = false, round)
-            }
+            repeat(ROUNDS) { round -> translate(tutor, round) }
             val (_, replying) = timed { tutor.respond(Instructions.said(phrase, Register.Formal)).collect {} }
             measure("Gemma: a reply", replying)
-            // A reply of a few sentences, as the app makes one, with Piper and ZIPA loaded.
-            // With ONNX Runtime's pool off, as the app runs: ZIPA kept loaded while Gemma replies (as
-            // now), then given back for the reply and loaded again at the next tap, alongside the
-            // speech recognizer.
-            val noPool = OnnxSettings.noPool(context.cacheDir)
-            replyPart(tutor, "ZIPA kept loaded", onnx = noPool, zipaKept = true)
-            replyPart(tutor, "ZIPA given back for the reply", onnx = noPool, zipaKept = false)
-            // The reply's translation, with and without a kept copy of its instructions.
+            // A reply of a few sentences, as the app makes one.
+            replyPart(tutor)
             val (_, preparingReply) = timed { tutor.prepareReplyTranslation(language) }
             measure("Gemma: read the reply translation instructions, kept", preparingReply)
-            repeat(ROUNDS) { round ->
-                translateReply(tutor, copied = true, round)
-                translateReply(tutor, copied = false, round)
-            }
-            // The tap for the learner's English line: ZIPA loaded with the speech recognizer (as
-            // now), or only once the translation is written, while Piper reads the phrase.
+            repeat(ROUNDS) { round -> translateReply(tutor, round) }
+            // The tap for the learner's English line.
             val (_, rereading) = timed { tutor.prepareTranslation(language, Register.Formal) }
             measure("Gemma: read the translation instructions again, kept", rereading)
-            repeat(ROUNDS) {
-                englishTap(tutor, zipaAtTap = true)
-                englishTap(tutor, zipaAtTap = false)
-            }
+            englishTap(tutor)
         } finally {
             tutor.close()
         }
         measure("Gemma: closed")
 
-        // The speech parts twice: with ONNX Runtime's memory pool on, then off (as the app runs them).
-        speechParts("pool on", onnx = null)
-        speechParts("pool off", onnx = OnnxSettings.noPool(context.cacheDir))
+        speechParts()
         note("Done.")
         lines.joinToString("\n")
     }
 
     /**
      * A reply of a few sentences, made as the app makes one: at the Independent band, whose replies
-     * run to several sentences, with Piper and ZIPA loaded (as in Repeat word and Repeat phrase).
-     * Piper makes each sentence's audio as soon as Gemma has written it, then Gemma translates the
-     * reply while Piper finishes. Nothing is played. ONNX Runtime is set up by [onnx] (null for its
-     * defaults); [label] names the pass in the report. With [zipaKept] false, ZIPA is given back
-     * before Gemma replies. Either way the learner's next tap follows: the speech recognizer
-     * loaded, and ZIPA loaded alongside it if it was given back.
+     * run to several sentences, with Piper loaded and ZIPA given back for the reply (as in Repeat
+     * word and Repeat phrase). Piper makes each sentence's audio as soon as Gemma has written it,
+     * then Gemma translates the reply while Piper finishes. Nothing is played. The learner's next
+     * tap follows: the speech recognizer and ZIPA loaded while they speak.
      */
-    private suspend fun replyPart(tutor: Tutor, label: String, onnx: OnnxSettings?, zipaKept: Boolean) = coroutineScope {
-        note("A reply of a few sentences, $label:")
+    private suspend fun replyPart(tutor: Tutor) = coroutineScope {
+        note("A reply of a few sentences:")
         val voice = store.installedVoice(language)
         if (voice == null) {
             note("No ${language.englishName} voice downloaded, so not measured.")
@@ -175,10 +150,8 @@ class PartsTest(
         val zipa = SoundRecognizer(store, loadNow = true, onnx = onnx)
         try {
             measure("Piper and ZIPA loaded")
-            if (!zipaKept) {
-                zipa.release()
-                measure("ZIPA given back for the reply")
-            }
+            zipa.release()
+            measure("ZIPA given back for the reply")
             val (_, starting) = timed { tutor.startConversation(language, Scenario.None, own, Band.Independent) }
             measure("Gemma: read the conversation's instructions, at Independent", starting)
 
@@ -241,8 +214,7 @@ class PartsTest(
             note("  At its fullest: app ${peak.rss} MB + ${peak.swap} MB swapped, ${peak.allocated} MB allocated; phone ${peak.phoneAvailable} MB available.")
             measure("  Afterwards")
 
-            // The learner's next tap: the speech recognizer loads (and ZIPA, if it was given back)
-            // while they speak.
+            // The learner's next tap: the speech recognizer and ZIPA load while they speak.
             val stt = SpeechToText(store, onnx = onnx)
             val tapped = SystemClock.elapsedRealtime()
             val sttReady = async(Dispatchers.Default) {
@@ -251,14 +223,14 @@ class PartsTest(
                 SystemClock.elapsedRealtime()
             }
             val zipaReady = async(Dispatchers.Default) {
-                if (!zipaKept) zipa.warm()
+                zipa.warm()
                 SystemClock.elapsedRealtime()
             }
             val sttAt = sttReady.await()
             val zipaAt = zipaReady.await()
             note(
-                "  Next tap: speech recognizer loaded after %.1f s".format((sttAt - tapped) / 1000.0) +
-                    if (zipaKept) " (ZIPA already loaded)." else ", ZIPA after %.1f s.".format((zipaAt - tapped) / 1000.0),
+                "  Next tap: speech recognizer loaded after %.1f s, ZIPA after %.1f s."
+                    .format((sttAt - tapped) / 1000.0, (zipaAt - tapped) / 1000.0),
             )
             measure("  With the speech recognizer loaded")
             stt.release()
@@ -269,12 +241,9 @@ class PartsTest(
         measure("Piper and ZIPA given back")
     }
 
-    /**
-     * Piper, the speech recognizer and ZIPA, each loaded, used twice and given back, with ONNX
-     * Runtime set up by [onnx] (null for its defaults); [label] names the pass in the report.
-     */
-    private suspend fun speechParts(label: String, onnx: OnnxSettings?) {
-        note("Speech parts, $label:")
+    /** Piper, the speech recognizer and ZIPA, each loaded, used twice and given back. */
+    private suspend fun speechParts() {
+        note("Speech parts:")
         val voice = store.installedVoice(language)
         val tts = voice?.let {
             val (made, took) = timed { TextToSpeech(store, it, language::espeakText, context.cacheDir, onnx) }
@@ -318,41 +287,28 @@ class PartsTest(
 
     /**
      * The learner's English line, from their tap to the phrase's expected sounds, with Piper loaded
-     * and ZIPA given back (as after a reply). With [zipaAtTap], ZIPA loads at the tap, alongside the
-     * speech recognizer (as now); otherwise only once Gemma has written the translation, while
-     * Piper reads the phrase. The learner is taken to speak for [SPEAKING_MS]; nothing is played,
-     * but the phrase's reading takes as long as its audio.
+     * and ZIPA given back (as after a reply). ZIPA loads once Gemma has written the translation,
+     * while Piper reads the phrase. The learner is taken to speak for [SPEAKING_MS]; nothing is
+     * played, but the phrase's reading takes as long as its audio.
      */
-    private suspend fun englishTap(tutor: Tutor, zipaAtTap: Boolean) = coroutineScope {
-        note("The English line's tap, ZIPA ${if (zipaAtTap) "loaded at the tap" else "loaded after the translation"}:")
+    private suspend fun englishTap(tutor: Tutor) = coroutineScope {
+        note("The English line's tap:")
         val voice = store.installedVoice(language)
         if (voice == null) {
             note("No ${language.englishName} voice downloaded, so not measured.")
             return@coroutineScope
         }
-        val onnx = OnnxSettings.noPool(context.cacheDir)
         val tts = TextToSpeech(store, voice, language::espeakText, context.cacheDir, onnx)
         val zipa = SoundRecognizer(store, loadNow = false, onnx = onnx)
         try {
             measure("Piper loaded, ZIPA given back")
             val stt = SpeechToText(store, onnx = onnx)
             val tapped = SystemClock.elapsedRealtime()
-            val sttReady = async(Dispatchers.Default) {
-                stt.expectSpeech()
-                stt.warm()
-                SystemClock.elapsedRealtime()
-            }
-            val zipaReady = async(Dispatchers.Default) {
-                if (zipaAtTap) zipa.warm()
-                SystemClock.elapsedRealtime()
-            }
-            val sttAt = sttReady.await()
-            val zipaAt = zipaReady.await()
-            delay((SPEAKING_MS - (SystemClock.elapsedRealtime() - tapped)).coerceAtLeast(0))
-            note(
-                "  Tap: speech recognizer loaded after %.1f s".format((sttAt - tapped) / 1000.0) +
-                    if (zipaAtTap) ", ZIPA after %.1f s.".format((zipaAt - tapped) / 1000.0) else ".",
-            )
+            stt.expectSpeech()
+            stt.warm()
+            val sttAt = SystemClock.elapsedRealtime()
+            delay((SPEAKING_MS - (sttAt - tapped)).coerceAtLeast(0))
+            note("  Tap: speech recognizer loaded after %.1f s.".format((sttAt - tapped) / 1000.0))
             measure("  The learner has spoken")
             val (_, transcribing) = timed { stt.transcribe(FloatArray(SAMPLE_RATE * 3)) }
             measure("  Transcribed, and the speech recognizer given back", transcribing)
@@ -364,7 +320,7 @@ class PartsTest(
             }
             val written = SystemClock.elapsedRealtime()
             note(
-                "  Gemma: translate with the copy: first word after %.1f s, done in %.1f s."
+                "  Gemma: translate: first word after %.1f s, done in %.1f s."
                     .format(if (first == 0L) 0.0 else (first - start) / 1000.0, (written - start) / 1000.0),
             )
             measure("  Afterwards")
@@ -393,21 +349,21 @@ class PartsTest(
         measure("Piper and ZIPA given back")
     }
 
-    /** Translates the last reply into the learner's own language, with or without the kept copy. */
-    private suspend fun translateReply(tutor: Tutor, copied: Boolean, round: Int) {
+    /** Translates the last reply into the learner's own language. */
+    private suspend fun translateReply(tutor: Tutor, round: Int) {
         val reply = lastReply.ifBlank { phrase }
         val start = SystemClock.elapsedRealtime()
         var first = 0L
         val onText: (String) -> Unit = { if (first == 0L) first = SystemClock.elapsedRealtime() }
-        if (copied) tutor.translateReply(language, reply, onText) else tutor.translateReplyUncopied(language, reply, onText)
+        tutor.translateReply(language, reply, onText)
         val done = (SystemClock.elapsedRealtime() - start) / 1000.0
         val firstWord = if (first == 0L) "no words" else "first word after %.1f s".format((first - start) / 1000.0)
-        note("Gemma: translate the reply ${if (copied) "with" else "without"} the copy, ${round + 1} of $ROUNDS: $firstWord, done in %.1f s.".format(done))
+        note("Gemma: translate the reply, ${round + 1} of $ROUNDS: $firstWord, done in %.1f s.".format(done))
         measure("  Afterwards")
     }
 
-    /** Translates [SENTENCE], with or without the copy, noting when Gemma's first word came. */
-    private suspend fun translate(tutor: Tutor, copied: Boolean, round: Int) {
+    /** Translates [SENTENCE], noting when Gemma's first word came. */
+    private suspend fun translate(tutor: Tutor, round: Int) {
         val start = SystemClock.elapsedRealtime()
         var first = 0L
         var during: Memory? = null
@@ -417,13 +373,12 @@ class PartsTest(
                 during = Memory.now()
             }
         }
-        val raw = if (copied) tutor.translate(language, Register.Formal, SENTENCE, onText)
-        else tutor.translateUncopied(language, Register.Formal, SENTENCE, onText)
+        val raw = tutor.translate(language, Register.Formal, SENTENCE, onText)
         val done = (SystemClock.elapsedRealtime() - start) / 1000.0
-        if (copied) phrase = Tutor.parseSay(raw)
+        phrase = Tutor.parseSay(raw)
         val firstWord = if (first == 0L) "no words" else "first word after %.1f s".format((first - start) / 1000.0)
         val memory = during?.let { "; as it wrote, app ${it.rss} MB + ${it.swap} MB swapped" }.orEmpty()
-        note("Gemma: translate ${if (copied) "with" else "without"} the copy, ${round + 1} of $ROUNDS: $firstWord, done in %.1f s$memory.".format(done))
+        note("Gemma: translate, ${round + 1} of $ROUNDS: $firstWord, done in %.1f s$memory.".format(done))
         measure("  Afterwards")
     }
 
