@@ -10,7 +10,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **Open source.** GPL-3.0-or-later. espeak-ng is kept, which requires the app to be open source.
 - **Gamified, with no monetization.** The app was first left without gamification, deliberately and for a time, so the
   learning came first. Streaks, milestones, tracking the phrases said and whether each word in them was
-  right over time, and a test to pass a band are now open. How is being worked out.
+  right over time, and a test to pass a band are now open. See Progress; the rest is being worked out.
 - **Technically correct.** What the app shows (sounds, meanings, rules) should be correct, since it's called Pedant.
 - **Partly deterministic.** Not 100% LLM-based: grading, sounds and dictionary lookups don't depend on Gemma.
 
@@ -351,6 +351,25 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
     Their version is accepted in the lesson's quiz; it isn't kept after the lesson.
   - **Done** is reaching the end of the lesson. Done lessons are ticked on the Lessons page, per
     language. Continue lesson goes back to the page left; after a lesson is done, to the next one.
+
+## Progress
+
+Decided, not yet built. Milestones, the band test, where a word's record is looked up and how lesson
+progress is shown are still being worked out.
+
+- **Days practised this week,** Sunday to Saturday, instead of a streak that resets. A day counts
+  once a phrase has been tried, in a lesson or a conversation.
+- **What's tracked:** each phrase the learner tries in a conversation, with the language, the date
+  and whether each of its words was right. Lessons have their own progression and aren't tracked
+  this way; the quiz isn't tracked.
+- **New words:** a word in a phrase tried in a conversation, right or wrong, for the first time.
+- **Improved words:** a word right more often in its last 15 tries than in the 15 before (30 tries
+  in all). Only the most improved word is shown.
+- **Where it's shown:**
+  - a summary of this week on the home page;
+  - a modal on the home page, the first time the app is opened each day, when there's something to
+    show: days practised this week, the most improved word, and the count of new words this week
+    with the 5 most recent.
 
 ## Development
 
