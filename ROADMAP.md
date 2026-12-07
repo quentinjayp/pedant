@@ -33,8 +33,6 @@ separate from the language level (see Levels and scenarios), and every mode work
 
 - **Sounds practice.** A learning section where you practise saying different IPA sounds and are
   graded on them.
-- **Investigate tracking words said right and wrong over time.** Whether keeping how often each word
-  is said right or wrong (for example in a SQLite table of attempts) would show useful trends.
 - **Investigate how reliably Gemma judges a lesson's quiz answers.** A small eval: prompts, with
   answers that do the task and answers that don't, in several languages (docs/plans/pre-a1-lessons.md,
   task 4).
