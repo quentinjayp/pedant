@@ -99,7 +99,7 @@ class PartsTest(
     suspend fun run(): String = withContext(Dispatchers.Default) {
         note(
             "Pedant parts test: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}; " +
-                "${store.gemma.title}; ${language.englishName}, from ${own.englishName}.",
+                "$GEMMA_TITLE; ${language.englishName}, from ${own.englishName}.",
         )
         measure("Start, with the app's models given back")
 

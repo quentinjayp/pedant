@@ -196,7 +196,7 @@ class MainActivity : ComponentActivity() {
             PedantTheme {
                 Surface(Modifier.fillMaxSize(), color = Pastel.Bg, contentColor = Pastel.Ink) {
                     // Keep the screen on during long downloads so they aren't interrupted.
-                    val downloading = vm.progress != null || vm.gemmaProgress != null
+                    val downloading = vm.progress != null
                     LaunchedEffect(downloading) {
                         if (downloading) {
                             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -208,6 +208,7 @@ class MainActivity : ComponentActivity() {
                     val fade = vm.screen == Screen.Lesson && vm.lessonRun?.lesson?.tour == true
                     Crossfade(vm.screen, animationSpec = if (fade) tween(TOUR_FADE_MS) else snap(), label = "screen") { screen ->
                         when (screen) {
+                            Screen.TooLittleMemory -> TooLittleMemoryScreen()
                             Screen.Setup -> SetupScreen(vm)
                             Screen.Crashed -> CrashScreen(vm)
                             Screen.Home -> HomeScreen(vm)
@@ -483,6 +484,19 @@ private fun PeachNotice(text: String, modifier: Modifier = Modifier) {
 
 // ---- Setup, loading and crash ---------------------------------------------------------------
 
+/** On a phone with less memory than Pedant needs (see [AppViewModel.MIN_MEMORY_BYTES]). */
+@Composable
+internal fun TooLittleMemoryScreen() {
+    AppScreen(header = { HeaderTitle("Pedant", "Not enough memory") }) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text("Pedant needs a phone with at least 8 GB of memory (RAM). This phone has less, so Pedant can't run on it.")
+        }
+    }
+}
+
 @Composable
 internal fun SetupScreen(vm: AppViewModel) {
     AppScreen(header = { HeaderTitle("Pedant", "Set up") }) {
@@ -491,30 +505,12 @@ internal fun SetupScreen(vm: AppViewModel) {
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                "Pedant runs entirely on your phone. First it needs to download its models (about ${vm.gemma.setupSize}), " +
+                "Pedant runs entirely on your phone. First it needs to download its models (about $SETUP_SIZE), " +
                     "and a voice and a dictionary for each language you'll learn.",
             )
             SetupLanguages(vm)
-            // The tutor's model: chosen here, as in Settings later.
-            Column(
-                Modifier.fillMaxWidth().card(Pastel.White, shape = RoundedCornerShape(20.dp)).padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                SearchDropdown(
-                    Gemma.entries,
-                    vm.gemma,
-                    placeholder = "Choose a model",
-                    title = { it.title },
-                    searchText = { it.title },
-                    onChoose = vm::chooseSetupGemma,
-                    enabled = vm.progress == null,
-                    searchable = false,
-                    background = Pastel.SurfaceContainer,
-                )
-                Text("the tutor: talks with you and explains", fontSize = 13.sp, color = Pastel.InkSoft)
-                vm.gemma.about?.let { Text(it, fontSize = 12.sp, color = Pastel.InkSoft) }
-            }
             listOf(
+                GEMMA_TITLE to "the tutor: talks with you and explains",
                 "Omnilingual ASR" to "hears the words you say",
                 "ZIPA" to "hears the sounds you make",
             ).forEach { (name, role) ->
@@ -715,11 +711,6 @@ private fun SettingsScreen(vm: AppViewModel) {
             ModelLoadingNotice(vm)
             OwnLanguageSetting(vm)
             Spacer(Modifier.height(8.dp))
-            SmallLabel("Tutor model", Pastel.InkSoft)
-            Text("The Gemma model that talks with you, translates and explains.", fontSize = 13.sp, color = Pastel.InkSoft)
-            Gemma.entries.forEach { GemmaRow(vm, it) }
-            vm.settingsError?.let { PeachNotice(it) }
-            Spacer(Modifier.height(8.dp))
             DebugModeSetting(vm)
             if (vm.debugMode && vm.profilesOffered) ProfileSetting(vm)
             if (vm.debugMode) PartsTestSetting(vm)
@@ -863,67 +854,6 @@ private fun OwnLanguageSetting(vm: AppViewModel) {
                 }
             }
         }
-    }
-}
-
-/** One Gemma model: select it (once downloaded), download it, or delete it when it's not in use. */
-@Composable
-private fun GemmaRow(vm: AppViewModel, model: Gemma) {
-    val inUse = vm.gemma == model
-    val downloaded = model in vm.downloadedGemmas
-    val downloading = vm.gemmaDownloading == model
-    var confirmDelete by remember { mutableStateOf(false) }
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .card(if (inUse) Pastel.PrimaryContainer else Pastel.White, if (inUse) Pastel.Primary else Pastel.OutlineSoft, RoundedCornerShape(20.dp))
-            .clickable(enabled = downloaded && !inUse) { vm.selectGemma(model) }
-            .padding(start = 4.dp, end = 12.dp, top = 6.dp, bottom = 6.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            RadioButton(
-                selected = inUse,
-                onClick = { vm.selectGemma(model) },
-                enabled = downloaded,
-                colors = RadioButtonDefaults.colors(selectedColor = Pastel.PrimaryDark, unselectedColor = Pastel.Outline),
-            )
-            Column(Modifier.weight(1f)) {
-                Text(model.title, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                val size = vm.gemmaBytes(model)?.let { " · %.1f GB".format(it / 1e9) } ?: ""
-                Text(
-                    when {
-                        inUse -> "In use$size"
-                        downloaded -> "Downloaded$size"
-                        downloading -> "Downloading…"
-                        else -> "Not downloaded"
-                    },
-                    fontSize = 12.sp,
-                    color = Pastel.InkSoft,
-                )
-                model.about?.let { Text(it, fontSize = 12.sp, color = Pastel.Ink, modifier = Modifier.padding(top = 4.dp)) }
-            }
-            when {
-                downloading -> LinkButton("Cancel", vm::cancelGemmaDownload)
-                downloaded && !inUse -> LinkButton("Delete", { confirmDelete = true })
-                !downloaded -> PillButton("Download", { vm.downloadGemma(model) }, enabled = vm.gemmaDownloading == null)
-            }
-        }
-        val p = vm.gemmaProgress
-        if (downloading && p != null) {
-            Column(Modifier.padding(start = 12.dp, top = 4.dp, bottom = 6.dp)) { ProgressBlock(p) }
-        }
-    }
-    if (confirmDelete) {
-        AlertDialog(
-            onDismissRequest = { confirmDelete = false },
-            containerColor = Pastel.White,
-            titleContentColor = Pastel.Ink,
-            shape = RoundedCornerShape(28.dp),
-            title = { Text("Delete ${model.title}?", fontWeight = FontWeight.ExtraBold) },
-            text = { Text("It can be downloaded again here.") },
-            confirmButton = { PillButton("Delete", { confirmDelete = false; vm.deleteGemma(model) }) },
-            dismissButton = { LinkButton("Cancel", { confirmDelete = false }) },
-        )
     }
 }
 

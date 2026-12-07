@@ -1,5 +1,6 @@
 package com.pedant.app
 
+import android.app.ActivityManager
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
@@ -17,11 +18,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Draws the home page and the setup page to build/outputs/roborazzi/home (when run with -Proborazzi.test.record=true).
+ * Draws the home page, the setup page and the page for a phone with too little memory to build/outputs/roborazzi/home (when run with -Proborazzi.test.record=true).
  * Not compared against anything: it's there to be looked at.
  */
 @OptIn(ExperimentalRoborazziApi::class)
@@ -46,7 +48,7 @@ class HomeScreenshotTest {
     }
 
     @Test
-    fun setupChoosesTheModelToDownload() {
+    fun setupChoosesTheLanguagesToDownload() {
         val vm = AppViewModel(RuntimeEnvironment.getApplication())
         assertEquals(Screen.Setup, vm.screen)
         compose.setContent {
@@ -64,13 +66,31 @@ class HomeScreenshotTest {
         compose.waitForIdle()
         assertEquals(listOf("fr", "sv"), vm.setupLanguages.map { it.code })
         compose.onNodeWithText("Download models").assertIsEnabled()
-        compose.onNodeWithText(Gemma.E2B.title).performClick()
+        captureScreenRoboImage("build/outputs/roborazzi/home/02-setup.png")
+    }
+
+    @Test
+    fun phoneWithTooLittleMemoryGoesNoFurther() {
+        val app = RuntimeEnvironment.getApplication()
+        val info = ActivityManager.MemoryInfo().apply { totalMem = 5_600_000_000L }
+        shadowOf(app.getSystemService(ActivityManager::class.java)).setMemoryInfo(info)
+        val vm = AppViewModel(app)
+        assertEquals(Screen.TooLittleMemory, vm.screen)
+        compose.setContent {
+            PedantTheme {
+                Surface(Modifier.fillMaxSize(), color = Pastel.Bg, contentColor = Pastel.Ink) { TooLittleMemoryScreen() }
+            }
+        }
         compose.waitForIdle()
-        captureScreenRoboImage("build/outputs/roborazzi/home/02-setup-menu.png")
-        compose.onNodeWithText(Gemma.E4B.title).performClick()
-        compose.waitForIdle()
-        assertEquals(Gemma.E4B, vm.gemma)
-        assertEquals(Gemma.E4B, ModelStore(RuntimeEnvironment.getApplication()).gemma)
-        captureScreenRoboImage("build/outputs/roborazzi/home/03-setup-e4b.png")
+        captureScreenRoboImage("build/outputs/roborazzi/home/03-too-little-memory.png")
+    }
+
+    @Test
+    fun phoneWithEightGigabytesRuns() {
+        val app = RuntimeEnvironment.getApplication()
+        // What an 8 GB phone reports: less than 8 GB, since the system keeps some.
+        val info = ActivityManager.MemoryInfo().apply { totalMem = 7_400_000_000L }
+        shadowOf(app.getSystemService(ActivityManager::class.java)).setMemoryInfo(info)
+        assertEquals(Screen.Setup, AppViewModel(app).screen)
     }
 }

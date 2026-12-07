@@ -1,5 +1,6 @@
 package com.pedant.app
 
+import android.app.ActivityManager
 import android.app.Application
 import android.content.Context
 import android.content.Intent
@@ -39,6 +40,8 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicReference
 
 sealed interface Screen {
+    /** The phone has less memory than Pedant needs; the app goes no further. */
+    data object TooLittleMemory : Screen
     data object Setup : Screen
     data object Crashed : Screen
     data object Home : Screen
@@ -568,6 +571,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             else -> "Tap the button and say the phrase"
         }
 
+    /** Whether the phone has the memory Pedant needs. A phone whose memory can't be read isn't turned away. */
+    private fun enoughMemory(): Boolean {
+        val am = getApplication<Application>().getSystemService(ActivityManager::class.java) ?: return true
+        val total = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }.totalMem
+        return total == 0L || total >= MIN_MEMORY_BYTES
+    }
+
     fun dismissCrash() {
         crashReport = null
         if (store.coreReady()) loadModels() else screen = Screen.Setup
@@ -720,7 +730,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             // Only a full load is a fair guide for next time; otherwise the files' size is.
             val loadingAll = tutor == null && zipa == null
             // Free talk loads without ZIPA, so its loading grows by less.
-            val growthKey = "loading-${store.gemma.name}" + if (mode.translatesAndGrades) "" else "-no-zipa"
+            val growthKey = "loading-E4B" + if (mode.translatesAndGrades) "" else "-no-zipa"
             val startBytes = residentBytes()
             val files = listOfNotNull(
                 store.gemmaFile().takeIf { tutor == null },
@@ -1085,91 +1095,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    // ---- Settings: which Gemma model the tutor runs ---------------------------------------------
-
-    /** The Gemma model in use. */
-    var gemma by mutableStateOf(store.gemma)
-        private set
-
-    /** The Gemma models on the phone. */
-    var downloadedGemmas by mutableStateOf(Gemma.entries.filter(store::gemmaDownloaded).toSet())
-        private set
-
-    /** The Gemma model downloading, and how far along it is. */
-    var gemmaDownloading by mutableStateOf<Gemma?>(null)
-        private set
-    var gemmaProgress by mutableStateOf<Progress?>(null)
-        private set
-    var settingsError by mutableStateOf<String?>(null)
-        private set
-    private var gemmaDownloadJob: Job? = null
-
-    /** [model]'s size on the phone, if it's downloaded. */
-    fun gemmaBytes(model: Gemma): Long? = if (model in downloadedGemmas) store.gemmaFile(model)?.length() else null
+    // ---- Settings ------------------------------------------------------------------------------
 
     fun openSettings() {
-        settingsError = null
         screen = Screen.Settings
     }
 
     fun closeSettings() {
         screen = Screen.Home
-    }
-
-    /** In setup, before the download starts: the Gemma model to download and use. */
-    fun chooseSetupGemma(model: Gemma) {
-        if (screen != Screen.Setup || progress != null) return
-        store.gemma = model
-        gemma = model
-    }
-
-    /** Switches the tutor to [model] (already downloaded), loading it in place of the one in use. */
-    fun selectGemma(model: Gemma) {
-        if (model == gemma || model !in downloadedGemmas) return
-        viewModelScope.launch {
-            stopConversationWork()
-            // A load still under way finishes before its model is swapped.
-            modelsLoading?.join()
-            tutor?.close()
-            tutor = null
-            store.gemma = model
-            gemma = model
-            loadModels(then = Screen.Settings)
-        }
-    }
-
-    /** Downloads [model] (one not in use) so it can be selected. */
-    fun downloadGemma(model: Gemma) {
-        if (gemmaDownloading != null || model in downloadedGemmas) return
-        settingsError = null
-        gemmaDownloading = model
-        gemmaDownloadJob = viewModelScope.launch {
-            try {
-                withProgress("Downloading ${model.title}", { gemmaProgress = it }) { report -> store.downloadGemma(model, report) }
-                downloadedGemmas = downloadedGemmas + model
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                settingsError = "Download failed: ${e.message}"
-            } finally {
-                gemmaDownloading = null
-            }
-        }
-    }
-
-    /** Stops the Gemma download; what's downloaded so far is kept, so it picks up from there. */
-    fun cancelGemmaDownload() {
-        gemmaDownloadJob?.cancel()
-        gemmaDownloadJob = null
-    }
-
-    /** Deletes [model] (one not in use) from the phone. */
-    fun deleteGemma(model: Gemma) {
-        if (model == gemma || model == gemmaDownloading || model !in downloadedGemmas) return
-        viewModelScope.launch {
-            withContext(Dispatchers.IO) { store.deleteGemma(model) }
-            downloadedGemmas = downloadedGemmas - model
-        }
     }
 
     /** Stops a voice download in progress, staying on the language list. */
@@ -2237,6 +2170,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
         /** How many languages can be chosen in setup. */
         const val SETUP_LANGUAGES = 3
+
+        /**
+         * The least memory Pedant runs with: 8 GB phones. Android reports less than the size on the
+         * box, since the system keeps some for itself, so the check is at 7 GB.
+         */
+        const val MIN_MEMORY_BYTES = 7_000_000_000L
 
         /** The pause before each of the tutor's lines in a lesson, in milliseconds. */
         private const val LESSON_LINE_MS = 450L
@@ -3596,12 +3535,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                runCatching { store.deleteUnusedVoices() }
+                runCatching { store.deleteUnused() }
             }
             refreshVoicesOnPhone()
+            // Set up before E2B was removed: setup downloads E4B, for the languages already on the phone.
+            if (screen == Screen.Setup && setupLanguages.isEmpty()) {
+                setupLanguages = LANGUAGES.filter { it.code in voicesOnPhone }.take(SETUP_LANGUAGES)
+            }
         }
         crashReport = diagnostics.takeCrashReport()
         when {
+            !enoughMemory() -> screen = Screen.TooLittleMemory
             crashReport != null -> screen = Screen.Crashed
             store.coreReady() -> loadModels()
             else -> screen = Screen.Setup

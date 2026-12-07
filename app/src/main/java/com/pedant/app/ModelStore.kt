@@ -21,18 +21,12 @@ data class HfFile(val repo: String, val path: String, val size: Long, val direct
     val url get() = directUrl ?: "https://huggingface.co/$repo/resolve/main/$path"
 }
 
-/**
- * The Gemma models the tutor can run; chosen in setup, and in Settings. [about] is shown there, and [setupSize]
- * is the whole first download (this model plus the speech models).
- */
-enum class Gemma(val title: String, val repo: String, val dirName: String, val setupSize: String, val about: String?) {
-    E2B("Gemma 4 E2B", "litert-community/gemma-4-E2B-it-litert-lm", "gemma-e2b", "3.2 GB", null),
-    E4B(
-        "Gemma 4 E4B", "litert-community/gemma-4-E4B-it-litert-lm", "gemma", "4.3 GB",
-        "Better replies, translations and word meanings than E2B. It needs much more memory and is slower, " +
-            "so on some phones the app can close unexpectedly.",
-    ),
-}
+/** The tutor's model: Gemma 4 E4B. */
+const val GEMMA_TITLE = "Gemma 4 E4B"
+private const val GEMMA_REPO = "litert-community/gemma-4-E4B-it-litert-lm"
+
+/** The whole first download: Gemma plus the speech models. */
+const val SETUP_SIZE = "4.3 GB"
 
 /** A language's dictionary as listed in the published manifest. */
 data class DictionaryInfo(val version: String, val url: String, val bytes: Long, val sha256: String)
@@ -47,25 +41,15 @@ class ModelStore(context: Context) {
 
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
-    /**
-     * The Gemma model the tutor runs. It's always one that's downloaded (or about to be, in setup).
-     * E2B unless chosen otherwise, or unless E4B is the only one on the phone (set up before E2B was
-     * the default).
-     */
-    var gemma: Gemma
-        get() = Gemma.entries.firstOrNull { it.name == prefs.getString("gemma", null) }
-            ?: if (gemmaDownloaded(Gemma.E4B) && !gemmaDownloaded(Gemma.E2B)) Gemma.E4B else Gemma.E2B
-        set(value) = prefs.edit().putString("gemma", value.name).apply()
-
-    private fun gemmaDir(model: Gemma) = File(root, model.dirName)
+    private val gemmaDir = File(root, "gemma")
     private val asrDir = File(root, "asr")
     private val zipaDir = File(root, "zipa")
     val espeakData = File(root, "espeak-ng-data")
     private fun voiceDir(voice: String) = File(root, "piper/$voice")
 
-    /** [model]'s file, if it's been downloaded (or partly). */
-    fun gemmaFile(model: Gemma = gemma): File? =
-        gemmaDir(model).listFiles { f -> f.name.endsWith(".litertlm") }?.firstOrNull()
+    /** Gemma's file, if it's been downloaded (or partly). */
+    fun gemmaFile(): File? =
+        gemmaDir.listFiles { f -> f.name.endsWith(".litertlm") }?.firstOrNull()
     val asrModel = File(asrDir, MODEL_FILE)
     val asrTokens = File(asrDir, TOKENS_FILE)
     val zipaModel = File(zipaDir, MODEL_FILE)
@@ -78,38 +62,26 @@ class ModelStore(context: Context) {
     private fun isReady(dir: File) = File(dir, readyMarker).exists()
     private fun markReady(dir: File) = File(dir, readyMarker).createNewFile()
 
-    fun coreReady() = listOf(gemmaDir(gemma), asrDir, zipaDir).all(::isReady)
+    fun coreReady() = listOf(gemmaDir, asrDir, zipaDir).all(::isReady)
 
-    fun gemmaDownloaded(model: Gemma) = isReady(gemmaDir(model))
-
-    /** Downloads [model] (resuming a partial download). */
-    suspend fun downloadGemma(model: Gemma, onProgress: (Long, Long, String) -> Unit) = withContext(Dispatchers.IO) {
-        downloadAll(listOf(gemmaJob(model)).filterNot { (file, dest) -> dest.exists() && dest.length() == file.size }, onProgress)
-        markReady(gemmaDir(model))
-    }
-
-    /** Deletes [model]'s files, partial downloads included. Never the one in use. */
-    fun deleteGemma(model: Gemma) {
-        require(model != gemma) { "Can't delete the model in use" }
-        gemmaDir(model).deleteRecursively()
-    }
-
-    private fun gemmaJob(model: Gemma): Pair<HfFile, File> {
-        val file = pickGemmaFile(listRepo(model.repo).filter { it.path.endsWith(".litertlm") })
-            ?: throw IOException("No .litertlm file found in ${model.repo}")
-        return file to File(gemmaDir(model), file.path.substringAfterLast('/'))
+    private fun gemmaJob(): Pair<HfFile, File> {
+        val file = pickGemmaFile(listRepo(GEMMA_REPO).filter { it.path.endsWith(".litertlm") })
+            ?: throw IOException("No .litertlm file found in $GEMMA_REPO")
+        return file to File(gemmaDir, file.path.substringAfterLast('/'))
     }
 
     /**
-     * Deletes downloaded voices no language uses (such as Ukrainian's old voice, lada), and the
-     * dictionaries of languages the app no longer has.
+     * Deletes downloaded voices no language uses (such as Ukrainian's old voice, lada), the
+     * dictionaries of languages the app no longer has, and Gemma 4 E2B, which the app no longer has.
      */
-    fun deleteUnusedVoices() {
+    fun deleteUnused() {
         val keep = LANGUAGES.map { it.piperVoice }.toSet()
         File(root, "piper").listFiles()?.filter { it.isDirectory && it.name !in keep }?.forEach { it.deleteRecursively() }
         // And dictionaries of languages the app no longer has (Arabic).
         val codes = LANGUAGES.map { it.code }.toSet()
         dictionaryDir.listFiles()?.filter { it.name.substringBefore('.').substringBefore('-') !in codes }?.forEach { it.delete() }
+        File(root, "gemma-e2b").deleteRecursively()
+        prefs.edit().remove("gemma").apply()
     }
 
     /** Deletes [language]'s voice and dictionary. espeak-ng's data, which every voice uses, stays. */
@@ -128,7 +100,7 @@ class ModelStore(context: Context) {
      * [onProgress] gets (bytes done, bytes total, label).
      */
     suspend fun downloadCore(onProgress: (Long, Long, String) -> Unit) = withContext(Dispatchers.IO) {
-        val gemmaJob = gemmaJob(gemma)
+        val gemmaJob = gemmaJob()
         val asrRepo = ASR_REPOS.firstNotNullOfOrNull { repo -> runCatching { repo to listRepo(repo) }.getOrNull() }
             ?: throw IOException("Speech recognizer repository not found on Hugging Face")
         val modelFiles = setOf(MODEL_FILE, TOKENS_FILE)
@@ -139,7 +111,7 @@ class ModelStore(context: Context) {
             asrFiles.map { it to File(asrDir, it.path) } +
             zipaFiles.map { it to File(zipaDir, it.path) }
         downloadAll(jobs.filterNot { (file, dest) -> dest.exists() && dest.length() == file.size }, onProgress)
-        listOf(gemmaDir(gemma), asrDir, zipaDir).forEach(::markReady)
+        listOf(gemmaDir, asrDir, zipaDir).forEach(::markReady)
     }
 
     /**
