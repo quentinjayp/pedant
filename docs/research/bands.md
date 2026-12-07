@@ -1215,6 +1215,101 @@ have some birthday cake?" and "How do you spell that?".
 lesson all the same, through which greeting or goodbye to use ("hi" or "hello", "bye" or "goodbye",
 "Good afternoon") and how to give your name. In French it's also "tu" and "vous".
 
+## Judging speaking against the bands
+
+For the progress being worked out (see DECISIONS.md, Progress): a test to pass a band, and judging
+conversations. Whether Gemma can be the judge is to be decided by evals.
+
+### What the exams judge
+
+The Companion Volume's six qualitative aspects (range, accuracy, fluency, interaction, coherence and
+phonology; see [The bands](#the-bands)) are grouped by the exams into a few criteria:
+
+| What's judged | DELF (French) | Goethe-Zertifikat (German) | Cambridge English |
+|---|---|---|---|
+| The task was done | task completion, part by part | Aufgabenerfüllung | Global Achievement |
+| Vocabulary | lexique | Wortschatz | Grammar and Vocabulary |
+| Grammar | morphosyntaxe | formale Richtigkeit | Grammar and Vocabulary |
+| Pronunciation | phonologie | Aussprache/Intonation | Pronunciation |
+| Fluency, linking ideas | (within the above) | with pronunciation | Discourse Management |
+| Interaction | its own part of the exam | (within the tasks) | Interactive Communication |
+
+- **DELF A2's oral exam:** 6–8 minutes in three parts: questions about the candidate, a short
+  monologue, and a role-play. Scored out of 25.
+- **ACTFL's Oral Proficiency Interview:** a warm-up, then alternating level checks (the highest level
+  the speaker sustains) and probes (just above it), then a cool-down.
+- **Self-assessment** with can-do statements agrees moderately with tests for speaking (r = 0.55 in
+  one study) and over-rates at low levels; specific tasks work better than general statements.
+
+**Sources:**
+- DELF A2 oral grid: https://www.delfdalf.ch/fileadmin/user_upload/Unterlagen/Exemples_examens/A2/A2_Grille_PO.pdf
+- DELF A2 sample papers: https://www.france-education-international.fr/diplome/delf-tout-public/niveau-a2/exemples-sujets?langue=fr
+- Goethe-Zertifikat A2 criteria (Universität Kassel overview): https://daks.uni-kassel.de/bitstreams/61a3c2bf-e7b6-4beb-b727-8484b198473a/download
+- Cambridge, Assessing Speaking: https://assets.cambridgeenglish.org/webinars/Assessing-Speaking-Online-Handout.pdf
+- ACTFL OPI Familiarization Guide (2024): https://www.actfl.org/uploads/files/general/OPI_Familiarization_Guide_2024_FINAL.pdf
+- Self-assessment against a placement test: https://www.scirp.org/pdf/ojml2024144_11641849.pdf
+
+### Graded examples
+
+- **Cambridge English** (A2 Key, B1 Preliminary, B2 First): videos of candidates with examiner
+  comments for each part, by criterion, quoting what the candidate said. English only.
+  Example: https://www.cambridgeenglish.org/Images/603213-kenza-and-mohammed-b1-preliminary.pdf
+- **France Éducation international and the Council of Europe:** spoken performances by 13–18-year-olds
+  at all six levels in French, English, Spanish, German and Italian, each with comments justifying its
+  level. The videos are on a DVD reserved for language inspectors and teacher trainers; the comments
+  are downloadable.
+  https://france-education-international.fr/productions-orales-illustrant-les-6-niveaux-du-cecrl
+- **Goethe-Institut:** a Goethe-Zertifikat A2 practice exam with a video of the speaking part.
+  https://www.goethe.de/de/spr/prf/ueb/pa2.html
+
+### LLM judges across languages
+
+- **Fu & Liu (2025):** five models judging the same content in 25 languages agreed poorly across
+  languages (Fleiss' kappa about 0.3), worst in low-resource languages; neither multilingual training
+  nor model size closed the gap. https://arxiv.org/abs/2505.12201
+- **Hada et al. (2024):** GPT-4 against 20,000 human judgments in 8 languages: LLM judges tend to
+  score higher, and should be checked against native speakers, especially in low-resource and
+  non-Latin-script languages. https://aclanthology.org/2024.findings-eacl.71
+- **MM-EVAL:** judges scored low-resource languages lower and less consistently.
+  https://www.arxiv.org/pdf/2410.17578
+- **Pedant's own:** Gemma E4B judging French translations sometimes judged the English instead of the
+  French (DECISIONS.md, Levels and scenarios).
+- **Measuring it:** the same learner conversation, with the same mistakes, in each language; a fair
+  judge gives each the same verdict (Fu & Liu's method).
+
+### Rated learner speech
+
+- **Without levels:** learner speech with transcripts on TalkBank's SLABank (French: LANGSNAP, FLLOC;
+  Spanish: SPLLOC, Nebrija-CORELE, Nebrija-INMIGRA; a few German and Italian sets).
+  https://talkbank.org/slabank/access/index.html
+- **Rated writing, not speech:** MERLIN (Czech, German, Italian; about A1–C1)
+  https://aclanthology.org/L14-1488.pdf and UniversalCEFR (13 languages, about 500,000 texts)
+  https://arxiv.org/abs/2506.01419. They can test judging vocabulary, grammar and the task, not
+  pronunciation or fluency.
+
+### Fluency measures
+
+Speech rate and mean length of run (syllables between pauses) are the utterance measures most
+consistently tied to speaking level; they separate intermediate from advanced speakers less well.
+Pedant can measure both from its own recordings, without Gemma.
+- Yan et al., British Council: https://www.britishcouncil.org/sites/default/files/yan_et_al_b.pdf
+- Préfontaine, Kormos and Johnson (French L2): https://core.ac.uk/download/42414474.pdf
+- Fluency measures and IELTS bands: https://research.rug.nl/en/publications/fluency-measures-and-l2-speaking-proficiency-levels/
+
+### Ideas to test
+
+- **The A2 descriptions as a yardstick:** instead of naming a level or answering "has this learner
+  reached B1?" (which leaves the judge to place the line), Gemma scores how fully the learner does
+  what each A2 description says, for range, accuracy, fluency and coherence, on a 1–5 scale, and the
+  scores are added up. The cut-off is set from examiners' scores: on part of a rated set, then checked
+  on the rest. This uses Gemma only to put learners in order. It works only if that order holds near
+  the A2–B1 line, which is narrower than the whole scale.
+- **Speech rate with the judge's score:** a regression predicting the examiners' score from the
+  judge's score and the speech rate (and, in Pedant, the share of words graded right), checked by
+  leaving out part of the data. The share of variance it adds over the judge alone is what the
+  transcript misses; the fitted model also corrects a judge that rates consistently high or low, and
+  gives the cut-off for the band.
+
 ## Open questions
 
 **From this research, for later decisions:**
