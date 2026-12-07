@@ -41,6 +41,28 @@ separate from the language level (see Levels and scenarios), and every mode work
 - **Investigate where the weather goes in the lessons.** It's in one source (LMU's course, unit 5)
   and has no topic.
 - **Investigate a quiz for each topic,** mixing its lessons' prompts once they're done.
+- **Investigate practice reminders.** Days practised this week is decided (DECISIONS.md, Progress);
+  whether to add reminders, and who sets them, is not. Research so far:
+  - **Reminders against streaks:** in a randomized experiment with grade 4–6 students (2022),
+    personalized reminders got more students to log in at least once; pointing out their streak did
+    more for how often those who did log in came back.
+    https://publications.iadb.org/publications/english/document/Streaking-to-Success-The-Effects-of-Highlighting-Streaks-on-Student-Effort-and-Achievement.pdf
+  - **Who sets them:** in a 9-week trial with 150 adults in a language app, reminders timed by the
+    app raised daily practice the most while they ran, and practice fell sharply when they stopped;
+    reminders the learners scheduled themselves gave less practice at first but held up after. Peer
+    review not confirmed.
+    https://www.researchgate.net/publication/401241990_Push_Notifications_and_Habit_Formation_Behavioral_Impact_on_Daily_Language_Practice_Consistency
+  - **Reminders and habits:** reminder groups made the habit the least automatic (Stawarz et al.,
+    4 weeks). https://discovery.ucl.ac.uk/1477627/1/Chi%202016%20LBW%202.1%20camera%20ready.pdf
+  - **Tuning reminders:** Duolingo's choice of reminder and timing for each learner raised daily
+    active users by 0.5%. https://research.duolingo.com/papers/yancey.kdd20.pdf
+  - **Streaks:** learners report them as motivating but doubt they reflect what they've learned; no
+    good evidence they improve speaking. A streak that resets to zero invites the "what-the-hell
+    effect" (one slip leading to giving up); forgiving designs are widely recommended but untested.
+    https://oulurepo.oulu.fi/bitstream/handle/10024/54117/nbnfioulu-202502121605.pdf?isAllowed=y&sequence=1
+  - **Gamification overall:** small positive effects on learning, motivation and behaviour across 19
+    studies (Sailer & Homner 2020); the effect on learning held up in the most rigorous studies.
+    https://link.springer.com/article/10.1007/s10648-019-09498-w
 
 ## Languages
 
