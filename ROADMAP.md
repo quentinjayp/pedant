@@ -188,7 +188,7 @@ The band setting (Basic or Independent) is built (see DECISIONS.md); each band's
 - **Investigate Gemma repeating itself.** A language model can get stuck writing the same words over
   and over. Gemma's replies, translations and lookups have no limit on their length, so one that got
   stuck would keep going until Gemma's working memory (2,048 tokens) filled, or until the learner
-  stopped it. Evals first: how often
+  stopped it. Gemma did this while transcribing recordings in an eval. Evals first: how often
   it happens for each kind of output, in each language, and the longest normal output of each kind.
   Then a cap on length set from those, and whether to also stop at a repeated phrase.
 
