@@ -9,7 +9,8 @@ as app/src/main/java/com/pedant/app/Matching.kt, which this file mirrors; keep t
 Usage: python calibrate_scoring.py <models dir>
 Expected sounds, three ways: "current", ZIPA's hearing of the app's voice saying the phrase;
 "espeak", the phonemes the voice is given (espeak-ng's, which the app shows); and "either", the app's
-rule: a word counts as right when it's close to either. Earlier experiments (Wiktionary's IPA, Piper
+rule: a word counts as right when it's close to either. Each is also scored with marks (diacritics,
+length and the like) dropped from both the expected and the heard sounds. Earlier experiments (Wiktionary's IPA, Piper
 checked against it, liaison marking, another word split) lost to these and were removed.
 
 The models dir holds the reference vits-piper-* voices, the Omnilingual ASR model, ZIPA and FLEURS
@@ -356,6 +357,10 @@ def fleurs_sentences(code, max_words):
     return out
 
 
+# Sounds compared as the app compares them, and with marks (is_mark: diacritics, length, stress and
+# the like) dropped from both the expected and the heard sounds.
+MARKS = [("", lambda ss: ss), (", marks dropped", lambda ss: [s for s in ss if not is_mark(s)])]
+
 rows = []
 for lang, cfg in LANGS.items():
     ref_tts = tts(cfg["ref"])
@@ -401,22 +406,27 @@ for lang, cfg in LANGS.items():
         cases = [("correct", text, whole)] + [(kind, target, whole) for kind, target in variants(text, cfg["swap"][i % len(cfg["swap"])])]
         cases += [("different sentence", other, whole), ("stopped halfway", text, half)]
         print(f"{lang} heard: {whole[0]}  |  stopped halfway: {half[0]}", flush=True)
-        for kind, target, (transcript, heard_sounds, alike_sounds) in cases:
-            scored = {}
-            for method, refs in references(target):
-                ws, ss, per_word = check(target, transcript, refs, heard_sounds)
-                # Sound-alike check: the reference voice says what Omnilingual heard.
-                alike = word_ratios(refs, alike_sounds) if alike_sounds else [1.0] * len(per_word)
-                # Per word: (Omnilingual heard it, ZIPA's sound error ratio, the sound-alike ratio,
-                # after the last word Omnilingual heard anything for).
-                per_word = [(ok, ratio, alike_ratio, after) for (ok, ratio, after), alike_ratio in zip(per_word, alike)]
-                rows.append((lang, kind, os.path.basename(path), ws, ss, per_word, method))
-                scored[method] = (ws, ss, per_word)
-            # "either": espeak-ng's sounds are shown, and a word counts as right when what was said
-            # is close to them or to ZIPA's hearing of Piper (current), whichever is closer.
-            (ws, ss_c, cur), (_, ss_e, esp) = scored["current"], scored["espeak"]
-            either = [(h1 or h2, min(r1, r2), min(a1, a2), t1) for (h1, r1, a1, t1), (h2, r2, a2, _) in zip(cur, esp)]
-            rows.append((lang, kind, os.path.basename(path), ws, max(ss_c, ss_e), either, "either"))
+        for kind, target, (transcript, all_heard, all_alike) in cases:
+            # Each method twice: as the app compares sounds, and with marks dropped from both sides.
+            for suffix, keep in MARKS:
+                heard_sounds = keep(all_heard)
+                alike_sounds = keep(all_alike) if all_alike else all_alike
+                scored = {}
+                for method, all_refs in references(target):
+                    refs = [(w, keep(ss)) for w, ss in all_refs]
+                    ws, ss, per_word = check(target, transcript, refs, heard_sounds)
+                    # Sound-alike check: the reference voice says what Omnilingual heard.
+                    alike = word_ratios(refs, alike_sounds) if alike_sounds else [1.0] * len(per_word)
+                    # Per word: (Omnilingual heard it, ZIPA's sound error ratio, the sound-alike ratio,
+                    # after the last word Omnilingual heard anything for).
+                    per_word = [(ok, ratio, alike_ratio, after) for (ok, ratio, after), alike_ratio in zip(per_word, alike)]
+                    rows.append((lang, kind, os.path.basename(path), ws, ss, per_word, method + suffix))
+                    scored[method] = (ws, ss, per_word)
+                # "either": espeak-ng's sounds are shown, and a word counts as right when what was said
+                # is close to them or to ZIPA's hearing of Piper (current), whichever is closer.
+                (ws, ss_c, cur), (_, ss_e, esp) = scored["current"], scored["espeak"]
+                either = [(h1 or h2, min(r1, r2), min(a1, a2), t1) for (h1, r1, a1, t1), (h2, r2, a2, _) in zip(cur, esp)]
+                rows.append((lang, kind, os.path.basename(path), ws, max(ss_c, ss_e), either, "either" + suffix))
 
 # The app's rule: a word is right if Omnilingual heard it, OR ZIPA's sounds for it are close
 # enough, OR what Omnilingual heard sounds like it (the sound-alike check); except that past the
@@ -442,7 +452,7 @@ def bad_words(r, rule=RULES[APP]):
 
 
 print(f"\n== espeak-ng's words lined up with the phrase's: {ESPEAK_SPLIT}")
-for method in ["current", "espeak", "either"]:
+for method in [m + suffix for suffix, _ in MARKS for m in ["current", "espeak", "either"]]:
     for group, codes in GROUPS.items():
         group_rows = [r for r in rows if r[6] == method and r[0] in codes]
         print(f"\n== Expected sounds: {method}, {group} ==")
