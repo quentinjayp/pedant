@@ -121,6 +121,13 @@ separate from the language level (see Levels and scenarios), and every mode work
 - **Prosody.** Grade stress, rhythm and intonation against the voice, as well as individual sounds.
   The CEFR treats prosody as half of phonological control from A1. Related to "Tones and intonation"
   under Languages, which grades the pitch of syllables and the rise and fall of sentences.
+- **Investigate goodness of pronunciation.** Instead of comparing the expected sounds with the sounds
+  ZIPA writes down, line the expected sounds up against ZIPA's score for every sound at every 20 ms
+  frame (forced alignment), and score each word by how strongly the audio supports its sounds. The
+  app's ZIPA model can do this, but sherpa-onnx returns only the sounds it chose, so the app would
+  run ZIPA's model with ONNX Runtime itself and compute the audio features sherpa-onnx computes now.
+  It needs the expected sounds, so it applies to Repeat word and Repeat phrase, not to Free talk as
+  it stands.
 
 ## Levels and scenarios
 
