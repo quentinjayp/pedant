@@ -367,6 +367,11 @@ progress is shown are still being worked out.
   - a modal on the home page, the first time the app is opened each day, when there's something to
     show: days practised this week, the most improved word, and the count of new words this week
     with the 5 most recent.
+- **Judging speaking** (for the band test):
+  - Each of the learner's answers is judged on its own, not the whole conversation at once.
+  - When Gemma checks an answer for several things, each counts equally.
+  - Speech rate is measured alongside Gemma's judgement: the words per second of the recording,
+    worked out without Gemma.
 
 ## Development
 
