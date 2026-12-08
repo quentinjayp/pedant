@@ -86,3 +86,29 @@ said, such as Gemma's.
 sherpa-onnx returns only the symbols ZIPA picks, not its scores in every frame. Methods 2 and 3 need
 ZIPA's model run with ONNX Runtime directly, with the audio features sherpa-onnx computes: 80 mel
 filterbank values per 10 ms, without dither, from audio in the range −1 to 1.
+
+## Models
+
+### Cohere Transcribe
+
+Speech recognition from Cohere, open weights under Apache 2.0.
+
+- **Versions:** Cohere Transcribe (cohere-transcribe-03-2026, March 2026, 2B parameters), and
+  Transcribe 2 (2B) with Transcribe 2 Nano (450M), reported in December 2026.
+- **Languages:** 14: English, German, French, Italian, Spanish, Portuguese, Greek, Dutch, Polish,
+  Arabic, Vietnamese, Mandarin Chinese, Japanese and Korean. 9 are Pedant's; Czech, Danish, Finnish,
+  Hindi, Hungarian, Indonesian, Norwegian, Romanian, Russian, Slovak, Slovenian, Serbian, Swedish,
+  Swahili, Turkish and Ukrainian aren't covered.
+- **Design:** an encoder and a decoder (a Fast-Conformer encoder with more than 90% of the parameters,
+  and a small Transformer decoder that writes the text), like Whisper rather than CTC (see [CTC](#ctc)).
+- **Accuracy:** Cohere reports the lowest English word error rate among open models for Transcribe 2
+  on the Open ASR Leaderboard (4.39%; a summary of the model card gives 4.97%).
+- **Running it:** released for Hugging Face Transformers and vLLM. Community ONNX exports exist for
+  the first 2B model; none was found for Nano, nor sherpa-onnx support.
+
+Sources:
+- https://cohere.com/blog/transcribe
+- https://docs.cohere.com/changelog/transcribe-2
+- https://huggingface.co/CohereLabs/cohere-transcribe-03-2026
+- https://huggingface.co/blog/CohereLabs/cohere-transcribe-03-2026-release
+- https://huggingface.co/OpenVoiceOS/cohere-transcribe-2b-onnx
