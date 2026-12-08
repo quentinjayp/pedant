@@ -368,8 +368,10 @@ progress is shown are still being worked out.
     show: days practised this week, the most improved word, and the count of new words this week
     with the 5 most recent.
 - **Judging speaking** (for the band test):
+  - Gemma checks each answer for concrete things, each a yes or no (such as: answers the question,
+    gives a reason, adds detail, links clauses), rather than giving a level or an overall score.
   - Each of the learner's answers is judged on its own, not the whole conversation at once.
-  - When Gemma checks an answer for several things, each counts equally.
+  - The things Gemma checks count equally.
   - Speech rate is measured alongside Gemma's judgement: the words per second of the recording,
     worked out without Gemma.
 
