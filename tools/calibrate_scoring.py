@@ -10,7 +10,8 @@ Usage: python calibrate_scoring.py <models dir>
 Expected sounds, three ways: "current", ZIPA's hearing of the app's voice saying the phrase;
 "espeak", the phonemes the voice is given (espeak-ng's, which the app shows); and "either", the app's
 rule: a word counts as right when it's close to either. Each is also scored with marks (diacritics,
-length and the like) dropped from both the expected and the heard sounds. Earlier experiments (Wiktionary's IPA, Piper
+length and the like) dropped from both the expected and the heard sounds, and with panphon's
+articulatory feature distances between sounds in place of the app's table. Earlier experiments (Wiktionary's IPA, Piper
 checked against it, liaison marking, another word split) lost to these and were removed.
 
 The models dir holds the reference vits-piper-* voices, the Omnilingual ASR model, ZIPA and FLEURS
@@ -35,10 +36,16 @@ LANGS = {
     "es": {"ref": "es_ES-davefx-medium", "fleurs": "es_419", "swap": ["perro", "rojo", "nunca", "casa"]},
     "de": {"ref": "de_DE-thorsten-medium", "fleurs": "de_de", "swap": ["Hund", "rot", "niemals", "Haus"]},
     "en": {"ref": "en_US-lessac-medium", "fleurs": "en_us", "swap": ["dog", "red", "never", "house"]},
+    # Sounds the table above wasn't built from: retroflexes (Hindi, Swedish), front rounded vowels
+    # (Swedish, Turkish), palatalized consonants (Russian).
+    "hi": {"ref": "hi_IN-pratham-medium", "fleurs": "hi_in", "swap": ["कुत्ता", "लाल", "कभी", "घर"]},
+    "sv": {"ref": "sv_SE-nst-medium", "fleurs": "sv_se", "swap": ["hund", "röd", "aldrig", "hus"]},
+    "tr": {"ref": "tr_TR-dfki-medium", "fleurs": "tr_tr", "swap": ["köpek", "kırmızı", "asla", "ev"]},
+    "ru": {"ref": "ru_RU-irina-medium", "fleurs": "ru_ru", "swap": ["собака", "красный", "никогда", "дом"]},
 }
 # The languages reported together (Mandarin, graded a character at a time, was reported apart
 # before it was removed from the app).
-GROUPS = {"fr, es, de, en": ["fr", "es", "de", "en"]}
+GROUPS = {"fr, es, de, en": ["fr", "es", "de", "en"], "hi, sv, tr, ru": ["hi", "sv", "tr", "ru"]}
 # Sentences per language, and their length in words (the app's phrases are short).
 PER_LANGUAGE = 25
 MIN_WORDS, MAX_WORDS = 4, 12
@@ -215,12 +222,12 @@ def ratios_from_steps(ref_words, steps):
     return [cost[w] / max(1, len(ss)) for w, (_, ss) in enumerate(ref_words)]
 
 
-def word_ratios(ref_words, heard):
+def word_ratios(ref_words, heard, cost=None):
     ref = [s for _, ss in ref_words for s in ss]
-    return ratios_from_steps(ref_words, align(ref, heard, sound_cost, sound_indel))
+    return ratios_from_steps(ref_words, align(ref, heard, cost or sound_cost, sound_indel))
 
 
-def check(target, transcript, ref_words, heard_sounds):
+def check(target, transcript, ref_words, heard_sounds, cost=None):
     """Returns (word score, sound score, per-word: (heard by Omnilingual, sound error ratio, whether
     it comes after the last word Omnilingual heard anything for))."""
     tw = [normalize(w) for w in words(target)]
@@ -237,7 +244,7 @@ def check(target, transcript, ref_words, heard_sounds):
                 word_ok[r] = True
     after = [not placed or i > max(placed) for i in range(len(tw))]
     ref = [s for _, ss in ref_words for s in ss]
-    sound_steps = align(ref, heard_sounds, sound_cost, sound_indel)
+    sound_steps = align(ref, heard_sounds, cost or sound_cost, sound_indel)
     sound_score = score(sound_steps, sum(sound_indel(s) for s in ref))
     return word_score, sound_score, list(zip(word_ok, ratios_from_steps(ref_words, sound_steps), after))
 
@@ -357,9 +364,66 @@ def fleurs_sentences(code, max_words):
     return out
 
 
-# Sounds compared as the app compares them, and with marks (is_mark: diacritics, length, stress and
-# the like) dropped from both the expected and the heard sounds.
-MARKS = [("", lambda ss: ss), (", marks dropped", lambda ss: [s for s in ss if not is_mark(s)])]
+# panphon (MIT): each IPA sound as articulatory features. A sound against another costs their feature
+# distance over the median distance between ZIPA's sounds, at most 1, plain (each feature equal) or
+# weighted (by panphon's weights per feature). Marks cost as in the app; a sound panphon can't read, 1.
+import functools
+import panphon
+import panphon.distance
+
+PANPHON = panphon.FeatureTable()
+PANPHON_DISTANCE = panphon.distance.Distance()
+
+
+def _ipa_g(s):
+    return "ɡ" if s == "g" else s
+
+
+def _readable(s):
+    return bool(PANPHON.word_fts(_ipa_g(s)))
+
+
+_ZIPA_SOUNDS = [t for t in (l.rsplit(" ", 1)[0] for l in open(f"{MODELS}/zipa/tokens.txt", encoding="utf-8"))
+                if len(t) == 1 and t != "▁" and not is_mark(t) and _readable(t)]
+_PAIRS = [(a, b) for i, a in enumerate(_ZIPA_SOUNDS) for b in _ZIPA_SOUNDS[i + 1:]]
+_MEDIAN = {
+    "plain": sorted(PANPHON_DISTANCE.feature_edit_distance(_ipa_g(a), _ipa_g(b)) for a, b in _PAIRS)[len(_PAIRS) // 2],
+    "weighted": sorted(PANPHON_DISTANCE.weighted_feature_edit_distance(_ipa_g(a), _ipa_g(b)) for a, b in _PAIRS)[len(_PAIRS) // 2],
+}
+
+
+@functools.lru_cache(maxsize=None)
+def panphon_cost(a, b, kind):
+    a, b = one_g(a), one_g(b)
+    if a == b:
+        return 0.0
+    if is_mark(a) or is_mark(b):
+        return 0.3
+    if not (_readable(a) and _readable(b)):
+        return 1.0
+    measure = PANPHON_DISTANCE.feature_edit_distance if kind == "plain" else PANPHON_DISTANCE.weighted_feature_edit_distance
+    return min(1.0, measure(_ipa_g(a), _ipa_g(b)) / _MEDIAN[kind])
+
+
+def table_then_panphon(a, b):
+    """The app's table where it has the pair, panphon weighted elsewhere."""
+    a1, b1 = one_g(a), one_g(b)
+    if a1 != b1 and not (is_mark(a1) or is_mark(b1)):
+        if any(a1 in g and b1 in g for g in CLOSE_SOUNDS) or (a1, b1) in VOICING:
+            return sound_cost(a, b)
+    return panphon_cost(a, b, "weighted")
+
+
+# Sounds compared as the app compares them; with marks (is_mark: diacritics, length, stress and the
+# like) dropped from both the expected and the heard sounds; and with panphon's distances.
+KEEP = lambda ss: ss
+MARKS = [
+    ("", KEEP, sound_cost),
+    (", marks dropped", lambda ss: [s for s in ss if not is_mark(s)], sound_cost),
+    (", panphon plain", KEEP, lambda a, b: panphon_cost(a, b, "plain")),
+    (", panphon weighted", KEEP, lambda a, b: panphon_cost(a, b, "weighted")),
+    (", table then panphon", KEEP, table_then_panphon),
+]
 
 rows = []
 for lang, cfg in LANGS.items():
@@ -408,15 +472,15 @@ for lang, cfg in LANGS.items():
         print(f"{lang} heard: {whole[0]}  |  stopped halfway: {half[0]}", flush=True)
         for kind, target, (transcript, all_heard, all_alike) in cases:
             # Each method twice: as the app compares sounds, and with marks dropped from both sides.
-            for suffix, keep in MARKS:
+            for suffix, keep, cost in MARKS:
                 heard_sounds = keep(all_heard)
                 alike_sounds = keep(all_alike) if all_alike else all_alike
                 scored = {}
                 for method, all_refs in references(target):
                     refs = [(w, keep(ss)) for w, ss in all_refs]
-                    ws, ss, per_word = check(target, transcript, refs, heard_sounds)
+                    ws, ss, per_word = check(target, transcript, refs, heard_sounds, cost)
                     # Sound-alike check: the reference voice says what Omnilingual heard.
-                    alike = word_ratios(refs, alike_sounds) if alike_sounds else [1.0] * len(per_word)
+                    alike = word_ratios(refs, alike_sounds, cost) if alike_sounds else [1.0] * len(per_word)
                     # Per word: (Omnilingual heard it, ZIPA's sound error ratio, the sound-alike ratio,
                     # after the last word Omnilingual heard anything for).
                     per_word = [(ok, ratio, alike_ratio, after) for (ok, ratio, after), alike_ratio in zip(per_word, alike)]
@@ -452,7 +516,7 @@ def bad_words(r, rule=RULES[APP]):
 
 
 print(f"\n== espeak-ng's words lined up with the phrase's: {ESPEAK_SPLIT}")
-for method in [m + suffix for suffix, _ in MARKS for m in ["current", "espeak", "either"]]:
+for method in [m + suffix for suffix, _, _ in MARKS for m in ["current", "espeak", "either"]]:
     for group, codes in GROUPS.items():
         group_rows = [r for r in rows if r[6] == method and r[0] in codes]
         print(f"\n== Expected sounds: {method}, {group} ==")
