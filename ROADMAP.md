@@ -185,12 +185,15 @@ The band setting (Basic or Independent) is built (see DECISIONS.md); each band's
   calling ONNX Runtime directly. Measure the saving with the parts test first. Gemma is already
   read from its file this way, judging by the parts test, where loading the other models pushed
   parts of Gemma's model out of memory.
-- **Investigate Gemma repeating itself.** A language model can get stuck writing the same words over
-  and over. Gemma's replies, translations and lookups have no limit on their length, so one that got
-  stuck would keep going until Gemma's working memory (2,048 tokens) filled, or until the learner
-  stopped it. Gemma did this while transcribing recordings in an eval. Evals first: how often
-  it happens for each kind of output, in each language, and the longest normal output of each kind.
-  Then a cap on length set from those, and whether to also stop at a repeated phrase.
+- **Investigate Gemma repeating itself or its instructions.** A language model can get stuck writing
+  the same words over and over. Gemma's replies, translations and lookups have no limit on their
+  length, so one that got stuck would keep going until Gemma's working memory (2,048 tokens) filled,
+  or until the learner stopped it. A model can also write out part of its own instructions as if
+  they were the answer. Gemma did both while transcribing recordings in an eval: it repeated a phrase
+  until stopped, and wrote words from its instructions into transcripts as if the speaker had said
+  them. Evals first: how often each happens for each kind of output, in each language, and the
+  longest normal output of each kind. Then a cap on length set from those, whether to also stop at a
+  repeated phrase, and a check for the instructions' wording in an answer.
 
 ## Conversations
 
