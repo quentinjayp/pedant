@@ -40,13 +40,13 @@ answer for two slightly altered copies of a recording.
 
 Goodness of pronunciation (GOP) scores how strongly the audio supports each expected sound, from the
 recognizer's scores in every frame rather than from the symbols it picks. Three ways of using ZIPA,
-with the word "beach" as the example (expected sounds b i ː t ʃ; ZIPA writes the length mark as its
+with the word "sheep" as the example (expected sounds ʃ i ː p; ZIPA writes the length mark as its
 own symbol). Only the second and third are GOP.
 
 **1. Pedant's sound comparison (not GOP).**
 
-1. ZIPA's highest-scoring symbol in each frame is read as the sounds it heard, for example "b i t ʃ".
-2. These are lined up with the expected sounds "b i ː t ʃ", as a spelling checker lines up two words.
+1. ZIPA's highest-scoring symbol in each frame is read as the sounds it heard, for example "ʃ i p".
+2. These are lined up with the expected sounds "ʃ i ː p", as a spelling checker lines up two words.
 3. A word's score is the share of its expected sounds that are missing or different; a mark that
    differs costs less than a whole sound.
 
@@ -67,10 +67,10 @@ between words for any sound, at a cost per frame, lets that speech go unassigned
 **3. Alignment-free GOP.**
 
 1. The forced path from method 2 is used only to find the word's frames, plus 3 frames either side.
-2. In those frames, ZIPA's likelihood of "b i ː t ʃ" is summed over every path that reads as it, not
+2. In those frames, ZIPA's likelihood of "ʃ i ː p" is summed over every path that reads as it, not
    just the best one.
-3. For each sound, the same is done with the sound swapped for each of the other symbols ("b e ː t ʃ",
-   "b ɪ ː t ʃ"…) and with it dropped ("b ː t ʃ").
+3. For each sound, the same is done with the sound swapped for each of the other symbols ("ʃ ɪ ː p",
+   "ʃ e ː p"…) and with it dropped ("ʃ ː p").
 4. The sound's score is how much more likely the expected version is than the most likely
    alternative: a large margin when it was clearly said, near 0 or below when another sound fits as
    well.
