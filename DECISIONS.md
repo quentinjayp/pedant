@@ -315,16 +315,15 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
       goes; then Start.
     - **Each phrase:** the tutor gives its meaning, and the phrase shows on a card with its IPA, an
       English-style "sounds like" respelling, Normal and Slow, and its words to tap and hear; it's
-      said as it shows. Tips say whether it's formal or casual, and when it has two forms. Then word
-      by word (each word asked for by the tutor), then the whole phrase. Each try is the learner's
-      reply: what was heard for a word, a graded card for the phrase.
+      said as it shows. Tips say whether it's formal or casual, and when it has two forms. Then the
+      whole phrase, not word by word. Each try is the learner's reply: a graded card for the phrase.
     - **The exercises:** the tutor asks; the exercise shows below to answer; the answer is the
       learner's reply, and the tutor says whether it's right.
     - **The quiz:** the tutor asks; the answer is the learner's reply; a wrong answer gets a phrase
       that would have done it, said, and the question asked again at the end.
     - **The summary:** what was learned, each phrase with its meaning, to hear again.
-    - The tutor's lines show one at a time, each after a short "…". A phrase or a word can be
-      skipped after two failed tries.
+    - The tutor's lines show one at a time, each after a short "…". A phrase can be skipped after
+      two failed tries.
   - **The tutor's help is written in the style of the user's wording for the tour:** plain,
     encouraging, saying what comes next ("No worries if you get it wrong: practise as many times as
     you want."). Tip cards add context.
@@ -334,9 +333,9 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
     "Lessons introduce a new word or phrase, one at a time." "For example, “Hello” in French is:"
     the phrase, with its IPA and "sounds like", said as it shows. "Next, we'll have you say
     “Bonjour”, and we'll grade how well you can pronounce it. No worries if you get it wrong:
-    practise as many times as you want." Each of its lines waits for Continue, and it's taught
-    whole, not word by word. Tips cover the talk button, Normal and Slow, tapping a word, the IPA,
-    the green and red words, skipping, word by word, the quiz and the chat. It opens by itself the
+    practise as many times as you want." Each of its lines waits for Continue. Tips cover the talk
+    button, Normal and Slow, tapping a word, the IPA, the green and red words, skipping, the quiz
+    and the chat. It opens by itself the
     first time Lessons is opened with a language chosen, once: the Lessons page shows for 0.8 s,
     then the tour fades in over 0.7 s. The tour fades in whenever it opens; other changes of
     screen are at once.

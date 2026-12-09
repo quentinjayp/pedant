@@ -180,7 +180,7 @@ sealed interface LessonStep {
     data object Opening : LessonStep
 
 
-    /** A phrase to learn: its meaning, then said word by word, then whole. */
+    /** A phrase to learn: its meaning, then said whole. */
     data class Learn(val item: LessonItem) : LessonStep
 
     /** An exercise made of the lesson's phrases, answered as a quiz question is. */

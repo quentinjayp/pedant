@@ -2787,8 +2787,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     enum class LearnStage {
         /** A personal phrase: the learner says their own version in their own language, for Gemma to translate. */
         Yours,
-        /** Each word said and tried. */
-        Words,
         /** The whole phrase said and graded. */
         Whole,
         /** Said right (or skipped): on to the next page. */
@@ -2797,23 +2795,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * The phrase being learned: [forms] are what's said (both of a gendered phrase; the learner's
-     * own once a personal one is translated), [words] their words' expected sounds, one list per
-     * form, and [position] the word reached in the word-by-word stage.
+     * own once a personal one is translated), and [words] their words' expected sounds, one list
+     * per form.
      */
     data class Learning(
         val item: LessonItem,
         val forms: List<String>,
         val stage: LearnStage,
         val words: List<List<RefWord>> = emptyList(),
-        val position: Int = 0,
         val fails: Int = 0,
-    ) {
-        /** The word to say now: one, or one per form where the forms differ (either counts). */
-        val word: List<RefWord>
-            get() = (if (words.map { it.size }.distinct().size == 1) words else words.take(1))
-                .mapNotNull { it.getOrNull(position) }.distinctBy { it.word }
-        val wordCount: Int get() = words.firstOrNull()?.size ?: 0
-    }
+    )
 
     var learning by mutableStateOf<Learning?>(null)
         private set
@@ -2828,7 +2819,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var lessonError by mutableStateOf<String?>(null)
         private set
 
-    private enum class LessonTalk { Yours, Word, Whole, Recall }
+    private enum class LessonTalk { Yours, Whole, Recall }
 
     /** The learner's own versions of the personal phrases made in this lesson, by phrase id, for its quiz. */
     private val ownPhrases = mutableMapOf<String, String>()
@@ -3075,7 +3066,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         )))
                     }
                 } else {
-                    learning = Learning(item, item.forms, LearnStage.Words)
+                    learning = Learning(item, item.forms, LearnStage.Whole)
                     val intro = (if (tour) "For example, " else "") + "${quoted(item.meaning)} in ${run.language.englishName} is:"
                     launchAction(Busy.Preparing) { introducePhrase(item, item.forms, intro) }
                 }
@@ -3198,39 +3189,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * Works out the phrase's expected sounds, word by word, and starts on its first word (or the
-     * whole of a one-word phrase, or of any phrase in the tour), saying so when [announce]d.
+     * Works out the phrase's expected sounds, word by word, and makes it ready to say whole, saying
+     * so when [announce]d.
      */
     private suspend fun prepareLearning(announce: Boolean = true) {
         val l = learning ?: return
         step("Getting the sounds ready…")
         val words = withContext(Dispatchers.Default) { l.forms.map { expectedSounds(it, wordAudio(it)) } }
-        val byWord = lessonRun?.lesson?.tour != true && (words.firstOrNull()?.size ?: 0) > 1
-        val next = l.copy(words = words, stage = if (byWord) LearnStage.Words else LearnStage.Whole, position = 0)
         if (learning?.item != l.item) return
-        learning = next
-        if (byWord) {
-            say(LessonLine.Tutor("Let's take it word by word. Say ${wordsNow(next)}.", play = next.word.firstOrNull()?.word))
-            sayLessonWord()
-        } else if (announce) {
-            say(LessonLine.Tutor("Now you say it, and we'll grade how well you pronounce it."))
-        }
+        learning = l.copy(words = words, stage = LearnStage.Whole)
+        if (announce) say(LessonLine.Tutor("Now you say it, and we'll grade how well you pronounce it."))
     }
-
-    /** The word to say now, quoted: "“Bon”", or "“A” or “B”" where the forms differ. */
-    private fun wordsNow(l: Learning) = quoted(l.word.joinToString(" / ") { it.word })
 
     /** Says the phrase being learned: each form, one after the other. */
     private suspend fun sayLessonPhrase() {
         val l = learning ?: return
         step("Reading the phrase…")
         sayForms(l.forms)
-    }
-
-    /** Says the word to say now, in each form. */
-    private suspend fun sayLessonWord() {
-        val words = learning?.takeIf { it.stage == LearnStage.Words }?.word ?: return
-        sayForms(words.map { it.word })
     }
 
     /** Plays [texts] (a phrase in the chat, its forms, or a word the tutor asked for) again. */
@@ -3246,7 +3221,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val talk = when (run.step) {
             is LessonStep.Learn -> when (learning?.stage) {
                 LearnStage.Yours -> LessonTalk.Yours
-                LearnStage.Words -> LessonTalk.Word
                 LearnStage.Whole -> LessonTalk.Whole.takeIf { learning?.words?.isNotEmpty() == true }
                 else -> null
             }
@@ -3260,7 +3234,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun lessonTry(talk: LessonTalk, audio: Audio) {
         when (talk) {
             LessonTalk.Yours -> makeYours(audio)
-            LessonTalk.Word -> wordTry(audio)
             LessonTalk.Whole -> wholeTry(audio)
             LessonTalk.Recall -> recallTry(audio)
         }
@@ -3285,53 +3258,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         ownPhrases[l.item.phraseId] = phrase
-        learning = l.copy(forms = listOf(phrase), stage = LearnStage.Words)
+        learning = l.copy(forms = listOf(phrase), stage = LearnStage.Whole)
         introducePhrase(l.item, listOf(phrase), "In ${lang.englishName}, that's:")
-    }
-
-    /** A try at the word to say now: on to the next word if it's right (either form's, where they differ). */
-    private suspend fun wordTry(audio: Audio) {
-        val l = learning ?: return
-        val (transcript, sounds) = hear(audio)
-        lessonChat += LessonLine.Said(transcript.ifBlank { "…" })
-        val results = l.word.map { Matching.checkWordAlone(it, transcript, sounds) }
-        if (results.any { it.passed }) {
-            nextLessonWord(l, "Good.")
-        } else {
-            val best = results.maxByOrNull { it.score }
-            learning = l.copy(fails = l.fails + 1)
-            say(
-                LessonLine.Tutor(
-                    "Not quite: it sounded ${((best?.score ?: 0.0) * 100).roundToInt()}% right. Listen and try again.",
-                    play = l.word.firstOrNull()?.word,
-                ),
-            )
-            sayLessonWord()
-        }
-    }
-
-    /** On to the next word; after the last, the whole phrase. */
-    private suspend fun nextLessonWord(l: Learning, lead: String) {
-        if (l.position + 1 < l.wordCount) {
-            val next = l.copy(position = l.position + 1, fails = 0)
-            learning = next
-            say(LessonLine.Tutor("$lead Now say ${wordsNow(next)}.", play = next.word.firstOrNull()?.word))
-            sayLessonWord()
-        } else {
-            learning = l.copy(stage = LearnStage.Whole, fails = 0)
-            say(LessonLine.Tutor("$lead Now the whole phrase: ${quoted(l.forms.joinToString(" / "))}.", play = l.forms.first()))
-            sayLessonPhrase()
-        }
-    }
-
-    /** Moves on from a word without getting it right (offered after [SKIP_AFTER_FAILS] failed tries). */
-    fun skipLessonWord() {
-        val l = learning?.takeIf { it.stage == LearnStage.Words } ?: return
-        if (busy != Busy.Idle) return
-        launchAction(Busy.Speaking) {
-            nextLessonWord(l, "Let's move on.")
-            saveLessonChat()
-        }
     }
 
     /** Moves on from the phrase without getting it right (offered after [SKIP_AFTER_FAILS] failed tries). */
@@ -3371,10 +3299,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (result.passed) {
             learning = l.copy(stage = LearnStage.Learned)
             if (tour) {
-                say(
-                    LessonLine.Tutor("Well done! That's how each new phrase goes."),
-                    LessonLine.Tip("A longer phrase goes word by word first: you say each word, then the whole phrase."),
-                )
+                say(LessonLine.Tutor("Well done! That's how each new phrase goes."))
             }
         } else {
             learning = l.copy(fails = l.fails + 1)

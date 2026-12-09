@@ -3598,13 +3598,11 @@ private fun ColumnScope.LessonDock(vm: AppViewModel, run: AppViewModel.LessonRun
                         !idle -> busyText
                         l == null -> " "
                         l.stage == AppViewModel.LearnStage.Yours -> "Tap the button and say it in ${vm.own.englishName}"
-                        l.stage == AppViewModel.LearnStage.Words -> "Tap the button and say “${l.word.joinToString(" / ") { it.word }}”"
                         else -> "Tap the button and say the whole phrase"
                     },
                 )
                 MicButton(vm, onStart = vm::startLessonTalking)
                 when {
-                    l?.stage == AppViewModel.LearnStage.Words && l.fails >= AppViewModel.SKIP_AFTER_FAILS -> LinkButton("Skip this word", vm::skipLessonWord)
                     l?.stage == AppViewModel.LearnStage.Yours ||
                         (l?.stage == AppViewModel.LearnStage.Whole && l.fails >= AppViewModel.SKIP_AFTER_FAILS) -> LinkButton("Skip this phrase", vm::skipLessonPhrase)
                 }

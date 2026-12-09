@@ -129,29 +129,6 @@ class LessonScreenshotTest {
     }
 
     @Test
-    fun wordByWord() {
-        val vm = AppViewModel(app)
-        val r = run(vm, "name") { steps -> steps.indexOfFirst { (it as? LessonStep.Learn)?.item?.register == Register.Formal } }
-        val item = (r.step as LessonStep.Learn).item
-        val words = wordsOf(item.forms.first())
-        vm.showLessonForTest(
-            r,
-            listOf(
-                tutor("“${item.meaning.removeSuffix(".")}” in French is:"),
-                LessonLine.Tip("Formal: to someone you don't know, or to be polite."),
-                LessonLine.Phrase(item.forms, listOf("kɔmɑ̃ vu zapəle vu"), item.register),
-                tutor("Let's take it word by word. Say “${words[0]}”.", play = words[0]),
-                LessonLine.Said(words[0]),
-                tutor("Good. Now say “${words[1]}”.", play = words[1]),
-                LessonLine.Said("la"),
-                tutor("Not quite: it sounded 42% right. Listen and try again.", play = words[1]),
-            ),
-            AppViewModel.Learning(item, item.forms, AppViewModel.LearnStage.Words, item.forms.map(::refWords), position = 1, fails = 2),
-        )
-        draw("06-word-by-word", vm)
-    }
-
-    @Test
     fun exercise() {
         val vm = AppViewModel(app)
         val r = run(vm, "formal-informal") { steps -> steps.indexOfFirst { (it as? LessonStep.Exercise)?.question?.kind == QuizKind.Register } }
