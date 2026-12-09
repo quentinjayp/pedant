@@ -87,6 +87,36 @@ sherpa-onnx returns only the symbols ZIPA picks, not its scores in every frame. 
 ZIPA's model run with ONNX Runtime directly, with the audio features sherpa-onnx computes: 80 mel
 filterbank values per 10 ms, without dither, from audio in the range −1 to 1.
 
+### What testing found on FLEURS
+
+The speakers are native speakers reading aloud.
+
+- **Said and unsaid words:** each recording scored against its own sentence, and against the sentence
+  with an unrelated word swapped in or added. French, 120 sentences of up to 30 words: alignment-free
+  GOP separated said from unsaid words about as well as Pedant's comparison (AUC 0.970 against 0.962
+  for swapped-in words, 0.975 against 0.971 for added ones).
+- **Marks dropped** from the expected and heard sounds made no difference: with the app's rule, 96%
+  of correct sentences passed either way, and sentences with a swapped word went from 7% passing to
+  6% (French, Spanish, German, English).
+- **Articulatory distances (panphon)** in place of Pedant's table of close sounds, plain and weighted,
+  and the table first with panphon for other pairs: with each set to fail 1 in 20 correctly said
+  words, Pedant's table did as well or better in all 8 languages tested (French, Spanish, German,
+  English, Hindi, Swedish, Turkish, Russian), and panphon weighted did worst in each.
+- **Single-sound swaps:** recordings scored against expected sounds (espeak-ng's) with one sound
+  swapped, as if the speaker had said the wrong one, in the same 8 languages. With each scorer set to
+  fail 1 in 20 correctly said words:
+
+  | Scorer | Swaps of pairs the table has no entry for (t/ʈ, d/ɖ, n/ɳ, l/ɭ, ʉ/u, ɯ/i), 2,105 | Swaps of pairs it groups (i/y, e/ø, s/ʂ), 962 |
+  |---|---|---|
+  | Pedant's table | 16% caught | 12% caught |
+  | Marks dropped | 13% | 10% |
+  | panphon, plain or weighted | 6% | 4% |
+  | Table, then panphon | 5% | 4% |
+
+  panphon's smaller costs let single-sound errors pass. And no scorer catches most of them: one wrong
+  sound changes a word's score about as much as the normal variation between correctly said words.
+  Catching them would need scoring each sound, not each word.
+
 ## Models
 
 ### Cohere Transcribe
