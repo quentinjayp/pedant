@@ -141,6 +141,14 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **Expected sounds come from espeak-ng's reading of the whole phrase,** which includes liaisons.
 - **Rejected:** expected sounds from the dictionary (options B and B2), after calibration showed no gain.
 - **Calibration:** grading changes are checked on real speech (FLEURS recordings in French, Spanish, German and English).
+- **Sounds are compared as they are now:** ZIPA's sounds lined up with the expected sounds, with the
+  table of close sounds and the cost for a differing mark. Goodness of pronunciation doesn't replace
+  this comparison, panphon's articulatory distances aren't used, and marks aren't dropped.
+- **Free talk** (decided, not built):
+  - **The expected words come from Gemma's transcript** of the recording, not Omnilingual's.
+  - **Words that weren't said are dropped before grading:** words in the transcript that Gemma or the
+    recognizer wrote but the learner didn't say. They're found with alignment-free goodness of
+    pronunciation, together with each word's frames per sound and the sound comparison.
 
 ## Words and dictionary
 
