@@ -136,7 +136,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 
   Sounds alone can't pass words after the last word the recognizer heard anything for.
 - **g and ɡ** count as the same sound.
-- **Short words** (2–3 sounds) said on their own forgive one extra sound.
+- **Short words** (1–3 sounds) said on their own forgive one extra sound.
 - **Recordings aren't trimmed.** Trimming and trimming with a buffer were evaluated against no trimming, with no difference.
 - **Expected sounds come from espeak-ng's reading of the whole phrase,** which includes liaisons.
 - **Rejected:** expected sounds from the dictionary (options B and B2), after calibration showed no gain.

@@ -61,8 +61,8 @@ object Matching {
     const val WORD_SOUND_LIMIT = 0.5
 
     /**
-     * Words of this many sounds or fewer (but more than one), said on their own, aren't charged for
-     * one extra sound: in "du" (/dy/), a stray hiss heard as /tɕy/ was half its sounds wrong.
+     * Words of this many sounds or fewer, said on their own, aren't charged for one extra sound: in
+     * "du" (/dy/), a stray hiss heard as /tɕy/ was half its sounds wrong.
      */
     private const val SHORT_WORD = 3
 
@@ -224,7 +224,7 @@ object Matching {
             if (step.ref == null) extra[lastWord] = maxOf(extra[lastWord], step.cost)
         }
         if (forgiveExtra) {
-            refWords.indices.filter { refWords[it].sounds.size in 2..SHORT_WORD }.forEach { wordCost[it] -= extra[it] }
+            refWords.indices.filter { refWords[it].sounds.size in 1..SHORT_WORD }.forEach { wordCost[it] -= extra[it] }
         }
         return SoundComparison(
             score,
