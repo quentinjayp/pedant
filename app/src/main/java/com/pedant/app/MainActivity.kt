@@ -2999,7 +2999,12 @@ private fun DragToOrder(question: OrderQuestion, answered: List<Int>?, onCheck: 
                         val id = dragging ?: return@detectDragGestures
                         change.consume()
                         pointer += amount
-                        val over = bounds.entries.firstOrNull { it.key != id && it.value.contains(pointer) }?.key
+                        // The word across from the middle of the dragged word, on the nearest line, not
+                        // the word under the finger: a finger drifts up or down as it moves across.
+                        val middle = bounds.getValue(id).let { pointer - grab + (it.center - it.topLeft) }
+                        val over = bounds.entries
+                            .filter { (key, b) -> key != id && middle.x in b.left..b.right && abs(middle.y - b.center.y) < b.height }
+                            .minByOrNull { abs(middle.y - it.value.center.y) }?.key
                         if (over == null) {
                             lastSwap = null
                         } else if (over != lastSwap) {
