@@ -117,6 +117,87 @@ The speakers are native speakers reading aloud.
   sound changes a word's score about as much as the normal variation between correctly said words.
   Catching them would need scoring each sound, not each word.
 
+## How grading was tested
+
+The kinds of test run, compared with human graders and with known answers. Methods only.
+
+**Data.**
+
+- **Native read speech** (FLEURS, 8 or more languages): for checks with known right and wrong answers.
+
+**1. Judging the level or band, against the examiners' scores.**
+
+- **What Gemma judged from:** the human transcript, or the speech recognizer's transcript.
+- **How Gemma was asked:**
+  - the overall CEFR level;
+  - a level for each aspect (range, accuracy, fluency, coherence);
+  - yes or no to "B1 or above";
+  - each aspect against the A2 description, on a 1–5 scale;
+  - a checklist for each answer, scored in code with equal or fitted weights: yes/no items ("answers
+    the question", "gives a reason", "links clauses" and others), and lists of linking words, errors
+    and topic words.
+- **Short answers only:** the first part's answers on their own.
+- **Measures without Gemma:** speech rate (words per second of recording, per second of detected
+  speech, and per stretch between pauses) and the share of words marked mispronounced. Each was
+  tested on its own and combined with Gemma's judgement.
+- **A second LLM judging blind,** for comparison.
+- **Scored by:** exact level and within one level; rank correlation; AUC and leave-one-out accuracy
+  at the A2/B1 line; and margins of error from resampling the tests.
+
+**2. Mispronounced words, against the transcribers' marks.**
+
+- **Scorers:**
+  - Pedant's sound comparison;
+  - classic goodness of pronunciation, with several ways of scoring a sound (against the best sound,
+    its own score, the weakest sound in the word, the forced path against the free one), with and
+    without room for hesitations between words;
+  - alignment-free goodness of pronunciation;
+  - extra sounds: sounds heard that no expected sound accounts for;
+  - frames per sound.
+- **Combinations:** scores added after putting them on the same scale; flagging a word if either
+  scorer does; and weights fitted on half the tests, checked on the other half.
+- **Where the expected words came from:** the human transcript (the ideal), Gemma's transcript of the
+  audio, Omnilingual's, or Whisper's.
+- **How close two sounds count as:** Pedant's table; marks dropped; panphon's articulatory
+  distances, plain and weighted; and Pedant's table first, with panphon for other pairs.
+- **Scored by:** AUC, and the share of real errors caught when 5%, 10% or 20% of correct words are
+  flagged, with margins of error from resampling the tests.
+
+**3. Transcribing, against the word-for-word human transcripts.**
+
+- **Word error rate:** Omnilingual; Gemma hearing the audio; Whisper small and turbo; and
+  transcripts combined from Gemma's and Omnilingual's, with ZIPA's sounds deciding between them.
+- **Hidden errors:** how often a transcript writes the corrected form of a word the learner got
+  wrong, the intended word for a mispronounced one, or leaves out repetitions.
+- **Invented words:** words a transcript has where nothing was said, and which scorers find them.
+- **Mishearings:** checking the recognizer's words against the dictionary and against word counts, for
+  words that don't exist.
+- **The learner's own line,** in their own language: native speech in 6 languages. Word error rate,
+  names, and speed; and two ways of getting to the translation, compared on speed, the line's
+  accuracy and the translation's (chrF against translations made by people): the recognizer, then
+  Gemma translating, against Gemma hearing the recording and writing the line and the translation in
+  one answer.
+- **Robustness:** Gemma getting stuck repeating itself, and writing out its own instructions.
+
+**4. Correcting grammar, against the human-corrected transcripts.**
+
+- **What Gemma corrected,** with as few changes as possible: the fluent human transcript, its own
+  transcript, and Omnilingual's.
+- **Scored by:** single changes (errors caught, and correct words changed), and how far the text was
+  from the human correction before and after.
+- **A second LLM judging each change blind:** fixes the learner's error; fixes only a mishearing;
+  acceptable but unnecessary; or wrong.
+
+**5. Checks on native speech (FLEURS).**
+
+- Each recording scored against its own sentence, and against the sentence with a word swapped in, a
+  word added, another sentence, or the recording cut in half.
+- One sound swapped (such as t/ʈ, n/ɳ, i/y, ɯ/i) in 8 languages.
+- Scorers compared at the same rate of failing correctly said words.
+
+**Throughout:** leave-one-out and held-out halves; margins of error from resampling tests; blind
+judges; and samples balanced around the A2/B1 line.
+
 ## Models
 
 ### Cohere Transcribe
