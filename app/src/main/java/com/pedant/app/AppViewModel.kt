@@ -2631,12 +2631,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         return out
     }
 
-    /** [word]'s meaning for the quiz, kept short: the dictionary's first, else Gemma's in [sentence]. */
+    /**
+     * [word]'s meaning for the quiz, kept short: Gemma's in [sentence], the one it gave when the word
+     * was looked up there if it was (a word the dictionary lacks), else asked now. Not the dictionary's:
+     * its first meaning can be another sense ("j'aime", a like, for "J'aime", I like).
+     */
     private suspend fun quizMeaning(lang: Language, word: String, sentence: String): String? {
         val key = Dictionary.key(word)
         if (key in quizMeanings) return quizMeanings[key]
-        val meaning = withContext(Dispatchers.IO) { fromDictionary(word) }?.groups?.firstOrNull { it.meanings.isNotEmpty() }?.meanings?.first()
-            ?: lookupCache[word.lowercase() to sentence]?.meaning
+        val meaning = lookupCache[word.lowercase() to sentence]?.takeIf { it.groups == null }?.meaning
             ?: Tutor.parseLookup(checkNotNull(tutor).lookUp(lang, word, sentence, own))
         return meaning?.let(QuizMaker::shortMeaning)?.ifEmpty { null }.also { quizMeanings[key] = it }
     }
