@@ -25,8 +25,8 @@ band. Each names what it's meant to show.
   another word.
 - **Band from Omnilingual's transcript.** Whether Gemma judges the band as well from Omnilingual's
   transcript as from its own.
-- **Omnilingual in place of ZIPA.** Whether Omnilingual's GOP does what ZIPA's does, so that grading
-  needs only Omnilingual and Gemma.
+- **Omnilingual in place of ZIPA.** Whether Omnilingual's GOP does what ZIPA's does, so that judging the
+  band needs only Omnilingual and Gemma (ZIPA stays for grading words).
 
 ## Gemma
 

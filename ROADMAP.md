@@ -162,6 +162,8 @@ The band setting (Basic or Independent) is built (see DECISIONS.md); each band's
   picks one, as the exams do. The app's random numbers draw them, never Gemma. The chosen scenario's
   card stays above the conversation.
 - **No Scenario.** Kept in every band, as the option with no scene (today's Default).
+- **Investigate judging the band in the background during Free talk.** The learner's band judged from
+  their Free talk conversations by a background job, rather than in a test of its own.
 - **Investigate measuring how common the words are, at each band.** For the band evals and the
   translation evals: the share of a reply's or translation's words that are common in the language.
   It needs a frequency list for each of the 25 languages.
