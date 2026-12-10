@@ -25,11 +25,17 @@ band. Each names what it's meant to show.
   another word.
 - **Band from Omnilingual's transcript.** Whether Gemma judges the band as well from Omnilingual's
   transcript as from its own.
+- **Omnilingual in place of ZIPA.** Whether Omnilingual's GOP does what ZIPA's does, so that grading
+  needs only Omnilingual and Gemma.
 
 ## Gemma
 
 - **Sentence ends from Gemma's transcript.** Whether its punctuation finds sentence ends well enough to
   count pauses inside sentences.
+- **Side by side.** Whether Gemma judges the band better given its own transcript and Omnilingual's side
+  by side.
+- **Mispronunciations from two transcripts.** Whether Gemma, comparing its transcript with Omnilingual's,
+  finds where words were mispronounced, on its own and with ZIPA confirming them.
 
 ## Speech detection
 
@@ -38,6 +44,8 @@ band. Each names what it's meant to show.
 
 ## Combining
 
+- **GOP clean-up before judging.** Whether removing the words GOP finds were never said from Gemma's
+  transcript makes its judgement of the band better.
 - **Tie-break near the line.** Whether audio measures improve Gemma's judgement when used only for
   learners close to a band line.
 - **Weight by task.** Whether audio measures count for more in some kinds of answer than in others.
