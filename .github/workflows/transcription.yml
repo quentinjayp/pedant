@@ -1,0 +1,75 @@
+name: Transcription accuracy
+
+# Word and character error rates of Omnilingual (the app's speech recognizer) and Gemma 4 E4B on native
+# speech (FLEURS's test split), in each of the app's languages (tools/transcription_accuracy.py). Reports
+# only, as a table in the run's summary. Runs on demand.
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Sentences per language"
+        required: false
+        default: "100"
+
+permissions:
+  contents: read
+
+jobs:
+  languages:
+    runs-on: ubuntu-latest
+    outputs:
+      codes: ${{ steps.list.outputs.codes }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "codes=$(python3 tools/app_languages.py | cut -f1 | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  transcribe:
+    needs: languages
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        code: ${{ fromJSON(needs.languages.outputs.codes) }}
+    name: transcribe (${{ matrix.code }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download models and FLEURS
+        run: |
+          set -eu
+          fleurs=$(python3 -c "import sys; sys.path.insert(0, 'tools'); import transcription_accuracy as t; print(t.FLEURS['${{ matrix.code }}'])")
+          echo "FLEURS_CODE=$fleurs" >> "$GITHUB_ENV"
+          mkdir -p models fleurs/$fleurs
+          curl -fsSL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12.tar.bz2 | tar xj -C models
+          curl -fsSL --retry 3 -o models/gemma-4-E4B-it.litertlm https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/main/gemma-4-E4B-it.litertlm
+          base=https://huggingface.co/datasets/google/fleurs/resolve/main/data/$fleurs
+          curl -fsSL -o fleurs/$fleurs/test.tsv "$base/test.tsv"
+          curl -fsSL "$base/audio/test.tar.gz" | tar xz -C fleurs/$fleurs
+      - name: Transcribe
+        run: |
+          # 0.20.1: the engine version Gemma's audio input was tried with.
+          pip install --quiet sherpa-onnx==1.13.8 litert-lm-api==0.20.1
+          mkdir -p out
+          python tools/transcription_accuracy.py run models fleurs/$FLEURS_CODE ${{ matrix.code }} ${{ inputs.count || '100' }} out/${{ matrix.code }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transcripts-${{ matrix.code }}
+          path: out/
+
+  report:
+    needs: transcribe
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: transcripts-*
+          path: out
+      - run: python3 tools/transcription_accuracy.py summary out | tee -a "$GITHUB_STEP_SUMMARY"
