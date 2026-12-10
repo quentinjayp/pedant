@@ -74,7 +74,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   4. The tutor replies.
 - **Modes:**
   - **Named for the help they give,** from the most to none: Repeat word, Repeat phrase, Free talk and Text only (Repeat word and Repeat phrase were Beginner and Intermediate). Chosen from a dropdown, in New conversation and the conversation's settings.
-  - **Repeat word:** word by word first, on a full-screen page with the phrase at the top, each word's IPA, its "sounds like" respelling and its meaning. Skip is offered after 2 failed tries at a word. Then the whole phrase.
+  - **Repeat word:** once the phrase is translated, the conversation waits on Start learning, in the talk button's place, so what was said can be edited first; the footer's hint line is empty meanwhile. The first time in a conversation, a tip below the phrase reads "Remember, you can edit the phrase above before moving on"; it goes once Start learning is tapped or the line is edited or deleted. Then word by word, on a full-screen page with the phrase at the top, each word's IPA, its "sounds like" respelling and its meaning. Skip is offered after 2 failed tries at a word. Then the whole phrase.
   - **Repeat phrase:** the whole phrase straight away.
   - **Free talk:** the learner says what they want in the language. What the speech recognizer heard is shown, its words tappable, and goes straight to the tutor, who replies. Nothing is repeated or graded, there's no text box, and the quiz isn't made from it.
     - The speech recognizer is Omnilingual 300M, as in the other modes. A long turn is recorded and heard whole; cutting it at pauses is on the roadmap, for if long turns fail.
@@ -197,6 +197,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   download on first use. A dictionary that can't be downloaded in setup is left to download on
   first use. The languages chosen aren't preselected anywhere.
 - **Loading:** an estimated loading bar. The app opens without a loading screen while the models load behind it. Gemma and ZIPA load side by side.
+- **Tips:** in Settings, on by default. Turned off, the tips in conversations and lessons (their tip cards) don't show.
 - **Debug mode:** in Settings, off by default. Only with it on does the app record its steps and an event log, and report a crash the next time it opens: recording writes to storage before each step, which slows the app a little.
   - **Profiles:** with debug mode on (Android 15 and later), Settings can record a profile: Android's system trace of the app, with each of the app's steps as a named block and its memory, for up to three minutes. It's shared from the share sheet, to be read with Perfetto. Android limits how often an app may record.
   - The app is profileable, so Android's profilers (such as System Tracing's stack samples) can read its threads' call stacks in the release build.

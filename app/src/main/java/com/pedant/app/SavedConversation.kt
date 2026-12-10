@@ -23,6 +23,10 @@ data class SavedConversation(
     /** Beginner's word-by-word step under way: the word reached, and the failed tries at it. */
     val walkPosition: Int? = null,
     val walkFails: Int = 0,
+    /** Repeat word's phrase waiting for Start learning (see AppViewModel.walkPending). */
+    val walkPending: Boolean = false,
+    /** Whether the tip that what was said can be edited has been shown and gone (see AppViewModel.editTipShown). */
+    val editTipDone: Boolean = false,
     /** The learner's own language in this conversation; English for one saved before it could be chosen. */
     val ownCode: String = DEFAULT_OWN,
     /** The quiz on this conversation, if one was started and left part way. */
@@ -66,6 +70,8 @@ data class SavedConversation(
             editableIndex = if (o.has("editableIndex")) o.getInt("editableIndex") else null,
             walkPosition = if (o.has("walkPosition")) o.getInt("walkPosition") else null,
             walkFails = o.optInt("walkFails"),
+            walkPending = o.optBoolean("walkPending"),
+            editTipDone = o.optBoolean("editTipDone"),
             ownCode = o.optString("own", DEFAULT_OWN),
             quiz = o.optJSONObject("quiz")?.let { q -> runCatching { Quiz.fromJson(q) }.getOrNull() },
             quizOfferedAt = o.optInt("quizOfferedAt"),
@@ -134,6 +140,8 @@ data class SavedConversation(
             .put("editableIndex", editableIndex)
             .put("walkPosition", walkPosition)
             .put("walkFails", walkFails)
+            .put("walkPending", walkPending)
+            .put("editTipDone", editTipDone)
             .put("own", ownCode)
             .put("quiz", quiz?.toJson())
             .put("quizOfferedAt", quizOfferedAt)

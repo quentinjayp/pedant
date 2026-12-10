@@ -75,6 +75,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -711,11 +712,40 @@ private fun SettingsScreen(vm: AppViewModel) {
             ModelLoadingNotice(vm)
             OwnLanguageSetting(vm)
             Spacer(Modifier.height(8.dp))
+            TipsSetting(vm)
             DebugModeSetting(vm)
             if (vm.debugMode && vm.profilesOffered) ProfileSetting(vm)
             if (vm.debugMode) PartsTestSetting(vm)
         }
     }
+}
+
+/** Tips: on unless turned off; off, the tips in conversations and lessons don't show. */
+@Composable
+private fun TipsSetting(vm: AppViewModel) {
+    SmallLabel("Tips", Pastel.InkSoft)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .card(Pastel.White, shape = RoundedCornerShape(20.dp))
+            .toggleable(value = vm.tipsOn, onValueChange = vm::chooseTips, role = Role.Switch)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text("Shows tips in conversations and lessons.", fontSize = 13.sp, color = Pastel.InkSoft, modifier = Modifier.weight(1f))
+        Switch(checked = vm.tipsOn, onCheckedChange = null)
+    }
+}
+
+/** A tip: in a lesson's chat, or a conversation's. */
+@Composable
+private fun TipCard(text: String) = Column(
+    Modifier.padding(start = 12.dp).fillMaxWidth().card(Pastel.CtaContainer, Pastel.Cta, RoundedCornerShape(18.dp)).padding(14.dp),
+    verticalArrangement = Arrangement.spacedBy(4.dp),
+) {
+    SmallLabel("Tip", Pastel.CtaDark)
+    Text(text, fontSize = 14.sp, color = Pastel.CtaInk)
 }
 
 /** Debug mode: off unless something needs looking into, since recording slows the app a little. */
@@ -1404,10 +1434,14 @@ internal fun ConversationScreen(vm: AppViewModel) {
     LaunchedEffect(Unit) { askNotifications() }
     // Starts at the latest item, so coming back from the word-by-word page doesn't scroll the whole chat.
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = (vm.chat.size - 1).coerceAtLeast(0))
-    LaunchedEffect(vm.chat.size, vm.chat.lastOrNull()) {
-        if (vm.chat.isNotEmpty()) listState.animateScrollToItem(vm.chat.size - 1)
+    LaunchedEffect(vm.chat.size, vm.chat.lastOrNull(), vm.editTipShown) {
+        // To the last line, or to the tip below it.
+        val last = vm.chat.size - (if (vm.editTipShown) 0 else 1)
+        if (last >= 0) listState.animateScrollToItem(last)
     }
 
+    // Repeat word's phrase is ready: Start learning takes the talk button's place until word by word starts.
+    val startLearning = vm.walkPending && vm.mode == Mode.Beginner
     // Folding the footer: it goes, then the talk button fades in on its own. Unfolding: that fades out
     // first, then the footer comes back with it.
     var dockShown by remember { mutableStateOf(!vm.dockCollapsed) }
@@ -1479,7 +1513,11 @@ internal fun ConversationScreen(vm: AppViewModel) {
                 ChevronButton(Chevron.Down, vm::toggleDock, Modifier.size(28.dp))
             }
             HintLine(vm, Modifier.padding(top = 6.dp, bottom = 4.dp))
-            if (vm.mode.speaks) MicButton(vm)
+            if (startLearning) {
+                CtaButton("Start learning", vm::startWalk, Modifier.padding(vertical = 4.dp), enabled = vm.busy == Busy.Idle)
+            } else if (vm.mode.speaks) {
+                MicButton(vm)
+            }
         },
         overlay = {
             // Folded away: the talk button alone, where it sits in the footer, and a chevron to unfold it.
@@ -1489,7 +1527,7 @@ internal fun ConversationScreen(vm: AppViewModel) {
                 enter = fadeIn(tween(FOOTER_FADE_MS)),
                 exit = fadeOut(tween(FOOTER_FADE_MS)),
             ) {
-                MicButton(vm)
+                if (startLearning) CtaButton("Start learning", vm::startWalk, enabled = vm.busy == Busy.Idle) else MicButton(vm)
             }
             AnimatedVisibility(
                 floatingShown,
@@ -1547,6 +1585,7 @@ internal fun ConversationScreen(vm: AppViewModel) {
                     )
                 }
             }
+            if (vm.editTipShown) item(key = "edit-tip") { TipCard("Remember, you can edit the phrase above before moving on") }
         }
     }
 }
@@ -3407,7 +3446,9 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 userScrollEnabled = !locked,
             ) {
-                itemsIndexed(vm.lessonChat, key = { i, _ -> i }) { _, line ->
+                // With tips turned off (Settings), the tip cards are left out.
+                val shown = vm.lessonChat.withIndex().filter { vm.tipsOn || it.value !is LessonLine.Tip }
+                items(shown, key = { it.index }) { (_, line) ->
                     Box(Modifier.animateItem()) { LessonLineView(vm, line, idle) }
                 }
                 if (vm.lessonTyping) item(key = "typing") { TypingBubble(Modifier.animateItem()) }
@@ -3458,13 +3499,7 @@ private fun LessonLineView(vm: AppViewModel, line: LessonLine, idle: Boolean) {
             Box(Modifier.weight(1f).height(1.dp).background(Pastel.OutlineSoft))
         }
         is LessonLine.Tutor -> TutorLine(line.text, line.play?.let { play -> { vm.hearLesson(listOf(play)) } }, idle)
-        is LessonLine.Tip -> Column(
-            Modifier.padding(start = 12.dp).fillMaxWidth().card(Pastel.CtaContainer, Pastel.Cta, RoundedCornerShape(18.dp)).padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            SmallLabel("Tip", Pastel.CtaDark)
-            Text(line.text, fontSize = 14.sp, color = Pastel.CtaInk)
-        }
+        is LessonLine.Tip -> TipCard(line.text)
         is LessonLine.Phrase -> PhraseCard(vm, line, idle)
         is LessonLine.Said -> Bubble(line.text, mine = true, label = "You")
         is LessonLine.Tried -> AttemptCard(line.attempt, enabled = false, onOpen = {})

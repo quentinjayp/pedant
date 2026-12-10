@@ -188,6 +188,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var debugMode by mutableStateOf(diagnostics.enabled)
         private set
 
+    /** Whether tips show, in conversations and lessons (Settings). On unless turned off. */
+    var tipsOn by mutableStateOf(uiPrefs.getBoolean("tips", true))
+        private set
+
+    fun chooseTips(on: Boolean) {
+        tipsOn = on
+        uiPrefs.edit().putBoolean("tips", on).apply()
+    }
+
     fun chooseDebugMode(on: Boolean) {
         debugMode = on
         diagnostics.enabled = on
@@ -391,6 +400,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Changes the mode. A phrase already under way carries on as it was; the next one follows it. */
     fun chooseMode(chosen: Mode) {
         mode = chosen
+        // Out of Repeat word, a phrase waiting for its word-by-word step is practised whole instead.
+        if (chosen != Mode.Beginner) walkPending = false
         uiPrefs.edit().putString("mode", chosen.name).apply()
         // Loaded ahead of the first try; switching to Free talk lets ZIPA go at the first talk there,
         // and the translation instructions go now.
@@ -482,6 +493,24 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     /**
+     * Repeat word's phrase is ready but its word-by-word step hasn't started: the conversation shows
+     * what the learner said (to edit, if it was misheard) and the phrase, and Start learning opens
+     * the step.
+     */
+    var walkPending by mutableStateOf(false)
+        private set
+
+    /**
+     * Whether this conversation's tip that what was said can be edited before Start learning has
+     * been shown and gone (Start learning tapped, or the line edited or deleted): it shows once per
+     * conversation.
+     */
+    private var editTipDone by mutableStateOf(false)
+
+    /** The tip, in the conversation below the phrase, while Repeat word's phrase waits on Start learning. */
+    val editTipShown: Boolean get() = tipsOn && walkPending && mode == Mode.Beginner && !editTipDone
+
+    /**
      * What the talking under way is for, when it isn't the conversation's own line or phrase: a try
      * in the practice window, at the word-by-word step's word, at a quiz question or in a lesson.
      */
@@ -568,6 +597,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             drillPhrase == null && mode == Mode.FreeTalk -> "Tap the button and say what you want in ${language?.englishName ?: "the language"}"
             mode == Mode.TextOnly -> "Type what you want to say in ${language?.englishName ?: "the language"}"
             drillPhrase == null -> "Tap the button and say in ${own.englishName} what you want to say, or type it"
+            // The tip in the conversation says what to do; the talk button is hidden.
+            walkPending && mode == Mode.Beginner -> ""
             else -> "Tap the button and say the phrase"
         }
 
@@ -878,6 +909,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             editableIndex = editableIndex,
             walkPosition = walk?.position,
             walkFails = walk?.fails ?: 0,
+            walkPending = walkPending,
+            editTipDone = editTipDone,
             ownCode = own.code,
             quizOfferedAt = quizOfferedAt,
         )
@@ -1010,6 +1043,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                                         walk = WordWalk(phrase, words, at, fails = start.saved.walkFails)
                                         refreshWalkInfo()
                                     }
+                                    walkPending = start.saved.walkPending && walk == null && words.isNotEmpty()
                                 }
                                 step(tutorStep)
                                 gemmaReady.await()
@@ -1070,6 +1104,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
         startDrill(null)
         editableIndex = saved?.editableIndex
+        editTipDone = saved?.editTipDone ?: false
         busy = Busy.Starting
         screen = Screen.Conversation
         if (start is Start.Opened) chat += ChatItem.Tutor(start.opening.reply, start.opening.english)
@@ -1659,6 +1694,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun editEnglish(index: Int, text: String) {
         val english = text.trim()
         if (busy != Busy.Idle || index != editableIndex || english.isEmpty()) return
+        if (editTipShown) editTipDone = true
         while (chat.size > index + 1) chat.removeAt(chat.lastIndex)
         chat[index] = ChatItem.User(english)
         startDrill(null)
@@ -1668,6 +1704,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Removes the English line at [index] and its phrase, to say something else. */
     fun deleteEnglish(index: Int) {
         if (busy != Busy.Idle || index != editableIndex) return
+        if (editTipShown) editTipDone = true
         while (chat.size > index) chat.removeAt(chat.lastIndex)
         startDrill(null)
         editableIndex = null
@@ -1802,15 +1839,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         Profile.end("Turn: English to the phrase said", turn)
         val d = started ?: return
         if (mode == Mode.Beginner) {
-            // Word by word first: it needs each word's expected sounds, so it waits for them.
+            // Word by word first: it needs each word's expected sounds, so it waits for them. It starts
+            // when Start learning is tapped, so what the learner said can be edited before then.
             busy = Busy.Preparing
             step("Getting the sounds ready…")
             val words = Profile.section("Turn: waiting for word by word") { d.refWords.await() }
-            if (words.isNotEmpty()) {
-                walk = WordWalk(d.phrase, words, position = 0)
-                refreshWalkInfo()
-                sayWalkWord()
-            }
+            walkPending = words.isNotEmpty()
         }
     }
 
@@ -2008,8 +2042,24 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         drill?.refWords?.cancel()
         if (d == null) hiddenPhraseIndex = null
         walk = null
+        walkPending = false
         drill = d
         drillAttempts = 0
+    }
+
+    /** Start learning: Repeat word's word-by-word step for the phrase on screen. */
+    fun startWalk() {
+        val d = drill ?: return
+        if (!walkPending || busy != Busy.Idle) return
+        if (editTipShown) editTipDone = true
+        launchAction(Busy.Preparing) {
+            val words = d.refWords.await()
+            walkPending = false
+            if (words.isEmpty() || drill != d) return@launchAction
+            walk = WordWalk(d.phrase, words, position = 0)
+            refreshWalkInfo()
+            sayWalkWord()
+        }
     }
 
     /** The phrase being practised is done with (said right, or skipped): the tutor answers it. */
@@ -2700,6 +2750,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         screen = Screen.Conversation
     }
 
+    /** For the tests: Repeat word's [phrase], translated from the learner's last line, waiting for Start learning. */
+    @androidx.annotation.VisibleForTesting
+    internal fun showPhraseWaitingForTest(phrase: String, words: List<RefWord>) {
+        drill = Drill(phrase, Audio(FloatArray(0), 16000), CompletableDeferred(words))
+        editableIndex = chat.indexOfLast { it is ChatItem.User }.takeIf { it >= 0 }
+        walkPending = true
+    }
+
     /** For the screenshot tests: shows [quiz] on [lang], with the question on screen answered [answer], or [offer] offered. */
     @androidx.annotation.VisibleForTesting
     internal fun showQuizForTest(lang: Language, quiz: Quiz?, answer: QuizAnswer? = null, offer: QuizOffer? = null) {
@@ -2894,7 +2952,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Adds the tutor's [lines] to the chat one at a time, after a pause each ("…"); a phrase is said as it shows. */
     private suspend fun show(lines: List<LessonLine>) {
         for (line in lines) {
-            if (line !is LessonLine.Start) {
+            // A tip with tips turned off isn't shown, so there's no "…" for it.
+            if (line !is LessonLine.Start && (line !is LessonLine.Tip || tipsOn)) {
                 lessonTyping = true
                 try {
                     delay(LESSON_LINE_MS)
