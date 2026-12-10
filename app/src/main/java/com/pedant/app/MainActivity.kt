@@ -114,6 +114,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.CornerRadius
@@ -220,6 +221,7 @@ class MainActivity : ComponentActivity() {
                             Screen.Quiz -> vm.quiz?.let { QuizScreen(vm, it) }
                             Screen.Lessons -> LessonsScreen(vm)
                             Screen.Lesson -> vm.lessonRun?.let { LessonScreen(vm, it) }
+                            Screen.DragTest -> DragTestScreen(vm)
                         }
                     }
                     vm.quizOffer?.let { QuizOfferDialog(vm, it) }
@@ -715,7 +717,7 @@ private fun SettingsScreen(vm: AppViewModel) {
             TipsSetting(vm)
             DebugModeSetting(vm)
             if (vm.debugMode && vm.profilesOffered) ProfileSetting(vm)
-            if (vm.debugMode) PartsTestSetting(vm)
+            if (vm.debugMode) DragTestSetting(vm)
         }
     }
 }
@@ -798,10 +800,10 @@ private fun ProfileSetting(vm: AppViewModel) {
     vm.profileProblem?.let { Text(it, fontSize = 13.sp, color = Pastel.InkSoft) }
 }
 
-/** The parts test: each part's memory and time; see PartsTest. */
+/** The drag test (debug mode): put it in order, with where the app thinks each word and the finger are drawn over it. */
 @Composable
-private fun PartsTestSetting(vm: AppViewModel) {
-    SmallLabel("Parts test", Pastel.InkSoft)
+private fun DragTestSetting(vm: AppViewModel) {
+    SmallLabel("Drag test", Pastel.InkSoft)
     Column(
         Modifier
             .fillMaxWidth()
@@ -810,22 +812,47 @@ private fun PartsTestSetting(vm: AppViewModel) {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(
-            "Loads Gemma, Piper, the speech recognizer and ZIPA one at a time and measures the memory each adds and " +
-                "how long each takes. It also times Gemma translating, a reply of a few sentences as a conversation " +
-                "makes one, the reply's translation, and the learner's English line from the tap to the phrase's " +
-                "expected sounds. It takes a few minutes and " +
-                "stops a conversation under way.",
+            "Put it in order, with where the app thinks each word is, your finger is, and the dragged word's middle is " +
+                "drawn over it, to record when a drag doesn't move a word.",
             fontSize = 13.sp,
             color = Pastel.InkSoft,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PillButton(if (vm.partsTestRunning) "Running…" else "Run the test", onClick = vm::runPartsTest, enabled = !vm.partsTestRunning)
-            if (!vm.partsTestRunning && !vm.partsReport.isNullOrBlank()) {
-                PillButton("Share the report", onClick = vm::sharePartsReport, style = PillStyle.Outline)
+        PillButton("Open the test", onClick = vm::openDragTest)
+    }
+}
+
+/** The drag test's page: put it in order as in the quiz, with what the app sees drawn over it. */
+@Composable
+internal fun DragTestScreen(vm: AppViewModel) {
+    BackHandler(onBack = vm::closeDragTest)
+    val question = remember { OrderQuestion(listOf("je", "dois", "faire", "ça"), listOf(3, 0, 1, 2), "I have to do that") }
+    var checked by remember { mutableStateOf<List<Int>?>(null) }
+    AppScreen(
+        header = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                BackButton(vm::closeDragTest)
+                Text("Drag test", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
             }
-        }
-        vm.partsReport?.takeIf { it.isNotBlank() }?.let {
-            Text(it, fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = Pastel.Ink)
+        },
+    ) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Text(
+                "Red outlines: where the app thinks each word is. Blue dot: your finger. Green dot: where the app has " +
+                    "tracked your finger to. Red dot: the dragged word's middle, which decides the word it's dropped on.",
+                fontSize = 13.sp,
+                color = Pastel.InkSoft,
+            )
+            Column(
+                Modifier.fillMaxWidth().card(Pastel.White, Pastel.OutlineSoft, RoundedCornerShape(22.dp)).padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                SmallLabel("Put it in order", Pastel.VioletDark)
+                DragToOrder(question, null, debug = true) { checked = it }
+            }
+            checked?.let { order -> Text("Checked: " + order.joinToString(" ") { question.words[it] }, fontSize = 14.sp) }
         }
     }
 }
@@ -3004,16 +3031,24 @@ private fun ChoiceBody(
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DragToOrder(question: OrderQuestion, answered: List<Int>?, onCheck: (List<Int>) -> Unit) {
+private fun DragToOrder(question: OrderQuestion, answered: List<Int>?, debug: Boolean = false, onCheck: (List<Int>) -> Unit) {
     val order = remember(question) { mutableStateListOf<Int>().apply { addAll(question.start) } }
-    // Where each word's tile is, in the row's coordinates.
-    val bounds = remember(question) { mutableStateMapOf<Int, Rect>() }
+    // Where each place in the row is, in the row's coordinates, by position, not by word: the words
+    // are drawn place by place in their order, so a word moved is drawn in its new place. (Drawn by
+    // word, as keyed children, the row didn't lay out its words again when they were moved.)
+    val slots = remember(question) { mutableStateMapOf<Int, Rect>() }
     var dragging by remember(question) { mutableStateOf<Int?>(null) }
     var pointer by remember(question) { mutableStateOf(Offset.Zero) }
     var grab by remember(question) { mutableStateOf(Offset.Zero) }
     // The word last swapped with: it's passed over until the finger leaves it, so the two don't
     // swap back and forth while the row lays itself out again.
     var lastSwap by remember(question) { mutableStateOf<Int?>(null) }
+    // The drag test's (debug) view of a drag: the finger where the last event put it, the dragged
+    // word's middle, the word under it, and how many moves there have been.
+    var finger by remember(question) { mutableStateOf<Offset?>(null) }
+    var middleSeen by remember(question) { mutableStateOf<Offset?>(null) }
+    var overSeen by remember(question) { mutableStateOf<Int?>(null) }
+    var moves by remember(question) { mutableStateOf(0) }
     val shown = answered ?: order
     question.hint?.let { Text("“$it”", fontSize = 14.sp, color = Pastel.PrimaryDark) }
     FlowRow(
@@ -3026,11 +3061,15 @@ private fun DragToOrder(question: OrderQuestion, answered: List<Int>?, onCheck: 
                 if (answered != null) return@pointerInput
                 detectDragGestures(
                     onDragStart = { at ->
-                        val id = bounds.entries.firstOrNull { it.value.contains(at) }?.key
-                        if (id != null) {
-                            dragging = id
+                        val slot = slots.entries.firstOrNull { it.value.contains(at) }?.key
+                        if (debug) {
+                            finger = at
+                            moves = 0
+                        }
+                        if (slot != null && slot in order.indices) {
+                            dragging = order[slot]
                             pointer = at
-                            grab = at - bounds.getValue(id).topLeft
+                            grab = at - slots.getValue(slot).topLeft
                             lastSwap = null
                         }
                     },
@@ -3038,12 +3077,21 @@ private fun DragToOrder(question: OrderQuestion, answered: List<Int>?, onCheck: 
                         val id = dragging ?: return@detectDragGestures
                         change.consume()
                         pointer += amount
+                        val mine = order.indexOf(id)
+                        val rect = slots[mine] ?: return@detectDragGestures
                         // The word across from the middle of the dragged word, on the nearest line, not
                         // the word under the finger: a finger drifts up or down as it moves across.
-                        val middle = bounds.getValue(id).let { pointer - grab + (it.center - it.topLeft) }
-                        val over = bounds.entries
-                            .filter { (key, b) -> key != id && middle.x in b.left..b.right && abs(middle.y - b.center.y) < b.height }
+                        val middle = pointer - grab + (rect.center - rect.topLeft)
+                        val overSlot = slots.entries
+                            .filter { (at, b) -> at != mine && at in order.indices && middle.x in b.left..b.right && abs(middle.y - b.center.y) < b.height }
                             .minByOrNull { abs(middle.y - it.value.center.y) }?.key
+                        val over = overSlot?.let { order[it] }
+                        if (debug) {
+                            finger = change.position
+                            middleSeen = middle
+                            overSeen = over
+                            moves++
+                        }
                         if (over == null) {
                             lastSwap = null
                         } else if (over != lastSwap) {
@@ -3056,38 +3104,60 @@ private fun DragToOrder(question: OrderQuestion, answered: List<Int>?, onCheck: 
                     onDragEnd = { dragging = null },
                     onDragCancel = { dragging = null },
                 )
+            }
+            .drawWithContent {
+                drawContent()
+                if (debug) {
+                    slots.values.forEach { drawRect(Color.Red, it.topLeft, it.size, style = Stroke(2.dp.toPx())) }
+                    finger?.let { drawCircle(Color.Blue, 7.dp.toPx(), it) }
+                    if (dragging != null) drawCircle(Color.Green, 5.dp.toPx(), pointer)
+                    middleSeen?.let { drawCircle(Color.Red, 5.dp.toPx(), it) }
+                }
             },
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         shown.forEachIndexed { at, id ->
-            key(id) {
-                val state = when {
-                    answered == null -> if (id == dragging) TileState.Picked else TileState.Plain
-                    question.words[id] == question.words[at] -> TileState.Right
-                    else -> TileState.Wrong
-                }
-                Text(
-                    question.words[id],
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = if (state == TileState.Plain) Pastel.PrimaryInk else state.ink(),
-                    modifier = Modifier
-                        .onGloballyPositioned { bounds[id] = it.boundsInParent() }
-                        .zIndex(if (id == dragging) 1f else 0f)
-                        .graphicsLayer {
-                            // The dragged word follows the finger.
-                            val b = bounds[id]
-                            if (id == dragging && b != null) {
-                                translationX = pointer.x - grab.x - b.left
-                                translationY = pointer.y - grab.y - b.top
-                            }
-                        }
-                        .quizTile(state, RoundedCornerShape(14.dp))
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                )
+            val state = when {
+                answered == null -> if (id == dragging) TileState.Picked else TileState.Plain
+                question.words[id] == question.words[at] -> TileState.Right
+                else -> TileState.Wrong
             }
+            Text(
+                question.words[id],
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                color = if (state == TileState.Plain) Pastel.PrimaryInk else state.ink(),
+                modifier = Modifier
+                    .onGloballyPositioned { slots[at] = it.boundsInParent() }
+                    .zIndex(if (id == dragging) 1f else 0f)
+                    .graphicsLayer {
+                        // The dragged word follows the finger.
+                        val b = slots[at]
+                        if (id == dragging && b != null) {
+                            translationX = pointer.x - grab.x - b.left
+                            translationY = pointer.y - grab.y - b.top
+                        }
+                    }
+                    .quizTile(state, RoundedCornerShape(14.dp))
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+            )
         }
+    }
+    if (debug) {
+        fun Offset?.shown() = this?.let { "(${it.x.roundToInt()}, ${it.y.roundToInt()})" } ?: "–"
+        Text(
+            "finger ${finger.shown()}  tracked ${pointer.shown()}  middle ${middleSeen.shown()}\n" +
+                "dragging ${dragging?.let { question.words[it] } ?: "–"}  over ${overSeen?.let { question.words[it] } ?: "–"}  moves $moves\n" +
+                "order ${order.joinToString(" ") { question.words[it] }}\n" +
+                slots.entries.sortedBy { it.key }.joinToString("\n") { (at, r) ->
+                    "place ${at + 1} (${order.getOrNull(at)?.let { question.words[it] } ?: "–"}): " +
+                        "x ${r.left.roundToInt()}–${r.right.roundToInt()}, y ${r.top.roundToInt()}–${r.bottom.roundToInt()}"
+                },
+            fontSize = 11.sp,
+            fontFamily = FontFamily.Monospace,
+            color = Pastel.Ink,
+        )
     }
     if (answered == null) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {

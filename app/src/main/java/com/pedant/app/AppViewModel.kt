@@ -54,6 +54,8 @@ sealed interface Screen {
     data object Lessons : Screen
     /** A lesson under way. */
     data object Lesson : Screen
+    /** The drag test (debug mode), from Settings. */
+    data object DragTest : Screen
 }
 
 enum class Busy(val label: String) {
@@ -235,59 +237,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             profileProblem = problem
             if (profile != null) shareProfile(profile)
         }
-    }
-
-    /** The parts test is running (see [PartsTest]). */
-    var partsTestRunning by mutableStateOf(false)
-        private set
-
-    /** The parts test's report so far, or once done; null if it hasn't been run. */
-    var partsReport by mutableStateOf<String?>(null)
-        private set
-
-    /**
-     * Runs the parts test: the app's models are given back, each part is loaded and measured on
-     * its own, then the models are loaded again as at startup. A conversation under way is stopped.
-     */
-    fun runPartsTest() {
-        if (partsTestRunning) return
-        partsTestRunning = true
-        partsReport = ""
-        viewModelScope.launch {
-            stopConversationWork()
-            modelsLoading?.join()
-            val lang = language ?: LANGUAGES.first { it.code == "fr" }
-            partsReport = try {
-                withContext(Dispatchers.Default) {
-                    tutor?.close()
-                    tutor = null
-                    zipa?.release()
-                    zipa = null
-                    stt?.release()
-                    tts?.release()
-                    tts = null
-                    ttsVoice = null
-                }
-                PartsTest(getApplication(), store, lang, ownSetting) { line ->
-                    viewModelScope.launch { partsReport = partsReport.orEmpty() + line + "\n" }
-                }.run()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Throwable) {
-                partsReport.orEmpty() + "The test stopped: ${e.message}"
-            } finally {
-                partsTestRunning = false
-            }
-            loadModels(then = Screen.Settings)
-        }
-    }
-
-    /** Opens the share sheet with the parts test's report, as text. */
-    fun sharePartsReport() {
-        val report = partsReport?.takeIf { it.isNotBlank() } ?: return
-        val app = getApplication<Application>()
-        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, report)
-        app.startActivity(Intent.createChooser(send, "Share the report").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     private fun shareProfile(profile: File) {
@@ -752,9 +701,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * loaded; what needs them waits with [modelsLoaded]. The speech recognizer isn't loaded here: it
      * loads each time the learner starts talking (see [SpeechToText]).
      */
-    private fun loadModels(then: Screen = Screen.Home) {
+    private fun loadModels() {
         error = null
-        screen = then
+        screen = Screen.Home
         val earlier = modelsLoading
         modelsLoading = viewModelScope.launch {
             earlier?.join()
@@ -1138,6 +1087,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun closeSettings() {
         screen = Screen.Home
+    }
+
+    fun openDragTest() {
+        screen = Screen.DragTest
+    }
+
+    fun closeDragTest() {
+        screen = Screen.Settings
     }
 
     /** Stops a voice download in progress, staying on the language list. */

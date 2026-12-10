@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import org.junit.Assert.assertEquals
+import kotlin.math.roundToInt
 import org.junit.Assert.assertNotEquals
 import org.junit.Rule
 import org.junit.Test
@@ -74,6 +75,12 @@ class LessonDragTest {
         }
         compose.onRoot().performTouchInput { up() }
         compose.waitForIdle()
+        // As drawn: the words line by line, left to right, once the finger is lifted (each word's own text, so "à" and
+        // "À" are told apart).
+        val expectedDrawn = start.toMutableList().also { it[i] = start[i + 1]; it[i + 1] = start[i] }
+        val drawn = start.distinct().flatMap { w -> compose.onAllNodesWithText(w).fetchSemanticsNodes().map { w to it.boundsInRoot } }
+            .sortedWith(compareBy({ it.second.top.roundToInt() }, { it.second.left })).map { it.first }
+        assertEquals("the words as drawn", expectedDrawn, drawn)
         compose.onNodeWithText("Check").performClick()
         compose.waitForIdle()
         val answer = vm.lessonAnswer as QuizAnswer.Ordered

@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import org.junit.Assert.assertEquals
+import kotlin.math.roundToInt
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -45,6 +46,10 @@ class QuizDragTest {
             up()
         }
         compose.waitForIdle()
+        // As drawn: the words line by line, left to right, once the finger is lifted.
+        val drawn = question.words.sortedWith(compareBy({ compose.onNodeWithText(it).fetchSemanticsNode().boundsInRoot.top.roundToInt() },
+            { compose.onNodeWithText(it).fetchSemanticsNode().boundsInRoot.left }))
+        assertEquals("the words as drawn", listOf("nous", "jouer", "parc", "allons", "au"), drawn)
         compose.onNodeWithText("Check").performClick()
         compose.waitForIdle()
         val answer = vm.quizAnswer as QuizAnswer.Ordered
