@@ -1,0 +1,327 @@
+{
+ "_about": "Cases for the quiz's check that a word's meaning fits the word in its sentence (instructions.json's quizMeaningCheck), written by hand for Pedant: for each word, a meaning in the sense the sentence uses (fits) and a meaning in another sense (doesn't). Run by tools/eval_meaning_check.py.",
+ "cases": [
+  {
+   "language": "fr",
+   "word": "J'aime",
+   "sentence": "J'aime le café le matin.",
+   "meaning": "a like",
+   "fits": false
+  },
+  {
+   "language": "fr",
+   "word": "J'aime",
+   "sentence": "J'aime le café le matin.",
+   "meaning": "I like",
+   "fits": true
+  },
+  {
+   "language": "fr",
+   "word": "avocat",
+   "sentence": "Mon frère est avocat à Paris.",
+   "meaning": "avocado",
+   "fits": false
+  },
+  {
+   "language": "fr",
+   "word": "avocat",
+   "sentence": "Mon frère est avocat à Paris.",
+   "meaning": "lawyer",
+   "fits": true
+  },
+  {
+   "language": "fr",
+   "word": "livre",
+   "sentence": "Je lis un livre le soir.",
+   "meaning": "pound",
+   "fits": false
+  },
+  {
+   "language": "fr",
+   "word": "livre",
+   "sentence": "Je lis un livre le soir.",
+   "meaning": "book",
+   "fits": true
+  },
+  {
+   "language": "fr",
+   "word": "marche",
+   "sentence": "Il marche vite pour prendre le bus.",
+   "meaning": "market",
+   "fits": false
+  },
+  {
+   "language": "fr",
+   "word": "marche",
+   "sentence": "Il marche vite pour prendre le bus.",
+   "meaning": "walks",
+   "fits": true
+  },
+  {
+   "language": "fr",
+   "word": "temps",
+   "sentence": "Quel temps fait-il aujourd'hui ?",
+   "meaning": "time",
+   "fits": false
+  },
+  {
+   "language": "fr",
+   "word": "temps",
+   "sentence": "Quel temps fait-il aujourd'hui ?",
+   "meaning": "weather",
+   "fits": true
+  },
+  {
+   "language": "fr",
+   "word": "glace",
+   "sentence": "Les enfants mangent une glace.",
+   "meaning": "mirror",
+   "fits": false
+  },
+  {
+   "language": "fr",
+   "word": "glace",
+   "sentence": "Les enfants mangent une glace.",
+   "meaning": "ice cream",
+   "fits": true
+  },
+  {
+   "language": "fr",
+   "word": "pièces",
+   "sentence": "L'appartement a trois pièces.",
+   "meaning": "coins",
+   "fits": false
+  },
+  {
+   "language": "fr",
+   "word": "pièces",
+   "sentence": "L'appartement a trois pièces.",
+   "meaning": "rooms",
+   "fits": true
+  },
+  {
+   "language": "fr",
+   "word": "son",
+   "sentence": "Il cherche son chien.",
+   "meaning": "sound",
+   "fits": false
+  },
+  {
+   "language": "fr",
+   "word": "son",
+   "sentence": "Il cherche son chien.",
+   "meaning": "his",
+   "fits": true
+  },
+  {
+   "language": "fr",
+   "word": "dois",
+   "sentence": "Je dois partir maintenant.",
+   "meaning": "owe",
+   "fits": false
+  },
+  {
+   "language": "fr",
+   "word": "dois",
+   "sentence": "Je dois partir maintenant.",
+   "meaning": "must",
+   "fits": true
+  },
+  {
+   "language": "fr",
+   "word": "bois",
+   "sentence": "Je bois de l'eau.",
+   "meaning": "wood",
+   "fits": false
+  },
+  {
+   "language": "fr",
+   "word": "bois",
+   "sentence": "Je bois de l'eau.",
+   "meaning": "drink",
+   "fits": true
+  },
+  {
+   "language": "es",
+   "word": "tiempo",
+   "sentence": "No tengo tiempo hoy.",
+   "meaning": "weather",
+   "fits": false
+  },
+  {
+   "language": "es",
+   "word": "tiempo",
+   "sentence": "No tengo tiempo hoy.",
+   "meaning": "time",
+   "fits": true
+  },
+  {
+   "language": "es",
+   "word": "banco",
+   "sentence": "Me siento en un banco del parque.",
+   "meaning": "bank",
+   "fits": false
+  },
+  {
+   "language": "es",
+   "word": "banco",
+   "sentence": "Me siento en un banco del parque.",
+   "meaning": "bench",
+   "fits": true
+  },
+  {
+   "language": "es",
+   "word": "vela",
+   "sentence": "Enciende una vela, por favor.",
+   "meaning": "sail",
+   "fits": false
+  },
+  {
+   "language": "es",
+   "word": "vela",
+   "sentence": "Enciende una vela, por favor.",
+   "meaning": "candle",
+   "fits": true
+  },
+  {
+   "language": "es",
+   "word": "como",
+   "sentence": "Como pan todos los días.",
+   "meaning": "like",
+   "fits": false
+  },
+  {
+   "language": "es",
+   "word": "como",
+   "sentence": "Como pan todos los días.",
+   "meaning": "I eat",
+   "fits": true
+  },
+  {
+   "language": "es",
+   "word": "cola",
+   "sentence": "Hay mucha cola en el cine.",
+   "meaning": "tail",
+   "fits": false
+  },
+  {
+   "language": "es",
+   "word": "cola",
+   "sentence": "Hay mucha cola en el cine.",
+   "meaning": "queue",
+   "fits": true
+  },
+  {
+   "language": "de",
+   "word": "Bank",
+   "sentence": "Ich sitze auf einer Bank im Park.",
+   "meaning": "bank",
+   "fits": false
+  },
+  {
+   "language": "de",
+   "word": "Bank",
+   "sentence": "Ich sitze auf einer Bank im Park.",
+   "meaning": "bench",
+   "fits": true
+  },
+  {
+   "language": "de",
+   "word": "Schloss",
+   "sentence": "Das Schloss an der Tür ist kaputt.",
+   "meaning": "castle",
+   "fits": false
+  },
+  {
+   "language": "de",
+   "word": "Schloss",
+   "sentence": "Das Schloss an der Tür ist kaputt.",
+   "meaning": "lock",
+   "fits": true
+  },
+  {
+   "language": "de",
+   "word": "Kiefer",
+   "sentence": "Er hat Schmerzen im Kiefer.",
+   "meaning": "pine",
+   "fits": false
+  },
+  {
+   "language": "de",
+   "word": "Kiefer",
+   "sentence": "Er hat Schmerzen im Kiefer.",
+   "meaning": "jaw",
+   "fits": true
+  },
+  {
+   "language": "de",
+   "word": "Leiter",
+   "sentence": "Er steigt auf die Leiter.",
+   "meaning": "leader",
+   "fits": false
+  },
+  {
+   "language": "de",
+   "word": "Leiter",
+   "sentence": "Er steigt auf die Leiter.",
+   "meaning": "ladder",
+   "fits": true
+  },
+  {
+   "language": "it",
+   "word": "pesca",
+   "sentence": "Mangio una pesca a merenda.",
+   "meaning": "fishing",
+   "fits": false
+  },
+  {
+   "language": "it",
+   "word": "pesca",
+   "sentence": "Mangio una pesca a merenda.",
+   "meaning": "peach",
+   "fits": true
+  },
+  {
+   "language": "it",
+   "word": "riso",
+   "sentence": "Il suo riso riempie la stanza.",
+   "meaning": "rice",
+   "fits": false
+  },
+  {
+   "language": "it",
+   "word": "riso",
+   "sentence": "Il suo riso riempie la stanza.",
+   "meaning": "laughter",
+   "fits": true
+  },
+  {
+   "language": "pt",
+   "word": "manga",
+   "sentence": "A camisa tem uma manga rasgada.",
+   "meaning": "mango",
+   "fits": false
+  },
+  {
+   "language": "pt",
+   "word": "manga",
+   "sentence": "A camisa tem uma manga rasgada.",
+   "meaning": "sleeve",
+   "fits": true
+  },
+  {
+   "language": "pt",
+   "word": "ponto",
+   "sentence": "Espero no ponto de ônibus.",
+   "meaning": "stitch",
+   "fits": false
+  },
+  {
+   "language": "pt",
+   "word": "ponto",
+   "sentence": "Espero no ponto de ônibus.",
+   "meaning": "stop",
+   "fits": true
+  }
+ ]
+}

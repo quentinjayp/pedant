@@ -2632,20 +2632,24 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * [word]'s meaning for the quiz, kept short: Gemma's in [sentence], the one it gave when the word
-     * was looked up there if it was (a word the dictionary lacks), else asked now. Not the dictionary's:
-     * its first meaning can be another sense ("j'aime", a like, for "J'aime", I like). Gemma then
-     * checks that the meaning fits the word in [sentence]; null if it doesn't, so the word is passed over.
+     * [word]'s meaning for the quiz, kept short. The meaning found (the dictionary's first, or else the
+     * one Gemma gave when the word was looked up in [sentence]) is used if Gemma judges that it fits
+     * the word there: the dictionary's first can be another sense ("j'aime", a like, for "J'aime", I
+     * like). If it doesn't fit, or none was found, Gemma's own meaning in [sentence] is used; null if
+     * Gemma gives none, and the word is passed over.
      */
     private suspend fun quizMeaning(lang: Language, word: String, sentence: String): String? {
         val key = Dictionary.key(word)
         if (key in quizMeanings) return quizMeanings[key]
         val gemma = checkNotNull(tutor)
-        val meaning = (lookupCache[word.lowercase() to sentence]?.takeIf { it.groups == null }?.meaning
-            ?: Tutor.parseLookup(gemma.lookUp(lang, word, sentence, own)))
+        val found = (withContext(Dispatchers.IO) { fromDictionary(word) }?.groups?.firstOrNull { it.meanings.isNotEmpty() }?.meanings?.first()
+            ?: lookupCache[word.lowercase() to sentence]?.takeIf { it.groups == null }?.meaning)
             ?.let(QuizMaker::shortMeaning)?.ifEmpty { null }
-        val fits = meaning != null && LessonMaker.judged(gemma.quizMeaningCheck(lang, own, word, sentence, meaning))
-        return meaning?.takeIf { fits }.also { quizMeanings[key] = it }
+        val fits = found != null && LessonMaker.judged(gemma.quizMeaningCheck(lang, own, word, sentence, found))
+        val meaning = if (fits) found else {
+            Tutor.parseLookup(gemma.lookUp(lang, word, sentence, own))?.let(QuizMaker::shortMeaning)?.ifEmpty { null }
+        }
+        return meaning.also { quizMeanings[key] = it }
     }
 
     /** Gets the question on screen ready: says what's to be heard, or works out the sounds of the phrase to say. */
