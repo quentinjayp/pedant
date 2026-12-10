@@ -87,8 +87,8 @@ separate from the language level (see Levels and scenarios), and every mode work
   hyphen).
 - **Investigate keeping Gemma's meanings for words the dictionary lacks.** Gemma explains a word the
   dictionary lacks only when it's asked for (a word tapped, then the other words of its sentence the
-  dictionary lacks), so such a word may never get a meaning. Keeping the meanings Gemma gives for them,
-  for the quiz and later lookups.
+  dictionary lacks), and doesn't always give one when it is, so such a word may have no meaning.
+  Keeping the meanings Gemma does give for them, for the quiz and later lookups.
 - **Investigate expressions with a meaning of their own in the word bubble.** How to handle groups
   of words whose meaning isn't their words' meanings put together (like "wise ass" in English).
 - **Investigate meanings in the learner's own language.** Sources for meanings in languages other
