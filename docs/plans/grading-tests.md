@@ -47,8 +47,14 @@ The word check is fitted for beginners; some of these ask whether it should be s
   count pauses inside sentences.
 - **Pause length.** Which shortest silence counted as a pause makes pauses inside sentences best tell
   levels apart.
-- **Intonation and stress.** Whether pitch and stress, measured from the recording, find intonation and
-  stress errors (see "Prosody" in ROADMAP.md).
+- **Pitch tracking.** Whether SwiftF0 follows a learner's pitch on a phone recording closely enough to
+  measure intonation and stress (see "Prosody" in ROADMAP.md).
+- **Word stress.** Whether pitch, loudness and length, measured from the recording, find a word stressed
+  on the wrong syllable.
+- **Intonation against the voice.** Whether comparing the learner's pitch across a phrase with Piper's
+  finds intonation errors.
+- **Question and statement endings.** Whether the pitch at the end of a phrase finds a question said
+  with a statement's ending, and the reverse.
 
 ## Stage 3: Judging the band
 
