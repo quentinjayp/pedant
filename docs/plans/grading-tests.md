@@ -1,6 +1,6 @@
 # Plan: Grading tests
 
-Tests still to run on ZIPA, Omnilingual and Gemma, for grading words and judging the band. Each names
+Tests still to run on ZIPA, Omnilingual, Gemma and speech detection, for grading words and judging the band. Each names
 what it's meant to show.
 
 ## ZIPA
@@ -30,6 +30,11 @@ what it's meant to show.
 
 - **Sentence ends from Gemma's transcript.** Whether its punctuation finds sentence ends well enough to
   count pauses inside sentences.
+
+## Speech detection
+
+- **Pause length.** Which shortest silence counted as a pause makes pauses inside sentences best tell
+  levels apart.
 
 ## Combining
 
