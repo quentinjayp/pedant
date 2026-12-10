@@ -4,6 +4,11 @@ on:
   push:
     branches: [claude/offline-ai-language-app-v3widq, main]
   workflow_dispatch:
+    inputs:
+      zipa:
+        description: "ZIPA models for the scoring calibration, as a JSON list of names under anyspeech/ on Hugging Face"
+        required: false
+        default: '["zipa-large-crctc-500k"]'
 
 permissions:
   contents: write
@@ -276,7 +281,13 @@ jobs:
   calibrate-scoring:
     # Scores real people's speech (FLEURS) against correct and wrong phrases, to set the pass marks.
     # Runs on manual dispatch, or on pushes whose commit message contains [calibrate].
+    # One run per ZIPA model (the app's, unless the dispatch names others), to compare them.
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[calibrate]')
+    name: calibrate-scoring (${{ matrix.zipa }})
+    strategy:
+      fail-fast: false
+      matrix:
+        zipa: ${{ fromJSON(inputs.zipa || '["zipa-large-crctc-500k"]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -293,8 +304,8 @@ jobs:
             curl -fsSL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-$v.tar.bz2 | tar xj
           done
           curl -fsSL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12.tar.bz2 | tar xj
-          curl -fsSL -o zipa/model.int8.onnx https://huggingface.co/anyspeech/zipa-large-crctc-500k/resolve/main/model.int8.onnx
-          curl -fsSL -o zipa/tokens.txt https://huggingface.co/anyspeech/zipa-large-crctc-500k/resolve/main/tokens.txt
+          curl -fsSL -o zipa/model.int8.onnx https://huggingface.co/anyspeech/${{ matrix.zipa }}/resolve/main/model.int8.onnx
+          curl -fsSL -o zipa/tokens.txt https://huggingface.co/anyspeech/${{ matrix.zipa }}/resolve/main/tokens.txt
           # Real speech: FLEURS (Google, CC-BY), people reading sentences, from its dev and test splits.
           for code in fr_fr es_419 de_de en_us hi_in sv_se tr_tr ru_ru; do
             mkdir -p fleurs/$code
