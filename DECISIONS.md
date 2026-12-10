@@ -23,7 +23,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **Speech recognition:** Meta Omnilingual ASR CTC 300M, for the words.
   - Whisper was rejected because it corrects grammar.
   - Vosk was rejected because it snaps to the closest word it knows ("mead").
-- **Pronunciation:** ZIPA (Zipa-Cr-large), for the sounds. It's used together with Omnilingual: one hears words, the other hears sounds. The NS variant was avoided because of its license.
+- **Pronunciation:** ZIPA (Zipa-Cr-large with noisy-student training, `zipa-large-crctc-ns-800k`), for the sounds. It's used together with Omnilingual: one hears words, the other hears sounds. The noisy-student version replaced the plain one (`zipa-large-crctc-500k`): it let fewer wrong phrases pass on native speech and separated learners' mispronounced words better. Its license, CC BY-NC-SA 4.0, allows Pedant's free, non-commercial use; the app uses the authors' file unchanged. A phone with the earlier model deletes it and downloads this one.
 - **Voice:** Piper, chosen over MMS-TTS (clearer, though more robotic) and over Android's own text-to-speech.
   - One voice per language.
   - Ukrainian uses tetiana; lada was removed and is deleted on startup if present.

@@ -8,7 +8,7 @@ on:
       zipa:
         description: "ZIPA models for the scoring calibration, as a JSON list of names under anyspeech/ on Hugging Face"
         required: false
-        default: '["zipa-large-crctc-500k"]'
+        default: '["zipa-large-crctc-ns-800k"]'
 
 permissions:
   contents: write
@@ -211,7 +211,7 @@ jobs:
       - name: Run ZIPA through sherpa-onnx
         run: |
           set -eux
-          repo=anyspeech/zipa-large-crctc-500k
+          repo=anyspeech/zipa-large-crctc-ns-800k
           curl -fsS "https://huggingface.co/api/models/$repo/tree/main?recursive=true" \
             | jq -r '.[] | select(.type=="file") | "\(.path) \(.lfs.size // .size)"' | tee files.txt
           model=$(awk '{print $1}' files.txt | grep -E 'int8.*\.onnx$|\.int8\.onnx$' | grep -viE 'encoder|decoder|joiner' | head -1)
@@ -287,7 +287,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        zipa: ${{ fromJSON(inputs.zipa || '["zipa-large-crctc-500k"]') }}
+        zipa: ${{ fromJSON(inputs.zipa || '["zipa-large-crctc-ns-800k"]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

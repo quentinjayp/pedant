@@ -8,7 +8,7 @@ No data is collected, and all models are local.
 
 - **LLM:** Gemma 4 E4B
 - **Speech-to-text:** Meta Omnilingual ASR CTC 300M
-- **Pronunciation:** ZIPA (Zipa-Cr-large)
+- **Pronunciation:** ZIPA (Zipa-Cr-large, noisy student)
 - **Text-to-speech:** Piper
 - **Text to phonemes:** espeak-ng
 - **Word dictionaries:** English Wiktionary, via kaikki.org (Wiktextract)

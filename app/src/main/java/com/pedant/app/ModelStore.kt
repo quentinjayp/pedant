@@ -62,6 +62,19 @@ class ModelStore(context: Context) {
     private fun isReady(dir: File) = File(dir, readyMarker).exists()
     private fun markReady(dir: File) = File(dir, readyMarker).createNewFile()
 
+    /** The repository the installed ZIPA model came from, written once it's downloaded. */
+    private val zipaRepoFile = File(zipaDir, ".repo")
+
+    /**
+     * Deletes a ZIPA model downloaded from another repository than [ZIPA_REPO] (the app's earlier
+     * one), so setup downloads the current one. Its files are the same size as the current one's,
+     * so setup wouldn't replace them otherwise.
+     */
+    fun dropOldZipa() {
+        val repo = zipaRepoFile.takeIf { it.exists() }?.readText()?.trim()
+        if (isReady(zipaDir) && repo != ZIPA_REPO) zipaDir.deleteRecursively()
+    }
+
     fun coreReady() = listOf(gemmaDir, asrDir, zipaDir).all(::isReady)
 
     private fun gemmaJob(): Pair<HfFile, File> {
@@ -112,6 +125,7 @@ class ModelStore(context: Context) {
             zipaFiles.map { it to File(zipaDir, it.path) }
         downloadAll(jobs.filterNot { (file, dest) -> dest.exists() && dest.length() == file.size }, onProgress)
         listOf(gemmaDir, asrDir, zipaDir).forEach(::markReady)
+        zipaRepoFile.writeText(ZIPA_REPO)
     }
 
     /**
@@ -325,7 +339,8 @@ class ModelStore(context: Context) {
         private const val VOICE_RELEASE = "https://github.com/quentinjayp/pedant/releases/download/voices"
         /** A sherpa-onnx voice to take espeak-ng's data from, for a voice packaged without it. */
         private const val ESPEAK_SOURCE = "csukuangfj/vits-piper-en_US-lessac-medium"
-        const val ZIPA_REPO = "anyspeech/zipa-large-crctc-500k"
+        /** ZIPA large, CR-CTC, with noisy-student training (CC BY-NC-SA 4.0); see CREDITS.md. */
+        const val ZIPA_REPO = "anyspeech/zipa-large-crctc-ns-800k"
         val ASR_REPOS = listOf(
             "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12",
             "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12",

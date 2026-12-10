@@ -12,6 +12,12 @@ Third-party work Pedant uses, and the licenses it's used under.
 - **Telling speech from silence:** [Silero VAD](https://github.com/snakers4/silero-vad), by the
   Silero Team, bundled with the app as packaged by sherpa-onnx. MIT License; see
   [licenses/SileroVAD-MIT.txt](licenses/SileroVAD-MIT.txt).
+- **Pronunciation model:** [ZIPA](https://github.com/lingjzhu/zipa) (Zhu, Samir, Chodroff and
+  Mortensen, "ZIPA: A family of efficient models for multilingual phone recognition", ACL 2025),
+  the large CR-CTC model with noisy-student training
+  ([anyspeech/zipa-large-crctc-ns-800k](https://huggingface.co/anyspeech/zipa-large-crctc-ns-800k)),
+  downloaded on first use and used unchanged. Licensed
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 - **Voices:** [Piper](https://github.com/rhasspy/piper) voices, downloaded on first use, most as
   packaged by sherpa-onnx. The Ukrainian voice, tetiana, is from
   [ukrainian-tts-datasets](https://github.com/egorsmkv/ukrainian-tts-datasets) (Apache 2.0).

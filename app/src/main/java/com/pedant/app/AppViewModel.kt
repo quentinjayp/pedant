@@ -3506,6 +3506,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 setupLanguages = LANGUAGES.filter { it.code in voicesOnPhone }.take(SETUP_LANGUAGES)
             }
         }
+        // A ZIPA model from before the switch to noisy student is deleted, so setup downloads the new one.
+        runCatching { store.dropOldZipa() }
         crashReport = diagnostics.takeCrashReport()
         when {
             !enoughMemory() -> screen = Screen.TooLittleMemory
