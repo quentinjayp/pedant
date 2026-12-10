@@ -19,6 +19,19 @@ band. Each names what it's meant to show.
 - **Worst words.** Whether a learner's worst-said words say more about their level than the average of
   all their words.
 
+## Word check by band
+
+Whether the word check, fitted for beginners, should be stricter at higher bands (see "Investigate
+grading leniency by band" in ROADMAP.md).
+
+- **Pass mark by band.** Whether a stricter pass mark for the sound comparison suits the Independent band.
+- **Omnilingual's word match by band.** Whether a word Omnilingual heard should pass outright at Basic,
+  but only ease the pass mark at Independent.
+- **Short-word allowance by band.** Whether forgiving an extra sound on short words suits Basic but not
+  Independent.
+- **When Omnilingual hears nothing.** Whether the word check stays fair when Omnilingual's transcript
+  is empty or unusable, with ZIPA alone deciding.
+
 ## Omnilingual
 
 - **GOP on Omnilingual.** Whether scoring how well the audio fits a word's spelling finds words that
