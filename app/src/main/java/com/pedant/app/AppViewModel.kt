@@ -3494,6 +3494,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         screen = Screen.Lesson
     }
 
+    /** For the tests: the tutor's "…" while [line] is null; else the "…" goes and [line] is added, as a lesson's lines are. */
+    @androidx.annotation.VisibleForTesting
+    internal fun tellLessonForTest(line: LessonLine?) {
+        if (line == null) {
+            lessonTyping = true
+        } else {
+            lessonTyping = false
+            lessonChat += line
+        }
+    }
+
     /** For the screenshot tests: the Lessons page in [lang]. */
     @androidx.annotation.VisibleForTesting
     internal fun showLessonsForTest(lang: Language, done: Set<String>) {

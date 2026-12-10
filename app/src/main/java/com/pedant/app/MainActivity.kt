@@ -3449,7 +3449,7 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
                 // With tips turned off (Settings), the tip cards are left out.
                 val shown = vm.lessonChat.withIndex().filter { vm.tipsOn || it.value !is LessonLine.Tip }
                 items(shown, key = { it.index }) { (_, line) ->
-                    Box(Modifier.animateItem()) { LessonLineView(vm, line, idle) }
+                    LessonLineView(vm, line, idle)
                 }
                 if (vm.lessonTyping) item(key = "typing") { TypingBubble(Modifier.animateItem()) }
                 if (exercise != null) {
