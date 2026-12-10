@@ -14,6 +14,8 @@ band. Each names what it's meant to show.
 - **GOP and speaking speed.** Whether adjusting GOP for how fast the learner speaks makes it fairer.
 - **GOP without short words.** Whether leaving out short function words ("the", "a") makes GOP a better
   measure.
+- **Short words in a phrase.** Whether forgiving one extra sound on short words within a phrase, as is
+  done for a word said on its own, stops false fails without letting real mispronunciations through.
 - **Worst words.** Whether a learner's worst-said words say more about their level than the average of
   all their words.
 
