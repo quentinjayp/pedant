@@ -217,6 +217,10 @@ class Tutor(context: Context, modelFile: File) {
     suspend fun quizForms(language: Language, own: Language, sentence: String): String =
         ask("Gemma: quiz forms", Instructions.quizForms(language, own), sentence)
 
+    /** For the quiz: whether [meaning] is what [word] means in [sentence]. Returns the raw answer, YES or NO. */
+    suspend fun quizMeaningCheck(language: Language, own: Language, word: String, sentence: String, meaning: String): String =
+        ask("Gemma: check a quiz meaning", Instructions.quizMeaningCheck(language, own), "Word: $word\nSentence: $sentence\nMeaning: $meaning")
+
     /** For the quiz: words that look or sound like [word]. Returns the raw answer; see [QuizMaker.parseAlike]. */
     suspend fun quizAlike(language: Language, own: Language, word: String): String =
         ask("Gemma: quiz look-alikes", Instructions.quizAlike(language, own), word)

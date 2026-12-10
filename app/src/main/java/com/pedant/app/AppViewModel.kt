@@ -2634,14 +2634,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * [word]'s meaning for the quiz, kept short: Gemma's in [sentence], the one it gave when the word
      * was looked up there if it was (a word the dictionary lacks), else asked now. Not the dictionary's:
-     * its first meaning can be another sense ("j'aime", a like, for "J'aime", I like).
+     * its first meaning can be another sense ("j'aime", a like, for "J'aime", I like). Gemma then
+     * checks that the meaning fits the word in [sentence]; null if it doesn't, so the word is passed over.
      */
     private suspend fun quizMeaning(lang: Language, word: String, sentence: String): String? {
         val key = Dictionary.key(word)
         if (key in quizMeanings) return quizMeanings[key]
-        val meaning = lookupCache[word.lowercase() to sentence]?.takeIf { it.groups == null }?.meaning
-            ?: Tutor.parseLookup(checkNotNull(tutor).lookUp(lang, word, sentence, own))
-        return meaning?.let(QuizMaker::shortMeaning)?.ifEmpty { null }.also { quizMeanings[key] = it }
+        val gemma = checkNotNull(tutor)
+        val meaning = (lookupCache[word.lowercase() to sentence]?.takeIf { it.groups == null }?.meaning
+            ?: Tutor.parseLookup(gemma.lookUp(lang, word, sentence, own)))
+            ?.let(QuizMaker::shortMeaning)?.ifEmpty { null }
+        val fits = meaning != null && LessonMaker.judged(gemma.quizMeaningCheck(lang, own, word, sentence, meaning))
+        return meaning?.takeIf { fits }.also { quizMeanings[key] = it }
     }
 
     /** Gets the question on screen ready: says what's to be heard, or works out the sounds of the phrase to say. */

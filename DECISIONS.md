@@ -115,7 +115,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - the article, in languages whose articles show gender;
   - what did you hear;
   - what does it mean;
-  - what does this word mean: the meaning is Gemma's, in the phrase the word came from (the one it gave when the word was looked up, if it was), not the dictionary's, whose first meaning can be another sense ("j'aime", a like, for "J'aime", I like); a word Gemma gives no meaning for isn't asked about;
+  - what does this word mean: the meaning is Gemma's, in the phrase the word came from (the one it gave when the word was looked up, if it was), not the dictionary's, whose first meaning can be another sense ("j'aime", a like, for "J'aime", I like). Gemma then checks that each meaning the quiz uses (the word's, the other options', and match pairs') fits the word in its phrase. A word Gemma gives no meaning for, or whose meaning doesn't fit, isn't used, and another word from the phrases is tried;
   - put it in order: the first word is lower-cased, except in German;
   - say it from memory;
   - spot the mistake: Repeat phrase only;
