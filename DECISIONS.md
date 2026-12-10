@@ -149,6 +149,8 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - **Words that weren't said are dropped before grading:** words in the transcript that Gemma or the
     recognizer wrote but the learner didn't say. They're found with alignment-free goodness of
     pronunciation, together with each word's frames per sound and the sound comparison.
+- **Word stress** (decided, not built): shown as feedback only, for now. A word stressed on the wrong
+  syllable is pointed out, but it doesn't fail the word.
 
 ## Words and dictionary
 
