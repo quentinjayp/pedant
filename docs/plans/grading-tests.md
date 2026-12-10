@@ -1,7 +1,7 @@
 # Plan: Grading tests
 
-Tests still to run on ZIPA, Omnilingual, Gemma and speech detection, for grading words and judging the band. Each names
-what it's meant to show.
+Tests still to run on ZIPA, Omnilingual, Gemma and speech detection, for grading words and judging the
+band. Each names what it's meant to show.
 
 ## ZIPA
 
