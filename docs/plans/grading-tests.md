@@ -1,0 +1,38 @@
+# Plan: Grading tests
+
+Tests still to run on ZIPA, Omnilingual and Gemma, for grading words and judging the band. Each names
+what it's meant to show.
+
+## ZIPA
+
+- **Pass mark for level.** Whether a pass mark for the sound comparison other than the app's separates
+  learners at different levels better.
+- **Close sounds for level.** Whether the table of close sounds, built for grading words, needs changing
+  to tell levels apart.
+- **GOP per sound.** Whether scoring each sound, rather than each word, finds more pronunciation errors
+  and separates levels better.
+- **GOP and speaking speed.** Whether adjusting GOP for how fast the learner speaks makes it fairer.
+- **GOP without short words.** Whether leaving out short function words ("the", "a") makes GOP a better
+  measure.
+- **Worst words.** Whether a learner's worst-said words say more about their level than the average of
+  all their words.
+
+## Omnilingual
+
+- **GOP on Omnilingual.** Whether scoring how well the audio fits a word's spelling finds words that
+  were never said, alongside ZIPA's GOP.
+- **Changed words.** Whether the same score finds mispronunciations big enough to turn a word into
+  another word.
+- **Band from Omnilingual's transcript.** Whether Gemma judges the band as well from Omnilingual's
+  transcript as from its own.
+
+## Gemma
+
+- **Sentence ends from Gemma's transcript.** Whether its punctuation finds sentence ends well enough to
+  count pauses inside sentences.
+
+## Combining
+
+- **Tie-break near the line.** Whether audio measures improve Gemma's judgement when used only for
+  learners close to a band line.
+- **Weight by task.** Whether audio measures count for more in some kinds of answer than in others.
