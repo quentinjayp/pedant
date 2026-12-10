@@ -128,9 +128,24 @@ class QuizTest {
     }
 
     @Test
+    fun aSaidConsonantBeforeASilentLastLetterIsSilent() {
+        // "chers": the r is said, but the last letter, s, is silent; "parc": the c is said.
+        val source = QuizSource("Ils sont chers pour le parc.", "x")
+        val q = checkNotNull(QuizMaker.finals(source, QuizSamples.espeak("il sɔ̃ ʃɛʁ puʁ lə paʁk")) { null })
+        val words = wordsOf(source.phrase)
+        assertEquals(
+            mapOf("Ils" to FinalSound.Silent, "sont" to FinalSound.Silent, "chers" to FinalSound.Silent,
+                  "pour" to FinalSound.Said, "parc" to FinalSound.Said),
+            q.candidates.map { words[it] }.zip(q.finals).toMap(),
+        )
+        // Every last letter silent: no question.
+        assertNull(QuizMaker.finals(QuizSource("Les restaurants sont trop chers.", "x"), QuizSamples.espeak("le ʁɛstoʁɑ̃ sɔ̃ tʁo ʃɛʁ")) { null })
+    }
+
+    @Test
     fun finalsNeedsSaidAndSilentWords() {
-        assertNull(QuizMaker.finals(QuizSource("Il part.", "x"), QuizSamples.espeak("il paʁ")) { null })
-        assertNull("espeak-ng read it as more words", QuizMaker.finals(QuizSource("Il part.", "x"), QuizSamples.espeak("il pa ʁ")) { null })
+        assertNull(QuizMaker.finals(QuizSource("Le chef sec.", "x"), QuizSamples.espeak("lə ʃɛf sɛk")) { null })
+        assertNull("espeak-ng read it as more words", QuizMaker.finals(QuizSource("Le chef sec.", "x"), QuizSamples.espeak("lə ʃɛf sɛ k")) { null })
     }
 
     @Test

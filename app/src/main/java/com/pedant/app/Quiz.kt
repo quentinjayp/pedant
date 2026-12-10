@@ -304,10 +304,12 @@ object QuizMaker {
     /**
      * A said-or-silent question on [source]: [inPhrase] is each of its words' sounds as espeak-ng
      * reads the phrase (with its liaisons), and [alone] gives a word's sounds on its own (by
-     * position). A word's last consonant is said if its sounds end in a consonant; one that's said
-     * here but not on its own is carried onto the next word. Words ending in a glide ("travail",
-     * /tʁavaj/) are left out, since whether their last letter is "said" is unclear. Null unless at
-     * least one word's last consonant is said and one's is silent.
+     * position). A word's last consonant is said if its sounds end in a sound that letter makes ("parc",
+     * /paʁk/), and silent otherwise, even if another consonant before it is said ("chers", /ʃɛʁ/); one
+     * that's said here but not on its own is carried onto the next word. Words ending in a glide
+     * ("travail", /tʁavaj/) or in a letter not listed in [FINAL_LETTER_SOUNDS] ("match") are left out,
+     * since whether their last letter is "said" is unclear. Null unless at least one word's last
+     * consonant is said and one's is silent.
      */
     fun finals(source: QuizSource, inPhrase: List<List<String>>, alone: (Int) -> List<String>?): FinalsQuestion? {
         val words = wordsOf(source.phrase)
@@ -318,11 +320,12 @@ object QuizMaker {
         for ((i, word) in words.withIndex()) {
             val letter = word.last().lowercaseChar()
             if (!letter.isLetter() || letter in VOWEL_LETTERS) continue
+            val made = FINAL_LETTER_SOUNDS[letter] ?: continue
             val last = lastSound(inPhrase[i]) ?: continue
             if (last in GLIDES) continue
             val outcome = when {
-                !isConsonant(last) -> FinalSound.Silent
-                alone(i)?.let(::lastSound)?.let(::isConsonant) == false -> FinalSound.CarriedOver
+                !madeBy(last, made) -> FinalSound.Silent
+                alone(i)?.let(::lastSound)?.let { madeBy(it, made) } == false -> FinalSound.CarriedOver
                 else -> FinalSound.Said
             }
             candidates += i
@@ -339,6 +342,15 @@ object QuizMaker {
     }
 
     private fun isConsonant(sound: String) = sound.none { it in VOWEL_SOUNDS } && sound.any { it.isLetter() }
+
+    /** Whether [sound] is a consonant that ends in one of the sounds a last letter [made]. */
+    private fun madeBy(sound: String, made: String) = isConsonant(sound) && sound.last { it.isLetter() } in made
+
+    /** The sounds a word's last consonant letter makes when said, liaisons included ("grand ami", d as t). */
+    private val FINAL_LETTER_SOUNDS = mapOf(
+        'b' to "bp", 'c' to "kɡg", 'd' to "dt", 'f' to "fv", 'g' to "ɡgk", 'k' to "k", 'l' to "l", 'm' to "m",
+        'n' to "n", 'p' to "p", 'q' to "k", 'r' to "ʁrɾʀɹ", 's' to "sz", 't' to "t", 'x' to "sz", 'z' to "zs",
+    )
 
     private const val VOWEL_LETTERS = "aeiouyàâäéèêëîïôöùûüÿœæ"
     private const val VOWEL_SOUNDS = "aeiouyøœɛɔəɑɐɪʊʏɜæɒʌɤɯɨʉɚ"

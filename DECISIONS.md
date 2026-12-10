@@ -119,7 +119,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - put it in order: the first word is lower-cased, except in German;
   - say it from memory;
   - spot the mistake: Repeat phrase only;
-  - said or silent: final consonants and liaisons, French only.
+  - said or silent: whether each word's last consonant letter is said, liaisons included ("chers", /ʃɛʁ/, is silent: its r is said, its s isn't), French only.
 - **Rejected:** "pick the reply".
 - **Word limits:** put it in order and say it from memory use 5 words or fewer at the Basic band and 8 or fewer at Independent.
 - **No score at the end.** Each question shows Right or Not quite.
