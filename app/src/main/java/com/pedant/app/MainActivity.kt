@@ -3521,11 +3521,12 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
                 items(shown, key = { it.index }) { (_, line) ->
                     LessonLineView(vm, line, idle)
                 }
-                if (vm.lessonTyping) item(key = "typing") { TypingBubble(Modifier.animateItem()) }
+                // Nothing in the chat fades in or out: a removed item fading out could be left drawn where it was.
+                if (vm.lessonTyping) item(key = "typing") { TypingBubble() }
                 if (exercise != null) {
                     item(key = "exercise-${run.position}") {
                         Column(
-                            Modifier.animateItem().fillMaxWidth().card(Pastel.White, Pastel.OutlineSoft, RoundedCornerShape(22.dp)).padding(14.dp),
+                            Modifier.fillMaxWidth().card(Pastel.White, Pastel.OutlineSoft, RoundedCornerShape(22.dp)).padding(14.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             SmallLabel(exercise.question.kind.title, Pastel.VioletDark)
