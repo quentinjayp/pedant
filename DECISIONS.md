@@ -377,11 +377,10 @@ progress is shown are still being worked out.
 - **Judging speaking** (for the band test):
   - Gemma checks each answer for concrete things, each a yes or no (such as: answers the question,
     gives a reason, adds detail, links clauses).
-  - Gemma is also asked whether the learner is at B1 or above, about the whole conversation at once,
-    not answer by answer. What counts is the yes or no Gemma writes.
+  - Gemma is also asked whether the learner is at B1 or above. What counts is the probability Gemma
+    gives to answering yes, scored by the engine, not the answer it writes.
   - Gemma gives its answers straight away, with no reason written before them.
-  - The concrete things are checked answer by answer: each of the learner's answers is judged on its
-    own.
+  - Each of the learner's answers is judged on its own, not the whole conversation at once.
   - The things Gemma checks count equally.
   - Speech rate is measured alongside Gemma's judgement: the words per second of the recording,
     worked out without Gemma.
