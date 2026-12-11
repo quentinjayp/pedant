@@ -224,6 +224,17 @@ class SpeechToText(
 }
 
 /**
+ * [audio] as ZIPA is given it. ZIPA misses sounds right at the start of a clip with no lead-in (as
+ * in Piper's audio) and fails on very short clips, so silence is added before and after, and the
+ * whole padded to at least a second.
+ */
+fun zipaInput(audio: Audio): FloatArray {
+    val margin = audio.sampleRate / 4
+    val length = maxOf(audio.samples.size + 2 * margin, audio.sampleRate)
+    return FloatArray(length).also { audio.samples.copyInto(it, destinationOffset = margin) }
+}
+
+/**
  * ZIPA: hears the sounds (IPA phonemes) that were actually spoken, without knowing any words.
  * Returns ZIPA's tokens, with "▁" between words.
  *
@@ -270,13 +281,9 @@ class SoundRecognizer(
     @Synchronized
     fun sounds(audio: Audio): List<String> {
         if (audio.samples.isEmpty()) return emptyList()
-        // ZIPA misses sounds right at the start of a clip with no lead-in (as in Piper's audio) and
-        // fails on very short clips, so add silence before and after, and pad to at least a second.
-        val margin = audio.sampleRate / 4
-        val length = maxOf(audio.samples.size + 2 * margin, audio.sampleRate)
-        val samples = FloatArray(length).also { audio.samples.copyInto(it, destinationOffset = margin) }
+        val samples = zipaInput(audio)
         warm()
-        longest = maxOf(longest, length.toDouble() / audio.sampleRate)
+        longest = maxOf(longest, samples.size.toDouble() / audio.sampleRate)
         val model = loaded()
         return Profile.section("ZIPA: hear") { model.recognize(samples, audio.sampleRate).tokens }
             .map { it.trim() }.filter { it.isNotEmpty() }

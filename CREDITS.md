@@ -18,6 +18,14 @@ Third-party work Pedant uses, and the licenses it's used under.
   ([anyspeech/zipa-large-crctc-ns-800k](https://huggingface.co/anyspeech/zipa-large-crctc-ns-800k)),
   downloaded on first use and used unchanged. Licensed
   [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- **Running the speech models directly:** [ONNX Runtime](https://github.com/microsoft/onnxruntime)
+  for Android, by Microsoft, bundled with the app. MIT License; see
+  [licenses/ONNXRuntime-MIT.txt](licenses/ONNXRuntime-MIT.txt).
+- **Audio features for ZIPA:** the filterbank and resampler in `Fbank.kt` are Kotlin ports of
+  [kaldi-native-fbank](https://github.com/csukuangfj/kaldi-native-fbank) (from Kaldi), Apache License
+  2.0, see [licenses/kaldi-native-fbank-Apache-2.0.txt](licenses/kaldi-native-fbank-Apache-2.0.txt);
+  its FFT is a port of [KISS FFT](https://github.com/mborgerding/kissfft) by Mark Borgerding,
+  BSD 3-Clause License, see [licenses/KissFFT-BSD-3-Clause.txt](licenses/KissFFT-BSD-3-Clause.txt).
 - **Voices:** [Piper](https://github.com/rhasspy/piper) voices, downloaded on first use, most as
   packaged by sherpa-onnx. The Ukrainian voice, tetiana, is from
   [ukrainian-tts-datasets](https://github.com/egorsmkv/ukrainian-tts-datasets) (Apache 2.0).

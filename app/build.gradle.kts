@@ -63,6 +63,9 @@ android {
     packaging {
         jniLibs {
             pickFirsts += "**/libc++_shared.so"
+            // ONNX Runtime comes with both sherpa-onnx and Microsoft's package (used directly for ZIPA's
+            // and Omnilingual's scores); one copy is kept. Both are 1.28, so both read the same C API.
+            pickFirsts += "**/libonnxruntime.so"
         }
     }
 }
@@ -73,6 +76,9 @@ kotlin {
 
 dependencies {
     implementation(files("libs/sherpa-onnx-1.13.8.aar"))
+    // ONNX Runtime's Kotlin/Java API, to run ZIPA and Omnilingual directly and read their scores for
+    // every frame, which sherpa-onnx doesn't return.
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.28.0")
     implementation("com.google.ai.edge.litertlm:litertlm-android:0.19.1")
 
     implementation(platform("androidx.compose:compose-bom:2024.12.01"))
@@ -86,6 +92,8 @@ dependencies {
 
     // The dictionary report (DictionaryReportTest), which runs the app's lookup on the JVM.
     testImplementation("junit:junit:4.13.2")
+    // ONNX Runtime for the JVM in place of the Android one, so the tests can run the models on a computer.
+    testImplementation("com.microsoft.onnxruntime:onnxruntime:1.28.0")
     testImplementation("org.robolectric:robolectric:4.14.1")
 
     // The quiz's tests and screenshots (QuizTest, QuizScreenshotTest).
@@ -116,4 +124,9 @@ tasks.withType<Test>().configureEach {
     dependsOn(robolectricJars)
     systemProperty("robolectric.offline", "true")
     systemProperty("robolectric.dependency.dir", layout.buildDirectory.dir("robolectric").get().asFile.absolutePath)
+}
+
+// The unit tests run on a computer: they use ONNX Runtime's JVM package, not the Android one.
+configurations.matching { it.name.endsWith("UnitTestRuntimeClasspath") }.configureEach {
+    exclude(group = "com.microsoft.onnxruntime", module = "onnxruntime-android")
 }

@@ -222,6 +222,7 @@ class MainActivity : ComponentActivity() {
                             Screen.Lessons -> LessonsScreen(vm)
                             Screen.Lesson -> vm.lessonRun?.let { LessonScreen(vm, it) }
                             Screen.DragTest -> DragTestScreen(vm)
+                            Screen.ScoresTest -> ScoresTestScreen(vm)
                         }
                     }
                     vm.quizOffer?.let { QuizOfferDialog(vm, it) }
@@ -718,6 +719,7 @@ private fun SettingsScreen(vm: AppViewModel) {
             DebugModeSetting(vm)
             if (vm.debugMode && vm.profilesOffered) ProfileSetting(vm)
             if (vm.debugMode) DragTestSetting(vm)
+            if (vm.debugMode) ScoresTestSetting(vm)
         }
     }
 }
@@ -853,6 +855,67 @@ internal fun DragTestScreen(vm: AppViewModel) {
                 DragToOrder(question, null, debug = true) { checked = it }
             }
             checked?.let { order -> Text("Checked: " + order.joinToString(" ") { question.words[it] }, fontSize = 14.sp) }
+        }
+    }
+}
+
+/** The scores test (debug mode): what ZIPA and Omnilingual hear through sherpa-onnx and run directly. */
+@Composable
+private fun ScoresTestSetting(vm: AppViewModel) {
+    SmallLabel("Scores test", Pastel.InkSoft)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .card(Pastel.White, shape = RoundedCornerShape(20.dp))
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            "Record yourself, then see what ZIPA and Omnilingual hear through sherpa-onnx, as the app grades now, and " +
+                "when run directly for their scores in every frame, with the time and memory each takes.",
+            fontSize = 13.sp,
+            color = Pastel.InkSoft,
+        )
+        PillButton("Open the test", onClick = vm::openScoresTest)
+    }
+}
+
+/** The scores test's page: record, then the four results. */
+@Composable
+internal fun ScoresTestScreen(vm: AppViewModel) {
+    BackHandler(onBack = vm::closeScoresTest)
+    val state = vm.scoresTest
+    AppScreen(
+        header = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                BackButton(vm::closeScoresTest)
+                Text("Scores test", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+            }
+        },
+    ) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Text(
+                "Tap Record and say something in the conversation's language, then tap Stop. The recording is heard " +
+                    "four times, one model in memory at a time.",
+                fontSize = 13.sp,
+                color = Pastel.InkSoft,
+            )
+            when (state) {
+                AppViewModel.ScoresTestState.Recording -> PillButton("Stop", onClick = vm::stopScoresTest)
+                is AppViewModel.ScoresTestState.Working -> Text("${state.step}…", fontSize = 14.sp)
+                else -> PillButton("Record", onClick = vm::startScoresTest)
+            }
+            if (state is AppViewModel.ScoresTestState.Done) {
+                Column(
+                    Modifier.fillMaxWidth().card(Pastel.White, Pastel.OutlineSoft, RoundedCornerShape(22.dp)).padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    state.report.forEach { Text(it, fontSize = 13.sp, fontFamily = FontFamily.Monospace) }
+                }
+            }
         }
     }
 }

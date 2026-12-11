@@ -56,6 +56,7 @@ sealed interface Screen {
     data object Lesson : Screen
     /** The drag test (debug mode), from Settings. */
     data object DragTest : Screen
+    data object ScoresTest : Screen
 }
 
 enum class Busy(val label: String) {
@@ -1095,6 +1096,120 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun closeDragTest() {
         screen = Screen.Settings
+    }
+
+    /** The scores test (debug mode): where it is, and its report once a recording has been heard. */
+    sealed interface ScoresTestState {
+        data object Ready : ScoresTestState
+        data object Recording : ScoresTestState
+        data class Working(val step: String) : ScoresTestState
+        data class Done(val report: List<String>) : ScoresTestState
+    }
+
+    var scoresTest by mutableStateOf<ScoresTestState>(ScoresTestState.Ready)
+        private set
+
+    fun openScoresTest() {
+        scoresTest = ScoresTestState.Ready
+        screen = Screen.ScoresTest
+    }
+
+    fun closeScoresTest() {
+        if (scoresTest == ScoresTestState.Recording) recorder.stop()
+        screen = Screen.Settings
+    }
+
+    /** Starts recording for the scores test; it stops at a second tap ([stopScoresTest]) or after silence. */
+    fun startScoresTest() {
+        if (busy != Busy.Idle || scoresTest == ScoresTestState.Recording || scoresTest is ScoresTestState.Working) return
+        scoresTest = ScoresTestState.Recording
+        recorder.start(onListening = {}, onSilence = { viewModelScope.launch { stopScoresTest() } })
+    }
+
+    /**
+     * Stops the recording and hears it four ways, one model in memory at a time: ZIPA and
+     * Omnilingual through sherpa-onnx, as the app grades now, and each run directly for its scores
+     * in every frame ([ZipaModel], [OmnilingualModel]). Reports what each heard, how long it took to
+     * load and to hear, and how much memory the app had grown by while it was loaded.
+     */
+    fun stopScoresTest() {
+        if (scoresTest != ScoresTestState.Recording) return
+        scoresTest = ScoresTestState.Working("Stopping the recording")
+        viewModelScope.launch {
+            val report = mutableListOf<String>()
+            try {
+                withContext(Dispatchers.Default) {
+                    val audio = Audio(recorder.stop(), SAMPLE_RATE)
+                    report += "Recording: %.1f s".format(audio.samples.size.toDouble() / SAMPLE_RATE)
+                    if (audio.samples.size < SAMPLE_RATE / 4) {
+                        report += "Too short to hear."
+                        return@withContext
+                    }
+                    fun ms(start: Long) = "%.2f s".format((System.nanoTime() - start) / 1e9)
+                    fun mb(before: Long) = "%+d MB".format((residentBytes() - before) / 1_000_000)
+
+                    scoresTest = ScoresTestState.Working("ZIPA through sherpa-onnx")
+                    var before = residentBytes()
+                    var start = System.nanoTime()
+                    val sherpaZipa = SoundRecognizer(store, onnx = onnx)
+                    val zipaLoad = ms(start)
+                    start = System.nanoTime()
+                    val sherpaSounds = sherpaZipa.sounds(audio)
+                    report += "ZIPA, sherpa-onnx: load $zipaLoad, hear ${ms(start)}, memory ${mb(before)}"
+                    sherpaZipa.release()
+                    report += "  " + sherpaSounds.joinToString("")
+
+                    scoresTest = ScoresTestState.Working("ZIPA run directly")
+                    before = residentBytes()
+                    start = System.nanoTime()
+                    ZipaModel(store.zipaModel, store.zipaTokens).use { zipa ->
+                        val load = ms(start)
+                        start = System.nanoTime()
+                        val scores = zipa.scores(zipaInput(audio), audio.sampleRate)
+                        val sounds = scores.greedy().map { it.trim() }.filter { it.isNotEmpty() }
+                        report += "ZIPA, direct: load $load, hear ${ms(start)}, memory ${mb(before)}"
+                        report += "  " + sounds.joinToString("")
+                        report += "  Sounds differing from sherpa-onnx: ${editDistance(sherpaSounds, sounds)} of ${sherpaSounds.size}"
+                        report += "  Scores: ${scores.logProbs.size} frames × ${scores.symbols.size} sounds; " +
+                            "most likely sound's probability, average ${averageTop(scores)}%"
+                    }
+                    NativeMemory.giveBack()
+
+                    scoresTest = ScoresTestState.Working("Omnilingual through sherpa-onnx")
+                    start = System.nanoTime()
+                    // transcribe loads the model, hears and releases it in one call.
+                    val sherpaText = SpeechToText(store, onnx = onnx).transcribe(audio.samples)
+                    report += "Omnilingual, sherpa-onnx: load and hear ${ms(start)}"
+                    report += "  $sherpaText"
+
+                    scoresTest = ScoresTestState.Working("Omnilingual run directly")
+                    before = residentBytes()
+                    start = System.nanoTime()
+                    OmnilingualModel(store.asrModel, store.asrTokens).use { omni ->
+                        val load = ms(start)
+                        start = System.nanoTime()
+                        val scores = omni.scores(audio.samples, audio.sampleRate)
+                        val text = omni.text(scores)
+                        report += "Omnilingual, direct: load $load, hear ${ms(start)}, memory ${mb(before)}"
+                        report += "  $text"
+                        report += "  Characters differing from sherpa-onnx: ${editDistance(sherpaText.toList(), text.toList())} of ${sherpaText.length}"
+                        report += "  Scores: ${scores.logProbs.size} frames × ${scores.symbols.size} symbols; " +
+                            "most likely symbol's probability, average ${averageTop(scores)}%"
+                    }
+                    NativeMemory.giveBack()
+                }
+            } catch (e: Throwable) {
+                report += "Failed: ${e.javaClass.simpleName}: ${e.message}"
+            }
+            scoresTest = ScoresTestState.Done(report)
+        }
+    }
+
+    /** The average, over frames, of the most likely symbol's probability, as a whole percentage. */
+    private fun averageTop(scores: FrameScores): Int {
+        if (scores.logProbs.isEmpty()) return 0
+        val mean = scores.logProbs.sumOf { frame -> kotlin.math.exp(frame.max().toDouble()) } / scores.logProbs.size
+        return (mean * 100).toInt()
     }
 
     /** Stops a voice download in progress, staying on the language list. */
