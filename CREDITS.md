@@ -18,9 +18,9 @@ Third-party work Pedant uses, and the licenses it's used under.
   ([anyspeech/zipa-large-crctc-ns-800k](https://huggingface.co/anyspeech/zipa-large-crctc-ns-800k)),
   downloaded on first use and used unchanged. Licensed
   [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-- **Running the speech models directly:** [ONNX Runtime](https://github.com/microsoft/onnxruntime)
-  for Android, by Microsoft, bundled with the app. MIT License; see
-  [licenses/ONNXRuntime-MIT.txt](licenses/ONNXRuntime-MIT.txt).
+- **Running the speech models directly:** [ONNX Runtime](https://github.com/microsoft/onnxruntime)'s
+  C API headers, by Microsoft, in `app/src/main/cpp/onnxruntime` (ONNX Runtime itself comes with
+  sherpa-onnx). MIT License; see [licenses/ONNXRuntime-MIT.txt](licenses/ONNXRuntime-MIT.txt).
 - **Audio features for ZIPA:** the filterbank and resampler in `Fbank.kt` are Kotlin ports of
   [kaldi-native-fbank](https://github.com/csukuangfj/kaldi-native-fbank) (from Kaldi), Apache License
   2.0, see [licenses/kaldi-native-fbank-Apache-2.0.txt](licenses/kaldi-native-fbank-Apache-2.0.txt);

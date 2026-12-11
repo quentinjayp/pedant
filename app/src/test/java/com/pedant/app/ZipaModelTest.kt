@@ -37,7 +37,7 @@ class ZipaModelTest {
         val expected = Regex("\"([^\"]+\\.wav)\": \\[([^\\]]*)]").findAll(File(clips, "sherpa.json").readText())
             .associate { m -> m.groupValues[1] to Regex("\"((?:[^\"\\\\]|\\\\.)*)\"").findAll(m.groupValues[2]).map { it.groupValues[1] }.toList() }
         assertTrue(expected.isNotEmpty())
-        ZipaModel(File(model, "model.int8.onnx"), File(model, "tokens.txt")).use { zipa ->
+        ZipaModel(File(model, "model.int8.onnx"), File(model, "tokens.txt"), JvmOnnx).use { zipa ->
             var edits = 0
             var total = 0
             for ((name, sounds) in expected) {

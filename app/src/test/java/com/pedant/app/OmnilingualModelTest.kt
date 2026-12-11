@@ -41,7 +41,7 @@ class OmnilingualModelTest {
         val expected = Regex("\"([^\"]+\\.wav)\": \"((?:[^\"\\\\]|\\\\.)*)\"").findAll(File(clips, "omnilingual.json").readText())
             .associate { it.groupValues[1] to it.groupValues[2] }
         assertTrue(expected.isNotEmpty())
-        OmnilingualModel(File(model, "model.int8.onnx"), File(model, "tokens.txt")).use { omni ->
+        OmnilingualModel(File(model, "model.int8.onnx"), File(model, "tokens.txt"), JvmOnnx).use { omni ->
             var edits = 0
             var total = 0
             for ((name, text) in expected) {

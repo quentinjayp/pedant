@@ -39,6 +39,10 @@ if(ANDROID)
   add_library(pedant_espeak SHARED jni.c phonemize.c memory.c)
   target_link_libraries(pedant_espeak PRIVATE espeak-ng log)
   target_link_options(pedant_espeak PRIVATE "-Wl,--exclude-libs,ALL")
+
+  # ONNX Runtime's C API for Kotlin (ort.c), through the copy of ONNX Runtime sherpa-onnx brings.
+  add_library(pedant_ort SHARED ort.c)
+  target_link_libraries(pedant_ort PRIVATE log dl)
 else()
   # For the check in CI (.github/workflows/android.yml, check-espeak).
   add_executable(pedant_espeak_test test_main.c phonemize.c)

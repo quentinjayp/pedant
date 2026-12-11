@@ -1,11 +1,6 @@
 package com.pedant.app
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import java.io.File
-import java.nio.FloatBuffer
-import java.nio.LongBuffer
 
 /**
  * A CTC model's scores for a recording: for every frame (20 ms for ZIPA), the log probability of
@@ -47,15 +42,10 @@ fun <T> editDistance(a: List<T>, b: List<T>): Int {
  * ZIPA run with ONNX Runtime directly, for its [FrameScores]. Takes the features sherpa-onnx makes
  * for it ([Fbank], audio resampled to 16 kHz by [Resampler]), so the symbols it hears are the same.
  * Threads and memory as for the other speech models: 2 threads, ONNX Runtime's memory pool off.
+ * Its output, log_probs, is already log probabilities.
  */
-class ZipaModel(model: File, tokens: File) : AutoCloseable {
-    private val env = OrtEnvironment.getEnvironment()
-    private val session: OrtSession = OrtSession.SessionOptions().use { options ->
-        options.setIntraOpNumThreads(2)
-        options.setCPUArenaAllocator(false)
-        options.setMemoryPatternOptimization(false)
-        env.createSession(model.path, options)
-    }
+class ZipaModel(model: File, tokens: File, loader: OnnxLoader = NativeOnnx) : AutoCloseable {
+    private val session = loader.load(model, threads = 2)
     val symbols: List<String> = readTokens(tokens)
     private val fbank = Fbank()
 
@@ -64,20 +54,16 @@ class ZipaModel(model: File, tokens: File) : AutoCloseable {
         val audio = if (sampleRate == RATE) samples else Resampler.resample(samples, sampleRate, RATE)
         val features = fbank.compute(audio)
         val frames = features.size
-        val flat = FloatBuffer.allocate(frames * BINS)
-        features.forEach { flat.put(it) }
-        flat.rewind()
-        OnnxTensor.createTensor(env, flat, longArrayOf(1, frames.toLong(), BINS.toLong())).use { x ->
-            OnnxTensor.createTensor(env, LongBuffer.wrap(longArrayOf(frames.toLong())), longArrayOf(1)).use { lengths ->
-                session.run(mapOf("x" to x, "x_lens" to lengths)).use { result ->
-                    val logProbs = result[0] as OnnxTensor
-                    val length = ((result[1] as OnnxTensor).longBuffer.get(0)).toInt()
-                    val width = logProbs.info.shape[2].toInt()
-                    val data = logProbs.floatBuffer
-                    return FrameScores(Array(length) { t -> FloatArray(width) { data.get(t * width + it) } }, symbols)
-                }
-            }
-        }
+        val flat = FloatArray(frames * BINS)
+        features.forEachIndexed { t, row -> row.copyInto(flat, t * BINS) }
+        val out = session.run(
+            listOf(
+                OnnxInput("x", flat, longArrayOf(1, frames.toLong(), BINS.toLong())),
+                OnnxInput("x_lens", longArrayOf(frames.toLong()), longArrayOf(1)),
+            ),
+        )
+        val width = out.shape[2].toInt()
+        return FrameScores(Array(out.shape[1].toInt()) { t -> out.values.copyOfRange(t * width, (t + 1) * width) }, symbols)
     }
 
     override fun close() = session.close()
@@ -104,14 +90,8 @@ class ZipaModel(model: File, tokens: File) : AutoCloseable {
  * scaled to a mean of 0 and a variance of 1. The model gives raw scores (logits), turned into log
  * probabilities here; the most likely symbol in each frame is the same either way.
  */
-class OmnilingualModel(model: File, tokens: File) : AutoCloseable {
-    private val env = OrtEnvironment.getEnvironment()
-    private val session: OrtSession = OrtSession.SessionOptions().use { options ->
-        options.setIntraOpNumThreads(2)
-        options.setCPUArenaAllocator(false)
-        options.setMemoryPatternOptimization(false)
-        env.createSession(model.path, options)
-    }
+class OmnilingualModel(model: File, tokens: File, loader: OnnxLoader = NativeOnnx) : AutoCloseable {
+    private val session = loader.load(model, threads = 2)
     val symbols: List<String> = ZipaModel.readTokens(tokens)
 
     /** Omnilingual's scores for [samples] (in [-1, 1]) at [sampleRate]. */
@@ -124,16 +104,9 @@ class OmnilingualModel(model: File, tokens: File) : AutoCloseable {
         for (x in audio) squares += (x - mean) * (x - mean)
         val scale = 1f / kotlin.math.sqrt(maxOf(squares / audio.size, 0f) + 1e-5f)
         for (i in audio.indices) audio[i] = (audio[i] - mean) * scale
-        OnnxTensor.createTensor(env, FloatBuffer.wrap(audio), longArrayOf(1, audio.size.toLong())).use { x ->
-            session.run(mapOf("x" to x)).use { result ->
-                val logits = result[0] as OnnxTensor
-                val shape = logits.info.shape
-                val frames = shape[1].toInt()
-                val width = shape[2].toInt()
-                val data = logits.floatBuffer
-                return FrameScores(Array(frames) { t -> logSoftmax(FloatArray(width) { data.get(t * width + it) }) }, symbols)
-            }
-        }
+        val out = session.run(listOf(OnnxInput("x", audio, longArrayOf(1, audio.size.toLong()))))
+        val width = out.shape[2].toInt()
+        return FrameScores(Array(out.shape[1].toInt()) { t -> logSoftmax(out.values.copyOfRange(t * width, (t + 1) * width)) }, symbols)
     }
 
     /** The text Omnilingual heard, as sherpa-onnx writes it. */
