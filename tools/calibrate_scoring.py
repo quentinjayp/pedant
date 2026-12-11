@@ -7,6 +7,8 @@ half as if the speaker stopped early (should fail). The scores use the same rule
 as app/src/main/java/com/pedant/app/Matching.kt, which this file mirrors; keep the two in step.
 
 Usage: python calibrate_scoring.py <models dir>
+With PEDANT_DIRECT=1, ZIPA and Omnilingual run directly with ONNX Runtime, as the app's direct path
+runs them (see "The direct path" below), instead of through sherpa-onnx.
 Expected sounds, three ways: "current", ZIPA's hearing of the app's voice saying the phrase;
 "espeak", the phonemes the voice is given (espeak-ng's, which the app shows); and "either", the app's
 rule: a word counts as right when it's close to either. Each is also scored with marks (diacritics,
@@ -294,7 +296,122 @@ class Padded:
 
 
 def sounds(audio):
+    if DIRECT:
+        return direct_sounds(Padded(audio))
     return [t.strip() for t in recognize(zipa, Padded(audio)).tokens if t.strip()]
+
+
+def transcript(audio):
+    """What Omnilingual writes for [audio]."""
+    return direct_text(audio) if DIRECT else recognize(asr, audio).text
+
+
+# ---- The direct path (PEDANT_DIRECT=1): ZIPA and Omnilingual run with ONNX Runtime directly, as
+# the app's FrameScores.kt runs them, instead of through sherpa-onnx: the same features
+# (kaldi-native-fbank, as Fbank.kt ports it), Kaldi's resampler (Resampler in Fbank.kt) for audio
+# not at 16 kHz, Omnilingual's samples scaled to mean 0 and variance 1, greedy reading of the
+# most likely symbol in each frame. To compare the two ways' pass rates.
+DIRECT = os.environ.get("PEDANT_DIRECT") == "1"
+if DIRECT:
+    import math
+    import numpy as np
+    import onnxruntime as ort
+    import kaldi_native_fbank as knf
+
+    def _session(path):
+        o = ort.SessionOptions()
+        o.intra_op_num_threads = 4
+        o.enable_cpu_mem_arena = False
+        o.enable_mem_pattern = False
+        return ort.InferenceSession(path, o)
+
+    def _tokens(path):
+        out = {}
+        for line in open(path, encoding="utf-8"):
+            line = line.rstrip("\n")
+            if not line.strip():
+                continue
+            at = line.rfind(" ")
+            out[int(line[at + 1:])] = line[:at]
+        return out
+
+    ZIPA_DIRECT, ZIPA_TOKENS = _session(f"{MODELS}/zipa/model.int8.onnx"), _tokens(f"{MODELS}/zipa/tokens.txt")
+    ASR_DIRECT, ASR_TOKENS = _session(f"{asr_dir}/model.int8.onnx"), _tokens(f"{asr_dir}/tokens.txt")
+
+    def _resample(x, rate_in, rate_out=16000):
+        """Kaldi's LinearResample, as sherpa-onnx and Fbank.kt use it (cutoff 0.99 × half the lower
+        rate, 6 zero crossings, the whole signal at once)."""
+        if rate_in == rate_out:
+            return np.asarray(x, dtype=np.float32)
+        x = np.asarray(x, dtype=np.float32)
+        cutoff = np.float32(0.99 * 0.5 * min(rate_in, rate_out))
+        zeros = 6
+        base = math.gcd(rate_in, rate_out)
+        out_unit, in_unit = rate_out // base, rate_in // base
+        width = zeros / (2.0 * cutoff)
+        firsts, weights = [], []
+        for i in range(out_unit):
+            t = i / rate_out
+            lo, hi = math.ceil((t - width) * rate_in), math.floor((t + width) * rate_in)
+            firsts.append(lo)
+            w = []
+            for j in range(hi - lo + 1):
+                d = np.float32((lo + j) / rate_in - t)
+                win = np.float32(0.5 * (1 + math.cos(2 * math.pi * cutoff / zeros * d))) if abs(d) < width else np.float32(0)
+                sinc = np.float32(math.sin(2 * math.pi * cutoff * d) / (math.pi * d)) if d != 0 else np.float32(2 * cutoff)
+                w.append(np.float32(sinc * win) / np.float32(rate_in))
+            weights.append(np.array(w, dtype=np.float32))
+        tick = rate_in // base * rate_out
+        ticks_in, ticks_out = tick // rate_in, tick // rate_out
+        interval = len(x) * ticks_in
+        last = interval // ticks_out
+        if last * ticks_out == interval:
+            last -= 1
+        # Every output sample at once: its input samples (zero outside the signal) times its phase's weights.
+        longest = max(len(w) for w in weights)
+        table = np.zeros((out_unit, longest), dtype=np.float32)
+        for i, w in enumerate(weights):
+            table[i, :len(w)] = w
+        n = np.arange(last + 1)
+        unit, wrapped = np.divmod(n, out_unit)
+        first = unit * in_unit + np.array(firsts)[wrapped]
+        index = first[:, None] + np.arange(longest)[None, :]
+        pad = longest + 64
+        padded = np.concatenate([np.zeros(pad, np.float32), x, np.zeros(pad, np.float32)])
+        return np.einsum("ij,ij->i", padded[index + pad], table[wrapped]).astype(np.float32)
+
+    def _greedy(logits, tokens):
+        out, prev = [], None
+        for i in logits.argmax(-1):
+            if i != prev and i != 0:
+                out.append(tokens[int(i)].replace("\u2581", " "))
+            prev = i
+        return out
+
+    def direct_sounds(audio):
+        x = _resample(audio.samples, audio.sample_rate)
+        o = knf.FbankOptions()
+        o.frame_opts.dither = 0
+        o.frame_opts.samp_freq = 16000
+        o.frame_opts.snip_edges = False
+        o.mel_opts.num_bins = 80
+        o.mel_opts.high_freq = -400
+        fb = knf.OnlineFbank(o)
+        fb.accept_waveform(16000, x.tolist())
+        fb.input_finished()
+        f = np.stack([fb.get_frame(i) for i in range(fb.num_frames_ready)])[None].astype(np.float32)
+        lp = ZIPA_DIRECT.run(None, {"x": f, "x_lens": np.array([f.shape[1]], dtype=np.int64)})[0][0]
+        return [t.strip() for t in _greedy(lp, ZIPA_TOKENS) if t.strip()]
+
+    def direct_text(audio):
+        x = _resample(audio.samples, audio.sample_rate)
+        if len(x) == 0:
+            return ""
+        mean = x.mean(dtype=np.float32)
+        var = max(float(((x - mean) ** 2).mean(dtype=np.float32)), 0.0)
+        x = ((x - mean) / np.float32(math.sqrt(var + 1e-5))).astype(np.float32)
+        logits = ASR_DIRECT.run(None, {"x": x[None]})[0][0]
+        return "".join(_greedy(logits, ASR_TOKENS)).strip()
 
 
 def variants(phrase, swap):
@@ -459,7 +576,7 @@ for lang, cfg in LANGS.items():
         def heard(audio):
             """What each recognizer hears in [audio]: (Omnilingual's words, ZIPA's sounds, the sounds
             of the reference voice saying those words, for the sound-alike check)."""
-            said = recognize(asr, audio).text
+            said = transcript(audio)
             return said, sounds(audio), sounds(ref_tts.generate(said, sid=0, speed=1.0)) if said.strip() else None
 
         other = sentences[(i + 1) % len(sentences)][0]

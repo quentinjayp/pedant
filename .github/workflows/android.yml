@@ -9,6 +9,10 @@ on:
         description: "ZIPA models for the scoring calibration, as a JSON list of names under anyspeech/ on Hugging Face"
         required: false
         default: '["zipa-large-crctc-ns-800k"]'
+      paths:
+        description: "How the calibration runs ZIPA and Omnilingual, as a JSON list: sherpa (sherpa-onnx, as the app grades now) and/or direct (ONNX Runtime directly, as the app's direct path)"
+        required: false
+        default: '["sherpa"]'
 
 permissions:
   contents: write
@@ -281,13 +285,15 @@ jobs:
   calibrate-scoring:
     # Scores real people's speech (FLEURS) against correct and wrong phrases, to set the pass marks.
     # Runs on manual dispatch, or on pushes whose commit message contains [calibrate].
-    # One run per ZIPA model (the app's, unless the dispatch names others), to compare them.
+    # One run per ZIPA model (the app's, unless the dispatch names others), to compare them, and per
+    # way of running the models (sherpa-onnx, unless the dispatch names "direct" too).
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[calibrate]')
-    name: calibrate-scoring (${{ matrix.zipa }})
+    name: calibrate-scoring (${{ matrix.zipa }}, ${{ matrix.path }})
     strategy:
       fail-fast: false
       matrix:
         zipa: ${{ fromJSON(inputs.zipa || '["zipa-large-crctc-ns-800k"]') }}
+        path: ${{ fromJSON(inputs.paths || '["sherpa"]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -320,4 +326,9 @@ jobs:
           # espeak-ng, for the expected sounds Piper is given (the "espeak" method).
           sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng >/dev/null
           pip install sherpa-onnx==1.13.8 panphon==0.22.2
+          # The direct path: ONNX Runtime 1.28 as on the phone, and the features' library at sherpa-onnx's version.
+          if [ "${{ matrix.path }}" = direct ]; then
+            pip install onnxruntime==1.28.0 kaldi-native-fbank==1.22.3
+            export PEDANT_DIRECT=1
+          fi
           python tools/calibrate_scoring.py models
