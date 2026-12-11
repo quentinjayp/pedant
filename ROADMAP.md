@@ -180,8 +180,8 @@ separate from the language level (see Levels and scenarios), and every mode work
     that users agree to by using the data, which may change at any time: they forbid reproducing or
     redistributing any of the data and analysing the interviewers' speech in the Spoken Dialogues,
     and don't limit use to research or mention models. The interviewers' speech isn't analysed in
-    producing the scorer. Downloads
-    need a password from its registration form, whose own terms aren't yet read.
+    producing the scorer. Downloads need a password from its registration form, whose own terms
+    aren't yet read.
   - **Testing only, by terms agreed on download:**
     - TalkBank's SLABank (SPLLOC for Spanish; LANGSNAP and the Dresden corpus for French; several
       other languages): CC BY-NC-SA 3.0 by default, but its ground rules say the data can't be included
