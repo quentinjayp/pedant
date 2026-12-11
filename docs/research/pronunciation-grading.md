@@ -186,12 +186,12 @@ espeak-ng covers all 25 languages. Beyond it, this is what I found for each lang
 | --- | --- | --- | --- | --- | --- |
 | cs | No lexicon found; XPF and Epitran rules | IPA | Not marked in the rules I read | None | XPF CC BY-NC-SA 4.0; Epitran MIT |
 | da | NST Danish: "all transcriptions have been done manually" ([Språkbanken](https://www.nb.no/sprakbanken/wp-json/wp/v2/language-resource/30827)) | SAMPA | Not stated on the page | 237,873 | CC0 |
-| de | MARY-TTS German dictionary, "manually created" ([paper](https://arxiv.org/pdf/1807.10311)); PHONOLEX is larger but paid ([BAS](https://www.bas.uni-muenchen.de/Bas/BasPHONOLEXeng.html)) | Not stated | Not stated | 26,231 | MARY-TTS dictionary not stated; PHONOLEX paid, no redistribution |
+| de | MARY-TTS German dictionary, "manually created" ([paper](https://arxiv.org/pdf/1807.10311)); PHONOLEX is larger but paid ([BAS](https://www.bas.uni-muenchen.de/Bas/BasPHONOLEXeng.html)) | Not stated | Not stated | 26,231 in the paper; the repository's de.txt has 36,324 lines ([repo](https://github.com/marytts/marytts-lexicon-de/tree/master/modules/de/lexicon)) | MARY-TTS: the repository holding the dictionary is LGPL-3.0 ([LICENSE](https://github.com/marytts/marytts-lexicon-de/blob/master/LICENSE)); PHONOLEX paid, no redistribution |
 | el | GreekLex 2: hand-written rules, 98% agreement with another lexicon on 24,627 words ([paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC5322960)) | IPA-style symbols | Yes, stressed syllable for each word | About 35,300 | Database not stated; the article is CC BY 4.0 |
 | en | CMUdict, made by CMU's Speech Group ([Wikipedia](https://en.wikipedia.org/wiki/CMU_Pronouncing_Dictionary)); an IPA copy is on [Zenodo](https://zenodo.org/records/7500805) | ARPAbet (IPA in the Zenodo copy) | Yes, 0, 1 or 2 on each vowel | 134,000+ | BSD-2-Clause; Zenodo copy MIT |
 | es | Santiago Spanish Lexicon, made for speech recognition; how it was made isn't stated ([OpenSLR](https://openslr.org/34/)) | Not stated | Not stated | 556 KB compressed | Apache-2.0 |
 | fi | prosodic1b, word list from the Institute for the Languages of Finland ([ipa-dict](https://github.com/open-dict-data/ipa-dict)) | IPA | Not checked | Not checked | GPL-2.0 |
-| fr | Lexique 3.83; how its transcriptions were made isn't stated in what I read ([dataset](https://huggingface.co/datasets/FrancophonIA/Lexique3/viewer/default/train), [pylexique](https://pylexique.readthedocs.io/en/stable/readme.html)) | Its own one-character code | None in the examples shown | 143,000 rows | CC BY-SA 4.0 per pylexique, scope unclear |
+| fr | Lexique 4.15 (3.83 before it); how its transcriptions were made isn't stated in what I read ([Lexique](https://www.lexique.org/), [dataset](https://huggingface.co/datasets/FrancophonIA/Lexique3/viewer/default/train), [pylexique](https://pylexique.readthedocs.io/en/stable/readme.html)) | Its own one-character code | None in the examples shown | About 190,000 word forms in 4.15; 143,000 rows in 3.83 | CC BY-SA 4.0: "Lexique est distribuée sous une licence CC BY-SA 4.0" ([Lexique](https://www.lexique.org/)) |
 | hi | No lexicon found; a rule-based letter-to-sound tool whose schwa deletion was 99.20% right on 14,460 words ([paper](https://arxiv.org/pdf/1705.02452)) | IPA | Yes, with syllable weight | None | GNU, version not stated |
 | hu | No lexicon found; XPF and Epitran rules | IPA | Not marked in the rules I read | None | XPF CC BY-NC-SA 4.0; Epitran MIT |
 | id | No lexicon found; Epitran, XPF (flagged compromised) | IPA | Not marked in the rules I read | None | Epitran MIT; XPF CC BY-NC-SA 4.0 |
@@ -202,7 +202,7 @@ espeak-ng covers all 25 languages. Beyond it, this is what I found for each lang
 | pt (Brazil) | Aeiouadô, São Paulo: hand-written rules plus a classifier, F1 0.98; word list from Portuguese Wikipedia ([NILC](https://sites.google.com/view/nilc-usp/aeiouad%C3%B4)) | X-SAMPA and IPA | Yes, with syllables | Not stated | CC BY 4.0 |
 | pt (Portugal) | pt-lex: about 1,000 entries checked by hand, the rest from a G2P with 53.8% word error rate; word list from Wikipedia ([repo](https://github.com/msamribeiro/pt-lex)) | Its own phone set | Not stated | Not stated | MIT, use unrestricted |
 | ro | RoLEX: MaRePhoR and RoSyllabiDict plus predictions, "thoroughly manually validated" ([repo](https://github.com/adrianastan/rolex)); MaRePhoR from the Scrabble word list and SpeechDat ([site](https://speech.utcluj.ro/marephor/)) | SAMPA (MaRePhoR) | RoLEX yes | RoLEX 330,866; MaRePhoR 72,375 | RoLEX not stated; MaRePhoR CC BY-NC 3.0 |
-| ru | RuLex: stress from Mueller's dictionary, grown by contributors ([repo](https://github.com/poretsky/rulex)); Koziev's stress list, CC0 per a plugin page, origin not confirmed ([plugin](https://community.obsidian.md/plugins/russian-rhymes)) | Spelling with stress | Yes | About 60,000 to start | RuLex GPL-2.0, LGPL-2.1; Koziev CC0 |
+| ru | RuLex: stress from Mueller's dictionary, grown by contributors ([repo](https://github.com/poretsky/rulex)); Koziev's stress list, CC0 ([repo](https://github.com/Koziev/NLP_Datasets)), built from Wiktionary and Wikipedia, with each lemma's stress carried to its forms ([README](https://github.com/Koziev/NLP_Datasets/tree/master/Stress)) | Spelling with stress | Yes | About 60,000 to start | RuLex GPL-2.0, LGPL-2.1; Koziev CC0 |
 | sk | No lexicon found; XPF (flagged compromised) | IPA | Not marked in the rules I read | None | CC BY-NC-SA 4.0 |
 | sl | OptiLEX, inflected forms of SSKJ2 headwords ([ZRC SAZU](https://omp.zrc-sazu.si/zalozba/catalog/book/2021)); Sloleks, with accents ([CJVT](https://www.cjvt.si/en/?p=2363)) | MRPA | OptiLEX not stated; Sloleks has accents | 698,357 | CC BY-SA 4.0 |
 | sr | No lexicon found; srLex has no pronunciations ([record](https://b2find.eudat.eu/dataset/aea68ca3-269b-54b4-a0fb-f7589fa96b1b)); Epitran | IPA | Not marked in the rules I read | None | Epitran MIT |
@@ -218,7 +218,7 @@ Checked against a list Quentin shared, which was found by web search alone:
 - **Confirmed:** NST Swedish and Norwegian are CC0, CMUdict is BSD with 0, 1 or 2 stress on vowels, NB Uttale marks secondary stress, and Aeiouadô is CC BY 4.0.
 - **Resolved:** NST Danish is CC0, and its transcriptions were all made by hand.
 - **Still not stated:** GreekLex 2's database licence (only the article is CC BY 4.0) and the lang-uk dictionary's licence. The lang-uk data comes from the Ukrainian Linguistic Information Fund's dictionaries.
-- **Differs:** PhonItalia's announcement limits it to non-commercial research. pt-lex is mostly G2P output, with about 1,000 entries checked by hand. Koziev's own accent model on Hugging Face is CC BY-NC-SA 4.0, and I couldn't confirm where the CC0 stress list comes from ([model](https://huggingface.co/inkoziev/accentuator/tree/main)).
+- **Differs:** PhonItalia's announcement limits it to non-commercial research. pt-lex is mostly G2P output, with about 1,000 entries checked by hand. Koziev's own accent model on Hugging Face is CC BY-NC-SA 4.0 ([model](https://huggingface.co/inkoziev/accentuator/tree/main)). The CC0 stress list is built from Wiktionary and Wikipedia ([README](https://github.com/Koziev/NLP_Datasets/tree/master/Stress)), so it isn't a source outside Wiktionary.
 - **New:** MARY-TTS (de), GreekLex 2 rules (el), Santiago (es), the Hindi rule tool, CGN (nl), RoLEX (ro), OptiLEX (sl), RuLex (ru).
 - **Not checked by me:** the list says stress is fixed by rule in fi, cs, sk, hu, pl and sw, and mostly so in tr and id.
 
@@ -251,7 +251,7 @@ Apart from the Korean corpus, all the learner-labelled data found is English.
 | ZIPA and MMS aligner | Doesn't fit | MMS uses romanised letters, not phones. |
 | ZIPA and Omnilingual | Same kind of model, different symbols | Both are CTC models with 20 ms frames, so their frames line up one to one ([Omnilingual paper](https://arxiv.org/pdf/2511.09690), [model card](https://huggingface.co/bezzam/omniasr-ctc-300m-v2)). ZIPA's probabilities are over sounds; Omnilingual's are over 9,812 characters, so they say how well the audio fits a spelling. Whether GOP works on them is what Pedant's "GOP on Omnilingual" test is for (grading-tests.md). Both need ONNX Runtime directly for the full probabilities; sherpa-onnx returns Omnilingual's text, tokens and timestamps ([sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/omnilingual-asr/models.html)). |
 | ZIPA and GOPT | Doesn't fit as released | GOPT was trained on Kaldi English phone features; it would need retraining on ZIPA's features and labelled data per language. |
-| ZIPA and stress | Not checked | I didn't check whether ZIPA's token list holds stress marks. Stress grading would need Phonemizer to keep espeak's. |
+| ZIPA and stress | Doesn't fit | ZIPA's 127 tokens include no stress or tone marks (the token list of zipa-large-crctc-ns-800k), so ZIPA's output never marks stress. Stress grading would need another measure, such as pitch, and Phonemizer to keep espeak's marks as the target. |
 | ZIPA and lexicons not built on Wiktionary | Needs conversion | NST and PHONOLEX are in SAMPA, Lexique in its own one-character code, and Sloleks and slovene\_g2p offer IPA or SAMPA. Each needs a mapping to ZIPA's symbols before it can be compared. |
 
 ### Timing
@@ -276,12 +276,13 @@ Apart from the Korean corpus, all the learner-labelled data found is English.
 | SwiftF0, Silero VAD, Epitran | MIT | Fit. |
 | MFA dictionaries | CC BY 4.0 | Built mostly from Wiktionary, which is CC BY-SA 4.0; the sources I read don't say how the two licences fit. |
 | Wiktionary | CC BY-SA 4.0 | Already a separate download. |
-| NST lexicons (da, no, sv), NB Uttale; Koziev stress list | CC0 | Fit, with no conditions (Koziev per a plugin page). |
+| NST lexicons (da, no, sv), NB Uttale; Koziev stress list | CC0 | Fit, with no conditions. Koziev's list is built from Wiktionary and Wikipedia. |
 | CMUdict | BSD-2-Clause | Fits, with credit. |
 | Aeiouadô | CC BY 4.0 | Fits, with credit. |
 | pt-lex | MIT | Fits. |
 | Santiago Spanish Lexicon | Apache-2.0 | Fits. |
-| Sloleks, OptiLEX | CC BY-SA 4.0 | Share-alike, like Wiktionary. |
+| Sloleks, OptiLEX, Lexique | CC BY-SA 4.0 | Share-alike, like Wiktionary. |
+| MARY-TTS German dictionary | LGPL-3.0 (its repository) | Fits GPL-3.0-or-later. |
 | XPF | CC BY-NC-SA 4.0 | Non-commercial, like ZIPA. |
 | MaRePhoR | CC BY-NC 3.0 | Non-commercial. |
 | PhonItalia | Creative Commons, non-commercial research | Non-commercial, and limited to research. |
@@ -289,7 +290,7 @@ Apart from the Korean corpus, all the learner-labelled data found is English.
 | PHONOLEX | Paid licence | No redistribution, so it can't ship with the app. |
 | speechocean762 | Apache-2.0 | Training allowed. |
 | L2-ARCTIC | CC BY-NC | Non-commercial. |
-| GreekLex 2, lang-uk stress dictionary, RoLEX, MARY-TTS German dictionary, CGN lexicon, Lexique (scope), POWSM, PhoneticXEUS, CharsiuG2P, MMS aligner, PESTO, Korean corpus, LUPo | Not checked or not stated | Needs checking before use. |
+| GreekLex 2, lang-uk stress dictionary, RoLEX, CGN lexicon, POWSM, PhoneticXEUS, CharsiuG2P, MMS aligner, PESTO, Korean corpus, LUPo | Not checked or not stated | Needs checking before use. |
 
 ### Memory and speed
 
@@ -424,8 +425,8 @@ Every approach above except 4 and 7 takes its reference from a transcript, so an
 - **Synthetic errors:** results on made-up errors overstate results on real ones (0.93–1.0 vs 0.70–0.75 AUC). Pedant's FLEURS tests use native speech with made-up errors.
 - **Intonation:** automatic scores agree with humans less than humans agree with each other.
 - **Learner data:** non-English learner labels exist only in the Korean corpus, whose licence isn't stated.
-- **Where pronunciations come from:** espeak-ng doesn't document a source for each language; Lexique's method and licence scope weren't stated in what I read; the Hindi lexicon's and LUPo's release couldn't be confirmed; MFA's CC BY 4.0 licence sits on CC BY-SA data without explanation.
-- **Lexicon details:** PhonItalia's paper says Creative Commons while its announcement says non-commercial research only; lang-uk's size is 2,931,496 in its README and 2.7M elsewhere; the Koziev list's origin and the licences of GreekLex 2, lang-uk, RoLEX, MARY-TTS's German dictionary and the CGN lexicon couldn't be confirmed; the Santiago lexicon's notation and method aren't described on its page.
+- **Where pronunciations come from:** espeak-ng doesn't document a source for each language; Lexique's method wasn't stated in what I read; the Hindi lexicon's and LUPo's release couldn't be confirmed; MFA's CC BY 4.0 licence sits on CC BY-SA data without explanation.
+- **Lexicon details:** PhonItalia's paper says Creative Commons while its announcement says non-commercial research only; lang-uk's size is 2,931,496 in its README and 2.7M elsewhere; the licences of GreekLex 2, lang-uk, RoLEX and the CGN lexicon couldn't be confirmed; MARY-TTS's German dictionary has 26,231 entries in its paper and 36,324 lines in its repository; the Santiago lexicon's notation and method aren't described on its page.
 - **Unverified claims:** a "17 MB engine" claims phone PCC 0.580 and sentence 0.710 without naming its benchmark ([dev.to](https://dev.to/fabiosuizu/17mb-vs-12gb-how-a-tiny-model-beats-human-experts-at-pronunciation-scoring-3jhm)); offline SDKs weren't verified.
 - **Not covered:** filled pauses and repetitions; a question versus statement classifier.
 - **Omnilingual:** no learner-speech results for the CTC models; the accent findings are for the 7B and LLM 3B models; what changed from v1 to v2 isn't documented; a paper on syllable tokenization for atypical speech ([arXiv 2612.12935](https://arxiv.org/html/2612.12935)) couldn't be read because of a fetch limit.
