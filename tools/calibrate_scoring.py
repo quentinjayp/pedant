@@ -301,7 +301,7 @@ def sounds(audio):
     return [t.strip() for t in recognize(zipa, Padded(audio)).tokens if t.strip()]
 
 
-def transcript(audio):
+def transcribe(audio):
     """What Omnilingual writes for [audio]."""
     return direct_text(audio) if DIRECT else recognize(asr, audio).text
 
@@ -576,7 +576,7 @@ for lang, cfg in LANGS.items():
         def heard(audio):
             """What each recognizer hears in [audio]: (Omnilingual's words, ZIPA's sounds, the sounds
             of the reference voice saying those words, for the sound-alike check)."""
-            said = transcript(audio)
+            said = transcribe(audio)
             return said, sounds(audio), sounds(ref_tts.generate(said, sid=0, speed=1.0)) if said.strip() else None
 
         other = sentences[(i + 1) % len(sentences)][0]
