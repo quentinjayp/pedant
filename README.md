@@ -4,6 +4,12 @@ Pedant is a free, offline language learning app for Android. You hold a conversa
 
 No data is collected, and all models are local.
 
+## Motivation
+
+Pedant asks whether small, purpose-made models, each doing one part of the job, can do computer-assisted pronunciation training on a phone, offline, in many languages. The pronunciation graders that document their methods run on servers and mostly grade English.
+
+It also asks what happens when a small scorer is trained on the outputs of several such models together: a recognizer that hears sounds, one that hears words, a pitch tracker and a voice, each with its own errors, combined by what the scorer learns rather than by fixed rules.
+
 ## Included
 
 - **LLM:** Gemma 4 E4B
