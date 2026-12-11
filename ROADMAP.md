@@ -227,6 +227,14 @@ The band setting (Basic or Independent) is built (see DECISIONS.md); each band's
   Gemma can do. The evals would gain a third engine, "an OpenAI-style server at this address", so
   the learner's own model is measured the same way as Gemma. The same setting could take a cloud
   provider's address and key, for learners without a capable computer.
+- **Investigate forking sherpa-onnx,** as a clean-up of running ZIPA and Omnilingual directly. A
+  small change to sherpa-onnx would return each model's scores for every frame, which it already
+  works out and discards, from the same run as the sounds and text it gives now, with its own audio
+  features. The app's own versions could then go: the feature port (Fbank.kt) and the native code
+  that calls ONNX Runtime (ort.c). It would also choose the ONNX Runtime version and leave out what
+  the app doesn't use. The cost: building sherpa-onnx for Android (the NDK, CMake, and its
+  downloaded dependencies: ONNX Runtime, espeak-ng, kaldi-native-fbank and others), kept as a
+  built library as the release AAR is now, and re-applying the change at each sherpa-onnx release.
 - **Investigate memory-mapping the speech models' weights,** for phones with less memory. The
   speech recognizer, ZIPA and Piper are loaded through sherpa-onnx, which gives ONNX Runtime the
   model's path; ONNX Runtime loads the weights into its own memory (the speech recognizer's alone
