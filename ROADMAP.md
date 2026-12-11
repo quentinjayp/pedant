@@ -132,6 +132,50 @@ separate from the language level (see Levels and scenarios), and every mode work
   run ZIPA's model with ONNX Runtime itself and compute the audio features sherpa-onnx computes now.
   It needs the expected sounds, so it applies to Repeat word and Repeat phrase, not to Free talk as
   it stands.
+- **Investigate training a scorer.** A small model that turns the recognizers' output into a grade,
+  as the pronunciation graders of Azure, ETS and Cambridge do, trained on recordings or texts graded
+  by people. Possibly two: one for pronunciation, from ZIPA's output, and one for grammar and level,
+  from transcripts. See [docs/research/pronunciation-grading.md](docs/research/pronunciation-grading.md).
+  - **Pronunciation scorer's inputs:** for each expected sound, its goodness of pronunciation, how
+    long it lasted and what the sound comparison found; Omnilingual's letter scores if "GOP on
+    Omnilingual" (docs/plans/grading-tests.md) shows they help. It needs ZIPA's scores for every
+    frame, so it depends on running ZIPA with ONNX Runtime (Investigate goodness of pronunciation).
+  - **Model:** logistic regression or a small network such as GOPT (27,000 parameters). It trains on
+    a computer's processor in minutes; running ZIPA over the training audio is the longer step.
+  - **Tested on real learners' errors,** not only made-up ones: detectors scored AUC 0.93–1.0 on
+    made-up errors and 0.70–0.75 on real ones (Korzekwa et al.).
+  - **Licences:** a scorer that ships in the app needs data whose licence allows sharing a model
+    trained on it. Data licensed for research only can be used to test a scorer, not to train one
+    that ships. Non-commercial licences (CC BY-NC) allow sharing it non-commercially.
+  - **Pronunciation data, English, with learners graded by people:**
+    - speechocean762: 5,000 read sentences from 250 learners, scored by five experts for each
+      sentence, word and sound; CC BY 4.0 on OpenSLR, Apache-2.0 on Hugging Face.
+    - L2-ARCTIC v5.0: 27 hours from 24 speakers of six first languages, with sound-level error labels
+      on 3,599 recordings; CC BY-NC 4.0.
+    - ICNALE Spoken Monologues: 4,400 one-minute recordings with transcripts and CEFR-linked bands
+      (A2, B1_1, B1_2, B2+); for judging the band too. Terms not yet read.
+  - **Native speech, all 25 languages:** FLEURS (CC BY 4.0, about 12 hours per language) and Common
+    Voice (CC0, with speakers' accents recorded), for made-up errors: an expected sound swapped, a word
+    changed. MSWC's one-second word clips are cut from Common Voice, so not a separate source.
+  - **Learner speech with levels, other languages** (found by a web search; audio, levels and
+    licences not yet checked): CEDEL2 and SPLLOC (Spanish), COPLE2 (Portuguese), ItalSerb (Italian),
+    LANGSNAP and the Dresden corpus (French), GeWiss (German, Polish), the Language Biographies corpus
+    (Czech, German), the Russian Learner Corpus, and SLABank on TalkBank (several languages).
+  - **Grammar and level from texts** (found by a web search; not yet checked):
+    - UniversalCEFR, a collection of CEFR-labelled datasets in one format, covering Czech, German,
+      English, Spanish, French, Hindi, Italian, Dutch, Portuguese and Russian; each part keeps its own
+      licence.
+    - MERLIN (Czech, German, Italian): learners' texts rated A1–C1 with error tags; said to be CC BY-SA
+      4.0.
+    - Falko (German), SweLL (Swedish), ASK (Norwegian), ICLFI (Finnish), KOST 2.0 (Slovenian, said to
+      be non-commercial), PoLKo (Polish), CzeSL (Czech), Kolipsi (German, Italian; said to forbid
+      redistribution).
+    - Transcripts only, English: Trinity Lancaster (exam grades B1–C2), NICT JLE (nine-level scores
+      and error tags), ICNALE Spoken Dialogues.
+    - Hubs to search: CLARIN's L2 learner corpora list, TalkBank's SLABank.
+  - **No learner data named in the search** for Danish, Greek, Indonesian, Romanian, Slovak, Serbian,
+    Swahili, Turkish and Ukrainian, which would have native speech only. Hungarian and Dutch appear
+    only in SLABank's language list, and Dutch and Hindi only as texts in UniversalCEFR.
 
 ## Levels and scenarios
 
