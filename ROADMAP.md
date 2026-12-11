@@ -150,11 +150,13 @@ separate from the language level (see Levels and scenarios), and every mode work
     what real errors look like, almost only in English. Whether what's learnt from English learners
     carries to the other languages is open.
   - **Tested on real learners' errors,** not only made-up ones.
-  - **Licences:** a scorer that ships in the app needs data whose licence allows sharing a model
-    trained on it. Non-commercial licences allow it for free, non-commercial Pedant. Data licensed for
-    research only, or with no derivatives or no redistribution, is kept to testing a scorer: whether a
-    trained model counts as adapted material under those licences isn't settled. Licences below were
-    found by web searches on 2026-12-11; each is to be confirmed on its own page before use.
+  - **Licences:** a scorer keeps no recognizable expression from the recordings or texts it's trained
+    on, only weights over features, so under Creative Commons licences it isn't adapted material, and
+    their NoDerivatives and ShareAlike conditions don't reach it; copying the data to train is allowed
+    by them (non-commercially, for NonCommercial ones). What limits a dataset is terms agreed when
+    downloading it, which bind whatever the scorer is: some forbid models or limit use to research,
+    and those datasets are kept to testing a scorer. Licences below were found by web searches on
+    2026-12-11; each is to be confirmed on its own page before use.
   - **Can train a scorer that ships:**
     - speechocean762 (English learners, 5,000 read sentences, scored by five experts for each
       sentence, word and sound): CC BY 4.0 on OpenSLR, Apache-2.0 on Hugging Face.
@@ -172,10 +174,10 @@ separate from the language level (see Levels and scenarios), and every mode work
   - **Licences that conflict:** Falko (German): CC BY 3.0 on its pages, but its licence agreement
     limits it to non-commercial, non-profit research. SweLL-gold (Swedish): its statistics are
     CC BY 4.0; its full texts need an application, under CLARIN terms that include no redistribution.
-  - **Testing only, as their terms stand:**
-    - ICNALE Spoken Monologues (English, 4,400 one-minute recordings with CEFR-linked bands A2,
-      B1_1, B1_2, B2+; also for judging the band): CC BY-NC-ND 3.0 in older papers; its current terms
-      of use, on its site, not yet read.
+  - **Usable if its current terms add nothing to its licence:** ICNALE Spoken Monologues (English,
+    4,400 one-minute recordings with CEFR-linked bands A2, B1_1, B1_2, B2+; also for judging the band):
+    CC BY-NC-ND 3.0 in older papers; its current terms of use, on its site, not yet read.
+  - **Testing only, by terms agreed on download:**
     - TalkBank's SLABank (SPLLOC for Spanish; LANGSNAP and the Dresden corpus for French; several
       other languages): CC BY-NC-SA 3.0 by default, but its ground rules say the data can't be included
       in models (written for commercial users) and can't be uploaded to AI services that keep it.
