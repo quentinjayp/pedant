@@ -179,8 +179,8 @@ separate from the language level (see Levels and scenarios), and every mode work
     site gives no Creative Commons licence now (older papers gave CC BY-NC-ND 3.0), but Terms of Use
     that users agree to by using the data, which may change at any time: they forbid reproducing or
     redistributing any of the data and analysing the interviewers' speech in the Spoken Dialogues,
-    and don't limit use to research or mention models. So only the speakers' own audio is used: the
-    monologues have no interviewer, and from the Spoken Dialogues only the learners' turns. Downloads
+    and don't limit use to research or mention models. The interviewers' speech isn't analysed in
+    producing the scorer. Downloads
     need a password from its registration form, whose own terms aren't yet read.
   - **Testing only, by terms agreed on download:**
     - TalkBank's SLABank (SPLLOC for Spanish; LANGSNAP and the Dresden corpus for French; several
