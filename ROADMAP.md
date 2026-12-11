@@ -174,9 +174,13 @@ separate from the language level (see Levels and scenarios), and every mode work
   - **Licences that conflict:** Falko (German): CC BY 3.0 on its pages, but its licence agreement
     limits it to non-commercial, non-profit research. SweLL-gold (Swedish): its statistics are
     CC BY 4.0; its full texts need an application, under CLARIN terms that include no redistribution.
-  - **Usable if its current terms add nothing to its licence:** ICNALE Spoken Monologues (English,
-    4,400 one-minute recordings with CEFR-linked bands A2, B1_1, B1_2, B2+; also for judging the band):
-    CC BY-NC-ND 3.0 in older papers; its current terms of use, on its site, not yet read.
+  - **Usable for a scorer by its current terms, for now:** ICNALE Spoken Monologues (English, 4,400
+    one-minute recordings with CEFR-linked bands A2, B1_1, B1_2, B2+; also for judging the band). Its
+    site gives no Creative Commons licence now (older papers gave CC BY-NC-ND 3.0), but Terms of Use
+    that users agree to by using the data, which may change at any time: they forbid reproducing or
+    redistributing any of the data and analysing the interviewers' speech in the Spoken Dialogues,
+    and don't limit use to research or mention models. Downloads need a password from its registration
+    form, whose own terms aren't yet read.
   - **Testing only, by terms agreed on download:**
     - TalkBank's SLABank (SPLLOC for Spanish; LANGSNAP and the Dresden corpus for French; several
       other languages): CC BY-NC-SA 3.0 by default, but its ground rules say the data can't be included
