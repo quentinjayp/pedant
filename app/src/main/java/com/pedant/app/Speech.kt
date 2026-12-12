@@ -32,9 +32,10 @@ const val SAMPLE_RATE = 16_000
 class Audio(val samples: FloatArray, val sampleRate: Int)
 
 /**
- * Records 16 kHz mono audio from the microphone, from a tap on a talk button until a second tap or
- * [SILENCE_SECONDS] without speech. Silero VAD (silero_vad.onnx, in the app's assets) tells speech
- * from silence; if it can't be loaded, only the second tap stops the recording.
+ * Records 16 kHz mono audio from the microphone, from a tap on a talk button until a second tap, a
+ * pause after speech ([END_PAUSE_MS]), or no speech at all at first ([START_WAIT_MS]). Silero VAD
+ * (silero_vad.onnx, in the app's assets) tells speech from silence; if it can't be loaded, only the
+ * second tap stops the recording.
  */
 class MicRecorder(private val assets: AssetManager) {
     @Volatile private var recording = false
@@ -43,8 +44,9 @@ class MicRecorder(private val assets: AssetManager) {
 
     /**
      * Starts recording on a thread of its own, where the microphone is set up. Once it's recording,
-     * [onListening] is called; [onSilence] is called once, after [SILENCE_SECONDS] with no speech
-     * since then or since the last speech. Both are called on the recording's thread.
+     * [onListening] is called; [onSilence] is called once, after [START_WAIT_MS] if no speech has been
+     * heard yet, or else [END_PAUSE_MS] after the speech detector last heard speech. Both are called
+     * on the recording's thread.
      */
     @SuppressLint("MissingPermission")
     fun start(onListening: () -> Unit, onSilence: () -> Unit) {
@@ -68,7 +70,8 @@ class MicRecorder(private val assets: AssetManager) {
                 record.startRecording()
                 Profile.end("Microphone: start", starting)
                 onListening()
-                var lastSpeech = System.nanoTime()
+                val started = System.nanoTime()
+                var lastSpeech = 0L
                 var silenceTold = false
                 while (recording) {
                     val n = record.read(chunk, 0, chunk.size)
@@ -79,7 +82,10 @@ class MicRecorder(private val assets: AssetManager) {
                         if (detector.isSpeechDetected()) lastSpeech = System.nanoTime()
                         // Only whether there's speech now matters, not the pieces it finds.
                         while (!detector.empty()) detector.pop()
-                        if (!silenceTold && System.nanoTime() - lastSpeech > SILENCE_SECONDS * 1_000_000_000L) {
+                        val now = System.nanoTime()
+                        val waited = if (lastSpeech == 0L) now - started > START_WAIT_MS * 1_000_000L
+                        else now - lastSpeech > END_PAUSE_MS * 1_000_000L
+                        if (!silenceTold && waited) {
                             silenceTold = true
                             onSilence()
                         }
@@ -125,8 +131,15 @@ class MicRecorder(private val assets: AssetManager) {
     }
 
     companion object {
-        /** How long without speech stops the recording, in seconds. */
-        const val SILENCE_SECONDS = 1
+        /** How long the microphone waits for speech to start before it stops, in milliseconds. */
+        const val START_WAIT_MS = 5_000L
+
+        /**
+         * How long after the learner stops speaking the recording stops, in milliseconds. It counts
+         * from when the speech detector last heard speech, which itself waits 0.25 s of silence
+         * (minSilenceDuration) before deciding speech is over.
+         */
+        const val END_PAUSE_MS = 250L
     }
 }
 
