@@ -143,6 +143,11 @@ separate from the language level (see Levels and scenarios), and every mode work
     not tuned on its own: the scorer learns how much it counts.
   - **Model:** logistic regression or a small network such as GOPT (27,000 parameters). It trains on
     a computer's processor in minutes; running ZIPA over the training audio is the longer step.
+  - **Where it runs:** on a desktop computer, with Claude Code there: the downloads are too large for
+    a cloud session's disk (FLEURS alone is 55 GB for the 25 languages, 15 GB for its dev and test
+    splits; L2-ARCTIC about 9 GB; ICNALE's monologues about 4–8 GB; Common Voice hundreds of GB, so
+    a sample of it). Each dataset is downloaded, run through the recognizers, and only its features
+    kept, in batches.
   - **Trained on a mix:** native speech (correct), native speech with made-up errors (an expected sound
     swapped, a word changed), English learner speech scored by experts, and learner data in other
     languages where a licence allows. Made-up errors cover every language, but detectors scored AUC
