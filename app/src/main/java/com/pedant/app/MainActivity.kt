@@ -3547,10 +3547,13 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
     val idle = vm.busy == Busy.Idle
     val exercise = (run.step as? LessonStep.Exercise)?.takeIf { vm.lessonAnswer == null && vm.lessonReady }
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = (vm.lessonChat.size - 1).coerceAtLeast(0))
-    // Follows the chat as it grows, to the "…" or the exercise below it.
+    // With tips turned off (Settings), the tip cards are left out.
+    val shown = vm.lessonChat.withIndex().filter { vm.tipsOn || it.value !is LessonLine.Tip }
+    // Follows the chat as it grows, to the "…"; an exercise goes to the top of the screen with the
+    // tutor's line asking it, so the chat above it, which may hold its answers, is out of sight.
     LaunchedEffect(vm.lessonChat.size, vm.lessonTyping, exercise) {
-        val last = listState.layoutInfo.totalItemsCount - 1
-        if (last >= 0) listState.animateScrollToItem(last)
+        val target = if (exercise != null) shown.size - 1 else listState.layoutInfo.totalItemsCount - 1
+        if (target >= 0) listState.animateScrollToItem(target)
     }
     AppScreen(
         header = {
@@ -3569,8 +3572,8 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
         },
         dock = { LessonDock(vm, run, idle) },
     ) {
-        // A question answered from memory can't be scrolled back to the phrases until it's answered.
-        val locked = run.step is LessonStep.Recall && !vm.recalled
+        // A question answered from memory, or an exercise, can't be scrolled back to the phrases until it's answered.
+        val locked = (run.step is LessonStep.Recall && !vm.recalled) || exercise != null
         Box(Modifier.fillMaxSize()) {
             LazyColumn(
                 state = listState,
@@ -3579,8 +3582,6 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 userScrollEnabled = !locked,
             ) {
-                // With tips turned off (Settings), the tip cards are left out.
-                val shown = vm.lessonChat.withIndex().filter { vm.tipsOn || it.value !is LessonLine.Tip }
                 items(shown, key = { it.index }) { (_, line) ->
                     LessonLineView(vm, line, idle)
                 }
@@ -3603,6 +3604,8 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
                     }
                 }
                 vm.lessonError?.let { item(key = "error") { PeachNotice(it) } }
+                // Room below an exercise, so its line can be scrolled to the top of the screen.
+                if (exercise != null) item(key = "room") { Spacer(Modifier.fillParentMaxHeight()) }
             }
             if (locked) {
                 Box(
