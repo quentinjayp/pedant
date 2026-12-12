@@ -126,7 +126,7 @@ class MicRecorder(private val assets: AssetManager) {
 
     companion object {
         /** How long without speech stops the recording, in seconds. */
-        const val SILENCE_SECONDS = 5
+        const val SILENCE_SECONDS = 2
     }
 }
 
