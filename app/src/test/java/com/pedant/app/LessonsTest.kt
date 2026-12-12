@@ -179,7 +179,7 @@ class LessonsTest {
     /** Every two-form phrase is written with the man's form first, so its labels say which is which. */
     @Test
     fun twoFormsAreLabelled() {
-        assertEquals(listOf("The speaker is a man", "The speaker is a woman"), LessonMaker.formLabels(listOf("Désolé.", "Désolée."), null))
+        assertEquals(listOf("The speaker is a man or boy", "The speaker is a woman or girl"), LessonMaker.formLabels(listOf("Désolé.", "Désolée."), null))
         assertEquals(listOf("When addressing a man", "When addressing a woman"), LessonMaker.formLabels(listOf("A pan?", "A pani?"), Register.Formal))
         assertEquals(null, LessonMaker.formLabels(listOf("Bonjour."), null))
     }

@@ -200,7 +200,7 @@ object LessonMaker {
     fun formLabels(forms: List<String>, register: Register?): List<String>? = when {
         forms.size != 2 -> null
         register == Register.Formal -> listOf("When addressing a man", "When addressing a woman")
-        else -> listOf("The speaker is a man", "The speaker is a woman")
+        else -> listOf("The speaker is a man or boy", "The speaker is a woman or girl")
     }
 
     /**
