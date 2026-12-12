@@ -281,6 +281,9 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
     words, ZIPA's sounds and the sound-alike check), and is right if it's right for any of them, so a
     phrase Omnilingual misspells still counts when it sounded right. Only if none passes is it
     matched in writing to the closest phrase taught, and failing that judged by Gemma.
+  - **The answer shows as a try at a phrase does** (each word right or wrong, ZIPA's sounds below),
+    never as the speech recognizer's raw text: an answer that matched nothing is shown against the
+    taught phrase it came closest to in sound, marked wrong.
   - **Prompts never give the English words to say,** so they aren't said in English: a task or a
     situation ("Greet someone", "Someone is leaving. What do you say?"), numbers as digits ("Say the
     number 7"), and the tutor names the language ("From memory now, in French.").

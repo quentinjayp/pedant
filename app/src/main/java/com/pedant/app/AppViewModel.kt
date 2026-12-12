@@ -3497,8 +3497,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     ?: checkHeard(p, expectedSounds(p, wordAudio(p)), transcript, sounds, transcriptSounds)).also { zipa?.releaseIfGrown() }
             }
         }
-        lessonChat += if (result != null) {
-            LessonLine.Tried(ChatItem.Attempt(transcript, heardText(result), result, phrase))
+        // Shown as a try at a phrase is, never as the speech recognizer's raw text: when nothing was
+        // matched, graded against the taught answer that came closest in sound.
+        val shownTry = if (phrase != null && result != null) phrase to result else graded.maxByOrNull { it.second.soundScore }
+        lessonChat += if (shownTry != null) {
+            LessonLine.Tried(ChatItem.Attempt(transcript, heardText(shownTry.second), shownTry.second, shownTry.first))
         } else {
             LessonLine.Said(transcript)
         }
