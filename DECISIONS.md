@@ -296,9 +296,10 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
   - **Content only they know** (their name, age, where they're from) is translated by Gemma in the
     lesson, from what they say about themselves in their own language, as Repeat word does.
   - **Fixed phrases with a form for each gender** in a gendered language (languages.json's gendered),
-    like "enchanté / enchantée" or "je suis fatigué / fatiguée", are written ahead: both forms are
-    shown, with a note that either can be said, and whichever the learner says is graded. The app
-    doesn't ask their gender.
+    like "enchanté / enchantée" or "je suis fatigué / fatiguée", are written ahead, the man's form
+    first: both forms are shown, each labelled ("The speaker is a man", "The speaker is a woman"),
+    with a note that either counts, and whichever the learner says is graded. The app doesn't ask
+    their gender.
   - Either form counts, in a lesson or a quiz.
 - **No review schedule** to track: the quizzes show what hasn't stuck.
 - **Inspired by the research, written fresh:** the topics, their order and the way lessons run come
@@ -315,7 +316,8 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
     Serbian is in Latin script; prices are in the language's own currency, at the same amounts
     (Indonesian and Swahili in thousands, having no cents); Swahili tells the time in Swahili time
     ("saa tisa" for three o'clock). Polish's formal "you" is "pan" or "pani" by who's spoken to, so
-    its formal phrases have both forms, shown as a gendered phrase's are.
+    its formal phrases have both forms, shown as a gendered phrase's are, labelled "When addressing a
+    man" and "When addressing a woman".
   - **A phrase said to someone,** in a language with a formal "you", is taught twice: casual, then
     formal, each with its label.
   - **Meanings** are the same phrase in the learner's own language (Settings), from that language's

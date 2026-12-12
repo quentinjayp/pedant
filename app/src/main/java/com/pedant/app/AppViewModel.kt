@@ -3305,7 +3305,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 Register.Casual -> LessonLine.Tip("Casual: to friends, family and children.")
                 null -> null
             },
-            if (forms.size > 1) LessonLine.Tip("Two forms: say either one.") else null,
+            LessonMaker.formLabels(forms, item.register)?.let { (first, second) ->
+                LessonLine.Tip("Two forms. First: ${first.replaceFirstChar { it.lowercase() }}. Second: ${second.replaceFirstChar { it.lowercase() }}. Either one counts.")
+            } ?: if (forms.size > 1) LessonLine.Tip("Two forms: say either one.") else null,
         )
         val first = listOf(LessonLine.Tutor(intro)) + notes + LessonLine.Phrase(forms, ipa, item.register)
         if (run.lesson.tour) {

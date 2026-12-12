@@ -193,6 +193,17 @@ sealed interface LessonStep {
 object LessonMaker {
 
     /**
+     * What tells a two-form phrase's forms apart, in order: who says it, in a gendered language (the
+     * man's form first, as the phrases are written), or, for a formal phrase, who it's said to
+     * (Polish's "pan" / "pani"). Null for a phrase with one form.
+     */
+    fun formLabels(forms: List<String>, register: Register?): List<String>? = when {
+        forms.size != 2 -> null
+        register == Register.Formal -> listOf("When addressing a man", "When addressing a woman")
+        else -> listOf("The speaker is a man", "The speaker is a woman")
+    }
+
+    /**
      * [lesson]'s phrases for [lang] ([texts]), with their meanings from [own] (the English source if
      * the own language has no phrases): a phrase said to someone, in a language with a formal "you",
      * once for each register, casual first. Phrases that are the same in [lang] (French "Bonjour"

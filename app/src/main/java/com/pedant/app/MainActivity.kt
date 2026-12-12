@@ -3715,7 +3715,9 @@ private fun PhraseCard(vm: AppViewModel, line: LessonLine.Phrase, idle: Boolean)
                 if (line.forms.size > 1) Tag("Two forms", Pastel.PinkContainer, Pastel.PinkDark)
             }
         }
+        val labels = LessonMaker.formLabels(line.forms, line.register)
         line.forms.forEachIndexed { i, form ->
+            labels?.getOrNull(i)?.let { Text(it, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Pastel.PinkDark) }
             TappableText(
                 form,
                 fontSize = 26.sp,
