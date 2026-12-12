@@ -277,12 +277,19 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
 - **Quizzes are free recall:** a prompt ("Give me a greeting"), answered from memory and graded on
   pronunciation. Any answer that does the task counts, however rare or casual; Gemma judges answers
   that aren't among the phrases taught.
+  - **What was said is graded against each phrase taught** as a try at a phrase is (Omnilingual's
+    words, ZIPA's sounds and the sound-alike check), and is right if it's right for any of them, so a
+    phrase Omnilingual misspells still counts when it sounded right. Only if none passes is it
+    matched in writing to the closest phrase taught, and failing that judged by Gemma.
   - **Prompts never give the English words to say,** so they aren't said in English: a task or a
     situation ("Greet someone", "Someone is leaving. What do you say?"), numbers as digits ("Say the
     number 7"), and the tutor names the language ("From memory now, in French.").
   - **The lesson's chat can't be scrolled** while a question is waiting for its answer, so the phrases
     above can't be looked at; it can again once the question is answered, right or wrong. Lines
     already on screen stay shown. A small padlock at the top of the chat shows while it's locked.
+  - **An exercise** (choose, put in order, match the pairs) is locked the same way, and shown at the
+    top of the screen with the tutor's line asking it, so the chat above it, which may hold its
+    answers, is out of sight.
 - **Formal and informal** are taught and quizzed only for a language with a formal "you"
   (languages.json's formal).
 - **Personal statements,** about the learners themselves:

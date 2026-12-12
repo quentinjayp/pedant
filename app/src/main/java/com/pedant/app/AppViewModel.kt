@@ -3459,7 +3459,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * A quiz answer: graded against the taught phrase it's closest to, if it's one of them; else
+     * A quiz answer: graded against each taught phrase as a try at a phrase is, and right if it's
+     * right for any; else graded against the taught phrase closest in writing, if one is close; else
      * Gemma judges whether it does the task, and if it does, it's graded against what was heard.
      * Not right: a phrase that would have done it is shown and said, and it's asked again at the
      * end of the lesson (once).
@@ -3475,15 +3476,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         val answers = recall.answers + recall.prompt.answers.mapNotNull { ownPhrases[it] }
-        val taught = LessonMaker.closest(transcript, answers)
+        // Graded against each taught answer as a try at a phrase is (Omnilingual's words, ZIPA's sounds,
+        // the sound-alike check), so a word Omnilingual misspells still counts when it sounded right.
+        val transcriptSounds = lazy { soundsOf(transcript) }
+        val graded = withContext(Dispatchers.Default) {
+            answers.filter { '…' !in it }.distinct().map { a -> a to checkHeard(a, expectedSounds(a, wordAudio(a)), transcript, sounds, transcriptSounds) }
+        }
+        val passed = graded.firstOrNull { it.second.passed }
+        // Else the taught answer closest in writing, if one is close; else Gemma judges whether it does the task.
+        val taught = passed?.first ?: LessonMaker.closest(transcript, answers)
         val phrase = taught ?: run {
             step("The tutor is checking your answer…")
             transcript.takeIf { LessonMaker.judged(checkNotNull(tutor).judgeLessonAnswer(lang, own, recall.prompt.prompt, transcript)) }
         }
-        val result = phrase?.let {
+        val result = phrase?.let { p ->
             withContext(Dispatchers.Default) {
-                val words = expectedSounds(it, wordAudio(it))
-                checkHeard(it, words, transcript, sounds, lazy { soundsOf(transcript) }).also { zipa?.releaseIfGrown() }
+                (graded.firstOrNull { it.first == p }?.second
+                    ?: checkHeard(p, expectedSounds(p, wordAudio(p)), transcript, sounds, transcriptSounds)).also { zipa?.releaseIfGrown() }
             }
         }
         lessonChat += if (result != null) {
