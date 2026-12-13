@@ -72,11 +72,12 @@ class Tutor(context: Context, modelFile: File) {
     /**
      * Starts a new conversation. [earlier] (a saved opening, or a conversation being continued) is
      * given to Gemma as already said: as much of the most recent part as fits. [mood] is Gemma's
-     * mood in it, if it has one (see [Instructions.moods]).
+     * mood in it, if it has one (see [Instructions.moods]), and [twist] what goes wrong in it, if
+     * anything (see [Scenario.drawTwist]).
      */
     fun startConversation(
         language: Language, scenario: Scenario, own: Language, band: Band,
-        earlier: List<Turn> = emptyList(), mood: String? = null,
+        earlier: List<Turn> = emptyList(), mood: String? = null, twist: String? = null,
     ) {
         this.own = own
         this.band = band
@@ -94,7 +95,7 @@ class Tutor(context: Context, modelFile: File) {
         conversation = Profile.section("Gemma: read the conversation's instructions") {
             engine.createConversation(
                 ConversationConfig(
-                    systemInstruction = Contents.of(Instructions.system(language, scenario, own, band, mood)),
+                    systemInstruction = Contents.of(Instructions.system(language, scenario, own, band, mood, twist)),
                     initialMessages = kept.map { if (it.fromLearner) Message.user(it.text) else Message.model(it.text) },
                     samplerConfig = SamplerConfig(topK = 40, topP = 0.95, temperature = 0.7),
                     prefillPrefaceOnInit = true,

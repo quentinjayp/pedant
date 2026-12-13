@@ -107,6 +107,9 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - The moods in the app are the ones that showed in most test conversations, at both levels, in a role and in About You. Moods that showed only in a role, or barely, were left out.
   - Moods that make Gemma gloomy, tired enough to wrap up, nitpicky (correcting the learner's French) or flirtatious are kept: these happen in real conversations.
 - **Stage directions:** text in brackets in Gemma's reply ("(soupir)", "[Il sourit]") is removed before the reply is shown, spoken or kept in the conversation. Some moods made Gemma write them, and the voice would read them out.
+- **Twists at Independent:** each new conversation at Independent gets something that goes wrong ("there are no tow trucks free for four hours"), drawn at random by the app from the scenario's twists in scenarios.json, with no twist as one more outcome. None at Basic.
+  - It's part of Gemma's role, and Gemma brings it up when it fits. Tested with Gemma as a note on a set turn: delivered on that turn, but forced in where the conversation hadn't got there (a card declined before any payment).
+  - The learner isn't shown it. A continued conversation keeps it. Openings stay twist-free, as with the mood.
 - **No "friendly tutor" line:** Gemma's instructions no longer begin "You are a friendly {language} tutor running a speaking drill". Tested with Gemma, the line evened out its tone and moods showed more strongly without it.
 - **Gemma's memory:** the main conversation holds only the language being learned. Translations are separate one-off steps, made when needed.
 - **Your own line:** while its phrase is being practised, it can be edited or deleted from its three-dot menu (no long press).

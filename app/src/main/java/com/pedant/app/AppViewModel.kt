@@ -182,6 +182,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      */
     var mood: String? = null
         private set
+    /**
+     * What goes wrong in the conversation, as Gemma is told (see [Scenario.drawTwist]): drawn at
+     * random for a new one at Independent, and the saved one's when continuing. Not shown.
+     */
+    private var twist: String? = null
     /** Formal or casual: what Gemma is told with each phrase and translation, so a change applies to the next one. */
     var register by mutableStateOf(Register.Formal)
 
@@ -788,6 +793,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (!lang.formal) register = Register.Formal
         scenario = chosenScenario()
         mood = Instructions.drawMood(scenario, Random.Default)
+        twist = scenario.drawTwist(band, Random.Default)
         startSession(lang, resume = null)
     }
 
@@ -822,6 +828,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
         scenario = saved.scenario
         mood = saved.mood
+        twist = saved.twist
         register = saved.register
         band = saved.band
         startSession(lang, resume = saved)
@@ -858,6 +865,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             languageCode = lang.code,
             scenario = scenario,
             mood = mood,
+            twist = twist,
             register = register,
             band = band,
             chat = chat.toList(),
@@ -961,10 +969,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                                 is Start.Fresh -> emptyList()
                             }
                             showTutorStep("The tutor is reading the conversation…")
-                            // A fresh opening is written without the mood, as the saved ones were: the
-                            // mood comes in once it's written (below).
-                            val moodNow = mood.takeIf { start !is Start.Fresh }
-                            checkNotNull(tutor).startConversation(lang, scenario, own, band, earlier, moodNow)
+                            // A fresh opening is written without the mood or twist, as the saved ones
+                            // were: they come in once it's written (below).
+                            val fresh = start is Start.Fresh
+                            checkNotNull(tutor).startConversation(
+                                lang, scenario, own, band, earlier, mood.takeIf { !fresh }, twist.takeIf { !fresh },
+                            )
                             diagnostics.log("Gemma ready for the ${lang.englishName} session")
                             // While the saved opening plays. A fresh one is written first (below).
                             if (start !is Start.Fresh) {
@@ -1019,10 +1029,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                             }
                             is Start.Fresh -> {
                                 gemmaReady.await()
-                                runTurn(Instructions.start(register), saveOpening = start.key to voice, then = mood?.let { m ->
+                                runTurn(Instructions.start(register), saveOpening = start.key to voice, then = if (mood == null && twist == null) null else {
                                     suspend {
                                         val t = checkNotNull(tutor)
-                                        t.startConversation(lang, scenario, own, band, t.history, m)
+                                        t.startConversation(lang, scenario, own, band, t.history, mood, twist)
                                     }
                                 })
                                 // Without holding up the learner's first tap.
@@ -2178,7 +2188,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * translation of the reply, which isn't kept in Gemma's conversation memory.
      * [saveOpening] (key, voice) saves the answer and its audio as the opening for those choices (the
      * answer alone with no voice). In Text only nothing is said. [then] is done before the learner
-     * can go on (a fresh opening's conversation read again with Gemma's mood).
+     * can go on (a fresh opening's conversation read again with Gemma's mood and twist).
      */
     private suspend fun runTurn(
         message: String,
@@ -2600,6 +2610,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             own = LANGUAGES.firstOrNull { it.code == saved.ownCode } ?: ownSetting
             scenario = saved.scenario
             mood = saved.mood
+            twist = saved.twist
             register = saved.register
             if (language != lang) {
                 openDictionary(lang)

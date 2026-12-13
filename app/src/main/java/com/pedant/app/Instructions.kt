@@ -52,10 +52,10 @@ object Instructions {
 
     /**
      * What Gemma is told for a conversation: the learning instructions at [band], then how to open
-     * it, then its [mood], if it has one.
+     * it (with its role, and the [twist] in that role, if it has one), then its [mood], if it has one.
      */
-    fun system(language: Language, scenario: Scenario, own: Language, band: Band, mood: String? = null): String {
-        val role = scenario.role
+    fun system(language: Language, scenario: Scenario, own: Language, band: Band, mood: String? = null, twist: String? = null): String {
+        val role = scenario.role?.let { r -> twist?.let { "$r " + json.getString("twist").replace("{twist}", it) } ?: r }
         val setting = scenario.setting(language)
         val opening = when {
             role == null -> text("openDefault", language, own)

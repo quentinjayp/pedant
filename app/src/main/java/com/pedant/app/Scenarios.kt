@@ -3,6 +3,7 @@ package com.pedant.app
 import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
+import kotlin.random.Random
 
 /** How formally Gemma speaks and translates: chosen for each conversation, changeable at any time. */
 enum class Register(val title: String) {
@@ -87,9 +88,18 @@ data class Scenario(
     /** What the learner does, on the card. */
     val prompts: List<String> = emptyList(),
     private val settings: Map<String, String> = emptyMap(),
+    /** Things that can go wrong, for Gemma's role at Independent (see [drawTwist]). Not shown to the learner. */
+    val twists: List<String> = emptyList(),
 ) {
     /** Where the scene takes place in [language], somewhere the language is spoken; null if it has none. */
     fun setting(language: Language): String? = settings[language.code]
+
+    /**
+     * Something that goes wrong in a new conversation at [band], drawn by [random] from [twists],
+     * with no twist as one more outcome; always none below Independent.
+     */
+    fun drawTwist(band: Band, random: Random): String? =
+        if (band != Band.Independent || twists.isEmpty()) null else (twists + null).random(random)
 
     companion object {
         val None = Scenario("none", "No Scenario", Band.entries.toSet(), "Talk about whatever you like.", role = null)
@@ -107,6 +117,7 @@ data class Scenario(
                 role = o.getString("role"),
                 prompts = o.optJSONArray("prompts").strings(),
                 settings = o.optJSONObject("settings")?.let { m -> m.keys().asSequence().associateWith(m::getString) }.orEmpty(),
+                twists = o.optJSONArray("twists").strings(),
             )
             fun list(name: String, offered: Boolean) = json.optJSONArray(name)?.objects().orEmpty().map { read(it, offered) }
             all = list("scenarios", offered = true) + list("retired", offered = false)
