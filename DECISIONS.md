@@ -103,6 +103,9 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
 - **Gemma's mood:** each new conversation in a scenario gets a mood, drawn at random by the app (not by Gemma) from instructions.json's moods. No Scenario has none. A continued conversation keeps its mood.
   - The openings stay mood-free: the mood shows from Gemma's first reply. An opening Gemma writes on the phone is written without the mood, then the conversation is read again with it.
   - Moods are written as extremes: tested with Gemma, mild ones ("you're tired; you've had a long day") barely changed its replies.
+  - The moods in the app are the ones that showed in most test conversations, at both levels, in a role and in About You. Moods that showed only in a role, or barely, were left out.
+  - Moods that make Gemma gloomy, tired enough to wrap up, nitpicky (correcting the learner's French) or flirtatious are kept: these happen in real conversations.
+- **Stage directions:** text in brackets in Gemma's reply ("(soupir)", "[Il sourit]") is removed before the reply is shown, spoken or kept in the conversation. Some moods made Gemma write them, and the voice would read them out.
 - **No "friendly tutor" line:** Gemma's instructions no longer begin "You are a friendly {language} tutor running a speaking drill". Tested with Gemma, the line evened out its tone and moods showed more strongly without it.
 - **Gemma's memory:** the main conversation holds only the language being learned. Translations are separate one-off steps, made when needed.
 - **Your own line:** while its phrase is being practised, it can be edited or deleted from its three-dot menu (no long press).

@@ -409,7 +409,20 @@ class Tutor(context: Context, modelFile: File) {
         fun parseTranslation(raw: String): String? =
             parse(raw).translation ?: raw.trim().replace(LOOSE_LABEL, "").trim().ifEmpty { null }
 
-        /** Splits the raw answer into its labelled parts. Works on partial (streaming) text too. */
+        /**
+         * Text in brackets, with the space before it: Gemma's stage directions ("(soupir)",
+         * "[Il sourit]"), which the voice would read out. One still open at the end counts too, so
+         * a reply being written doesn't show it before it closes.
+         */
+        private val STAGE_DIRECTION = Regex("\\s*(\\([^()]*(\\)|$)|\\[[^\\[\\]]*(]|$))")
+
+        /** [reply] without stage directions. */
+        private fun withoutStageDirections(reply: String): String = reply.replace(STAGE_DIRECTION, "").trim()
+
+        /**
+         * Splits the raw answer into its labelled parts, the reply without stage directions. Works
+         * on partial (streaming) text too.
+         */
         fun parse(raw: String): TutorTurn {
             val found = LABELS.mapNotNull { label -> raw.indexOf(label).takeIf { it >= 0 }?.let { label to it } }
                 .sortedBy { it.second }
@@ -421,7 +434,7 @@ class Tutor(context: Context, modelFile: File) {
                 return raw.substring(start, end).trim()
             }
             return TutorTurn(
-                reply = part("REPLY:") ?: "",
+                reply = withoutStageDirections(part("REPLY:") ?: ""),
                 translation = part("TRANSLATION:")?.ifEmpty { null },
                 say = part("SAY:")?.ifEmpty { null },
             )
