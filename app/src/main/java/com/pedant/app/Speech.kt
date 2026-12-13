@@ -137,9 +137,9 @@ class MicRecorder(private val assets: AssetManager) {
         /**
          * How long after the learner stops speaking the recording stops, in milliseconds. It counts
          * from when the speech detector last heard speech, which itself waits 0.25 s of silence
-         * (minSilenceDuration) before deciding speech is over.
+         * (minSilenceDuration) before deciding speech is over: 1.5 s in all.
          */
-        const val END_PAUSE_MS = 750L
+        const val END_PAUSE_MS = 1_250L
     }
 }
 
