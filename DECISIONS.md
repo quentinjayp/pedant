@@ -100,6 +100,10 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - Each opens with the same line every time. For English speakers the openings ship with the app (written by Claude); for other own languages Gemma writes one on the phone the first time and it's saved.
   - The five scenarios from before the bands (recommendations, coffee, first date, bus stop, airport) are retired, kept so a conversation saved with one can be continued.
   - Gemma's own limits apply to content; no extra restrictions are added.
+- **Gemma's mood:** each new conversation in a scenario gets a mood, drawn at random by the app (not by Gemma) from instructions.json's moods. No Scenario has none. A continued conversation keeps its mood.
+  - The openings stay mood-free: the mood shows from Gemma's first reply. An opening Gemma writes on the phone is written without the mood, then the conversation is read again with it.
+  - Moods are written as extremes: tested with Gemma, mild ones ("you're tired; you've had a long day") barely changed its replies.
+- **No "friendly tutor" line:** Gemma's instructions no longer begin "You are a friendly {language} tutor running a speaking drill". Tested with Gemma, the line evened out its tone and moods showed more strongly without it.
 - **Gemma's memory:** the main conversation holds only the language being learned. Translations are separate one-off steps, made when needed.
 - **Your own line:** while its phrase is being practised, it can be edited or deleted from its three-dot menu (no long press).
 - **Tutor's note on expressions:** removed for now, for the memory it used; on the roadmap.

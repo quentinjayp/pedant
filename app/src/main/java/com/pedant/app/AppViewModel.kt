@@ -36,6 +36,7 @@ import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.roundToInt
+import kotlin.random.Random
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicReference
 
@@ -175,6 +176,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
     /** The conversation's scenario: chosen in New conversation (see [scenarioChoice]), or the saved one's. */
     var scenario by mutableStateOf(Scenario.None)
+    /**
+     * Gemma's mood in the conversation (one of [Instructions.moods]): drawn at random for a new one
+     * in a scenario, none in No Scenario, and the saved one's when continuing.
+     */
+    var mood: String? = null
+        private set
     /** Formal or casual: what Gemma is told with each phrase and translation, so a change applies to the next one. */
     var register by mutableStateOf(Register.Formal)
 
@@ -780,6 +787,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // A language with no formal "you" in use (English, Swedish) is held in the formal register.
         if (!lang.formal) register = Register.Formal
         scenario = chosenScenario()
+        mood = Instructions.drawMood(scenario, Random.Default)
         startSession(lang, resume = null)
     }
 
@@ -813,6 +821,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         scenario = saved.scenario
+        mood = saved.mood
         register = saved.register
         band = saved.band
         startSession(lang, resume = saved)
@@ -848,6 +857,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         return SavedConversation(
             languageCode = lang.code,
             scenario = scenario,
+            mood = mood,
             register = register,
             band = band,
             chat = chat.toList(),
@@ -951,7 +961,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                                 is Start.Fresh -> emptyList()
                             }
                             showTutorStep("The tutor is reading the conversation…")
-                            checkNotNull(tutor).startConversation(lang, scenario, own, band, earlier)
+                            // A fresh opening is written without the mood, as the saved ones were: the
+                            // mood comes in once it's written (below).
+                            val moodNow = mood.takeIf { start !is Start.Fresh }
+                            checkNotNull(tutor).startConversation(lang, scenario, own, band, earlier, moodNow)
                             diagnostics.log("Gemma ready for the ${lang.englishName} session")
                             // While the saved opening plays. A fresh one is written first (below).
                             if (start !is Start.Fresh) {
@@ -1006,7 +1019,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                             }
                             is Start.Fresh -> {
                                 gemmaReady.await()
-                                runTurn(Instructions.start(register), saveOpening = start.key to voice)
+                                runTurn(Instructions.start(register), saveOpening = start.key to voice, then = mood?.let { m ->
+                                    suspend {
+                                        val t = checkNotNull(tutor)
+                                        t.startConversation(lang, scenario, own, band, t.history, m)
+                                    }
+                                })
                                 // Without holding up the learner's first tap.
                                 conversationScope.launch(Dispatchers.Default) { prepareTranslation(lang) }
                             }
@@ -2159,11 +2177,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * still being written. Then, as its own step written while the reply plays, the English
      * translation of the reply, which isn't kept in Gemma's conversation memory.
      * [saveOpening] (key, voice) saves the answer and its audio as the opening for those choices (the
-     * answer alone with no voice). In Text only nothing is said.
+     * answer alone with no voice). In Text only nothing is said. [then] is done before the learner
+     * can go on (a fresh opening's conversation read again with Gemma's mood).
      */
     private suspend fun runTurn(
         message: String,
         saveOpening: Pair<String, String?>? = null,
+        then: (suspend () -> Unit)? = null,
     ): Unit = Profile.section("Turn: Gemma's reply") {
         busy = Busy.Thinking
         step("The tutor is reading…")
@@ -2256,6 +2276,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 openings.save(saveOpening.first, Opening(reply, english))
                 // The sentences' audio, joined into one.
                 saveOpening.second?.takeIf { spoken.isNotEmpty() }?.let { openings.saveAudio(saveOpening.first, it, checkNotNull(joined(spoken))) }
+            }
+            if (then != null) {
+                busy = Busy.Starting
+                step("The tutor is reading the conversation…")
+                withContext(Dispatchers.Default) { then() }
             }
         } catch (e: CancellationException) {
             throw e
@@ -2574,6 +2599,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             quizMeanings.clear()
             own = LANGUAGES.firstOrNull { it.code == saved.ownCode } ?: ownSetting
             scenario = saved.scenario
+            mood = saved.mood
             register = saved.register
             if (language != lang) {
                 openDictionary(lang)

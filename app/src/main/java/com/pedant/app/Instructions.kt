@@ -2,6 +2,7 @@ package com.pedant.app
 
 import android.content.Context
 import org.json.JSONObject
+import kotlin.random.Random
 
 /**
  * Gemma's instructions, from assets/instructions.json (also read by the evals, tools/evals.py).
@@ -35,8 +36,21 @@ object Instructions {
     fun said(phrase: String, register: Register) =
         json.getString("said").replace("{register}", register.name.lowercase()).replace("{phrase}", phrase)
 
-    /** What Gemma is told for a conversation: the learning instructions at [band], then how to open it. */
-    fun system(language: Language, scenario: Scenario, own: Language, band: Band): String {
+    /** The moods Gemma can be given in a scenario, by name: see [mood]. */
+    val moods: List<String> get() = json.getJSONObject("moods").keys().asSequence().toList()
+
+    /** A mood for a new conversation in [scenario], drawn by [random]; none in No Scenario. */
+    fun drawMood(scenario: Scenario, random: Random): String? = if (scenario.role == null) null else moods.randomOrNull(random)
+
+    /** What Gemma is told of [mood] (one of [moods]); null for one no longer listed. */
+    fun mood(mood: String): String? =
+        json.getJSONObject("moods").optString(mood).takeIf { it.isNotEmpty() }?.let { json.getString("mood").replace("{mood}", it) }
+
+    /**
+     * What Gemma is told for a conversation: the learning instructions at [band], then how to open
+     * it, then its [mood], if it has one.
+     */
+    fun system(language: Language, scenario: Scenario, own: Language, band: Band, mood: String? = null): String {
         val role = scenario.role
         val setting = scenario.setting(language)
         val opening = when {
@@ -45,7 +59,8 @@ object Instructions {
             setting == null -> text("openRole", language, own).replace("Where: {setting}.\n", "").replace("{role}", role)
             else -> text("openRole", language, own).replace("{role}", role).replace("{setting}", setting)
         }
-        return fill(withBand(json.getString("learning"), band), language, own) + "\n\n" + opening
+        return fill(withBand(json.getString("learning"), band), language, own) + "\n\n" + opening +
+            mood?.let(::mood)?.let { "\n$it" }.orEmpty()
     }
 
     fun replyTranslate(language: Language, own: Language) = text("replyTranslate", language, own)

@@ -38,6 +38,8 @@ data class SavedConversation(
     val quizOfferedAt: Int = 0,
     /** The conversation's band; Basic for one saved before the bands. */
     val band: Band = Band.Basic,
+    /** Gemma's mood in it (see [Instructions.moods]); none in No Scenario or for one saved before the moods. */
+    val mood: String? = null,
 ) {
     companion object {
         fun file(dir: File) = File(dir, "conversation.json")
@@ -75,6 +77,7 @@ data class SavedConversation(
             ownCode = o.optString("own", DEFAULT_OWN),
             quiz = o.optJSONObject("quiz")?.let { q -> runCatching { Quiz.fromJson(q) }.getOrNull() },
             quizOfferedAt = o.optInt("quizOfferedAt"),
+            mood = o.optStringOrNull("mood"),
         )
 
         private fun chatItem(o: JSONObject): ChatItem = when (o.getString("type")) {
@@ -128,6 +131,7 @@ data class SavedConversation(
             .put("version", VERSION)
             .put("language", languageCode)
             .put("scenario", scenario.id)
+            .put("mood", mood)
             .put("register", register.name)
             .put("band", band.name)
             .put("chat", JSONArray(chat.map { json(it) }))
