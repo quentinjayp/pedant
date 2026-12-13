@@ -101,6 +101,7 @@ The decisions made about Pedant, grouped by area. Ideas not yet built are in [RO
   - The five scenarios from before the bands (recommendations, coffee, first date, bus stop, airport) are retired, kept so a conversation saved with one can be continued.
   - Gemma's own limits apply to content; no extra restrictions are added.
 - **Gemma's mood:** each new conversation in a scenario gets a mood, drawn at random by the app (not by Gemma) from instructions.json's moods. No Scenario has none. A continued conversation keeps its mood.
+  - The mood shows in the conversation's Scenario box when it's opened, as a short label ("Mood: Very sarcastic").
   - The openings stay mood-free: the mood shows from Gemma's first reply. An opening Gemma writes on the phone is written without the mood, then the conversation is read again with it.
   - Moods are written as extremes: tested with Gemma, mild ones ("you're tired; you've had a long day") barely changed its replies.
   - The moods in the app are the ones that showed in most test conversations, at both levels, in a role and in About You. Moods that showed only in a role, or barely, were left out.

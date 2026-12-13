@@ -73,6 +73,13 @@ class MoodTest {
     }
 
     @Test
+    fun moodLabels() {
+        assertEquals("Very sarcastic", Instructions.moodLabel("very-sarcastic"))
+        assertEquals("Excited", Instructions.moodLabel("excited"))
+        assertNull(Instructions.moodLabel("no-such-mood"))
+    }
+
+    @Test
     fun aSavedConversationKeepsItsMood() {
         val dir = folder.newFolder()
         SavedConversation("fr", roleScenario, Register.Casual, emptyList(), emptyList(), null, emptyList(), 0, null, mood = "gloomy").save(dir)

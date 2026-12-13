@@ -46,6 +46,10 @@ object Instructions {
     fun mood(mood: String): String? =
         json.getJSONObject("moods").optString(mood).takeIf { it.isNotEmpty() }?.let { json.getString("mood").replace("{mood}", it) }
 
+    /** [mood] as shown to the learner ("very-sarcastic" as "Very sarcastic"); null for one no longer listed. */
+    fun moodLabel(mood: String): String? =
+        mood.takeIf { json.getJSONObject("moods").has(it) }?.replace('-', ' ')?.replaceFirstChar { it.uppercase() }
+
     /**
      * What Gemma is told for a conversation: the learning instructions at [band], then how to open
      * it, then its [mood], if it has one.

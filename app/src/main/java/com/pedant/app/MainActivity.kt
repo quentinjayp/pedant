@@ -1215,10 +1215,10 @@ private fun ConversationSettings(vm: AppViewModel, onClose: () -> Unit) {
 
 /**
  * The conversation's scenario, above it: its title and where it takes place, which opens to the
- * whole card (the situation and what the learner does).
+ * whole card (the situation and what the learner does) and Gemma's [mood].
  */
 @Composable
-private fun ScenarioHeader(scenario: Scenario, language: Language?) {
+private fun ScenarioHeader(scenario: Scenario, language: Language?, mood: String?) {
     var open by remember(scenario) { mutableStateOf(false) }
     Column(
         Modifier
@@ -1241,6 +1241,7 @@ private fun ScenarioHeader(scenario: Scenario, language: Language?) {
         }
         if (open) {
             language?.let { scenario.setting(it) }?.let { Text("Where: $it", fontSize = 12.sp, color = Pastel.InkSoft) }
+            mood?.let(Instructions::moodLabel)?.let { Text("Mood: $it", fontSize = 12.sp, color = Pastel.InkSoft) }
             Text(scenario.situation, fontSize = 12.sp, color = Pastel.Ink)
             scenario.prompts.forEach { Text("• $it", fontSize = 12.sp, color = Pastel.InkSoft) }
         }
@@ -1591,7 +1592,7 @@ internal fun ConversationScreen(vm: AppViewModel) {
                 Spacer(Modifier.width(8.dp))
                 GearButton { settingsOpen = true }
             }
-            if (vm.scenario != Scenario.None) ScenarioHeader(vm.scenario, vm.language)
+            if (vm.scenario != Scenario.None) ScenarioHeader(vm.scenario, vm.language, vm.mood)
             DictionaryStatus(vm)
         },
         dockVisible = dockShown,
