@@ -1887,7 +1887,10 @@ private fun TrashIcon(color: Color, modifier: Modifier = Modifier) {
 /** Three dots, one above another: the sign that there's a menu. Tapping them calls [onClick]. */
 @Composable
 private fun MenuDots(color: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Box(modifier.size(36.dp).clip(CircleShape).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+    Box(
+        modifier.size(36.dp).clip(CircleShape).clickable(onClick = onClick).semantics { contentDescription = "More" },
+        contentAlignment = Alignment.Center,
+    ) {
         Canvas(Modifier.size(16.dp)) {
             for (dot in 0..2) drawCircle(color, size.width * 0.1f, Offset(size.width / 2, size.height * (0.2f + 0.3f * dot)))
         }
@@ -3549,10 +3552,18 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = (vm.lessonChat.size - 1).coerceAtLeast(0))
     // With tips turned off (Settings), the tip cards are left out.
     val shown = vm.lessonChat.withIndex().filter { vm.tipsOn || it.value !is LessonLine.Tip }
-    // Follows the chat as it grows, to the "…"; an exercise goes to the top of the screen with the
+    // The learner's own words for a personal phrase, being edited.
+    var editing by remember { mutableStateOf<String?>(null) }
+    editing?.let { original ->
+        EditLineDialog(original, vm.own, onSave = { vm.editYours(it); editing = null }, onCancel = { editing = null })
+    }
+    // A question waiting for its answer: an exercise, or one answered from memory once the tutor has asked it.
+    val recalling = run.step is LessonStep.Recall && !vm.recalled && vm.lessonReady && !vm.lessonTyping
+    val asking = exercise != null || recalling
+    // Follows the chat as it grows, to the "…"; a question goes to the top of the screen with the
     // tutor's line asking it, so the chat above it, which may hold its answers, is out of sight.
-    LaunchedEffect(vm.lessonChat.size, vm.lessonTyping, exercise) {
-        val target = if (exercise != null) shown.size - 1 else listState.layoutInfo.totalItemsCount - 1
+    LaunchedEffect(vm.lessonChat.size, vm.lessonTyping, asking) {
+        val target = if (asking) shown.size - 1 else listState.layoutInfo.totalItemsCount - 1
         if (target >= 0) listState.animateScrollToItem(target)
     }
     AppScreen(
@@ -3582,8 +3593,8 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 userScrollEnabled = !locked,
             ) {
-                items(shown, key = { it.index }) { (_, line) ->
-                    LessonLineView(vm, line, idle)
+                items(shown, key = { it.index }) { (index, line) ->
+                    LessonLineView(vm, line, idle, onEdit = if (vm.yoursEditable(index)) { text -> editing = text } else null)
                 }
                 // Nothing in the chat fades in or out: a removed item fading out could be left drawn where it was.
                 if (vm.lessonTyping) item(key = "typing") { TypingBubble() }
@@ -3604,8 +3615,8 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
                     }
                 }
                 vm.lessonError?.let { item(key = "error") { PeachNotice(it) } }
-                // Room below an exercise, so its line can be scrolled to the top of the screen.
-                if (exercise != null) item(key = "room") { Spacer(Modifier.fillParentMaxHeight()) }
+                // Room below a question, so its line can be scrolled to the top of the screen.
+                if (asking) item(key = "room") { Spacer(Modifier.fillParentMaxHeight()) }
             }
             if (locked) {
                 Box(
@@ -3624,7 +3635,7 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
 
 /** A line of a lesson's chat. */
 @Composable
-private fun LessonLineView(vm: AppViewModel, line: LessonLine, idle: Boolean) {
+private fun LessonLineView(vm: AppViewModel, line: LessonLine, idle: Boolean, onEdit: ((String) -> Unit)? = null) {
     when (line) {
         is LessonLine.Start -> Row(
             Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -3638,7 +3649,13 @@ private fun LessonLineView(vm: AppViewModel, line: LessonLine, idle: Boolean) {
         is LessonLine.Tutor -> TutorLine(line.text, line.play?.let { play -> { vm.hearLesson(listOf(play)) } }, idle)
         is LessonLine.Tip -> TipCard(line.text)
         is LessonLine.Phrase -> PhraseCard(vm, line, idle)
-        is LessonLine.Said -> Bubble(line.text, mine = true, label = "You")
+        // The learner's own words for a personal phrase have a menu to edit or delete them, as in Repeat word.
+        is LessonLine.Said -> Bubble(
+            line.text,
+            mine = true,
+            label = "You",
+            menu = onEdit?.let { edit -> listOf("Edit" to { edit(line.text) }, "Delete" to vm::deleteYours) },
+        )
         is LessonLine.Tried -> AttemptCard(line.attempt, enabled = false, onOpen = {})
         is LessonLine.Learned -> Column(
             Modifier.fillMaxWidth().card(Pastel.White, Pastel.OutlineSoft, RoundedCornerShape(22.dp)).padding(start = 14.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),

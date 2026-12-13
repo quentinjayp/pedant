@@ -3118,6 +3118,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 own = ownLang
                 language = lang
                 ownPhrases.clear()
+                yoursLine = null
                 lessonError = null
                 if (!sameChat) {
                     lessonChat.clear()
@@ -3384,16 +3385,61 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         saveLessonChat()
     }
 
+    /**
+     * In the lesson's chat, the learner's own words a personal phrase was translated from: they can
+     * be edited or deleted, as in Repeat word, until the phrase is tried ([yoursEditable]).
+     */
+    var yoursLine by mutableStateOf<Int?>(null)
+        private set
+
+    /** Whether the line at [index] is the learner's own words for a personal phrase not yet tried. */
+    fun yoursEditable(index: Int): Boolean =
+        index == yoursLine && busy == Busy.Idle && learning?.stage == LearnStage.Whole &&
+            lessonChat.drop(index + 1).none { it is LessonLine.Tried }
+
+    /** Replaces the learner's own words for a personal phrase with [text] and translates them again. */
+    fun editYours(text: String) {
+        val i = yoursLine ?: return
+        val l = learning ?: return
+        val said = text.trim()
+        if (!yoursEditable(i) || said.isEmpty()) return
+        while (lessonChat.size > i + 1) lessonChat.removeAt(lessonChat.lastIndex)
+        lessonChat[i] = LessonLine.Said(said)
+        learning = l.copy(forms = l.item.forms, stage = LearnStage.Yours)
+        launchAction(Busy.Thinking) {
+            translateYours(said)
+            saveLessonChat()
+        }
+    }
+
+    /** Removes the learner's own words for a personal phrase and what followed, to say something else. */
+    fun deleteYours() {
+        val i = yoursLine ?: return
+        val l = learning ?: return
+        if (!yoursEditable(i)) return
+        while (lessonChat.size > i) lessonChat.removeAt(lessonChat.lastIndex)
+        ownPhrases.remove(l.item.phraseId)
+        learning = l.copy(forms = l.item.forms, stage = LearnStage.Yours)
+        yoursLine = null
+        launchAction(Busy.Preparing) { saveLessonChat() }
+    }
+
     /** A personal phrase: what the learner said about themselves, translated by Gemma, becomes the phrase to learn. */
     private suspend fun makeYours(audio: Audio) {
-        val l = learning ?: return
-        val lang = language ?: return
         val said = withContext(Dispatchers.Default) { checkNotNull(stt).transcribe(audio.samples) }.trim()
         if (said.isEmpty()) {
             say(LessonLine.Tutor("Nothing was heard. Try again."))
             return
         }
         lessonChat += LessonLine.Said(said)
+        yoursLine = lessonChat.lastIndex
+        translateYours(said)
+    }
+
+    /** Translates the learner's own words [said] for a personal phrase, which becomes the phrase to learn. */
+    private suspend fun translateYours(said: String) {
+        val l = learning ?: return
+        val lang = language ?: return
         busy = Busy.Thinking
         step("The tutor is translating…")
         val phrase = Tutor.parseSay(checkNotNull(tutor).translateForLesson(lang, own, said)).trim()
@@ -3550,6 +3596,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun nextLessonStep() {
         val run = lessonRun ?: return
         if (busy != Busy.Idle) return
+        yoursLine = null
         val next = run.copy(position = run.position + 1)
         lessonRun = next
         if (next.finished) {
@@ -3578,7 +3625,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         learning: Learning? = null,
         recalled: Boolean = false,
         held: Boolean = false,
+        /** The line holding the learner's own words for a personal phrase, as if just said. */
+        yours: Int? = null,
     ) {
+        yoursLine = yours
         language = run.language
         lessonRun = run
         lessonChat.clear()

@@ -290,14 +290,16 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
   - **The lesson's chat can't be scrolled** while a question is waiting for its answer, so the phrases
     above can't be looked at; it can again once the question is answered, right or wrong. Lines
     already on screen stay shown. A small padlock at the top of the chat shows while it's locked.
-  - **An exercise** (choose, put in order, match the pairs) is locked the same way, and shown at the
-    top of the screen with the tutor's line asking it, so the chat above it, which may hold its
-    answers, is out of sight.
+  - **An exercise** (choose, put in order, match the pairs) is locked the same way. An exercise, and
+    a question answered from memory, is shown at the top of the screen with the tutor's line asking
+    it, so the chat above it, which may hold its answers, is out of sight.
 - **Formal and informal** are taught and quizzed only for a language with a formal "you"
   (languages.json's formal).
 - **Personal statements,** about the learners themselves:
   - **Content only they know** (their name, age, where they're from) is translated by Gemma in the
-    lesson, from what they say about themselves in their own language, as Repeat word does.
+    lesson, from what they say about themselves in their own language, as Repeat word does. As in
+    Repeat word, what they said can be edited (translated again) or deleted (to say something else)
+    from the three dots on its bubble, until the phrase is tried.
   - **Fixed phrases with a form for each gender** in a gendered language (languages.json's gendered),
     like "enchanté / enchantée" or "je suis fatigué / fatiguée", are written ahead, the man's form
     first: both forms are shown, each labelled ("The speaker is a man or boy", "The speaker is a woman or girl"),

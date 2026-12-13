@@ -60,4 +60,26 @@ class LessonExerciseTopTest {
         compose.waitForIdle()
         assertTrue("still out of sight after a swipe", !shown("Not quite. It's “See you tomorrow”."))
     }
+
+    /** A question answered from memory is shown the same way, once the tutor has asked it. */
+    @Test
+    fun aRecallQuestionIsAtTheTopWithTheAnswersOutOfSight() {
+        val app = RuntimeEnvironment.getApplication()
+        val vm = AppViewModel(app)
+        val french = LANGUAGES.first { it.code == "fr" }
+        val lesson = checkNotNull(Lessons.find("goodbye"))
+        val steps = LessonMaker.steps(lesson, french, checkNotNull(Lessons.texts(app, "fr")), Lessons.texts(app, "en"))
+        val at = steps.indexOfFirst { it is LessonStep.Recall }
+        val earlier = List(8) { LessonLine.Tutor("Earlier line $it") } + LessonLine.Said("Au revoir. = Goodbye.")
+        vm.showLessonForTest(AppViewModel.LessonRun(french, lesson, steps, at), earlier + LessonLine.Tutor("From memory now, in French. Someone is leaving."))
+        compose.setContent {
+            PedantTheme {
+                Surface(Modifier.fillMaxSize(), color = Pastel.Bg, contentColor = Pastel.Ink) { vm.lessonRun?.let { LessonScreen(vm, it) } }
+            }
+        }
+        compose.waitForIdle()
+        val ask = compose.onNodeWithText("From memory now, in French. Someone is leaving.").fetchSemanticsNode().boundsInRoot
+        assertTrue("the question is ${ask.top / compose.density.density}dp down", ask.top / compose.density.density < 250)
+        assertTrue("the earlier answer is out of sight", compose.onAllNodesWithText("Au revoir. = Goodbye.").fetchSemanticsNodes().none { it.boundsInRoot.bottom > 0 && it.boundsInRoot.height > 0 })
+    }
 }
