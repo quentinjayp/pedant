@@ -1324,10 +1324,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // still ready before Piper had finished reading it.
         val trying = talk != null && talk != TalkFor.Lesson(LessonTalk.Yours)
         val graded = trying || (talk == null && mode.translatesAndGrades && drill != null)
-        // The speech recognizer loads while the learner talks, ready for when they've finished, for a
-        // try it grades with ZIPA; not for a word tried in the practice window, which only ZIPA hears,
-        // nor for what's only shown (Free talk, the learner's own line), which Gemma writes down.
-        val wordsHeard = graded && talk != TalkFor.Practice(PracticeTarget.Word)
+        // The speech recognizer loads while the learner talks, ready for when they've finished: for a
+        // try it grades with ZIPA, and for what's only shown (Free talk, the learner's own line), whose
+        // transcript Gemma corrects. Not for a word tried in the practice window, which only ZIPA hears.
+        val wordsHeard = talk != TalkFor.Practice(PracticeTarget.Word)
         if (wordsHeard) stt?.expectSpeech()
         // What's said to be translated (no phrase under way): if Gemma hasn't read how to translate
         // (read as the conversation opened; a changed register needs reading again), it reads it now.
@@ -1412,13 +1412,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         // Free talk: what Gemma heard, in the language and any words of the learner's
                         // own, goes straight to the tutor, nothing to repeat.
                         step("The tutor is listening…")
-                        val heard = checkNotNull(tutor).transcribe(audio, checkNotNull(language), own, mixed = true)
+                        val heard = heardSaying(audio, checkNotNull(language), mixed = true)
                         if (heard.isNotBlank()) freeTalk(heard, typed = false)
                     }
                     d == null -> {
                         // Waiting for the learner's own line: only the words matter here.
                         step("The tutor is listening…")
-                        val english = checkNotNull(tutor).transcribe(audio, own)
+                        val english = heardSaying(audio, own)
                         if (english.isNotBlank()) translate(english)
                     }
                     else -> {
@@ -1432,6 +1432,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 viewModelScope.launch(Dispatchers.Default) { stt?.release() }
             }
         }
+    }
+
+    /**
+     * What the learner said in [audio], for showing it: the speech recognizer's transcript, corrected
+     * by Gemma hearing the recording ([Tutor.transcribe]). Empty when the speech recognizer heard nothing.
+     */
+    private suspend fun heardSaying(audio: Audio, language: Language, mixed: Boolean = false): String {
+        val heard = withContext(Dispatchers.Default) { checkNotNull(stt).transcribe(audio.samples) }
+        return if (heard.isBlank()) "" else checkNotNull(tutor).transcribe(audio, heard, language, own, mixed)
     }
 
     /** The learner typed what they want to say. */
@@ -3500,7 +3509,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** A personal phrase: what the learner said about themselves, translated by Gemma, becomes the phrase to learn. */
     private suspend fun makeYours(audio: Audio) {
         step("The tutor is listening…")
-        val said = checkNotNull(tutor).transcribe(audio, own).trim()
+        val said = heardSaying(audio, own).trim()
         if (said.isEmpty()) {
             say(LessonLine.Tutor("Nothing was heard. Try again."))
             return
@@ -3607,9 +3616,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val passed = graded.firstOrNull { it.second.passed }
         // Else the taught answer closest in writing, if one is close; else Gemma judges whether it does the task.
         val taught = passed?.first ?: LessonMaker.closest(transcript, answers)
-        // What Gemma heard, for an answer shown as said rather than as a taught phrase.
+        // What was said as Gemma corrects the speech recognizer's transcript, for an answer shown as
+        // said rather than as a taught phrase.
         var heardByGemma: String? = null
-        suspend fun gemmaHeard(): String = heardByGemma ?: checkNotNull(tutor).transcribe(audio, lang).also { heardByGemma = it }
+        suspend fun gemmaHeard(): String = heardByGemma ?: checkNotNull(tutor).transcribe(audio, transcript, lang).also { heardByGemma = it }
         val phrase = taught ?: run {
             step("The tutor is checking your answer…")
             if (LessonMaker.judged(checkNotNull(tutor).judgeLessonAnswer(lang, own, recall.prompt.prompt, transcript))) gemmaHeard().ifBlank { null } else null

@@ -40,12 +40,15 @@ class TranscribeTest {
     }
 
     @Test
-    fun freeTalkInstructionsNameBothLanguages() {
+    fun theInstructionsGiveTheRecognizersTranscriptToCorrect() {
         val french = LANGUAGES.first { it.code == "fr" }
         val english = LANGUAGES.first { it.code == "en" }
-        val mixed = Instructions.transcribeMixed(french, english)
-        assertTrue(mixed, mixed.startsWith("The speaker is an English speaker learning French, and may mix English words into their French."))
-        assertTrue(Instructions.transcribe(english).contains("this English recording"))
+        val mixed = Instructions.transcribe(french, english, "je cherche la tran station", mixed = true)
+        assertTrue(mixed, mixed.startsWith("The speaker is an English speaker learning French, and may mix English words into their French. "))
+        assertTrue(mixed, mixed.contains("A speech recognizer heard this recording and wrote: \"je cherche la tran station\"\n"))
+        assertTrue(mixed, mixed.endsWith("Write only the corrected transcript."))
+        val own = Instructions.transcribe(english, english, "i want to by a car")
+        assertTrue(own, own.startsWith("This is a recording of someone speaking English. A speech recognizer heard"))
     }
 
     @Test

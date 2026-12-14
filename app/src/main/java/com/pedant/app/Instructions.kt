@@ -69,11 +69,14 @@ object Instructions {
 
     fun replyTranslate(language: Language, own: Language) = text("replyTranslate", language, own)
 
-    /** For Gemma writing down a recording of the learner speaking [language] (see [Tutor.transcribe]). */
-    fun transcribe(language: Language) = json.getString("transcribe").replace("{language}", language.englishName)
-
-    /** As [transcribe], for Free talk, where the learner may mix words of their own language ([own]) into [language]. */
-    fun transcribeMixed(language: Language, own: Language) = text("transcribeMixed", language, own)
+    /**
+     * For Gemma correcting the speech recognizer's transcript ([heard]) of a recording of the learner
+     * speaking [language] (see [Tutor.transcribe]); when [mixed] (Free talk), [language] with words of
+     * their own language ([own]).
+     */
+    fun transcribe(language: Language, own: Language, heard: String, mixed: Boolean = false) =
+        text(if (mixed) "transcribeMixed" else "transcribe", language, own) +
+            json.getString("transcribeCorrect").replace("{heard}", heard)
     fun translate(language: Language, register: Register, own: Language, band: Band) =
         fill(withBand(json.getString("translate"), band), language, own).replace("{register}", register.name.lowercase())
     fun lookup(language: Language, own: Language) = text("lookup", language, own)

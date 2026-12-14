@@ -261,21 +261,21 @@ class Tutor(context: Context, modelFile: File) {
         askIn(name, Message.user(question), onText) { engine.createConversation(oneOff(instruction)) }
 
     /**
-     * What the learner said in [audio], written down by Gemma hearing the recording, in a one-off
-     * conversation: in [language], or, when [mixed] (Free talk), in [language] with words of their
-     * own language ([own]) written as said. For showing what the learner said; grading uses the
-     * speech recognizer and ZIPA. See [parseTranscript].
+     * What the learner said in [audio], for showing it: the speech recognizer's transcript ([heard]),
+     * its spelling corrected by Gemma hearing the recording, in a one-off conversation. In [language],
+     * or, when [mixed] (Free talk), in [language] with words of their own language ([own]) written as
+     * said. See [parseTranscript].
      */
-    suspend fun transcribe(audio: Audio, language: Language, own: Language = this.own, mixed: Boolean = false): String {
-        val instruction = if (mixed) Instructions.transcribeMixed(language, own) else Instructions.transcribe(language)
+    suspend fun transcribe(audio: Audio, heard: String, language: Language, own: Language = this.own, mixed: Boolean = false): String {
+        val instruction = Instructions.transcribe(language, own, heard, mixed)
         val message = Message.user(Contents.of(Content.AudioBytes(audio.wav()), Content.Text(instruction)))
         // A transcript stuck repeating itself is cut off well past anything the recording could hold.
         val limit = TRANSCRIPT_CHARS_PER_SECOND * audio.samples.size / audio.sampleRate + TRANSCRIPT_CHARS_EXTRA
-        return parseTranscript(askIn("Gemma: transcribe", message, {}, limit) { engine.createConversation(heard()) })
+        return parseTranscript(askIn("Gemma: transcribe", message, {}, limit) { engine.createConversation(transcribing()) })
     }
 
     /** A transcription's setup: no instructions (they come with the recording), always the likeliest next word. */
-    private fun heard() = ConversationConfig(samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.0))
+    private fun transcribing() = ConversationConfig(samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.0))
 
     /** A one-off conversation's setup: [instruction], always the likeliest next word, read now if [prefill]. */
     private fun oneOff(instruction: String, prefill: Boolean = false) = ConversationConfig(
