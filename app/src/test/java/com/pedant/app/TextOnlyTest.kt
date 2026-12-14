@@ -105,8 +105,25 @@ class TextOnlyTest {
     }
 
     @Test
-    fun heardInfo() {
+    fun aTypedLineInTextOnlyHasNoLabel() {
         show()
+        compose.onNodeWithText("You wrote", substring = true, ignoreCase = true).assertDoesNotExist()
+        compose.onNodeWithContentDescription("About this", useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun heardInfo() {
+        val vm = AppViewModel(RuntimeEnvironment.getApplication())
+        vm.showConversationForTest(
+            LANGUAGES.first { it.code == "fr" },
+            listOf(ChatItem.Tutor("Bonjour !", "Hello!"), ChatItem.Spoken("Je cherche la gare.")),
+            Mode.FreeTalk,
+        )
+        compose.setContent {
+            PedantTheme {
+                Surface(Modifier.fillMaxSize(), color = Pastel.Bg, contentColor = Pastel.Ink) { ConversationScreen(vm) }
+            }
+        }
         compose.onNodeWithText("What the tutor heard".uppercase()).assertExists()
         compose.onNodeWithContentDescription("About this", useUnmergedTree = true).performClick()
         compose.onNodeWithText("no speech-to-text model is perfect", substring = true).assertExists()

@@ -1672,11 +1672,17 @@ internal fun ConversationScreen(vm: AppViewModel) {
                     // The last one has a menu to edit it, for when Gemma heard it wrong.
                     is ChatItem.Spoken -> {
                         val editable = index == vm.spokenEditableIndex && vm.busy == Busy.Idle
+                        // In Text only nothing was heard, and a typed line is plainly the learner's: no label.
+                        val typedOnly = item.typed && vm.mode == Mode.TextOnly
                         Bubble(
                             item.text,
                             mine = true,
-                            label = if (editable) HEARD_LABEL else (if (item.typed) "You wrote in " else "You said in ") + (vm.language?.englishName ?: "the language"),
-                            info = HEARD_INFO.takeIf { editable },
+                            label = when {
+                                typedOnly -> null
+                                editable -> HEARD_LABEL
+                                else -> (if (item.typed) "You wrote in " else "You said in ") + (vm.language?.englishName ?: "the language")
+                            },
+                            info = HEARD_INFO.takeIf { editable && !typedOnly },
                             onWord = vm::openWord,
                             menu = if (!editable) null else listOf(
                                 "Edit" to { editingSpoken = index to item.text },
@@ -1959,7 +1965,7 @@ private fun InfoButton(info: String, color: Color) {
 private fun Bubble(
     text: String,
     mine: Boolean,
-    label: String,
+    label: String?,
     detail: String? = null,
     onWord: ((word: String, sentence: String) -> Unit)? = null,
     /** Actions offered in a menu, opened from three dots at the bubble's top right. */
@@ -1988,17 +1994,24 @@ private fun Bubble(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 // The label leaves room for the menu's dots beside it.
-                Row(Modifier.padding(end = if (menu != null) 28.dp else 0.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (info != null) {
-                        InfoButton(info, Pastel.VioletDark)
-                        Spacer(Modifier.width(4.dp))
+                if (label != null || info != null) {
+                    Row(Modifier.padding(end = if (menu != null) 28.dp else 0.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (info != null) {
+                            InfoButton(info, Pastel.VioletDark)
+                            Spacer(Modifier.width(4.dp))
+                        }
+                        if (label != null) {
+                            if (mine) SmallLabel(label, Pastel.VioletDark) else Tag(label)
+                        }
                     }
-                    if (mine) SmallLabel(label, Pastel.VioletDark) else Tag(label)
                 }
-                if (onWord != null) {
-                    TappableText(text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = ink, onWord = { w, sentence, _ -> onWord(w, sentence) })
-                } else {
-                    Text(text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = ink)
+                // With no label above it, the text leaves room for the menu's dots instead.
+                Box(Modifier.padding(end = if (menu != null && label == null && info == null) 28.dp else 0.dp)) {
+                    if (onWord != null) {
+                        TappableText(text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = ink, onWord = { w, sentence, _ -> onWord(w, sentence) })
+                    } else {
+                        Text(text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = ink)
+                    }
                 }
                 detail?.takeIf { it.isNotBlank() }?.let {
                     if (!mine) HorizontalDivider(Modifier.padding(top = 4.dp), color = Pastel.SurfaceLow)
