@@ -1412,14 +1412,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         // Free talk: what Gemma heard, in the language and any words of the learner's
                         // own, goes straight to the tutor, nothing to repeat.
                         step("The tutor is listening…")
-                        val heard = heardSaying(audio, checkNotNull(language), mixed = true)
-                        if (heard.isNotBlank()) freeTalk(heard, typed = false)
+                        val heard = heardSaying(audio, checkNotNull(language), chat, mixed = true) { ChatItem.Spoken(it, typed = false) }
+                        if (heard.isNotBlank()) runTurn(Instructions.said(heard, register))
                     }
                     d == null -> {
                         // Waiting for the learner's own line: only the words matter here.
                         step("The tutor is listening…")
-                        val english = heardSaying(audio, own)
-                        if (english.isNotBlank()) translate(english)
+                        val english = heardSaying(audio, own, chat) { ChatItem.User(it) }
+                        if (english.isNotBlank()) {
+                            editableIndex = chat.lastIndex
+                            translate(english, addLine = false)
+                        }
                     }
                     else -> {
                         step("Checking how you said it…")
@@ -1435,12 +1438,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * What the learner said in [audio], for showing it: the speech recognizer's transcript, corrected
-     * by Gemma hearing the recording ([Tutor.transcribe]). Empty when the speech recognizer heard nothing.
+     * What the learner said in [audio], shown as a [line] added to [into]: the speech recognizer's
+     * transcript at once, then replaced by that transcript corrected by Gemma hearing the recording
+     * ([Tutor.transcribe]). Returns the corrected text; empty, with nothing shown, when the speech
+     * recognizer heard nothing. The line can't be edited before it's corrected: editing waits for [Busy.Idle].
      */
-    private suspend fun heardSaying(audio: Audio, language: Language, mixed: Boolean = false): String {
-        val heard = withContext(Dispatchers.Default) { checkNotNull(stt).transcribe(audio.samples) }
-        return if (heard.isBlank()) "" else checkNotNull(tutor).transcribe(audio, heard, language, own, mixed)
+    private suspend fun <T> heardSaying(audio: Audio, language: Language, into: MutableList<T>, mixed: Boolean = false, line: (String) -> T): String {
+        val heard = withContext(Dispatchers.Default) { checkNotNull(stt).transcribe(audio.samples) }.trim()
+        if (heard.isEmpty()) return ""
+        into += line(heard)
+        val shown = into.lastIndex
+        val corrected = checkNotNull(tutor).transcribe(audio, heard, language, own, mixed).trim().ifEmpty { heard }
+        into[shown] = line(corrected)
+        return corrected
     }
 
     /** The learner typed what they want to say. */
@@ -1452,12 +1462,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Text only: the learner typed [text] in the language. */
     fun submitTyped(text: String) {
         if (busy != Busy.Idle || drill != null || mode != Mode.TextOnly || text.isBlank()) return
-        launchAction(Busy.Thinking) { freeTalk(text.trim(), typed = true) }
+        launchAction(Busy.Thinking) { typedLine(text.trim()) }
     }
 
-    /** Free talk or Text only: the learner said or [typed] [line] in the language, and the tutor answers it. */
-    private suspend fun freeTalk(line: String, typed: Boolean) {
-        chat += ChatItem.Spoken(line, typed)
+    /** Text only: the learner typed [line] in the language, and the tutor answers it. */
+    private suspend fun typedLine(line: String) {
+        chat += ChatItem.Spoken(line, typed = true)
         runTurn(Instructions.said(line, register))
     }
 
@@ -3509,12 +3519,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** A personal phrase: what the learner said about themselves, translated by Gemma, becomes the phrase to learn. */
     private suspend fun makeYours(audio: Audio) {
         step("The tutor is listening…")
-        val said = heardSaying(audio, own).trim()
+        val said = heardSaying(audio, own, lessonChat) { LessonLine.Said(it) }
         if (said.isEmpty()) {
             say(LessonLine.Tutor("Nothing was heard. Try again."))
             return
         }
-        lessonChat += LessonLine.Said(said)
         yoursLine = lessonChat.lastIndex
         translateYours(said)
     }
@@ -3633,10 +3642,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // Shown as a try at a phrase is, never as the speech recognizer's raw text: when nothing was
         // matched, graded against the taught answer that came closest in sound.
         val shownTry = if (phrase != null && result != null) phrase to result else graded.maxByOrNull { it.second.soundScore }
-        lessonChat += if (shownTry != null) {
-            LessonLine.Tried(ChatItem.Attempt(transcript, heardText(shownTry.second), shownTry.second, shownTry.first))
+        if (shownTry != null) {
+            lessonChat += LessonLine.Tried(ChatItem.Attempt(transcript, heardText(shownTry.second), shownTry.second, shownTry.first))
         } else {
-            LessonLine.Said(gemmaHeard().ifBlank { "…" })
+            // The speech recognizer's transcript at once, then as Gemma corrects it.
+            lessonChat += LessonLine.Said(transcript)
+            val shown = lessonChat.lastIndex
+            lessonChat[shown] = LessonLine.Said(gemmaHeard().ifBlank { transcript })
         }
         val right = result?.passed == true
         recalled = true
