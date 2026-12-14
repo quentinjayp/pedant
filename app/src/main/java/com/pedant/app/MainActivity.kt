@@ -1925,7 +1925,7 @@ private const val HEARD_LABEL = "What the tutor heard"
 
 /** Shown from the ⓘ on a line of the learner's that can be edited. */
 private const val HEARD_INFO =
-    "While we strive for accuracy, no speech-to-text model is perfect. If you were misheard feel free to edit this text bubble."
+    "While we strive for accuracy, no speech-to-text model is perfect. If you were misheard feel free to edit your reply."
 
 /** An i in a circle, opening [info] in a small window. */
 @Composable
