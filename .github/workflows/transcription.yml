@@ -1,9 +1,9 @@
 name: Transcription accuracy
 
 # Word and character error rates of Omnilingual (the app's speech recognizer) and Gemma 4 E4B on native
-# speech (FLEURS's test split), in each of the app's languages (tools/transcription_accuracy.py): Gemma
-# writing its own transcript, or correcting Omnilingual's as the app does. Reports only, as a table in
-# the run's summary. Runs on demand.
+# speech (FLEURS's test split), in each of the app's languages or those chosen
+# (tools/transcription_accuracy.py): Gemma writing its own transcript, or correcting Omnilingual's as
+# the app does. Reports only, as a table in the run's summary. Runs on demand.
 
 on:
   workflow_dispatch:
@@ -22,6 +22,10 @@ on:
         description: "Runs each language is split across"
         required: false
         default: "1"
+      languages:
+        description: "Language codes, space-separated (blank for all the app's; ar, ja, ko and zh are also allowed)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -36,7 +40,9 @@ jobs:
       - uses: actions/checkout@v4
       - id: list
         run: |
-          echo "codes=$(python3 tools/app_languages.py | cut -f1 | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+          codes="${{ inputs.languages }}"
+          [ -n "$codes" ] || codes=$(python3 tools/app_languages.py | cut -f1)
+          echo "codes=$(printf '%s\n' $codes | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
           echo "parts=$(seq 0 $(( ${{ inputs.parts || '1' }} - 1 )) | jq -sc .)" >> "$GITHUB_OUTPUT"
 
   transcribe:

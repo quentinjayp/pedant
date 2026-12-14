@@ -6,14 +6,16 @@ app's languages. Run by the Transcription accuracy workflow; see it for the down
     python3 tools/transcription_accuracy.py run <models dir> <fleurs dir> <app language code> <count> <out.json> [<approach> [<part> <parts>]]
     python3 tools/transcription_accuracy.py summary <dir of out.json files>
 
-The first <count> sentences of FLEURS's test split without digits are used, or all of them for "all"
+<app language code> may also be one of OTHER, the languages of Google's FLEURS scores that the app
+doesn't have. The first <count> sentences of FLEURS's test split without digits are used, or all of them for "all"
 (digits can be written as words or figures, both right); with <part> and <parts>, every <parts>-th of
 them from the <part>-th (0 first), so a language can be split across runs. <approach> is how Gemma is
 used: "gemma" (the default) writes the transcript on its own; "corrected" corrects Omnilingual's, with
 the app's own instructions (transcribe and transcribeCorrect in instructions.json), as the app shows
 what the learner said (nothing when Omnilingual heard nothing). Before scoring, both sides are lower-cased, and punctuation and symbols
 become spaces. Error rate = (substitutions + deletions + insertions) / words (or characters, spaces
-included) of FLEURS's own transcripts, over all the sentences together.
+included; for Chinese and Japanese, spaces left out) of FLEURS's own transcripts, over all the
+sentences together.
 """
 
 import glob
@@ -36,6 +38,16 @@ FLEURS = {
     "sk": "sk_sk", "sl": "sl_si", "sr": "sr_rs", "sv": "sv_se", "sw": "sw_ke", "tr": "tr_tr",
     "uk": "uk_ua",
 }
+
+# Languages outside the app, for scoring on the 12 of Google's Gemma 4 technical report (FLEURS ASR:
+# CER for Chinese, Japanese and Korean, WER for the rest, and their plain average): its 8 that are
+# app languages and these 4. Arabic is Egyptian Arabic, FLEURS's only Arabic.
+OTHER = {"ar": ("Arabic", "ar_eg"), "ja": ("Japanese", "ja_jp"), "ko": ("Korean", "ko_kr"), "zh": ("Chinese", "cmn_hans_cn")}
+FLEURS.update({code: fleurs for code, (_, fleurs) in OTHER.items()})
+GOOGLE = ["en", "ko", "ja", "de", "fr", "hi", "es", "it", "pt", "ru", "ar", "zh"]
+CER_ONLY = {"ko", "ja", "zh"}
+# Written without spaces between words: spaces are left out of their character error rate.
+UNSPACED = {"ja", "zh"}
 
 PROMPT = "Transcribe exactly what the speaker says in this {language} recording, word for word. Write only the transcript."
 
@@ -105,7 +117,7 @@ def run(models, fleurs_dir, code, count, out, approach="gemma", part="0", parts=
     import sherpa_onnx
     import litert_lm
 
-    name = {l.code: l.name for l in languages()}[code]
+    name = {**{l.code: l.name for l in languages()}, **{c: n for c, (n, _) in OTHER.items()}}[code]
     asr_dir = glob.glob(f"{models}/sherpa-onnx-omnilingual-*")[0]
     asr = sherpa_onnx.OfflineRecognizer.from_omnilingual_asr_ctc(
         model=f"{asr_dir}/model.int8.onnx", tokens=f"{asr_dir}/tokens.txt", num_threads=4)
@@ -140,12 +152,14 @@ def run(models, fleurs_dir, code, count, out, approach="gemma", part="0", parts=
                   open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
-def rates(rows, model):
+def rates(rows, model, code=None):
     w = c = wn = cn = 0
     for r in rows:
         ref, hyp = normalize(r["ref"]), normalize(r[model])
         w += edits(ref.split(), hyp.split())
         wn += len(ref.split())
+        if code in UNSPACED:
+            ref, hyp = ref.replace(" ", ""), hyp.replace(" ", "")
         c += edits(list(ref), list(hyp))
         cn += len(ref)
     return 100 * w / wn, 100 * c / cn
@@ -164,10 +178,12 @@ def summary(folder):
     print("|---|---|---" + "|---|---" * len(models) + "|")
     under = {m: 0 for m in models}
     total = {m: [0, 0] for m in models}
+    google = {m: {} for m in models}
     for r in results:
         cells = []
         for model in models:
-            wer, cer = rates(r["rows"], model)
+            wer, cer = rates(r["rows"], model, r["code"])
+            google[model][r["code"]] = cer if r["code"] in CER_ONLY else wer
             under[model] += wer < 5
             total[model][0] += wer
             total[model][1] += cer
@@ -178,6 +194,10 @@ def summary(folder):
           " | ".join(f"{total[m][0] / n:.1f}% | {total[m][1] / n:.1f}%" for m in models) + " |")
     print()
     print("Below 5% WER: " + ", ".join(f"{titles[m]} {under[m]} of {n}" for m in models) + ".")
+    if all(c in merged for c in GOOGLE):
+        print()
+        print("Google's 12 (CER for Chinese, Japanese and Korean, WER for the rest; plain average): " +
+              ", ".join(f"{titles[m]} {sum(google[m][c] for c in GOOGLE) / len(GOOGLE):.1f}%" for m in models) + ".")
 
 
 if __name__ == "__main__":
