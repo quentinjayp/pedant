@@ -83,6 +83,28 @@ class TextOnlyTest {
     }
 
     @Test
+    fun onlyTheLastLineCanBeEdited() {
+        val vm = AppViewModel(RuntimeEnvironment.getApplication())
+        val lines = listOf(
+            ChatItem.Spoken("Bonjour."),
+            ChatItem.Tutor("Bonjour !", "Hello!"),
+            ChatItem.Spoken("Je cherche la gare."),
+            ChatItem.Tutor("C'est tout droit.", "It's straight ahead."),
+        )
+        vm.showConversationForTest(LANGUAGES.first { it.code == "fr" }, lines, Mode.FreeTalk)
+        assertEquals(2, vm.spokenEditableIndex)
+        vm.showConversationForTest(LANGUAGES.first { it.code == "fr" }, lines, Mode.Intermediate)
+        assertEquals(null, vm.spokenEditableIndex)
+    }
+
+    @Test
+    fun lastLineMenu() {
+        show()
+        compose.onNodeWithContentDescription("More", useUnmergedTree = true).performClick()
+        capture("03-last-line-menu")
+    }
+
+    @Test
     fun modeMenu() {
         show()
         compose.onNodeWithContentDescription("Conversation settings").performClick()

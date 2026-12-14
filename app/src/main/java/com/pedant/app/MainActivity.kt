@@ -1572,6 +1572,19 @@ internal fun ConversationScreen(vm: AppViewModel) {
             onCancel = { editing = null },
         )
     }
+    // The learner's last line in Free talk or Text only, in the language: kept as typed, not translated.
+    var editingSpoken by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    editingSpoken?.let { (index, original) ->
+        vm.language?.let { lang ->
+            EditLineDialog(
+                original,
+                lang,
+                onSave = { vm.editSpoken(index, it); editingSpoken = null },
+                onCancel = { editingSpoken = null },
+                saveLabel = "Save",
+            )
+        }
+    }
 
     AppScreen(
         headerShape = RectangleShape,
@@ -1655,11 +1668,15 @@ internal fun ConversationScreen(vm: AppViewModel) {
                         )
                     }
                     // What the learner said in the language, as it was heard: tappable, like the tutor's.
+                    // The last one has a menu to edit it, for when Gemma heard it wrong.
                     is ChatItem.Spoken -> Bubble(
                         item.text,
                         mine = true,
                         label = (if (item.typed) "You wrote in " else "You said in ") + (vm.language?.englishName ?: "the language"),
                         onWord = vm::openWord,
+                        menu = if (index != vm.spokenEditableIndex || vm.busy != Busy.Idle) null else listOf(
+                            "Edit" to { editingSpoken = index to item.text },
+                        ),
                     )
                     is ChatItem.Tutor -> if (item.reply.isNotEmpty()) {
                         Bubble(item.reply, mine = false, label = "Tutor", detail = item.english, onWord = vm::openWord)
@@ -2793,7 +2810,14 @@ private const val SCROLL_HINT_MS = 200
 
 /** Edits the English line being practised; saving translates it again. */
 @Composable
-private fun EditLineDialog(original: String, own: Language, onSave: (String) -> Unit, onCancel: () -> Unit) {
+private fun EditLineDialog(
+    original: String,
+    /** The language the line is in, named in the field's placeholder. */
+    own: Language,
+    onSave: (String) -> Unit,
+    onCancel: () -> Unit,
+    saveLabel: String = "Translate again",
+) {
     var text by remember { mutableStateOf(original) }
     AlertDialog(
         onDismissRequest = onCancel,
@@ -2803,7 +2827,7 @@ private fun EditLineDialog(original: String, own: Language, onSave: (String) -> 
         title = { Text("Edit what you said", fontWeight = FontWeight.ExtraBold) },
         text = { TypeField(text, { text = it }, own, Modifier.fillMaxWidth(), singleLine = false) },
         confirmButton = {
-            PillButton("Translate again", { onSave(text) }, enabled = text.isNotBlank() && text.trim() != original)
+            PillButton(saveLabel, { onSave(text) }, enabled = text.isNotBlank() && text.trim() != original)
         },
         dismissButton = { LinkButton("Cancel", onCancel) },
     )

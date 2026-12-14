@@ -1805,6 +1805,38 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         launchAction(Busy.Thinking) { translate(english, addLine = false) }
     }
 
+    /**
+     * In Free talk and Text only, the chat index of the learner's last line, which can be edited
+     * (from its menu) when the tutor isn't busy; null in the other modes or before they've said anything.
+     */
+    val spokenEditableIndex: Int?
+        get() = if (!mode.talksFreely) null else chat.indexOfLast { it is ChatItem.Spoken }.takeIf { it >= 0 }
+
+    /**
+     * Replaces the learner's last line in Free talk or Text only ([index]) with [text], as typed (it
+     * isn't translated), for when Gemma heard it wrong; the tutor's reply to it is written again.
+     */
+    fun editSpoken(index: Int, text: String) {
+        val line = text.trim()
+        val old = chat.getOrNull(index) as? ChatItem.Spoken ?: return
+        val lang = language ?: return
+        if (busy != Busy.Idle || index != spokenEditableIndex || line.isEmpty() || line == old.text) return
+        while (chat.size > index + 1) chat.removeAt(chat.lastIndex)
+        chat[index] = ChatItem.Spoken(line, old.typed)
+        launchAction(Busy.Starting) {
+            step("The tutor is reading the conversation…")
+            withContext(Dispatchers.Default) {
+                // Gemma's conversation goes back to before the old line (and its reply, if one was
+                // written), whatever the register it was said in.
+                val t = checkNotNull(tutor)
+                val history = t.history
+                val said = history.indexOfLast { it.fromLearner && it.text.endsWith("] ${old.text}") }
+                t.startConversation(lang, scenario, own, band, if (said >= 0) history.take(said) else history, mood, twist)
+            }
+            runTurn(Instructions.said(line, register))
+        }
+    }
+
     /** Removes the English line at [index] and its phrase, to say something else. */
     fun deleteEnglish(index: Int) {
         if (busy != Busy.Idle || index != editableIndex) return
