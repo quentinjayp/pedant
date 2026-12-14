@@ -29,7 +29,18 @@ import java.nio.ByteOrder
 const val SAMPLE_RATE = 16_000
 
 /** Audio as floats in [-1, 1] at [sampleRate]. */
-class Audio(val samples: FloatArray, val sampleRate: Int)
+class Audio(val samples: FloatArray, val sampleRate: Int) {
+    /** The audio as a 16-bit mono WAV file, as Gemma takes a recording. */
+    fun wav(): ByteArray {
+        val data = samples.size * 2
+        val b = ByteBuffer.allocate(44 + data).order(ByteOrder.LITTLE_ENDIAN)
+        b.put("RIFF".toByteArray()).putInt(36 + data).put("WAVE".toByteArray())
+        b.put("fmt ".toByteArray()).putInt(16).putShort(1).putShort(1).putInt(sampleRate).putInt(sampleRate * 2).putShort(2).putShort(16)
+        b.put("data".toByteArray()).putInt(data)
+        for (s in samples) b.putShort((s.coerceIn(-1f, 1f) * Short.MAX_VALUE).toInt().toShort())
+        return b.array()
+    }
+}
 
 /**
  * Records 16 kHz mono audio from the microphone, from a tap on a talk button until a second tap, a

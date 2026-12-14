@@ -2,6 +2,7 @@ package com.pedant.app
 
 import android.content.Context
 import com.google.ai.edge.litertlm.Backend
+import com.google.ai.edge.litertlm.Content
 import com.google.ai.edge.litertlm.Contents
 import com.google.ai.edge.litertlm.Conversation
 import com.google.ai.edge.litertlm.ConversationConfig
@@ -24,6 +25,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -46,6 +48,8 @@ class Tutor(context: Context, modelFile: File) {
             modelPath = modelFile.path,
             // Four threads leave the phone's other cores free for the screen and the system.
             backend = Backend.CPU(threadCount = 4),
+            // For hearing the learner's recordings (see [transcribe]).
+            audioBackend = Backend.CPU(threadCount = 4),
             maxNumTokens = 2048,
             cacheDir = context.cacheDir.path,
         ),
@@ -145,7 +149,7 @@ class Tutor(context: Context, modelFile: File) {
      * ever holds the language being learned. [onText] gets the answer as it is written.
      */
     suspend fun translate(language: Language, register: Register, said: String, onText: (String) -> Unit): String =
-        askIn("Gemma: translate", said, onText) { translation(language, register).clone() }
+        askIn("Gemma: translate", Message.user(said), onText) { translation(language, register).clone() }
 
     /**
      * Instructions already read by Gemma, copied for each answer so it doesn't read them again each
@@ -193,7 +197,7 @@ class Tutor(context: Context, modelFile: File) {
      * fresh left as much behind until Gemma's next step. See [parseTranslation].
      */
     suspend fun translateReply(language: Language, reply: String, onText: (String) -> Unit): String =
-        askIn("Gemma: translate the reply", reply, onText) { replyTranslation(language).clone() }
+        askIn("Gemma: translate the reply", Message.user(reply), onText) { replyTranslation(language).clone() }
 
     /**
      * The reply translation's instructions, kept as [translating] is for the learner's lines, in
@@ -254,7 +258,24 @@ class Tutor(context: Context, modelFile: File) {
      * Stops early if the coroutine is cancelled.
      */
     private suspend fun ask(name: String, instruction: String, question: String, onText: (String) -> Unit = {}): String =
-        askIn(name, question, onText) { engine.createConversation(oneOff(instruction)) }
+        askIn(name, Message.user(question), onText) { engine.createConversation(oneOff(instruction)) }
+
+    /**
+     * What the learner said in [audio], written down by Gemma hearing the recording, in a one-off
+     * conversation: in [language], or, when [mixed] (Free talk), in [language] with words of their
+     * own language ([own]) written as said. For showing what the learner said; grading uses the
+     * speech recognizer and ZIPA. See [parseTranscript].
+     */
+    suspend fun transcribe(audio: Audio, language: Language, own: Language = this.own, mixed: Boolean = false): String {
+        val instruction = if (mixed) Instructions.transcribeMixed(language, own) else Instructions.transcribe(language)
+        val message = Message.user(Contents.of(Content.AudioBytes(audio.wav()), Content.Text(instruction)))
+        // A transcript stuck repeating itself is cut off well past anything the recording could hold.
+        val limit = TRANSCRIPT_CHARS_PER_SECOND * audio.samples.size / audio.sampleRate + TRANSCRIPT_CHARS_EXTRA
+        return parseTranscript(askIn("Gemma: transcribe", message, {}, limit) { engine.createConversation(heard()) })
+    }
+
+    /** A transcription's setup: no instructions (they come with the recording), always the likeliest next word. */
+    private fun heard() = ConversationConfig(samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.0))
 
     /** A one-off conversation's setup: [instruction], always the likeliest next word, read now if [prefill]. */
     private fun oneOff(instruction: String, prefill: Boolean = false) = ConversationConfig(
@@ -276,10 +297,13 @@ class Tutor(context: Context, modelFile: File) {
     private val setup = CoroutineScope(SupervisorJob() + oneAtATime)
 
     /**
-     * Asks [question] in the one-off conversation [make] sets up, which is closed afterwards.
-     * [name] is the step's name in a profile.
+     * Sends [message] in the one-off conversation [make] sets up, which is closed afterwards.
+     * [name] is the step's name in a profile. An answer longer than [limit] characters is stopped
+     * there.
      */
-    private suspend fun askIn(name: String, question: String, onText: (String) -> Unit, make: () -> Conversation): String {
+    private suspend fun askIn(
+        name: String, message: Message, onText: (String) -> Unit, limit: Int = Int.MAX_VALUE, make: () -> Conversation,
+    ): String {
         val making = setup.async { Profile.section("Gemma: set up a one-off conversation") { make() } }
         val conv = try {
             making.await()
@@ -297,11 +321,12 @@ class Tutor(context: Context, modelFile: File) {
             currentCoroutineContext().ensureActive()
             val answer = StringBuilder()
             timing.start()
-            conv.sendMessageAsync(Message.user(question)).flowOn(Dispatchers.Default).collect {
+            conv.sendMessageAsync(message).flowOn(Dispatchers.Default).takeWhile { answer.length <= limit }.collect {
                 timing.wrote()
                 answer.append(it.toString())
                 onText(answer.toString())
             }
+            if (answer.length > limit) conv.cancelProcess()
             return answer.toString()
         } catch (e: CancellationException) {
             conv.cancelProcess()
@@ -419,6 +444,17 @@ class Tutor(context: Context, modelFile: File) {
 
         /** [reply] without stage directions. */
         private fun withoutStageDirections(reply: String): String = reply.replace(STAGE_DIRECTION, "").trim()
+
+        /**
+         * The transcript in Gemma's answer to [transcribe]: without a short label at its start
+         * ("Transcript:") or quotes around it.
+         */
+        fun parseTranscript(raw: String): String =
+            raw.trim().replace(LOOSE_LABEL, "").trim().removeSurrounding("\"").removeSurrounding("“", "”").removeSurrounding("«", "»").trim()
+
+        /** At most this many characters of transcript per second of recording, more than anyone says. */
+        private const val TRANSCRIPT_CHARS_PER_SECOND = 40
+        private const val TRANSCRIPT_CHARS_EXTRA = 100
 
         /**
          * Splits the raw answer into its labelled parts, the reply without stage directions. Works

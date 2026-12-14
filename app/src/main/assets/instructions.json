@@ -42,6 +42,8 @@
   },
   "openDefault": "When you receive [START], open the conversation by asking, in {language}: \"Are you ready to learn some {language}? What would you like to talk about today?\"",
   "openRole": "Role-play: {role}\nWhere: {setting}.\nStay in character as that person throughout, speaking naturally. When you receive [START], open the scene in character with one or two short, simple sentences.",
+  "transcribe": "Transcribe exactly what the speaker says in this {language} recording, word for word. Write only the transcript.",
+  "transcribeMixed": "The speaker is {anOwn} speaker learning {language}, and may mix {own} words into their {language}. Transcribe exactly what they say in this recording, word for word, writing each word in the language it was said in. Write only the transcript.",
   "replyTranslate": "You translate {language} into natural, simple {own}.\nAnswer in exactly this format and nothing else:\nTRANSLATION: <the {own} translation only>",
   "translate": "You translate what {anOwn} speaker wants to say into {translation}.\n{translationGuide}\nThe {own} may be a raw speech transcript without punctuation.\nUse the {register} register.\nAnswer in exactly this format and nothing else:\nSAY: <the {language} translation only>",
   "lookup": "You explain {language} words to {anOwn}-speaking learner.\nYou get a word and the sentence it appears in. Answer in exactly this format and nothing else:\nMEANING: <a short {own} definition of the word as used in this sentence, with its part of speech>",

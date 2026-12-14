@@ -68,6 +68,12 @@ object Instructions {
     }
 
     fun replyTranslate(language: Language, own: Language) = text("replyTranslate", language, own)
+
+    /** For Gemma writing down a recording of the learner speaking [language] (see [Tutor.transcribe]). */
+    fun transcribe(language: Language) = json.getString("transcribe").replace("{language}", language.englishName)
+
+    /** As [transcribe], for Free talk, where the learner may mix words of their own language ([own]) into [language]. */
+    fun transcribeMixed(language: Language, own: Language) = text("transcribeMixed", language, own)
     fun translate(language: Language, register: Register, own: Language, band: Band) =
         fill(withBand(json.getString("translate"), band), language, own).replace("{register}", register.name.lowercase())
     fun lookup(language: Language, own: Language) = text("lookup", language, own)

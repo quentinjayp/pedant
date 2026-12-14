@@ -238,7 +238,8 @@ The band setting (Basic or Independent) is built (see DECISIONS.md); each band's
 - **No Scenario.** Kept in every band, as the option with no scene (today's Default).
 - **Investigate judging the band in the background during Free talk.** The learner's band judged from
   their Free talk conversations by a background job, from recordings Free talk keeps for it, deleted
-  once they've been graded.
+  once they've been graded. Once it grades, words from the learner's own language could be marked
+  wrong at chosen bands.
 - **Investigate measuring how common the words are, at each band.** For the band evals and the
   translation evals: the share of a reply's or translation's words that are common in the language.
   It needs a frequency list for each of the 25 languages.
