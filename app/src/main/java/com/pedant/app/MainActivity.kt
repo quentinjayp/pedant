@@ -1660,7 +1660,8 @@ internal fun ConversationScreen(vm: AppViewModel) {
                         Bubble(
                             item.text,
                             mine = true,
-                            label = "You said in ${vm.own.englishName}",
+                            label = if (editable) HEARD_LABEL else "You said in ${vm.own.englishName}",
+                            info = HEARD_INFO.takeIf { editable },
                             menu = if (!editable) null else listOf(
                                 "Edit" to { editing = index to item.text },
                                 "Delete" to { vm.deleteEnglish(index) },
@@ -1669,15 +1670,19 @@ internal fun ConversationScreen(vm: AppViewModel) {
                     }
                     // What the learner said in the language, as it was heard: tappable, like the tutor's.
                     // The last one has a menu to edit it, for when Gemma heard it wrong.
-                    is ChatItem.Spoken -> Bubble(
-                        item.text,
-                        mine = true,
-                        label = (if (item.typed) "You wrote in " else "You said in ") + (vm.language?.englishName ?: "the language"),
-                        onWord = vm::openWord,
-                        menu = if (index != vm.spokenEditableIndex || vm.busy != Busy.Idle) null else listOf(
-                            "Edit" to { editingSpoken = index to item.text },
-                        ),
-                    )
+                    is ChatItem.Spoken -> {
+                        val editable = index == vm.spokenEditableIndex && vm.busy == Busy.Idle
+                        Bubble(
+                            item.text,
+                            mine = true,
+                            label = if (editable) HEARD_LABEL else (if (item.typed) "You wrote in " else "You said in ") + (vm.language?.englishName ?: "the language"),
+                            info = HEARD_INFO.takeIf { editable },
+                            onWord = vm::openWord,
+                            menu = if (!editable) null else listOf(
+                                "Edit" to { editingSpoken = index to item.text },
+                            ),
+                        )
+                    }
                     is ChatItem.Tutor -> if (item.reply.isNotEmpty()) {
                         Bubble(item.reply, mine = false, label = "Tutor", detail = item.english, onWord = vm::openWord)
                     }
@@ -1915,6 +1920,41 @@ private fun MenuDots(color: Color, onClick: () -> Unit, modifier: Modifier = Mod
     }
 }
 
+/** The label of a line of the learner's that can be edited. */
+private const val HEARD_LABEL = "What the tutor heard"
+
+/** Shown from the ⓘ on a line of the learner's that can be edited. */
+private const val HEARD_INFO =
+    "While we strive for accuracy, no speech-to-text model is perfect. If you were misheard feel free to edit this text bubble."
+
+/** An i in a circle, opening [info] in a small window. */
+@Composable
+private fun InfoButton(info: String, color: Color) {
+    var open by remember { mutableStateOf(false) }
+    Box(
+        Modifier.size(24.dp).clip(CircleShape).clickable { open = true }.semantics { contentDescription = "About this" },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(Modifier.size(16.dp).border(1.5.dp, color, CircleShape), contentAlignment = Alignment.Center) {
+            Text("i", fontSize = 11.sp, lineHeight = 11.sp, fontWeight = FontWeight.Bold, color = color)
+        }
+    }
+    if (open) {
+        Dialog(onDismissRequest = { open = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            Text(
+                info,
+                fontSize = 15.sp,
+                color = Pastel.Ink,
+                modifier = Modifier
+                    .padding(16.dp)
+                    .fillMaxWidth()
+                    .card(Pastel.White, Pastel.Violet, RoundedCornerShape(30.dp), borderWidth = 2.dp)
+                    .padding(20.dp),
+            )
+        }
+    }
+}
+
 @Composable
 private fun Bubble(
     text: String,
@@ -1924,6 +1964,8 @@ private fun Bubble(
     onWord: ((word: String, sentence: String) -> Unit)? = null,
     /** Actions offered in a menu, opened from three dots at the bubble's top right. */
     menu: List<Pair<String, () -> Unit>>? = null,
+    /** Shown in a small window from an ⓘ at the bubble's top left. */
+    info: String? = null,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val shape = if (mine) {
@@ -1946,7 +1988,11 @@ private fun Bubble(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 // The label leaves room for the menu's dots beside it.
-                Box(Modifier.padding(end = if (menu != null) 28.dp else 0.dp)) {
+                Row(Modifier.padding(end = if (menu != null) 28.dp else 0.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (info != null) {
+                        InfoButton(info, Pastel.VioletDark)
+                        Spacer(Modifier.width(4.dp))
+                    }
                     if (mine) SmallLabel(label, Pastel.VioletDark) else Tag(label)
                 }
                 if (onWord != null) {
@@ -3678,7 +3724,8 @@ private fun LessonLineView(vm: AppViewModel, line: LessonLine, idle: Boolean, on
         is LessonLine.Said -> Bubble(
             line.text,
             mine = true,
-            label = "You",
+            label = if (onEdit != null) HEARD_LABEL else "You",
+            info = HEARD_INFO.takeIf { onEdit != null },
             menu = onEdit?.let { edit -> listOf("Edit" to { edit(line.text) }, "Delete" to vm::deleteYours) },
         )
         is LessonLine.Tried -> AttemptCard(line.attempt, enabled = false, onOpen = {})

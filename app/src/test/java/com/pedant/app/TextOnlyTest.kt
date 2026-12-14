@@ -105,6 +105,15 @@ class TextOnlyTest {
     }
 
     @Test
+    fun heardInfo() {
+        show()
+        compose.onNodeWithText("What the tutor heard".uppercase()).assertExists()
+        compose.onNodeWithContentDescription("About this", useUnmergedTree = true).performClick()
+        compose.onNodeWithText("no speech-to-text model is perfect", substring = true).assertExists()
+        capture("04-heard-info")
+    }
+
+    @Test
     fun modeMenu() {
         show()
         compose.onNodeWithContentDescription("Conversation settings").performClick()
