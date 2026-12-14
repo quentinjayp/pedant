@@ -1,16 +1,27 @@
 name: Transcription accuracy
 
 # Word and character error rates of Omnilingual (the app's speech recognizer) and Gemma 4 E4B on native
-# speech (FLEURS's test split), in each of the app's languages (tools/transcription_accuracy.py). Reports
-# only, as a table in the run's summary. Runs on demand.
+# speech (FLEURS's test split), in each of the app's languages (tools/transcription_accuracy.py): Gemma
+# writing its own transcript, or correcting Omnilingual's as the app does. Reports only, as a table in
+# the run's summary. Runs on demand.
 
 on:
   workflow_dispatch:
     inputs:
       count:
-        description: "Sentences per language"
+        description: "Sentences per language (all for the whole test split)"
         required: false
         default: "100"
+      approach:
+        description: "gemma: Gemma writes its own transcript; corrected: Gemma corrects Omnilingual's, as the app does"
+        required: false
+        default: "gemma"
+        type: choice
+        options: [gemma, corrected]
+      parts:
+        description: "Runs each language is split across"
+        required: false
+        default: "1"
 
 permissions:
   contents: read
@@ -20,20 +31,24 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       codes: ${{ steps.list.outputs.codes }}
+      parts: ${{ steps.list.outputs.parts }}
     steps:
       - uses: actions/checkout@v4
       - id: list
-        run: echo "codes=$(python3 tools/app_languages.py | cut -f1 | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "codes=$(python3 tools/app_languages.py | cut -f1 | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+          echo "parts=$(seq 0 $(( ${{ inputs.parts || '1' }} - 1 )) | jq -sc .)" >> "$GITHUB_OUTPUT"
 
   transcribe:
     needs: languages
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
         code: ${{ fromJSON(needs.languages.outputs.codes) }}
-    name: transcribe (${{ matrix.code }})
+        part: ${{ fromJSON(needs.languages.outputs.parts) }}
+    name: transcribe (${{ matrix.code }} ${{ matrix.part }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -55,11 +70,12 @@ jobs:
           # 0.20.1: the engine version Gemma's audio input was tried with.
           pip install --quiet sherpa-onnx==1.13.8 litert-lm-api==0.20.1
           mkdir -p out
-          python tools/transcription_accuracy.py run models fleurs/$FLEURS_CODE ${{ matrix.code }} ${{ inputs.count || '100' }} out/${{ matrix.code }}.json
+          python tools/transcription_accuracy.py run models fleurs/$FLEURS_CODE ${{ matrix.code }} ${{ inputs.count || '100' }} \
+            out/${{ matrix.code }}-${{ matrix.part }}.json ${{ inputs.approach || 'gemma' }} ${{ matrix.part }} ${{ inputs.parts || '1' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: transcripts-${{ matrix.code }}
+          name: transcripts-${{ matrix.code }}-${{ matrix.part }}
           path: out/
 
   report:

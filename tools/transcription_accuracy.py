@@ -3,11 +3,15 @@ How accurately Omnilingual (the app's speech recognizer) and Gemma 4 E4B transcr
 and character error rates on FLEURS (Google, CC BY), people reading Wikipedia sentences, in each of the
 app's languages. Run by the Transcription accuracy workflow; see it for the downloads.
 
-    python3 tools/transcription_accuracy.py run <models dir> <fleurs dir> <app language code> <count> <out.json>
+    python3 tools/transcription_accuracy.py run <models dir> <fleurs dir> <app language code> <count> <out.json> [<approach> [<part> <parts>]]
     python3 tools/transcription_accuracy.py summary <dir of out.json files>
 
-The first <count> sentences of FLEURS's test split without digits are used (digits can be written as
-words or figures, both right). Before scoring, both sides are lower-cased, and punctuation and symbols
+The first <count> sentences of FLEURS's test split without digits are used, or all of them for "all"
+(digits can be written as words or figures, both right); with <part> and <parts>, every <parts>-th of
+them from the <part>-th (0 first), so a language can be split across runs. <approach> is how Gemma is
+used: "gemma" (the default) writes the transcript on its own; "corrected" corrects Omnilingual's, with
+the app's own instructions (transcribe and transcribeCorrect in instructions.json), as the app shows
+what the learner said (nothing when Omnilingual heard nothing). Before scoring, both sides are lower-cased, and punctuation and symbols
 become spaces. Error rate = (substitutions + deletions + insertions) / words (or characters, spaces
 included) of FLEURS's own transcripts, over all the sentences together.
 """
@@ -34,6 +38,14 @@ FLEURS = {
 }
 
 PROMPT = "Transcribe exactly what the speaker says in this {language} recording, word for word. Write only the transcript."
+
+INSTRUCTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app", "src", "main", "assets", "instructions.json")
+
+
+def correct_prompt(language, heard):
+    """The app's instruction for Gemma correcting Omnilingual's transcript ([heard]) of [language]."""
+    ins = json.load(open(INSTRUCTIONS, encoding="utf-8"))
+    return ins["transcribe"].replace("{language}", language) + ins["transcribeCorrect"].replace("{heard}", heard)
 
 
 def normalize(text):
@@ -89,7 +101,7 @@ def sentences(fleurs_dir, count):
     return out
 
 
-def run(models, fleurs_dir, code, count, out):
+def run(models, fleurs_dir, code, count, out, approach="gemma", part="0", parts="1"):
     import sherpa_onnx
     import litert_lm
 
@@ -102,23 +114,30 @@ def run(models, fleurs_dir, code, count, out):
     greedy = litert_lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0, seed=1)
 
     rows = []
-    for text, wav in sentences(fleurs_dir, int(count)):
+    chosen = sentences(fleurs_dir, 10**9 if count == "all" else int(count))[int(part)::int(parts)]
+    for text, wav in chosen:
         samples, rate = read_wav(wav)
         s = asr.create_stream()
         s.accept_waveform(rate, samples)
         asr.decode_stream(s)
+        heard = s.result.text.strip()
+        prompt = PROMPT.format(language=name) if approach == "gemma" else correct_prompt(name, heard)
         started = time.time()
-        with engine.create_conversation(sampler_config=greedy) as c:
-            o = c.send_message({"role": "user", "content": [
-                {"type": "audio", "path": wav}, {"type": "text", "text": PROMPT.format(language=name)}]},
-                max_output_tokens=400)
-        content = o.get("content")
-        gemma = "".join(x.get("text", "") for x in content if isinstance(x, dict)) if isinstance(content, list) else str(content)
-        rows.append({"ref": text, "omnilingual": s.result.text.strip(), "gemma": gemma.strip(),
+        if approach == "gemma" or heard:
+            with engine.create_conversation(sampler_config=greedy) as c:
+                o = c.send_message({"role": "user", "content": [
+                    {"type": "audio", "path": wav}, {"type": "text", "text": prompt}]},
+                    max_output_tokens=400)
+            content = o.get("content")
+            gemma = "".join(x.get("text", "") for x in content if isinstance(x, dict)) if isinstance(content, list) else str(content)
+        else:
+            gemma = ""
+        rows.append({"ref": text, "omnilingual": heard, approach: gemma.strip(),
                      "gemma_seconds": round(time.time() - started, 1)})
-        print(len(rows), rows[-1]["gemma_seconds"], flush=True)
-    json.dump({"code": code, "name": name, "fleurs": os.path.basename(fleurs_dir.rstrip("/")), "rows": rows},
-              open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(len(rows), "of", len(chosen), rows[-1]["gemma_seconds"], flush=True)
+        # Written after every sentence, so a run cut short still reports what it did.
+        json.dump({"code": code, "name": name, "fleurs": os.path.basename(fleurs_dir.rstrip("/")), "rows": rows},
+                  open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 def rates(rows, model):
@@ -133,24 +152,36 @@ def rates(rows, model):
 
 
 def summary(folder):
-    results = sorted((json.load(open(p, encoding="utf-8")) for p in glob.glob(f"{folder}/**/*.json", recursive=True)),
-                     key=lambda r: r["name"])
-    print("| Language | FLEURS | Sentences | Omnilingual WER | Omnilingual CER | Gemma WER | Gemma CER |")
-    print("|---|---|---|---|---|---|---|")
-    under = {"omnilingual": 0, "gemma": 0}
+    # A language split across runs has a file for each part.
+    merged = {}
+    for p in sorted(glob.glob(f"{folder}/**/*.json", recursive=True)):
+        r = json.load(open(p, encoding="utf-8"))
+        merged.setdefault(r["code"], {**r, "rows": []})["rows"] += r["rows"]
+    results = sorted(merged.values(), key=lambda r: r["name"])
+    models = ["omnilingual"] + [m for m in ("gemma", "corrected") if any(m in row for r in results for row in r["rows"])]
+    titles = {"omnilingual": "Omnilingual", "gemma": "Gemma", "corrected": "Gemma correcting"}
+    print("| Language | FLEURS | Sentences | " + " | ".join(f"{titles[m]} WER | {titles[m]} CER" for m in models) + " |")
+    print("|---|---|---" + "|---|---" * len(models) + "|")
+    under = {m: 0 for m in models}
+    total = {m: [0, 0] for m in models}
     for r in results:
         cells = []
-        for model in ("omnilingual", "gemma"):
+        for model in models:
             wer, cer = rates(r["rows"], model)
             under[model] += wer < 5
+            total[model][0] += wer
+            total[model][1] += cer
             cells += [f"{wer:.1f}%", f"{cer:.1f}%"]
         print(f"| {r['name']} | {r['fleurs']} | {len(r['rows'])} | " + " | ".join(cells) + " |")
+    n = len(results)
+    print(f"| Average of languages | | {sum(len(r['rows']) for r in results)} | " +
+          " | ".join(f"{total[m][0] / n:.1f}% | {total[m][1] / n:.1f}%" for m in models) + " |")
     print()
-    print(f"Below 5% WER: Omnilingual {under['omnilingual']} of {len(results)}, Gemma {under['gemma']} of {len(results)}.")
+    print("Below 5% WER: " + ", ".join(f"{titles[m]} {under[m]} of {n}" for m in models) + ".")
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":
-        run(*sys.argv[2:7])
+        run(*sys.argv[2:])
     elif sys.argv[1] == "summary":
         summary(sys.argv[2])
