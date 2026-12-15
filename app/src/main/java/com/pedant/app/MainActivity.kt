@@ -725,7 +725,7 @@ private fun SettingsScreen(vm: AppViewModel) {
     }
 }
 
-/** Fast reply: off unless turned on; on, what the learner says in a conversation isn't corrected by Gemma. */
+/** Fast reply: off unless turned on; on, what the learner says in conversations and lessons isn't corrected by Gemma. */
 @Composable
 private fun FastReplySetting(vm: AppViewModel, background: Color = Pastel.White, modifier: Modifier = Modifier, labelStart: Dp = 0.dp) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {

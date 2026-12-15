@@ -208,8 +208,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     /**
-     * Fast reply (Settings, the conversation settings and the new conversation form, all one setting): in conversations, what the
-     * learner said is the speech recognizer's transcript, not corrected by Gemma. Off unless turned on.
+     * Fast reply (Settings, the conversation settings and the new conversation form, all one setting): in
+     * conversations and lessons, what the learner said is the speech recognizer's transcript, not
+     * corrected by Gemma. Off unless turned on.
      */
     var fastReply by mutableStateOf(uiPrefs.getBoolean("fastReply", false))
         private set
@@ -3535,8 +3536,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A personal phrase: what the learner said about themselves, translated by Gemma, becomes the phrase to learn. */
     private suspend fun makeYours(audio: Audio) {
-        step(heardStep(fast = false))
-        val said = heardSaying(audio, own, lessonChat) { LessonLine.Said(it) }
+        step(heardStep(fastReply))
+        val said = heardSaying(audio, own, lessonChat, correct = !fastReply) { LessonLine.Said(it) }
         if (said.isEmpty()) {
             say(LessonLine.Tutor("Nothing was heard. Try again."))
             return
@@ -3643,9 +3644,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // Else the taught answer closest in writing, if one is close; else Gemma judges whether it does the task.
         val taught = passed?.first ?: LessonMaker.closest(transcript, answers)
         // What was said as Gemma corrects the speech recognizer's transcript, for an answer shown as
-        // said rather than as a taught phrase.
+        // said rather than as a taught phrase; with Fast reply, the speech recognizer's transcript.
         var heardByGemma: String? = null
-        suspend fun gemmaHeard(): String = heardByGemma ?: checkNotNull(tutor).transcribe(audio, transcript, lang).also { heardByGemma = it }
+        suspend fun gemmaHeard(): String =
+            if (fastReply) transcript else heardByGemma ?: checkNotNull(tutor).transcribe(audio, transcript, lang).also { heardByGemma = it }
         val phrase = taught ?: run {
             step("The tutor is checking your answer…")
             if (LessonMaker.judged(checkNotNull(tutor).judgeLessonAnswer(lang, own, recall.prompt.prompt, transcript))) gemmaHeard().ifBlank { null } else null
