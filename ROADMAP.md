@@ -132,48 +132,67 @@ separate from the language level (see Levels and scenarios), and every mode work
   run ZIPA's model with ONNX Runtime itself and compute the audio features sherpa-onnx computes now.
   It needs the expected sounds, so it applies to Repeat word and Repeat phrase, not to Free talk as
   it stands.
-- **Investigate training a band scorer.** One small model that judges the learner's band (CEFR
-  level) over a whole stretch of speech (a monologue, an interview, a Free talk conversation), and
-  scores pronunciation for each sound, word and sentence along the way, as the graders of Azure, ETS
-  and Cambridge do, trained on recordings and texts graded by people. See
+- **Investigate training a pronunciation scorer and a band scorer.** Two small models, the second
+  built on the first. The pronunciation scorer scores each sound, word and sentence, as the graders of
+  Azure, ETS and Cambridge do. The band scorer judges the learner's band (CEFR level) over a whole
+  stretch of speech (a monologue, an interview, a Free talk conversation). Both are trained on
+  recordings and texts graded by people. See
   [docs/research/pronunciation-grading.md](docs/research/pronunciation-grading.md).
-  - **Built on GOPT, in three parts:**
-    1. GOPT reads each sentence's sounds and gives that sentence's sound, word and sentence scores
-       and a summary of it.
-    2. A pooling layer combines every sentence of the recording or conversation with transcript
-       features over the whole text: vocabulary range, word rarity, sentence variety, length.
-    3. A band output sits on top.
-  - **Trained as one model on every source at once,** each example training only the outputs it
-    has labels for:
-    - sound-level pronunciation data (speechocean762, L2-ARCTIC, made-up errors in FLEURS and
-      Common Voice) trains the per-sentence part;
-    - band-labelled speech (ICNALE) trains the whole model;
-    - band-labelled texts with no audio (NICT JLE's transcripts, MERLIN, KOST, CzeSL) train the band
-      through the transcript features only.
-  - **Unscripted speech:** with no target text (ICNALE, NICT JLE, Free talk), the expected sounds
-    come from the transcript.
-  - **Built in stages:** the per-sentence part first, compared with the GOPT paper on speechocean762;
-    then the band.
-  - **Pronunciation inputs,** taken from the recognizers, as the graders above do: ZIPA's
-    and Omnilingual's confidence (how sure each was of each sound or word, from their scores for every
-    frame, which the app now reads: FrameScores.kt), goodness of pronunciation, how long each sound
-    lasted, and what the sound comparison found. Goodness of pronunciation is one input among these,
-    not tuned on its own: the scorer learns how much it counts.
-  - **Model:** GOPT (27,000 parameters) with the pooling layer and band output; logistic regression
-    on the same inputs as the baseline it has to beat. It trains on a computer's processor in minutes;
-    running ZIPA over the training audio is the longer step.
+  - **Two models, not one:**
+    - the data barely overlaps: the sound-level pronunciation data has no bands, and the band data
+      has no sound-level scores; only ICNALE has both audio and a band;
+    - the band rests mostly on fluency, vocabulary and grammar, so training the two together could
+      pull the pronunciation part away from what the experts scored;
+    - they're easier to debug apart: a wrong band shows whether the pronunciation part or the band
+      part caused it;
+    - they're used differently: the pronunciation scorer on every phrase, on the phone, straight away;
+      the band scorer rarely, over a whole stretch of speech, perhaps in the background.
+    - Training them as one model is a later experiment, kept only if it beats the two.
+  - **Built in stages:** the pronunciation scorer first, then the band scorer on top of it.
+  - **The pronunciation scorer:** GOPT (27,000 parameters). It reads each sentence's sounds and gives
+    that sentence's sound, word and sentence scores, and a summary of it.
+    - **Inputs,** taken from the recognizers, as the graders above do: ZIPA's and Omnilingual's
+      confidence (how sure each was of each sound or word, from their scores for every frame, which
+      the app now reads: FrameScores.kt), goodness of pronunciation, how long each sound lasted, and
+      what the sound comparison found. Goodness of pronunciation is one input among these, not tuned
+      on its own: the scorer learns how much it counts.
+    - **Trained on a mix:** native speech (correct), native speech with made-up errors (an expected
+      sound swapped, a word changed, in FLEURS and Common Voice), and English learner speech scored by
+      experts (speechocean762, L2-ARCTIC). Made-up errors cover every language, but detectors scored
+      AUC 0.93–1.0 on made-up errors and 0.70–0.75 on real ones (Korzekwa et al.); the learner data
+      teaches what real errors look like, almost only in English. Whether what's learnt from English
+      learners carries to the other languages is open.
+    - **Unscripted speech:** with no target text (Free talk), the expected sounds come from the
+      transcript.
+    - **The bar:** at least GOPT's results on speechocean762, against the experts: 0.612 correlation
+      for each sound and 0.533 for each word. ZIPA's goodness of pronunciation alone reaches 0.40 for
+      each sound.
+    - **Tested on real learners' errors,** not only made-up ones:
+      - speechocean762's test half, for the bar;
+      - L2-ARCTIC, held out from training;
+      - FLEURS, in all 25 languages: as correct speech, where anything marked wrong is a false alarm,
+        and with made-up errors, to see whether the scorer catches them;
+      - the Korean learners' corpus, whose sentences are scored by people in French, German, Spanish
+        and Russian, if its terms allow.
+  - **The band scorer:** a pooling layer combines the pronunciation scorer's summary of every sentence
+    (kept fixed) with timing features (speech rate, pauses) and transcript features over the whole
+    text (vocabulary range, word rarity, sentence variety, length). A band output sits on top.
+    - **Trained on** band-labelled speech (ICNALE), and band-labelled texts with no audio (NICT JLE's
+      transcripts, MERLIN, KOST, CzeSL), which train the band through the transcript features only.
+    - **Unscripted speech:** with no target text (ICNALE, NICT JLE, Free talk), the expected sounds
+      come from the transcript.
+    - **The baseline it has to beat:** logistic regression on the timing features alone. A timing
+      composite gave ρ 0.764 on ICNALE.
+    - **Tested on** the Speak & Improve Corpus 2025, never trained on: different speakers, tasks and
+      recording conditions from ICNALE's, levels from A2 to C1+ where ICNALE stops at B2+, and
+      unscripted speech recorded through an app, as in Free talk.
+  - **Training:** both train on a computer's processor in minutes; running ZIPA over the training
+    audio is the longer step.
   - **Where it runs:** on a desktop computer, with Claude Code there: the downloads are too large for
     a cloud session's disk (FLEURS alone is 55 GB for the 25 languages, 15 GB for its dev and test
     splits; L2-ARCTIC about 9 GB; ICNALE's monologues about 4–8 GB; Common Voice hundreds of GB, so
     a sample of it). Each dataset is downloaded, run through the recognizers, and only its features
     kept, in batches.
-  - **Trained on a mix:** native speech (correct), native speech with made-up errors (an expected sound
-    swapped, a word changed), English learner speech scored by experts, and learner data in other
-    languages where a licence allows. Made-up errors cover every language, but detectors scored AUC
-    0.93–1.0 on made-up errors and 0.70–0.75 on real ones (Korzekwa et al.); the learner data teaches
-    what real errors look like, almost only in English. Whether what's learnt from English learners
-    carries to the other languages is open.
-  - **Tested on real learners' errors,** not only made-up ones.
   - **Licences:** a scorer keeps no recognizable expression from the recordings or texts it's trained
     on, only weights over features, so under Creative Commons licences it isn't adapted material, and
     their NoDerivatives and ShareAlike conditions don't reach it; copying the data to train is allowed
@@ -215,13 +234,18 @@ separate from the language level (see Levels and scenarios), and every mode work
       Czech National Corpus terms for academic use.
     - UniversalCEFR (texts in Czech, German, English, Spanish, French, Hindi, Italian, Dutch,
       Portuguese, Russian): non-commercial research; each part keeps its own licence, some gated.
+  - **Testing only, by choice:** the Speak & Improve Corpus 2025 (English learners, about 340 hours,
+    scored A2 to C1+ by people), for testing the band scorer. Its licence, thought to be for
+    non-commercial research, is still to be confirmed.
   - **Can't be used here:** ICLFI (Finnish): CLARIN restricted licence, with a research plan, and
     copies can't leave Kielipankki's servers. ASK (Norwegian): restricted, searched through an
     interface only.
   - **Licence not found:** CEDEL2 (Spanish; 2.5% of it spoken), COPLE2 (Portuguese), the Russian
     Learner Corpus (its 2024 paper is CC BY-NC 4.0, which may not cover the data), Trinity Lancaster
     (English exam transcripts, B1–C2, free for research through Sketch Engine), GeWiss (German,
-    Polish; registration, with restricted parts). "ItalSerb" (Italian) wasn't found under that name.
+    Polish; registration, with restricted parts), the Korean learners' corpus (AI-Hub; French, German,
+    Spanish, Russian, English, Japanese and Chinese, about 1,200 hours, each sentence's pronunciation
+    and fluency scored 1–5 by people). "ItalSerb" (Italian) wasn't found under that name.
   - **No learner data named in the search** for Danish, Greek, Indonesian, Romanian, Slovak, Serbian,
     Swahili, Turkish and Ukrainian, which would have native speech only. Hungarian and Dutch appear
     only in SLABank's language list, and Dutch and Hindi only as texts in UniversalCEFR.
