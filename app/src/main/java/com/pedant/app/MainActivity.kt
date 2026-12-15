@@ -3666,9 +3666,9 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
     // With tips turned off (Settings), the tip cards are left out.
     val shown = vm.lessonChat.withIndex().filter { vm.tipsOn || it.value !is LessonLine.Tip }
     // The learner's own words for a personal phrase, being edited.
-    var editing by remember { mutableStateOf<String?>(null) }
-    editing?.let { original ->
-        EditLineDialog(original, vm.own, onSave = { vm.editYours(it); editing = null }, onCancel = { editing = null })
+    var editing by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    editing?.let { (index, original) ->
+        EditLineDialog(original, vm.own, onSave = { vm.editYours(index, it); editing = null }, onCancel = { editing = null })
     }
     // A question waiting for its answer: an exercise, or one answered from memory once the tutor has asked it.
     val recalling = run.step is LessonStep.Recall && !vm.recalled && vm.lessonReady && !vm.lessonTyping
@@ -3707,7 +3707,13 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
                 userScrollEnabled = !locked,
             ) {
                 items(shown, key = { it.index }) { (index, line) ->
-                    LessonLineView(vm, line, idle, onEdit = if (vm.yoursEditable(index)) { text -> editing = text } else null)
+                    LessonLineView(
+                        vm,
+                        line,
+                        idle,
+                        onEdit = if (vm.yoursEditable(index)) { text -> editing = index to text } else null,
+                        onDelete = if (vm.yoursDeletable(index)) { { vm.deleteYours(index) } } else null,
+                    )
                 }
                 // Nothing in the chat fades in or out: a removed item fading out could be left drawn where it was.
                 if (vm.lessonTyping) item(key = "typing") { TypingBubble() }
@@ -3748,7 +3754,7 @@ internal fun LessonScreen(vm: AppViewModel, run: AppViewModel.LessonRun) {
 
 /** A line of a lesson's chat. */
 @Composable
-private fun LessonLineView(vm: AppViewModel, line: LessonLine, idle: Boolean, onEdit: ((String) -> Unit)? = null) {
+private fun LessonLineView(vm: AppViewModel, line: LessonLine, idle: Boolean, onEdit: ((String) -> Unit)? = null, onDelete: (() -> Unit)? = null) {
     when (line) {
         is LessonLine.Start -> Row(
             Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -3768,7 +3774,7 @@ private fun LessonLineView(vm: AppViewModel, line: LessonLine, idle: Boolean, on
             mine = true,
             label = if (onEdit != null) HEARD_LABEL else "You",
             info = HEARD_INFO.takeIf { onEdit != null },
-            menu = onEdit?.let { edit -> listOf("Edit" to { edit(line.text) }, "Delete" to vm::deleteYours) },
+            menu = onEdit?.let { edit -> listOf("Edit" to { edit(line.text) }) + listOfNotNull(onDelete?.let { "Delete" to it }) },
         )
         is LessonLine.Tried -> AttemptCard(line.attempt, enabled = false, onOpen = {})
         is LessonLine.Learned -> Column(

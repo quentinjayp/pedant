@@ -314,12 +314,17 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
     a question answered from memory, is shown at the top of the screen with the tutor's line asking
     it, so the chat above it, which may hold its answers, is out of sight.
 - **Formal and informal** are taught and quizzed only for a language with a formal "you"
-  (languages.json's formal).
+  (languages.json's formal). Where the lesson's opening lists a phrase taught in both with the same
+  meaning, each is named by its register ("Where are you from?" (casual) and "Where are you from?" (formal)).
 - **Personal statements,** about the learners themselves:
   - **Content only they know** (their name, age, where they're from) is translated by Gemma in the
     lesson, from what they say about themselves in their own language, as Repeat word does. As in
-    Repeat word, what they said can be edited (translated again) or deleted (to say something else)
-    from the three dots on its bubble, until the phrase is tried.
+    Repeat word, what they said can be edited (translated again) from the three dots on its bubble
+    for the rest of the lesson, even while it's being translated (the translation under way stops)
+    and after the phrase is practised. On the phrase's own page, an edit removes what followed and
+    teaches the new phrase, and what they said can also be deleted (to say something else). Later in
+    the lesson, an edit replaces the phrase shown below what they said, and the quiz uses the new
+    one. Lines from a lesson already left can't be edited.
   - **Fixed phrases with a form for each gender** in a gendered language (languages.json's gendered),
     like "enchanté / enchantée" or "je suis fatigué / fatiguée", are written ahead, the man's form
     first: both forms are shown, each labelled ("The speaker is a man or boy", "The speaker is a woman or girl"),
