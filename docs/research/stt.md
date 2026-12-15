@@ -198,6 +198,55 @@ The kinds of test run, compared with human graders and with known answers. Metho
 **Throughout:** leave-one-out and held-out halves; margins of error from resampling tests; blind
 judges; and samples balanced around the A2/B1 line.
 
+## Transcription accuracy against Google's figures
+
+Google's Gemma 4 technical report gives Gemma 4 E4B's FLEURS transcription error rates in 12
+languages: English, Korean, Japanese, German, French, Hindi, Spanish, Italian, Brazilian Portuguese,
+Russian, Arabic and Chinese. It uses CER for Korean, Japanese and Chinese and WER for the rest, and
+their plain average, 0.075. The model card gives this as 0.08. The report doesn't say how the text
+was normalized, which split was used, or what Gemma was told.
+
+Pedant's transcripts (Omnilingual's, corrected by Gemma hearing the recording, as the app shows what
+the learner said) were scored the same way on FLEURS's test split, with the Transcription accuracy
+workflow (tools/transcription_accuracy.py):
+
+- **Normalization:** lower-cased, punctuation and symbols turned to spaces. Spaces are left out of the
+  CER for Chinese and Japanese.
+- **Sentences:** those without digits, which can be written as words or figures.
+- **Arabic:** Egyptian Arabic, FLEURS's only Arabic. The report doesn't say which it used.
+- **Instruction:** the app's instruction for speech in one language (transcribe, not transcribeMixed).
+
+| Language | Measure | Google: Gemma 4 E4B | Pedant: Omnilingual | Pedant: corrected by Gemma |
+|---|---|---|---|---|
+| English | WER | 6.5% | 17.8% | 5.3% |
+| Korean | CER | 5.3% | 11.7% | 5.3% |
+| Japanese | CER | 7.8% | 20.4% | 6.9% |
+| German | WER | 6.1% | 15.1% | 4.5% |
+| French | WER | 8.0% | 21.1% | 6.3% |
+| Hindi | WER | 8.6% | 30.8% | 11.6% |
+| Spanish | WER | 3.5% | 9.7% | 3.2% |
+| Italian | WER | 3.2% | 9.9% | 2.5% |
+| Portuguese | WER | 4.6% | 14.2% | 3.6% |
+| Russian | WER | 6.8% | 26.6% | 5.8% |
+| Arabic | WER | 16.2% | 23.2% | 10.8% |
+| Chinese | CER | 13.6% | 17.5% | 10.2% |
+| **Average** | | **7.5%** | **18.2%** | **6.3%** |
+
+- **Corrected by Gemma against Google's figures:** lower in 10 languages, the same in Korean, higher
+  in Hindi. Below 5% in 4 languages, against 3.
+- **CER for every language** (the lower of the two in every case): the average is 3.5% corrected by
+  Gemma and 8.1% for Omnilingual, with 8 of the 12 below 5% corrected by Gemma.
+- **Not like for like:** Google's figures are for Gemma on its own; Pedant's are Omnilingual and Gemma
+  together. Gemma on its own, scored as here on the first 100 test sentences of each language, was
+  higher than Google's figures in 7 of the 8 languages in both sets, and lower in French (7.9%).
+- **The 12 languages** are all ones with plenty of training data. In Pedant's other 17 languages,
+  corrected by Gemma, WER ranged from 4.7% (Indonesian) to 24.1% (Hungarian), and was 48.4% in
+  Serbian, where the transcript's script hasn't been checked against FLEURS's Cyrillic.
+
+Sources:
+- https://arxiv.org/html/2607.02770 (Gemma 4 Technical Report, Table 7)
+- https://huggingface.co/google/gemma-4-E4B
+
 ## Models
 
 ### Cohere Transcribe
