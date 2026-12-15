@@ -1411,13 +1411,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     d == null && mode == Mode.FreeTalk -> {
                         // Free talk: what Gemma heard, in the language and any words of the learner's
                         // own, goes straight to the tutor, nothing to repeat.
-                        step("The tutor is listening…")
+                        step("The tutor is correcting what Pedant heard…")
                         val heard = heardSaying(audio, checkNotNull(language), chat, mixed = true) { ChatItem.Spoken(it, typed = false) }
                         if (heard.isNotBlank()) runTurn(Instructions.said(heard, register))
                     }
                     d == null -> {
                         // Waiting for the learner's own line: only the words matter here.
-                        step("The tutor is listening…")
+                        step("The tutor is correcting what Pedant heard…")
                         val english = heardSaying(audio, own, chat) { ChatItem.User(it) }
                         if (english.isNotBlank()) {
                             editableIndex = chat.lastIndex
@@ -3518,7 +3518,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A personal phrase: what the learner said about themselves, translated by Gemma, becomes the phrase to learn. */
     private suspend fun makeYours(audio: Audio) {
-        step("The tutor is listening…")
+        step("The tutor is correcting what Pedant heard…")
         val said = heardSaying(audio, own, lessonChat) { LessonLine.Said(it) }
         if (said.isEmpty()) {
             say(LessonLine.Tutor("Nothing was heard. Try again."))
