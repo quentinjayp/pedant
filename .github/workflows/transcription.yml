@@ -13,11 +13,11 @@ on:
         required: false
         default: "100"
       approach:
-        description: "gemma: Gemma writes its own transcript; corrected: Gemma corrects Omnilingual's, as the app does"
+        description: "gemma: Gemma writes its own transcript; google: the same, with Google's prompt; corrected: Gemma corrects Omnilingual's, as the app does"
         required: false
         default: "gemma"
         type: choice
-        options: [gemma, corrected]
+        options: [gemma, google, corrected]
       parts:
         description: "Runs each language is split across"
         required: false

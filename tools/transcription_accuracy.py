@@ -10,7 +10,8 @@ app's languages. Run by the Transcription accuracy workflow; see it for the down
 doesn't have. The first <count> sentences of FLEURS's test split without digits are used, or all of them for "all"
 (digits can be written as words or figures, both right); with <part> and <parts>, every <parts>-th of
 them from the <part>-th (0 first), so a language can be split across runs. <approach> is how Gemma is
-used: "gemma" (the default) writes the transcript on its own; "corrected" corrects Omnilingual's, with
+used: "gemma" (the default) writes the transcript on its own; "google" does too, with the prompt in
+Google's model card for Gemma 4 E4B; "corrected" corrects Omnilingual's, with
 the app's own instructions (transcribe and transcribeCorrect in instructions.json), as the app shows
 what the learner said (nothing when Omnilingual heard nothing). Before scoring, both sides are lower-cased, and punctuation and symbols
 become spaces. Error rate = (substitutions + deletions + insertions) / words (or characters, spaces
@@ -50,6 +51,13 @@ CER_ONLY = {"ko", "ja", "zh"}
 UNSPACED = {"ja", "zh"}
 
 PROMPT = "Transcribe exactly what the speaker says in this {language} recording, word for word. Write only the transcript."
+
+# The speech recognition prompt in the Gemma 4 E4B model card (Best Practices, Audio).
+GOOGLE_PROMPT = """Transcribe the following speech segment in {language} into {language} text.
+
+Follow these specific instructions for formatting the answer:
+* Only output the transcription, with no newlines.
+* When transcribing numbers, write the digits, i.e. write 1.7 and not one point seven, and write 3 instead of three."""
 
 INSTRUCTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app", "src", "main", "assets", "instructions.json")
 
@@ -133,9 +141,9 @@ def run(models, fleurs_dir, code, count, out, approach="gemma", part="0", parts=
         s.accept_waveform(rate, samples)
         asr.decode_stream(s)
         heard = s.result.text.strip()
-        prompt = PROMPT.format(language=name) if approach == "gemma" else correct_prompt(name, heard)
+        prompt = {"gemma": PROMPT, "google": GOOGLE_PROMPT}.get(approach, "").format(language=name) or correct_prompt(name, heard)
         started = time.time()
-        if approach == "gemma" or heard:
+        if approach != "corrected" or heard:
             with engine.create_conversation(sampler_config=greedy) as c:
                 o = c.send_message({"role": "user", "content": [
                     {"type": "audio", "path": wav}, {"type": "text", "text": prompt}]},
@@ -172,8 +180,8 @@ def summary(folder):
         r = json.load(open(p, encoding="utf-8"))
         merged.setdefault(r["code"], {**r, "rows": []})["rows"] += r["rows"]
     results = sorted(merged.values(), key=lambda r: r["name"])
-    models = ["omnilingual"] + [m for m in ("gemma", "corrected") if any(m in row for r in results for row in r["rows"])]
-    titles = {"omnilingual": "Omnilingual", "gemma": "Gemma", "corrected": "Gemma correcting"}
+    models = ["omnilingual"] + [m for m in ("gemma", "google", "corrected") if any(m in row for r in results for row in r["rows"])]
+    titles = {"omnilingual": "Omnilingual", "gemma": "Gemma", "google": "Gemma, Google's prompt", "corrected": "Gemma correcting"}
     print("| Language | FLEURS | Sentences | " + " | ".join(f"{titles[m]} WER | {titles[m]} CER" for m in models) + " |")
     print("|---|---|---" + "|---|---" * len(models) + "|")
     under = {m: 0 for m in models}
