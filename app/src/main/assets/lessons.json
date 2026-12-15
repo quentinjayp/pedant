@@ -529,6 +529,18 @@
         "fine-thanks",
         "not-bad"
        ]
+      },
+      {
+       "id": "how-are-they",
+       "en": "How are they doing?"
+      },
+      {
+       "id": "how-is-she",
+       "en": "How is she doing?"
+      },
+      {
+       "id": "how-is-he",
+       "en": "How is he doing?"
       }
      ],
      "quiz": [
