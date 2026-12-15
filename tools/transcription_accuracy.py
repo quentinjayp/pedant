@@ -8,7 +8,8 @@ app's languages. Run by the Transcription accuracy workflow; see it for the down
 
 <app language code> may also be one of OTHER, the languages of Google's FLEURS scores that the app
 doesn't have. The first <count> sentences of FLEURS's test split without digits are used, or all of them for "all"
-(digits can be written as words or figures, both right); with <part> and <parts>, every <parts>-th of
+(digits can be written as words or figures, both right), except with "google", whose prompt asks for
+digits: then sentences with digits are used too; with <part> and <parts>, every <parts>-th of
 them from the <part>-th (0 first), so a language can be split across runs. <approach> is how Gemma is
 used: "gemma" (the default) writes the transcript on its own; "google" does too, with the prompt in
 Google's model card for Gemma 4 E4B; "corrected" corrects Omnilingual's, with
@@ -108,12 +109,12 @@ def read_wav(path):
     return values[::channels], rate
 
 
-def sentences(fleurs_dir, count):
+def sentences(fleurs_dir, count, digits=False):
     wavs = {os.path.basename(p): p for p in glob.glob(f"{fleurs_dir}/**/*.wav", recursive=True)}
     out = []
     for line in open(os.path.join(fleurs_dir, "test.tsv"), encoding="utf-8"):
         cols = line.rstrip("\n").split("\t")
-        if len(cols) < 3 or cols[1] not in wavs or any(c.isdigit() for c in cols[2]):
+        if len(cols) < 3 or cols[1] not in wavs or (not digits and any(c.isdigit() for c in cols[2])):
             continue
         out.append((cols[2], wavs[cols[1]]))
         if len(out) >= count:
@@ -134,7 +135,8 @@ def run(models, fleurs_dir, code, count, out, approach="gemma", part="0", parts=
     greedy = litert_lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0, seed=1)
 
     rows = []
-    chosen = sentences(fleurs_dir, 10**9 if count == "all" else int(count))[int(part)::int(parts)]
+    # Google's prompt asks for numbers in digits, as FLEURS writes them: its sentences with digits are kept.
+    chosen = sentences(fleurs_dir, 10**9 if count == "all" else int(count), digits=approach == "google")[int(part)::int(parts)]
     for text, wav in chosen:
         samples, rate = read_wav(wav)
         s = asr.create_stream()
