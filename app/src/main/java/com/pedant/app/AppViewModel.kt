@@ -208,7 +208,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     /**
-     * Fast reply (conversation settings and the new conversation form): in conversations, what the
+     * Fast reply (Settings, the conversation settings and the new conversation form, all one setting): in conversations, what the
      * learner said is the speech recognizer's transcript, not corrected by Gemma. Off unless turned on.
      */
     var fastReply by mutableStateOf(uiPrefs.getBoolean("fastReply", false))

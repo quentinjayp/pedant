@@ -716,6 +716,7 @@ private fun SettingsScreen(vm: AppViewModel) {
             OwnLanguageSetting(vm)
             Spacer(Modifier.height(8.dp))
             TipsSetting(vm)
+            FastReplySetting(vm)
             DebugModeSetting(vm)
             if (vm.debugMode && vm.profilesOffered) ProfileSetting(vm)
             if (vm.debugMode) DragTestSetting(vm)
