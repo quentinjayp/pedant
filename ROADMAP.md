@@ -132,17 +132,36 @@ separate from the language level (see Levels and scenarios), and every mode work
   run ZIPA's model with ONNX Runtime itself and compute the audio features sherpa-onnx computes now.
   It needs the expected sounds, so it applies to Repeat word and Repeat phrase, not to Free talk as
   it stands.
-- **Investigate training a scorer.** A small model that turns the recognizers' output into a grade,
-  as the pronunciation graders of Azure, ETS and Cambridge do, trained on recordings or texts graded
-  by people. Possibly two: one for pronunciation, from ZIPA's output, and one for grammar and level,
-  from transcripts. See [docs/research/pronunciation-grading.md](docs/research/pronunciation-grading.md).
-  - **Pronunciation scorer's inputs,** taken from the recognizers, as the graders above do: ZIPA's
+- **Investigate training a band scorer.** One small model that judges the learner's band (CEFR
+  level) over a whole stretch of speech (a monologue, an interview, a Free talk conversation), and
+  scores pronunciation for each sound, word and sentence along the way, as the graders of Azure, ETS
+  and Cambridge do, trained on recordings and texts graded by people. See
+  [docs/research/pronunciation-grading.md](docs/research/pronunciation-grading.md).
+  - **Built on GOPT, in three parts:**
+    1. GOPT reads each sentence's sounds and gives that sentence's sound, word and sentence scores
+       and a summary of it.
+    2. A pooling layer combines every sentence of the recording or conversation with transcript
+       features over the whole text: vocabulary range, word rarity, sentence variety, length.
+    3. A band output sits on top.
+  - **Trained as one model on every source at once,** each example training only the outputs it
+    has labels for:
+    - sound-level pronunciation data (speechocean762, L2-ARCTIC, made-up errors in FLEURS and
+      Common Voice) trains the per-sentence part;
+    - band-labelled speech (ICNALE) trains the whole model;
+    - band-labelled texts with no audio (NICT JLE's transcripts, MERLIN, KOST, CzeSL) train the band
+      through the transcript features only.
+  - **Unscripted speech:** with no target text (ICNALE, NICT JLE, Free talk), the expected sounds
+    come from the transcript.
+  - **Built in stages:** the per-sentence part first, compared with the GOPT paper on speechocean762;
+    then the band.
+  - **Pronunciation inputs,** taken from the recognizers, as the graders above do: ZIPA's
     and Omnilingual's confidence (how sure each was of each sound or word, from their scores for every
     frame, which the app now reads: FrameScores.kt), goodness of pronunciation, how long each sound
     lasted, and what the sound comparison found. Goodness of pronunciation is one input among these,
     not tuned on its own: the scorer learns how much it counts.
-  - **Model:** logistic regression or a small network such as GOPT (27,000 parameters). It trains on
-    a computer's processor in minutes; running ZIPA over the training audio is the longer step.
+  - **Model:** GOPT (27,000 parameters) with the pooling layer and band output; logistic regression
+    on the same inputs as the baseline it has to beat. It trains on a computer's processor in minutes;
+    running ZIPA over the training audio is the longer step.
   - **Where it runs:** on a desktop computer, with Claude Code there: the downloads are too large for
     a cloud session's disk (FLEURS alone is 55 GB for the 25 languages, 15 GB for its dev and test
     splits; L2-ARCTIC about 9 GB; ICNALE's monologues about 4–8 GB; Common Voice hundreds of GB, so
@@ -237,7 +256,7 @@ The band setting (Basic or Independent) is built (see DECISIONS.md); each band's
   card stays above the conversation.
 - **No Scenario.** Kept in every band, as the option with no scene (today's Default).
 - **Investigate judging the band in the background during Free talk.** The learner's band judged from
-  their Free talk conversations by a background job, from recordings Free talk keeps for it, deleted
+  their Free talk conversations by the band scorer (above) in a background job, from recordings Free talk keeps for it, deleted
   once they've been graded. Once it grades, words from the learner's own language could be marked
   wrong at chosen bands.
 - **Investigate measuring how common the words are, at each band.** For the band evals and the
