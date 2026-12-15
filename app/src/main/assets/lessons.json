@@ -357,14 +357,14 @@
      "phrases": [
       {
        "id": "im-from",
-       "en": "I'm from …",
-       "personal": "Say where you're from.",
+       "en": "I'm from the country of …",
+       "personal": "Say which country you're from.",
        "aboutSelf": true
       },
       {
        "id": "i-live-in",
-       "en": "I live in …",
-       "personal": "Say where you live."
+       "en": "I live in the city of …",
+       "personal": "Say which city you live in."
       },
       {
        "id": "where-are-you-from",
@@ -377,7 +377,7 @@
      ],
      "quiz": [
       {
-       "prompt": "Tell someone where you're from.",
+       "prompt": "Tell someone which country you're from.",
        "answers": [
         "im-from"
        ]
