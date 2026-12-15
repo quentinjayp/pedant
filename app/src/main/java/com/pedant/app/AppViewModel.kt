@@ -207,6 +207,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var tipsOn by mutableStateOf(uiPrefs.getBoolean("tips", true))
         private set
 
+    /**
+     * Fast reply (conversation settings and the new conversation form): in conversations, what the
+     * learner said is the speech recognizer's transcript, not corrected by Gemma. Off unless turned on.
+     */
+    var fastReply by mutableStateOf(uiPrefs.getBoolean("fastReply", false))
+        private set
+
+    fun chooseFastReply(on: Boolean) {
+        fastReply = on
+        uiPrefs.edit().putBoolean("fastReply", on).apply()
+    }
+
     fun chooseTips(on: Boolean) {
         tipsOn = on
         uiPrefs.edit().putBoolean("tips", on).apply()
@@ -1411,14 +1423,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     d == null && mode == Mode.FreeTalk -> {
                         // Free talk: what Gemma heard, in the language and any words of the learner's
                         // own, goes straight to the tutor, nothing to repeat.
-                        step("The tutor is correcting what Pedant heard…")
-                        val heard = heardSaying(audio, checkNotNull(language), chat, mixed = true) { ChatItem.Spoken(it, typed = false) }
+                        step(heardStep(fastReply))
+                        val heard = heardSaying(audio, checkNotNull(language), chat, mixed = true, correct = !fastReply) { ChatItem.Spoken(it, typed = false) }
                         if (heard.isNotBlank()) runTurn(Instructions.said(heard, register))
                     }
                     d == null -> {
                         // Waiting for the learner's own line: only the words matter here.
-                        step("The tutor is correcting what Pedant heard…")
-                        val english = heardSaying(audio, own, chat) { ChatItem.User(it) }
+                        step(heardStep(fastReply))
+                        val english = heardSaying(audio, own, chat, correct = !fastReply) { ChatItem.User(it) }
                         if (english.isNotBlank()) {
                             editableIndex = chat.lastIndex
                             translate(english, addLine = false)
@@ -1442,16 +1454,21 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * transcript at once, then replaced by that transcript corrected by Gemma hearing the recording
      * ([Tutor.transcribe]). Returns the corrected text; empty, with nothing shown, when the speech
      * recognizer heard nothing. The line can't be edited before it's corrected: editing waits for [Busy.Idle].
+     * Not [correct] (Fast reply): the speech recognizer's transcript is shown and returned as it is.
      */
-    private suspend fun <T> heardSaying(audio: Audio, language: Language, into: MutableList<T>, mixed: Boolean = false, line: (String) -> T): String {
+    private suspend fun <T> heardSaying(audio: Audio, language: Language, into: MutableList<T>, mixed: Boolean = false, correct: Boolean = true, line: (String) -> T): String {
         val heard = withContext(Dispatchers.Default) { checkNotNull(stt).transcribe(audio.samples) }.trim()
         if (heard.isEmpty()) return ""
         into += line(heard)
+        if (!correct) return heard
         val shown = into.lastIndex
         val corrected = checkNotNull(tutor).transcribe(audio, heard, language, own, mixed).trim().ifEmpty { heard }
         into[shown] = line(corrected)
         return corrected
     }
+
+    /** What the app is doing while it works out what the learner said: with [fast] (Fast reply), only transcribing. */
+    private fun heardStep(fast: Boolean) = if (fast) "Transcribing letters heard…" else "The tutor is correcting what Pedant heard…"
 
     /** The learner typed what they want to say. */
     fun submitEnglish(text: String) {
@@ -3518,7 +3535,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A personal phrase: what the learner said about themselves, translated by Gemma, becomes the phrase to learn. */
     private suspend fun makeYours(audio: Audio) {
-        step("The tutor is correcting what Pedant heard…")
+        step(heardStep(fast = false))
         val said = heardSaying(audio, own, lessonChat) { LessonLine.Said(it) }
         if (said.isEmpty()) {
             say(LessonLine.Tutor("Nothing was heard. Try again."))

@@ -724,6 +724,31 @@ private fun SettingsScreen(vm: AppViewModel) {
     }
 }
 
+/** Fast reply: off unless turned on; on, what the learner says in a conversation isn't corrected by Gemma. */
+@Composable
+private fun FastReplySetting(vm: AppViewModel, background: Color = Pastel.White, modifier: Modifier = Modifier, labelStart: Dp = 0.dp) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        SmallLabel("Fast reply", Pastel.InkSoft, Modifier.padding(start = labelStart))
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .card(background, shape = RoundedCornerShape(20.dp))
+                .toggleable(value = vm.fastReply, onValueChange = vm::chooseFastReply, role = Role.Switch)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                "The tutor replies to what Pedant heard, without correcting it first.",
+                fontSize = 13.sp,
+                color = Pastel.InkSoft,
+                modifier = Modifier.weight(1f),
+            )
+            Switch(checked = vm.fastReply, onCheckedChange = null)
+        }
+    }
+}
+
 /** Tips: on unless turned off; off, the tips in conversations and lessons don't show. */
 @Composable
 private fun TipsSetting(vm: AppViewModel) {
@@ -1210,6 +1235,7 @@ private fun ConversationSettings(vm: AppViewModel, onClose: () -> Unit) {
         PhraseGuide.entries.forEach { guide ->
             ChoiceChip(guide.title, vm.phraseGuide == guide, { vm.choosePhraseGuide(guide) }, Modifier.fillMaxWidth(), Pastel.SurfaceLow)
         }
+        FastReplySetting(vm, Pastel.SurfaceLow)
     }
 }
 
@@ -1318,6 +1344,8 @@ internal fun LanguageScreen(vm: AppViewModel) {
             SmallLabel("Mode", Pastel.InkSoft, Modifier.padding(horizontal = 20.dp))
             Spacer(Modifier.height(6.dp))
             ModeChoice(vm, Modifier.padding(horizontal = 16.dp))
+            Spacer(Modifier.height(12.dp))
+            FastReplySetting(vm, modifier = Modifier.padding(horizontal = 16.dp), labelStart = 4.dp)
             Spacer(Modifier.height(12.dp))
             SmallLabel("Scenario", Pastel.InkSoft, Modifier.padding(horizontal = 20.dp))
             Spacer(Modifier.height(6.dp))
