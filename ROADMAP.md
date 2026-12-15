@@ -229,17 +229,22 @@ separate from the language level (see Levels and scenarios), and every mode work
     - TalkBank's SLABank (SPLLOC for Spanish; LANGSNAP and the Dresden corpus for French; several
       other languages): CC BY-NC-SA 3.0 by default, but its ground rules say the data can't be included
       in models (written for commercial users) and can't be uploaded to AI services that keep it.
-    - Kolipsi-1 and -2 (German, Italian): CLARIN academic licence, non-commercial, no redistribution.
-    - Languages in Migration (Czech, German interviews, LINDAT; the "Language Biographies" corpus):
-      Czech National Corpus terms for academic use.
     - UniversalCEFR (texts in Czech, German, English, Spanish, French, Hindi, Italian, Dutch,
       Portuguese, Russian): non-commercial research; each part keeps its own licence, some gated.
   - **Testing only, by choice:** the Speak & Improve Corpus 2025 (English learners, about 340 hours,
     scored A2 to C1+ by people), for testing the band scorer. Its licence, thought to be for
     non-commercial research, is still to be confirmed.
-  - **Can't be used here:** ICLFI (Finnish): CLARIN restricted licence, with a research plan, and
-    copies can't leave Kielipankki's servers. ASK (Norwegian): restricted, searched through an
-    interface only.
+  - **Unavailable, as Pedant has no academic institution:** CLARIN's academic licences (ACA) are
+    only for users who log in through one, and its restricted licences (RES) are granted to each
+    applicant, usually with a research plan. A RES licence can still be applied for as a last resort.
+    - Kolipsi-1 and -2 (German, Italian): CLARIN academic licence, non-commercial, no redistribution.
+    - Languages in Migration (Czech, German interviews, LINDAT; the "Language Biographies" corpus):
+      Czech National Corpus terms for academic use.
+    - DigiTala (L2 Finnish and Finland Swedish speech, rated by people on one holistic and five
+      analytic scales, tasks at A1–A2 and B1–B2): CLARIN restricted licence, with personal data.
+    - ICLFI (Finnish): CLARIN restricted licence, with a research plan, and copies can't leave
+      Kielipankki's servers.
+  - **Can't be used here:** ASK (Norwegian): restricted, searched through an interface only.
   - **Licence not found:** CEDEL2 (Spanish; 2.5% of it spoken), COPLE2 (Portuguese), the Russian
     Learner Corpus (its 2024 paper is CC BY-NC 4.0, which may not cover the data), Trinity Lancaster
     (English exam transcripts, B1–C2, free for research through Sketch Engine), GeWiss (German,
