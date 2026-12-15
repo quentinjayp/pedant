@@ -377,7 +377,7 @@
      ],
      "quiz": [
       {
-       "prompt": "Say where you're from.",
+       "prompt": "Tell someone where you're from.",
        "answers": [
         "im-from"
        ]
