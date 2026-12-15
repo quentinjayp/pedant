@@ -19,6 +19,8 @@
   "youre-welcome": "Prego.",
   "sorry": "Mi dispiace.",
   "excuse-me": "Scusi.",
+  "no-problem": "Nessun problema.",
+  "thats-ok": "Non fa niente.",
   "yes": "Sì.",
   "no": "No.",
   "yes-please": "Sì, grazie.",
@@ -28,8 +30,15 @@
    "informal": "Come ti chiami?",
    "formal": "Come si chiama?"
   },
+  "what-was-your-name-again": {
+   "informal": "Scusa, come ti chiamavi?",
+   "formal": "Scusi, come si chiamava?"
+  },
+  "nice-name": "Bel nome!",
   "pleased-to-meet-you": "Piacere.",
   "me-too": "Piacere mio.",
+  "nice-to-meet-you-too": "Il piacere è tutto mio.",
+  "likewise": "Altrettanto.",
   "im-from": "Vengo dal paese …",
   "i-live-in": "Abito nella città di …",
   "where-are-you-from": {
@@ -41,10 +50,17 @@
    "informal": "Puoi fare lo spelling, per favore?",
    "formal": "Può fare lo spelling, per favore?"
   },
+  "sure": "Certo.",
+  "let-me-write-it-down": "Lo scrivo.",
   "im-years-old": "Ho … anni.",
   "how-old-are-you": {
    "informal": "Quanti anni hai?",
    "formal": "Quanti anni ha?"
+  },
+  "same-age": "Ho la stessa età.",
+  "you-look-younger": {
+   "informal": "Sembri più giovane!",
+   "formal": "Sembra più giovane!"
   },
   "how-are-you": {
    "informal": "Come stai?",
@@ -85,8 +101,15 @@
    "informal": "Qual è il tuo numero di telefono?",
    "formal": "Qual è il Suo numero di telefono?"
   },
+  "no-phone": "Mi dispiace, non ho il telefono.",
+  "ill-call-you": {
+   "informal": "Grazie, ti chiamo.",
+   "formal": "Grazie, La chiamo."
+  },
   "it-costs": "Costa cinque euro.",
   "it-costs-cents": "Sono due euro e cinquanta.",
+  "ill-take-it": "Va bene, lo prendo.",
+  "thats-cheap": "È economico!",
   "monday": "Lunedì.",
   "tuesday": "Martedì.",
   "wednesday": "Mercoledì.",
@@ -119,6 +142,11 @@
    "informal": "Hai dell'acqua?",
    "formal": "Ha dell'acqua?"
   },
+  "here-you-are": {
+   "informal": "Ecco a te.",
+   "formal": "Ecco a Lei."
+  },
+  "we-dont-have-any": "Mi dispiace, non ne abbiamo.",
   "how-much-is-it": "Quanto costa?",
   "how-much-are-they": "Quanto costano?",
   "too-expensive": "È troppo caro.",
@@ -145,8 +173,12 @@
    "formal": "Può ripetere, per favore?"
   },
   "more-slowly": "Più piano, per favore.",
+  "sure-no-problem": "Certo, nessun problema.",
+  "is-that-better": "Va meglio così?",
   "how-do-you-say": "Come si dice in italiano?",
   "what-does-it-mean": "Che cosa vuol dire?",
+  "is-that-correct": "È corretto?",
+  "yes-thats-right": "Sì, esatto.",
   "can-you-help-me": {
    "informal": "Mi aiuti, per favore?",
    "formal": "Mi può aiutare, per favore?"
@@ -155,6 +187,11 @@
    "Mi sono perso.",
    "Mi sono persa."
   ],
+  "whats-wrong": "Cosa c'è?",
+  "where-do-you-want-to-go": {
+   "informal": "Dove vuoi andare?",
+   "formal": "Dove vuole andare?"
+  },
   "what-is-this": "Che cos'è?",
   "whats-that-called": "Come si chiama?",
   "its-a-key": "È una chiave.",
@@ -166,6 +203,11 @@
    "Sono contento.",
    "Sono contenta."
   ],
+  "go-and-rest": {
+   "informal": "Vai a riposarti.",
+   "formal": "Vada a riposarsi."
+  },
+  "thats-great": "Che bello!",
   "im-cold": "Ho freddo.",
   "im-hot": "Ho caldo.",
   "im-hungry": "Ho fame.",
@@ -175,6 +217,14 @@
    "Sono malata."
   ],
   "i-dont-feel-well": "Non mi sento bene.",
+  "get-well-soon": {
+   "informal": "Guarisci presto!",
+   "formal": "Guarisca presto!"
+  },
+  "do-you-need-a-doctor": {
+   "informal": "Hai bisogno di un medico?",
+   "formal": "Ha bisogno di un medico?"
+  },
   "where-is-the-station": "Dov'è la stazione?",
   "where-are-the-toilets": "Dove sono i bagni?",
   "is-it-far": "È lontano?",
@@ -220,6 +270,8 @@
    "informal": "Ti piace la musica?",
    "formal": "Le piace la musica?"
   },
+  "yes-i-do": "Sì, mi piace.",
+  "no-i-dont": "No, non mi piace.",
   "this-is-my-mother": "Questa è mia madre.",
   "this-is-my-father": "Questo è mio padre.",
   "i-have-a-brother": "Ho un fratello.",
@@ -233,6 +285,8 @@
    "informal": "Hai fratelli o sorelle?",
    "formal": "Ha fratelli o sorelle?"
   },
+  "yes-i-have-two": "Sì, ne ho due.",
+  "no-i-dont-have-any": "No, non ne ho.",
   "head": "La testa.",
   "arm": "Il braccio.",
   "leg": "La gamba.",

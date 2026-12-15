@@ -19,6 +19,8 @@
   "youre-welcome": "Nema na čemu.",
   "sorry": "Izvinite.",
   "excuse-me": "Oprostite.",
+  "no-problem": "Nema problema.",
+  "thats-ok": "U redu je.",
   "yes": "Da.",
   "no": "Ne.",
   "yes-please": "Da, molim.",
@@ -28,8 +30,15 @@
    "informal": "Kako se zoveš?",
    "formal": "Kako se zovete?"
   },
+  "what-was-your-name-again": {
+   "informal": "Izvini, kako se ono zoveš?",
+   "formal": "Izvinite, kako se ono zovete?"
+  },
+  "nice-name": "Lepo ime!",
   "pleased-to-meet-you": "Drago mi je.",
   "me-too": "I meni.",
+  "nice-to-meet-you-too": "I meni je drago.",
+  "likewise": "Takođe.",
   "im-from": "Ja sam iz zemlje …",
   "i-live-in": "Živim u gradu …",
   "where-are-you-from": {
@@ -41,10 +50,17 @@
    "informal": "Možeš li da sričeš?",
    "formal": "Možete li da sričete?"
   },
+  "sure": "Naravno.",
+  "let-me-write-it-down": "Zapisaću.",
   "im-years-old": "Imam … godina.",
   "how-old-are-you": {
    "informal": "Koliko imaš godina?",
    "formal": "Koliko imate godina?"
+  },
+  "same-age": "Imam isto godina.",
+  "you-look-younger": {
+   "informal": "Izgledaš mlađe!",
+   "formal": "Izgledate mlađe!"
   },
   "how-are-you": {
    "informal": "Kako si?",
@@ -85,8 +101,15 @@
    "informal": "Koji je tvoj broj telefona?",
    "formal": "Koji je Vaš broj telefona?"
   },
+  "no-phone": "Nažalost, nemam telefon.",
+  "ill-call-you": {
+   "informal": "Hvala, zvaću te.",
+   "formal": "Hvala, zvaću vas."
+  },
   "it-costs": "Košta pet dinara.",
   "it-costs-cents": "Dva dinara i pedeset para.",
+  "ill-take-it": "Dobro, uzeću to.",
+  "thats-cheap": "To je jeftino!",
   "monday": "Ponedeljak.",
   "tuesday": "Utorak.",
   "wednesday": "Sreda.",
@@ -122,6 +145,11 @@
    "informal": "Imaš li vode?",
    "formal": "Imate li vode?"
   },
+  "here-you-are": {
+   "informal": "Izvoli.",
+   "formal": "Izvolite."
+  },
+  "we-dont-have-any": "Nažalost, nemamo.",
   "how-much-is-it": "Koliko košta?",
   "how-much-are-they": "Koliko koštaju?",
   "too-expensive": "Previše je skupo.",
@@ -148,8 +176,12 @@
    "formal": "Možete li da ponovite?"
   },
   "more-slowly": "Sporije, molim.",
+  "sure-no-problem": "Naravno, nema problema.",
+  "is-that-better": "Da li je ovako bolje?",
   "how-do-you-say": "Kako se to kaže na srpskom?",
   "what-does-it-mean": "Šta to znači?",
+  "is-that-correct": "Da li je to tačno?",
+  "yes-thats-right": "Da, tačno.",
   "can-you-help-me": {
    "informal": "Možeš li da mi pomogneš?",
    "formal": "Možete li da mi pomognete?"
@@ -158,6 +190,11 @@
    "Izgubio sam se.",
    "Izgubila sam se."
   ],
+  "whats-wrong": "Šta se desilo?",
+  "where-do-you-want-to-go": {
+   "informal": "Gde želiš da ideš?",
+   "formal": "Gde želite da idete?"
+  },
   "what-is-this": "Šta je ovo?",
   "whats-that-called": "Kako se to zove?",
   "its-a-key": "To je ključ.",
@@ -169,6 +206,11 @@
    "Srećan sam.",
    "Srećna sam."
   ],
+  "go-and-rest": {
+   "informal": "Idi da se odmoriš.",
+   "formal": "Idite da se odmorite."
+  },
+  "thats-great": "To je super!",
   "im-cold": "Hladno mi je.",
   "im-hot": "Vruće mi je.",
   "im-hungry": [
@@ -184,6 +226,14 @@
    "Bolesna sam."
   ],
   "i-dont-feel-well": "Nije mi dobro.",
+  "get-well-soon": {
+   "informal": "Ozdravi brzo!",
+   "formal": "Ozdravite brzo!"
+  },
+  "do-you-need-a-doctor": {
+   "informal": "Treba li ti lekar?",
+   "formal": "Treba li vam lekar?"
+  },
   "where-is-the-station": "Gde je stanica?",
   "where-are-the-toilets": "Gde je toalet?",
   "is-it-far": "Da li je daleko?",
@@ -229,6 +279,8 @@
    "informal": "Da li voliš muziku?",
    "formal": "Da li volite muziku?"
   },
+  "yes-i-do": "Da, volim.",
+  "no-i-dont": "Ne, ne volim.",
   "this-is-my-mother": "Ovo je moja mama.",
   "this-is-my-father": "Ovo je moj tata.",
   "i-have-a-brother": "Imam brata.",
@@ -242,6 +294,8 @@
    "informal": "Imaš li braće i sestara?",
    "formal": "Imate li braće i sestara?"
   },
+  "yes-i-have-two": "Da, imam dvoje.",
+  "no-i-dont-have-any": "Ne, nemam.",
   "head": "Glava.",
   "arm": "Ruka.",
   "leg": "Noga.",

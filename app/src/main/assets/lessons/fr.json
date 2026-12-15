@@ -22,6 +22,8 @@
    "Désolée."
   ],
   "excuse-me": "Excusez-moi.",
+  "no-problem": "Pas de problème.",
+  "thats-ok": "Ce n'est pas grave.",
   "yes": "Oui.",
   "no": "Non.",
   "yes-please": "Oui, s'il vous plaît.",
@@ -31,11 +33,21 @@
    "informal": "Tu t'appelles comment ?",
    "formal": "Comment vous appelez-vous ?"
   },
+  "what-was-your-name-again": {
+   "informal": "Pardon, tu t'appelles comment déjà ?",
+   "formal": "Pardon, comment vous appelez-vous déjà ?"
+  },
+  "nice-name": "Joli prénom !",
   "pleased-to-meet-you": [
    "Enchanté.",
    "Enchantée."
   ],
   "me-too": "Moi aussi.",
+  "nice-to-meet-you-too": [
+   "Enchanté aussi.",
+   "Enchantée aussi."
+  ],
+  "likewise": "De même.",
   "im-from": "Je viens du pays …",
   "i-live-in": "J'habite dans la ville de …",
   "where-are-you-from": {
@@ -47,10 +59,17 @@
    "informal": "Tu peux l'épeler, s'il te plaît ?",
    "formal": "Vous pouvez l'épeler, s'il vous plaît ?"
   },
+  "sure": "Bien sûr.",
+  "let-me-write-it-down": "Je le note.",
   "im-years-old": "J'ai … ans.",
   "how-old-are-you": {
    "informal": "Tu as quel âge ?",
    "formal": "Quel âge avez-vous ?"
+  },
+  "same-age": "J'ai le même âge.",
+  "you-look-younger": {
+   "informal": "Tu fais plus jeune !",
+   "formal": "Vous faites plus jeune !"
   },
   "how-are-you": {
    "informal": "Ça va ?",
@@ -91,8 +110,15 @@
    "informal": "C'est quoi, ton numéro ?",
    "formal": "Quel est votre numéro de téléphone ?"
   },
+  "no-phone": "Malheureusement, je n'ai pas de téléphone.",
+  "ill-call-you": {
+   "informal": "Merci, je t'appelle.",
+   "formal": "Merci, je vous appelle."
+  },
   "it-costs": "Ça coûte cinq euros.",
   "it-costs-cents": "C'est deux euros cinquante.",
+  "ill-take-it": "D'accord, je le prends.",
+  "thats-cheap": "Ce n'est pas cher !",
   "monday": "Lundi.",
   "tuesday": "Mardi.",
   "wednesday": "Mercredi.",
@@ -125,6 +151,11 @@
    "informal": "Tu as de l'eau ?",
    "formal": "Vous avez de l'eau ?"
   },
+  "here-you-are": {
+   "informal": "Tiens.",
+   "formal": "Tenez."
+  },
+  "we-dont-have-any": "Malheureusement, nous n'en avons pas.",
   "how-much-is-it": "C'est combien ?",
   "how-much-are-they": "Ils coûtent combien ?",
   "too-expensive": "C'est trop cher.",
@@ -151,8 +182,12 @@
    "formal": "Vous pouvez répéter, s'il vous plaît ?"
   },
   "more-slowly": "Plus lentement, s'il vous plaît.",
+  "sure-no-problem": "Bien sûr, pas de problème.",
+  "is-that-better": "C'est mieux comme ça ?",
   "how-do-you-say": "Comment on dit ça en français ?",
   "what-does-it-mean": "Qu'est-ce que ça veut dire ?",
+  "is-that-correct": "C'est correct ?",
+  "yes-thats-right": "Oui, c'est ça.",
   "can-you-help-me": {
    "informal": "Tu peux m'aider, s'il te plaît ?",
    "formal": "Vous pouvez m'aider, s'il vous plaît ?"
@@ -161,6 +196,11 @@
    "Je suis perdu.",
    "Je suis perdue."
   ],
+  "whats-wrong": "Qu'est-ce qui ne va pas ?",
+  "where-do-you-want-to-go": {
+   "informal": "Tu veux aller où ?",
+   "formal": "Où voulez-vous aller ?"
+  },
   "what-is-this": "Qu'est-ce que c'est ?",
   "whats-that-called": "Comment ça s'appelle ?",
   "its-a-key": "C'est une clé.",
@@ -172,12 +212,25 @@
    "Je suis content.",
    "Je suis contente."
   ],
+  "go-and-rest": {
+   "informal": "Va te reposer.",
+   "formal": "Allez vous reposer."
+  },
+  "thats-great": "C'est génial !",
   "im-cold": "J'ai froid.",
   "im-hot": "J'ai chaud.",
   "im-hungry": "J'ai faim.",
   "im-thirsty": "J'ai soif.",
   "im-sick": "Je suis malade.",
   "i-dont-feel-well": "Je ne me sens pas bien.",
+  "get-well-soon": {
+   "informal": "Remets-toi vite !",
+   "formal": "Remettez-vous vite !"
+  },
+  "do-you-need-a-doctor": {
+   "informal": "Tu as besoin d'un médecin ?",
+   "formal": "Vous avez besoin d'un médecin ?"
+  },
   "where-is-the-station": "Où est la gare ?",
   "where-are-the-toilets": "Où sont les toilettes ?",
   "is-it-far": "C'est loin ?",
@@ -226,6 +279,8 @@
    "informal": "Tu aimes la musique ?",
    "formal": "Vous aimez la musique ?"
   },
+  "yes-i-do": "Oui, j'aime bien.",
+  "no-i-dont": "Non, je n'aime pas ça.",
   "this-is-my-mother": "C'est ma mère.",
   "this-is-my-father": "C'est mon père.",
   "i-have-a-brother": "J'ai un frère.",
@@ -239,6 +294,8 @@
    "informal": "Tu as des frères et sœurs ?",
    "formal": "Vous avez des frères et sœurs ?"
   },
+  "yes-i-have-two": "Oui, j'en ai deux.",
+  "no-i-dont-have-any": "Non, je n'en ai pas.",
   "head": "La tête.",
   "arm": "Le bras.",
   "leg": "La jambe.",

@@ -19,6 +19,8 @@
   "youre-welcome": "Není zač.",
   "sorry": "Promiňte.",
   "excuse-me": "Prosím vás.",
+  "no-problem": "To nevadí.",
+  "thats-ok": "To je v pořádku.",
   "yes": "Ano.",
   "no": "Ne.",
   "yes-please": "Ano, prosím.",
@@ -28,8 +30,15 @@
    "informal": "Jak se jmenuješ?",
    "formal": "Jak se jmenujete?"
   },
+  "what-was-your-name-again": {
+   "informal": "Promiň, jak že se jmenuješ?",
+   "formal": "Promiňte, jak že se jmenujete?"
+  },
+  "nice-name": "Hezké jméno!",
   "pleased-to-meet-you": "Těší mě.",
   "me-too": "Mě také.",
+  "nice-to-meet-you-too": "Mě také těší.",
+  "likewise": "Rovněž.",
   "im-from": "Jsem ze země …",
   "i-live-in": "Bydlím ve městě …",
   "where-are-you-from": {
@@ -41,10 +50,17 @@
    "informal": "Můžeš to hláskovat?",
    "formal": "Můžete to hláskovat?"
   },
+  "sure": "Jasně.",
+  "let-me-write-it-down": "Napíšu si to.",
   "im-years-old": "Je mi … let.",
   "how-old-are-you": {
    "informal": "Kolik ti je let?",
    "formal": "Kolik je vám let?"
+  },
+  "same-age": "Je mi stejně.",
+  "you-look-younger": {
+   "informal": "Vypadáš mladší!",
+   "formal": "Vypadáte mladší!"
   },
   "how-are-you": {
    "informal": "Jak se máš?",
@@ -85,8 +101,15 @@
    "informal": "Jaké máš telefonní číslo?",
    "formal": "Jaké máte telefonní číslo?"
   },
+  "no-phone": "Bohužel nemám telefon.",
+  "ill-call-you": {
+   "informal": "Díky, zavolám ti.",
+   "formal": "Děkuji, zavolám vám."
+  },
   "it-costs": "Stojí to pět korun.",
   "it-costs-cents": "Dvě koruny padesát.",
+  "ill-take-it": "Dobře, vezmu si to.",
+  "thats-cheap": "To je levné!",
   "monday": "Pondělí.",
   "tuesday": "Úterý.",
   "wednesday": "Středa.",
@@ -122,6 +145,11 @@
    "informal": "Máš vodu?",
    "formal": "Máte vodu?"
   },
+  "here-you-are": {
+   "informal": "Tady máš.",
+   "formal": "Tady máte."
+  },
+  "we-dont-have-any": "Bohužel nemáme.",
   "how-much-is-it": "Kolik to stojí?",
   "how-much-are-they": "Kolik stojí tyhle?",
   "too-expensive": "To je moc drahé.",
@@ -148,8 +176,12 @@
    "formal": "Můžete to zopakovat?"
   },
   "more-slowly": "Pomaleji, prosím.",
+  "sure-no-problem": "Jasně, žádný problém.",
+  "is-that-better": "Je to lepší?",
   "how-do-you-say": "Jak se to řekne česky?",
   "what-does-it-mean": "Co to znamená?",
+  "is-that-correct": "Je to správně?",
+  "yes-thats-right": "Ano, to je správně.",
   "can-you-help-me": {
    "informal": "Můžeš mi pomoct?",
    "formal": "Můžete mi pomoct?"
@@ -158,6 +190,11 @@
    "Ztratil jsem se.",
    "Ztratila jsem se."
   ],
+  "whats-wrong": "Co se děje?",
+  "where-do-you-want-to-go": {
+   "informal": "Kam chceš jít?",
+   "formal": "Kam chcete jít?"
+  },
   "what-is-this": "Co je to?",
   "whats-that-called": "Jak se tomu říká?",
   "its-a-key": "To je klíč.",
@@ -169,6 +206,11 @@
    "Jsem šťastný.",
    "Jsem šťastná."
   ],
+  "go-and-rest": {
+   "informal": "Jdi si odpočinout.",
+   "formal": "Jděte si odpočinout."
+  },
+  "thats-great": "To je skvělé!",
   "im-cold": "Je mi zima.",
   "im-hot": "Je mi horko.",
   "im-hungry": "Mám hlad.",
@@ -178,6 +220,14 @@
    "Jsem nemocná."
   ],
   "i-dont-feel-well": "Není mi dobře.",
+  "get-well-soon": {
+   "informal": "Brzy se uzdrav!",
+   "formal": "Brzy se uzdravte!"
+  },
+  "do-you-need-a-doctor": {
+   "informal": "Potřebuješ doktora?",
+   "formal": "Potřebujete doktora?"
+  },
   "where-is-the-station": "Kde je nádraží?",
   "where-are-the-toilets": "Kde jsou toalety?",
   "is-it-far": "Je to daleko?",
@@ -229,6 +279,8 @@
    "informal": "Líbí se ti hudba?",
    "formal": "Líbí se vám hudba?"
   },
+  "yes-i-do": "Ano, líbí.",
+  "no-i-dont": "Ne, nelíbí.",
   "this-is-my-mother": "To je moje máma.",
   "this-is-my-father": "To je můj táta.",
   "i-have-a-brother": "Mám bratra.",
@@ -242,6 +294,8 @@
    "informal": "Máš sourozence?",
    "formal": "Máte sourozence?"
   },
+  "yes-i-have-two": "Ano, mám dvě.",
+  "no-i-dont-have-any": "Ne, nemám žádné.",
   "head": "Hlava.",
   "arm": "Paže.",
   "leg": "Noha.",

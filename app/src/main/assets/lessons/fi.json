@@ -19,6 +19,8 @@
   "youre-welcome": "Ole hyvä.",
   "sorry": "Anteeksi.",
   "excuse-me": "Suokaa anteeksi.",
+  "no-problem": "Ei se mitään.",
+  "thats-ok": "Ei haittaa.",
   "yes": "Kyllä.",
   "no": "Ei.",
   "yes-please": "Kyllä, kiitos.",
@@ -28,8 +30,15 @@
    "informal": "Mikä sinun nimesi on?",
    "formal": "Mikä teidän nimenne on?"
   },
+  "what-was-your-name-again": {
+   "informal": "Anteeksi, mikä sinun nimesi olikaan?",
+   "formal": "Anteeksi, mikä teidän nimenne olikaan?"
+  },
+  "nice-name": "Kaunis nimi!",
   "pleased-to-meet-you": "Hauska tutustua.",
   "me-too": "Samoin.",
+  "nice-to-meet-you-too": "Hauska tavata myös.",
+  "likewise": "Sama täällä.",
   "im-from": "Olen kotoisin maasta …",
   "i-live-in": "Asun kaupungissa …",
   "where-are-you-from": {
@@ -41,10 +50,17 @@
    "informal": "Voitko tavata sen?",
    "formal": "Voitteko tavata sen?"
   },
+  "sure": "Totta kai.",
+  "let-me-write-it-down": "Kirjoitan sen ylös.",
   "im-years-old": "Olen … vuotta vanha.",
   "how-old-are-you": {
    "informal": "Kuinka vanha sinä olet?",
    "formal": "Kuinka vanha te olette?"
+  },
+  "same-age": "Olen samanikäinen.",
+  "you-look-younger": {
+   "informal": "Näytät nuoremmalta!",
+   "formal": "Näytätte nuoremmalta!"
   },
   "how-are-you": {
    "informal": "Mitä kuuluu?",
@@ -85,8 +101,15 @@
    "informal": "Mikä sinun puhelinnumerosi on?",
    "formal": "Mikä teidän puhelinnumeronne on?"
   },
+  "no-phone": "Valitettavasti minulla ei ole puhelinta.",
+  "ill-call-you": {
+   "informal": "Kiitos, soitan sinulle.",
+   "formal": "Kiitos, soitan teille."
+  },
   "it-costs": "Se maksaa viisi euroa.",
   "it-costs-cents": "Kaksi euroa viisikymmentä.",
+  "ill-take-it": "Hyvä on, otan sen.",
+  "thats-cheap": "Onpa halpa!",
   "monday": "Maanantai.",
   "tuesday": "Tiistai.",
   "wednesday": "Keskiviikko.",
@@ -119,6 +142,11 @@
    "informal": "Onko sinulla vettä?",
    "formal": "Onko teillä vettä?"
   },
+  "here-you-are": {
+   "informal": "Ole hyvä.",
+   "formal": "Olkaa hyvä."
+  },
+  "we-dont-have-any": "Valitettavasti meillä ei ole.",
   "how-much-is-it": "Paljonko se maksaa?",
   "how-much-are-they": "Paljonko ne maksavat?",
   "too-expensive": "Se on liian kallis.",
@@ -145,24 +173,46 @@
    "formal": "Voitteko toistaa?"
   },
   "more-slowly": "Hitaammin, kiitos.",
+  "sure-no-problem": "Totta kai, ei ongelmaa.",
+  "is-that-better": "Onko näin parempi?",
   "how-do-you-say": "Miten se sanotaan suomeksi?",
   "what-does-it-mean": "Mitä se tarkoittaa?",
+  "is-that-correct": "Onko se oikein?",
+  "yes-thats-right": "Kyllä, juuri niin.",
   "can-you-help-me": {
    "informal": "Voitko auttaa minua?",
    "formal": "Voitteko auttaa minua?"
   },
   "im-lost": "Olen eksynyt.",
+  "whats-wrong": "Mikä hätänä?",
+  "where-do-you-want-to-go": {
+   "informal": "Minne haluat mennä?",
+   "formal": "Minne haluatte mennä?"
+  },
   "what-is-this": "Mikä tämä on?",
   "whats-that-called": "Mikä tuo on nimeltään?",
   "its-a-key": "Se on avain.",
   "im-tired": "Olen väsynyt.",
   "im-happy": "Olen iloinen.",
+  "go-and-rest": {
+   "informal": "Mene lepäämään.",
+   "formal": "Menkää lepäämään."
+  },
+  "thats-great": "Hienoa!",
   "im-cold": "Minulla on kylmä.",
   "im-hot": "Minulla on kuuma.",
   "im-hungry": "Minulla on nälkä.",
   "im-thirsty": "Minulla on jano.",
   "im-sick": "Olen sairas.",
   "i-dont-feel-well": "Minulla on huono olo.",
+  "get-well-soon": {
+   "informal": "Parane pian!",
+   "formal": "Parantukaa pian!"
+  },
+  "do-you-need-a-doctor": {
+   "informal": "Tarvitsetko lääkäriä?",
+   "formal": "Tarvitsetteko lääkäriä?"
+  },
   "where-is-the-station": "Missä asema on?",
   "where-are-the-toilets": "Missä vessa on?",
   "is-it-far": "Onko se kaukana?",
@@ -208,6 +258,8 @@
    "informal": "Pidätkö musiikista?",
    "formal": "Pidättekö musiikista?"
   },
+  "yes-i-do": "Kyllä pidän.",
+  "no-i-dont": "Ei, en pidä.",
   "this-is-my-mother": "Tämä on äitini.",
   "this-is-my-father": "Tämä on isäni.",
   "i-have-a-brother": "Minulla on veli.",
@@ -221,6 +273,8 @@
    "informal": "Onko sinulla sisaruksia?",
    "formal": "Onko teillä sisaruksia?"
   },
+  "yes-i-have-two": "Kyllä, minulla on kaksi.",
+  "no-i-dont-have-any": "Ei, minulla ei ole.",
   "head": "Pää.",
   "arm": "Käsivarsi.",
   "leg": "Jalka.",

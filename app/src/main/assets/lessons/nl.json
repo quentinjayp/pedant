@@ -19,6 +19,8 @@
   "youre-welcome": "Graag gedaan.",
   "sorry": "Sorry.",
   "excuse-me": "Pardon.",
+  "no-problem": "Geen probleem.",
+  "thats-ok": "Dat geeft niet.",
   "yes": "Ja.",
   "no": "Nee.",
   "yes-please": "Ja, graag.",
@@ -28,8 +30,15 @@
    "informal": "Hoe heet je?",
    "formal": "Hoe heet u?"
   },
+  "what-was-your-name-again": {
+   "informal": "Sorry, hoe heette je ook alweer?",
+   "formal": "Pardon, hoe heette u ook alweer?"
+  },
+  "nice-name": "Mooie naam!",
   "pleased-to-meet-you": "Aangenaam.",
   "me-too": "Insgelijks.",
+  "nice-to-meet-you-too": "Leuk je ook te ontmoeten.",
+  "likewise": "Van hetzelfde.",
   "im-from": "Ik kom uit het land …",
   "i-live-in": "Ik woon in de stad …",
   "where-are-you-from": {
@@ -41,10 +50,17 @@
    "informal": "Kun je dat spellen, alsjeblieft?",
    "formal": "Kunt u dat spellen, alstublieft?"
   },
+  "sure": "Natuurlijk.",
+  "let-me-write-it-down": "Ik schrijf het even op.",
   "im-years-old": "Ik ben … jaar.",
   "how-old-are-you": {
    "informal": "Hoe oud ben je?",
    "formal": "Hoe oud bent u?"
+  },
+  "same-age": "Ik ben even oud.",
+  "you-look-younger": {
+   "informal": "Je ziet er jonger uit!",
+   "formal": "U ziet er jonger uit!"
   },
   "how-are-you": {
    "informal": "Hoe gaat het met je?",
@@ -85,8 +101,15 @@
    "informal": "Wat is je telefoonnummer?",
    "formal": "Wat is uw telefoonnummer?"
   },
+  "no-phone": "Sorry, ik heb geen telefoon.",
+  "ill-call-you": {
+   "informal": "Bedankt, ik bel je.",
+   "formal": "Dank u, ik bel u."
+  },
   "it-costs": "Het kost vijf euro.",
   "it-costs-cents": "Twee euro vijftig.",
+  "ill-take-it": "Oké, ik neem het.",
+  "thats-cheap": "Dat is goedkoop!",
   "monday": "Maandag.",
   "tuesday": "Dinsdag.",
   "wednesday": "Woensdag.",
@@ -119,6 +142,11 @@
    "informal": "Heb je water?",
    "formal": "Heeft u water?"
   },
+  "here-you-are": {
+   "informal": "Alsjeblieft.",
+   "formal": "Alstublieft."
+  },
+  "we-dont-have-any": "Sorry, dat hebben we niet.",
   "how-much-is-it": "Hoeveel kost het?",
   "how-much-are-they": "Hoeveel kosten ze?",
   "too-expensive": "Het is te duur.",
@@ -145,24 +173,46 @@
    "formal": "Kunt u dat herhalen?"
   },
   "more-slowly": "Langzamer, alstublieft.",
+  "sure-no-problem": "Natuurlijk, geen probleem.",
+  "is-that-better": "Is het zo beter?",
   "how-do-you-say": "Hoe zeg je dat in het Nederlands?",
   "what-does-it-mean": "Wat betekent dat?",
+  "is-that-correct": "Is dat juist?",
+  "yes-thats-right": "Ja, dat klopt.",
   "can-you-help-me": {
    "informal": "Kun je me helpen?",
    "formal": "Kunt u me helpen?"
   },
   "im-lost": "Ik ben verdwaald.",
+  "whats-wrong": "Wat is er aan de hand?",
+  "where-do-you-want-to-go": {
+   "informal": "Waar wil je heen?",
+   "formal": "Waar wilt u heen?"
+  },
   "what-is-this": "Wat is dit?",
   "whats-that-called": "Hoe heet dat?",
   "its-a-key": "Het is een sleutel.",
   "im-tired": "Ik ben moe.",
   "im-happy": "Ik ben blij.",
+  "go-and-rest": {
+   "informal": "Ga lekker rusten.",
+   "formal": "Gaat u maar rusten."
+  },
+  "thats-great": "Wat fijn!",
   "im-cold": "Ik heb het koud.",
   "im-hot": "Ik heb het warm.",
   "im-hungry": "Ik heb honger.",
   "im-thirsty": "Ik heb dorst.",
   "im-sick": "Ik ben ziek.",
   "i-dont-feel-well": "Ik voel me niet lekker.",
+  "get-well-soon": {
+   "informal": "Word snel beter!",
+   "formal": "Wordt u snel beter!"
+  },
+  "do-you-need-a-doctor": {
+   "informal": "Heb je een dokter nodig?",
+   "formal": "Heeft u een dokter nodig?"
+  },
   "where-is-the-station": "Waar is het station?",
   "where-are-the-toilets": "Waar zijn de toiletten?",
   "is-it-far": "Is het ver?",
@@ -208,6 +258,8 @@
    "informal": "Hou je van muziek?",
    "formal": "Houdt u van muziek?"
   },
+  "yes-i-do": "Ja, dat vind ik leuk.",
+  "no-i-dont": "Nee, niet echt.",
   "this-is-my-mother": "Dit is mijn moeder.",
   "this-is-my-father": "Dit is mijn vader.",
   "i-have-a-brother": "Ik heb een broer.",
@@ -221,6 +273,8 @@
    "informal": "Heb je broers of zussen?",
    "formal": "Heeft u broers of zussen?"
   },
+  "yes-i-have-two": "Ja, ik heb er twee.",
+  "no-i-dont-have-any": "Nee, ik heb er geen.",
   "head": "Het hoofd.",
   "arm": "De arm.",
   "leg": "Het been.",

@@ -19,6 +19,8 @@
   "youre-welcome": "Rica ederim.",
   "sorry": "Özür dilerim.",
   "excuse-me": "Afedersiniz.",
+  "no-problem": "Sorun değil.",
+  "thats-ok": "Önemli değil.",
   "yes": "Evet.",
   "no": "Hayır.",
   "yes-please": "Evet, lütfen.",
@@ -28,8 +30,15 @@
    "informal": "Adın ne?",
    "formal": "Adınız ne?"
   },
+  "what-was-your-name-again": {
+   "informal": "Pardon, adın neydi?",
+   "formal": "Pardon, adınız neydi?"
+  },
+  "nice-name": "Güzel isim!",
   "pleased-to-meet-you": "Memnun oldum.",
   "me-too": "Ben de.",
+  "nice-to-meet-you-too": "Ben de memnun oldum.",
+  "likewise": "Aynı şekilde.",
   "im-from": "Ben … ülkesindenim.",
   "i-live-in": "… şehrinde yaşıyorum.",
   "where-are-you-from": {
@@ -41,10 +50,17 @@
    "informal": "Harf harf söyler misin?",
    "formal": "Harf harf söyler misiniz?"
   },
+  "sure": "Tabii.",
+  "let-me-write-it-down": "Bir yazayım.",
   "im-years-old": "… yaşındayım.",
   "how-old-are-you": {
    "informal": "Kaç yaşındasın?",
    "formal": "Kaç yaşındasınız?"
+  },
+  "same-age": "Ben de aynı yaştayım.",
+  "you-look-younger": {
+   "informal": "Daha genç görünüyorsun!",
+   "formal": "Daha genç görünüyorsunuz!"
   },
   "how-are-you": {
    "informal": "Nasılsın?",
@@ -85,8 +101,15 @@
    "informal": "Telefon numaran ne?",
    "formal": "Telefon numaranız ne?"
   },
+  "no-phone": "Maalesef telefonum yok.",
+  "ill-call-you": {
+   "informal": "Teşekkürler, seni ararım.",
+   "formal": "Teşekkür ederim, sizi ararım."
+  },
   "it-costs": "Fiyatı beş lira.",
   "it-costs-cents": "İki lira elli kuruş.",
+  "ill-take-it": "Tamam, alıyorum.",
+  "thats-cheap": "Ucuzmuş!",
   "monday": "Pazartesi.",
   "tuesday": "Salı.",
   "wednesday": "Çarşamba.",
@@ -119,6 +142,11 @@
    "informal": "Suyun var mı?",
    "formal": "Suyunuz var mı?"
   },
+  "here-you-are": {
+   "informal": "Buyur.",
+   "formal": "Buyurun."
+  },
+  "we-dont-have-any": "Maalesef yok.",
   "how-much-is-it": "Bu ne kadar?",
   "how-much-are-they": "Bunlar ne kadar?",
   "too-expensive": "Çok pahalı.",
@@ -145,24 +173,46 @@
    "formal": "Tekrar eder misiniz?"
   },
   "more-slowly": "Daha yavaş, lütfen.",
+  "sure-no-problem": "Tabii, sorun değil.",
+  "is-that-better": "Böyle daha iyi mi?",
   "how-do-you-say": "Bu Türkçede nasıl denir?",
   "what-does-it-mean": "Bu ne demek?",
+  "is-that-correct": "Doğru mu?",
+  "yes-thats-right": "Evet, doğru.",
   "can-you-help-me": {
    "informal": "Bana yardım eder misin?",
    "formal": "Bana yardım eder misiniz?"
   },
   "im-lost": "Kayboldum.",
+  "whats-wrong": "Ne oldu?",
+  "where-do-you-want-to-go": {
+   "informal": "Nereye gitmek istiyorsun?",
+   "formal": "Nereye gitmek istiyorsunuz?"
+  },
   "what-is-this": "Bu ne?",
   "whats-that-called": "Bunun adı ne?",
   "its-a-key": "Bu bir anahtar.",
   "im-tired": "Yorgunum.",
   "im-happy": "Mutluyum.",
+  "go-and-rest": {
+   "informal": "Git dinlen.",
+   "formal": "Gidip dinlenin."
+  },
+  "thats-great": "Ne güzel!",
   "im-cold": "Üşüyorum.",
   "im-hot": "Sıcakladım.",
   "im-hungry": "Acıktım.",
   "im-thirsty": "Susadım.",
   "im-sick": "Hastayım.",
   "i-dont-feel-well": "Kendimi iyi hissetmiyorum.",
+  "get-well-soon": {
+   "informal": "Çabuk iyileş!",
+   "formal": "Çabuk iyileşin!"
+  },
+  "do-you-need-a-doctor": {
+   "informal": "Doktora ihtiyacın var mı?",
+   "formal": "Doktora ihtiyacınız var mı?"
+  },
   "where-is-the-station": "İstasyon nerede?",
   "where-are-the-toilets": "Tuvalet nerede?",
   "is-it-far": "Uzak mı?",
@@ -208,6 +258,8 @@
    "informal": "Müziği sever misin?",
    "formal": "Müziği sever misiniz?"
   },
+  "yes-i-do": "Evet, severim.",
+  "no-i-dont": "Hayır, sevmem.",
   "this-is-my-mother": "Bu benim annem.",
   "this-is-my-father": "Bu benim babam.",
   "i-have-a-brother": "Bir erkek kardeşim var.",
@@ -221,6 +273,8 @@
    "informal": "Kardeşin var mı?",
    "formal": "Kardeşiniz var mı?"
   },
+  "yes-i-have-two": "Evet, iki çocuğum var.",
+  "no-i-dont-have-any": "Hayır, yok.",
   "head": "Baş.",
   "arm": "Kol.",
   "leg": "Bacak.",

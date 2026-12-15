@@ -19,6 +19,8 @@
   "youre-welcome": "Bitte schön.",
   "sorry": "Entschuldigung.",
   "excuse-me": "Entschuldigen Sie.",
+  "no-problem": "Kein Problem.",
+  "thats-ok": "Das ist schon okay.",
   "yes": "Ja.",
   "no": "Nein.",
   "yes-please": "Ja, bitte.",
@@ -28,8 +30,15 @@
    "informal": "Wie heißt du?",
    "formal": "Wie heißen Sie?"
   },
+  "what-was-your-name-again": {
+   "informal": "Entschuldigung, wie heißt du noch mal?",
+   "formal": "Entschuldigung, wie heißen Sie noch mal?"
+  },
+  "nice-name": "Schöner Name!",
   "pleased-to-meet-you": "Freut mich.",
   "me-too": "Mich auch.",
+  "nice-to-meet-you-too": "Freut mich auch.",
+  "likewise": "Gleichfalls.",
   "im-from": "Ich komme aus dem Land …",
   "i-live-in": "Ich wohne in der Stadt …",
   "where-are-you-from": {
@@ -41,10 +50,17 @@
    "informal": "Kannst du das bitte buchstabieren?",
    "formal": "Können Sie das bitte buchstabieren?"
   },
+  "sure": "Klar.",
+  "let-me-write-it-down": "Ich schreibe es mir auf.",
   "im-years-old": "Ich bin … Jahre alt.",
   "how-old-are-you": {
    "informal": "Wie alt bist du?",
    "formal": "Wie alt sind Sie?"
+  },
+  "same-age": "Ich bin genauso alt.",
+  "you-look-younger": {
+   "informal": "Du siehst jünger aus!",
+   "formal": "Sie sehen jünger aus!"
   },
   "how-are-you": {
    "informal": "Wie geht's dir?",
@@ -85,8 +101,15 @@
    "informal": "Was ist deine Telefonnummer?",
    "formal": "Was ist Ihre Telefonnummer?"
   },
+  "no-phone": "Leider habe ich kein Handy.",
+  "ill-call-you": {
+   "informal": "Danke, ich rufe dich an.",
+   "formal": "Danke, ich rufe Sie an."
+  },
   "it-costs": "Das kostet fünf Euro.",
   "it-costs-cents": "Das macht zwei Euro fünfzig.",
+  "ill-take-it": "Gut, ich nehme es.",
+  "thats-cheap": "Das ist günstig!",
   "monday": "Montag.",
   "tuesday": "Dienstag.",
   "wednesday": "Mittwoch.",
@@ -119,6 +142,11 @@
    "informal": "Hast du Wasser?",
    "formal": "Haben Sie Wasser?"
   },
+  "here-you-are": {
+   "informal": "Hier, nimm.",
+   "formal": "Hier, nehmen Sie."
+  },
+  "we-dont-have-any": "Tut mir leid, das haben wir nicht.",
   "how-much-is-it": "Was kostet das?",
   "how-much-are-they": "Was kosten die?",
   "too-expensive": "Das ist zu teuer.",
@@ -145,24 +173,46 @@
    "formal": "Können Sie das bitte wiederholen?"
   },
   "more-slowly": "Langsamer, bitte.",
+  "sure-no-problem": "Klar, kein Problem.",
+  "is-that-better": "Ist es so besser?",
   "how-do-you-say": "Wie sagt man das auf Deutsch?",
   "what-does-it-mean": "Was bedeutet das?",
+  "is-that-correct": "Ist das richtig?",
+  "yes-thats-right": "Ja, das stimmt.",
   "can-you-help-me": {
    "informal": "Kannst du mir helfen?",
    "formal": "Können Sie mir helfen?"
   },
   "im-lost": "Ich habe mich verlaufen.",
+  "whats-wrong": "Was ist los?",
+  "where-do-you-want-to-go": {
+   "informal": "Wohin willst du?",
+   "formal": "Wohin möchten Sie?"
+  },
   "what-is-this": "Was ist das?",
   "whats-that-called": "Wie heißt das?",
   "its-a-key": "Das ist ein Schlüssel.",
   "im-tired": "Ich bin müde.",
   "im-happy": "Ich bin froh.",
+  "go-and-rest": {
+   "informal": "Ruh dich aus.",
+   "formal": "Ruhen Sie sich aus."
+  },
+  "thats-great": "Das ist toll!",
   "im-cold": "Mir ist kalt.",
   "im-hot": "Mir ist warm.",
   "im-hungry": "Ich habe Hunger.",
   "im-thirsty": "Ich habe Durst.",
   "im-sick": "Ich bin krank.",
   "i-dont-feel-well": "Mir geht es nicht gut.",
+  "get-well-soon": {
+   "informal": "Werd schnell wieder gesund!",
+   "formal": "Werden Sie schnell wieder gesund!"
+  },
+  "do-you-need-a-doctor": {
+   "informal": "Brauchst du einen Arzt?",
+   "formal": "Brauchen Sie einen Arzt?"
+  },
   "where-is-the-station": "Wo ist der Bahnhof?",
   "where-are-the-toilets": "Wo sind die Toiletten?",
   "is-it-far": "Ist es weit?",
@@ -208,6 +258,8 @@
    "informal": "Magst du Musik?",
    "formal": "Mögen Sie Musik?"
   },
+  "yes-i-do": "Ja, sehr.",
+  "no-i-dont": "Nein, eigentlich nicht.",
   "this-is-my-mother": "Das ist meine Mutter.",
   "this-is-my-father": "Das ist mein Vater.",
   "i-have-a-brother": "Ich habe einen Bruder.",
@@ -221,6 +273,8 @@
    "informal": "Hast du Geschwister?",
    "formal": "Haben Sie Geschwister?"
   },
+  "yes-i-have-two": "Ja, ich habe zwei.",
+  "no-i-dont-have-any": "Nein, ich habe keine.",
   "head": "Der Kopf.",
   "arm": "Der Arm.",
   "leg": "Das Bein.",

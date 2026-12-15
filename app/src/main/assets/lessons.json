@@ -223,12 +223,24 @@
      "phrases": [
       {
        "id": "sorry",
-       "en": "Sorry."
+       "en": "Sorry.",
+       "replies": [
+        "no-problem",
+        "thats-ok"
+       ]
       },
       {
        "id": "excuse-me",
        "en": "Excuse me.",
        "note": "To get someone's attention."
+      },
+      {
+       "id": "no-problem",
+       "en": "No problem."
+      },
+      {
+       "id": "thats-ok",
+       "en": "That's OK."
       }
      ],
      "quiz": [
@@ -297,7 +309,10 @@
       {
        "id": "my-name-is",
        "en": "My name is …",
-       "personal": "Say your name."
+       "personal": "Say your name.",
+       "replies": [
+        "nice-name"
+       ]
       },
       {
        "id": "whats-your-name",
@@ -306,6 +321,15 @@
        "replies": [
         "my-name-is"
        ]
+      },
+      {
+       "id": "what-was-your-name-again",
+       "en": "Sorry, what was your name again?",
+       "addressed": true
+      },
+      {
+       "id": "nice-name",
+       "en": "Nice name!"
       }
      ],
      "quiz": [
@@ -333,12 +357,23 @@
        "en": "Pleased to meet you.",
        "aboutSelf": true,
        "replies": [
-        "me-too"
+        "me-too",
+        "nice-to-meet-you-too",
+        "likewise"
        ]
       },
       {
        "id": "me-too",
        "en": "Me too."
+      },
+      {
+       "id": "nice-to-meet-you-too",
+       "en": "Nice to meet you too.",
+       "aboutSelf": true
+      },
+      {
+       "id": "likewise",
+       "en": "Likewise."
       }
      ],
      "quiz": [
@@ -402,7 +437,19 @@
       {
        "id": "can-you-spell-it",
        "en": "Can you spell it, please?",
-       "addressed": true
+       "addressed": true,
+       "replies": [
+        "sure"
+       ]
+      },
+      {
+       "id": "sure",
+       "en": "Sure."
+      },
+      {
+       "id": "let-me-write-it-down",
+       "en": "Let me write it down.",
+       "aboutSelf": true
       }
      ],
      "quiz": [
@@ -423,7 +470,11 @@
       {
        "id": "im-years-old",
        "en": "I'm … years old.",
-       "personal": "Say how old you are."
+       "personal": "Say how old you are.",
+       "replies": [
+        "same-age",
+        "you-look-younger"
+       ]
       },
       {
        "id": "how-old-are-you",
@@ -432,6 +483,16 @@
        "replies": [
         "im-years-old"
        ]
+      },
+      {
+       "id": "same-age",
+       "en": "I'm the same age.",
+       "aboutSelf": true
+      },
+      {
+       "id": "you-look-younger",
+       "en": "You look younger!",
+       "addressed": true
       }
      ],
      "quiz": [
@@ -680,15 +741,29 @@
       {
        "id": "my-number-is",
        "en": "My phone number is …",
-       "personal": "Say a phone number."
+       "personal": "Say a phone number.",
+       "replies": [
+        "ill-call-you"
+       ]
       },
       {
        "id": "whats-your-number",
        "en": "What's your phone number?",
        "addressed": true,
        "replies": [
-        "my-number-is"
+        "my-number-is",
+        "no-phone"
        ]
+      },
+      {
+       "id": "no-phone",
+       "en": "Sorry, I don't have a phone."
+      },
+      {
+       "id": "ill-call-you",
+       "en": "Thanks, I'll call you.",
+       "addressed": true,
+       "aboutSelf": true
       }
      ],
      "quiz": [
@@ -708,12 +783,27 @@
       {
        "id": "it-costs",
        "en": "It costs five euros.",
-       "note": "In the currency where the language is spoken."
+       "note": "In the currency where the language is spoken.",
+       "replies": [
+        "ill-take-it"
+       ]
       },
       {
        "id": "it-costs-cents",
        "en": "It's two euros fifty.",
-       "note": "In the currency where the language is spoken."
+       "note": "In the currency where the language is spoken.",
+       "replies": [
+        "thats-cheap"
+       ]
+      },
+      {
+       "id": "ill-take-it",
+       "en": "OK, I'll take it.",
+       "aboutSelf": true
+      },
+      {
+       "id": "thats-cheap",
+       "en": "That's cheap!"
       }
      ],
      "quiz": [
@@ -926,7 +1016,10 @@
      "phrases": [
       {
        "id": "id-like-bread",
-       "en": "I'd like some bread, please."
+       "en": "I'd like some bread, please.",
+       "replies": [
+        "here-you-are"
+       ]
       },
       {
        "id": "do-you-have-water",
@@ -934,8 +1027,19 @@
        "addressed": true,
        "replies": [
         "yes",
-        "no"
+        "no",
+        "we-dont-have-any"
        ]
+      },
+      {
+       "id": "here-you-are",
+       "en": "Here you are.",
+       "addressed": true,
+       "note": "Said handing something over."
+      },
+      {
+       "id": "we-dont-have-any",
+       "en": "Sorry, we don't have any."
       }
      ],
      "quiz": [
@@ -1118,11 +1222,25 @@
       {
        "id": "repeat-that",
        "en": "Can you repeat that, please?",
-       "addressed": true
+       "addressed": true,
+       "replies": [
+        "sure-no-problem"
+       ]
       },
       {
        "id": "more-slowly",
-       "en": "More slowly, please."
+       "en": "More slowly, please.",
+       "replies": [
+        "is-that-better"
+       ]
+      },
+      {
+       "id": "sure-no-problem",
+       "en": "Sure, no problem."
+      },
+      {
+       "id": "is-that-better",
+       "en": "Is that better?"
       }
      ],
      "quiz": [
@@ -1152,6 +1270,17 @@
       {
        "id": "what-does-it-mean",
        "en": "What does that mean?"
+      },
+      {
+       "id": "is-that-correct",
+       "en": "Is that correct?",
+       "replies": [
+        "yes-thats-right"
+       ]
+      },
+      {
+       "id": "yes-thats-right",
+       "en": "Yes, that's right."
       }
      ],
      "quiz": [
@@ -1180,13 +1309,26 @@
        "addressed": true,
        "replies": [
         "of-course",
-        "yes"
+        "yes",
+        "whats-wrong"
        ]
       },
       {
        "id": "im-lost",
        "en": "I'm lost.",
-       "aboutSelf": true
+       "aboutSelf": true,
+       "replies": [
+        "where-do-you-want-to-go"
+       ]
+      },
+      {
+       "id": "whats-wrong",
+       "en": "What's wrong?"
+      },
+      {
+       "id": "where-do-you-want-to-go",
+       "en": "Where do you want to go?",
+       "addressed": true
       }
      ],
      "quiz": [
@@ -1255,12 +1397,27 @@
       {
        "id": "im-tired",
        "en": "I'm tired.",
-       "aboutSelf": true
+       "aboutSelf": true,
+       "replies": [
+        "go-and-rest"
+       ]
       },
       {
        "id": "im-happy",
        "en": "I'm happy.",
-       "aboutSelf": true
+       "aboutSelf": true,
+       "replies": [
+        "thats-great"
+       ]
+      },
+      {
+       "id": "go-and-rest",
+       "en": "Go and rest.",
+       "addressed": true
+      },
+      {
+       "id": "thats-great",
+       "en": "That's great!"
       }
      ],
      "quiz": [
@@ -1327,11 +1484,27 @@
       {
        "id": "im-sick",
        "en": "I'm sick.",
-       "aboutSelf": true
+       "aboutSelf": true,
+       "replies": [
+        "get-well-soon"
+       ]
       },
       {
        "id": "i-dont-feel-well",
-       "en": "I don't feel well."
+       "en": "I don't feel well.",
+       "replies": [
+        "do-you-need-a-doctor"
+       ]
+      },
+      {
+       "id": "get-well-soon",
+       "en": "Get well soon!",
+       "addressed": true
+      },
+      {
+       "id": "do-you-need-a-doctor",
+       "en": "Do you need a doctor?",
+       "addressed": true
       }
      ],
      "quiz": [
@@ -1565,7 +1738,21 @@
       {
        "id": "do-you-like-music",
        "en": "Do you like music?",
-       "addressed": true
+       "addressed": true,
+       "replies": [
+        "yes-i-do",
+        "no-i-dont"
+       ]
+      },
+      {
+       "id": "yes-i-do",
+       "en": "Yes, I do.",
+       "note": "An answer to \"Do you like music?\"."
+      },
+      {
+       "id": "no-i-dont",
+       "en": "No, I don't.",
+       "note": "An answer to \"Do you like music?\"."
       }
      ],
      "quiz": [
@@ -1631,13 +1818,25 @@
        "en": "Do you have children?",
        "addressed": true,
        "replies": [
-        "i-have-two-children"
+        "i-have-two-children",
+        "yes-i-have-two",
+        "no-i-dont-have-any"
        ]
       },
       {
        "id": "brothers-and-sisters",
        "en": "Do you have brothers or sisters?",
        "addressed": true
+      },
+      {
+       "id": "yes-i-have-two",
+       "en": "Yes, I have two.",
+       "note": "An answer to \"Do you have children?\"."
+      },
+      {
+       "id": "no-i-dont-have-any",
+       "en": "No, I don't have any.",
+       "note": "An answer to \"Do you have children?\"."
       }
      ],
      "quiz": [

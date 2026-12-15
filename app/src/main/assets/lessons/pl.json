@@ -19,6 +19,8 @@
   "youre-welcome": "Proszę bardzo.",
   "sorry": "Przepraszam.",
   "excuse-me": "Przepraszam bardzo.",
+  "no-problem": "Nie ma problemu.",
+  "thats-ok": "W porządku.",
   "yes": "Tak.",
   "no": "Nie.",
   "yes-please": "Tak, poproszę.",
@@ -31,8 +33,18 @@
     "Jak się pani nazywa?"
    ]
   },
+  "what-was-your-name-again": {
+   "informal": "Przypomnisz mi, jak masz na imię?",
+   "formal": [
+    "Przypomni mi pan, jak się pan nazywa?",
+    "Przypomni mi pani, jak się pani nazywa?"
+   ]
+  },
+  "nice-name": "Ładne imię!",
   "pleased-to-meet-you": "Miło mi.",
   "me-too": "Mnie też.",
+  "nice-to-meet-you-too": "Mnie również miło.",
+  "likewise": "Wzajemnie.",
   "im-from": "Jestem z kraju …",
   "i-live-in": "Mieszkam w mieście …",
   "where-are-you-from": {
@@ -50,12 +62,22 @@
     "Może pani przeliterować?"
    ]
   },
+  "sure": "Jasne.",
+  "let-me-write-it-down": "Zapiszę to.",
   "im-years-old": "Mam … lat.",
   "how-old-are-you": {
    "informal": "Ile masz lat?",
    "formal": [
     "Ile pan ma lat?",
     "Ile pani ma lat?"
+   ]
+  },
+  "same-age": "Jestem w tym samym wieku.",
+  "you-look-younger": {
+   "informal": "Wyglądasz młodziej!",
+   "formal": [
+    "Wygląda pan młodziej!",
+    "Wygląda pani młodziej!"
    ]
   },
   "how-are-you": {
@@ -106,8 +128,18 @@
     "Jaki ma pani numer telefonu?"
    ]
   },
+  "no-phone": "Niestety nie mam telefonu.",
+  "ill-call-you": {
+   "informal": "Dzięki, zadzwonię do ciebie.",
+   "formal": [
+    "Dziękuję, zadzwonię do pana.",
+    "Dziękuję, zadzwonię do pani."
+   ]
+  },
   "it-costs": "To kosztuje pięć złotych.",
   "it-costs-cents": "Dwa złote pięćdziesiąt.",
+  "ill-take-it": "Dobrze, wezmę to.",
+  "thats-cheap": "To tanio!",
   "monday": "Poniedziałek.",
   "tuesday": "Wtorek.",
   "wednesday": "Środa.",
@@ -143,6 +175,11 @@
     "Czy ma pani wodę?"
    ]
   },
+  "here-you-are": {
+   "informal": "Proszę, masz.",
+   "formal": "Proszę bardzo."
+  },
+  "we-dont-have-any": "Niestety nie mamy.",
   "how-much-is-it": "Ile to kosztuje?",
   "how-much-are-they": "Ile one kosztują?",
   "too-expensive": "To jest za drogie.",
@@ -175,8 +212,12 @@
    ]
   },
   "more-slowly": "Wolniej, proszę.",
+  "sure-no-problem": "Jasne, nie ma problemu.",
+  "is-that-better": "Czy tak jest lepiej?",
   "how-do-you-say": "Jak to się mówi po polsku?",
   "what-does-it-mean": "Co to znaczy?",
+  "is-that-correct": "Czy to jest poprawne?",
+  "yes-thats-right": "Tak, zgadza się.",
   "can-you-help-me": {
    "informal": "Możesz mi pomóc?",
    "formal": [
@@ -188,6 +229,14 @@
    "Zgubiłem się.",
    "Zgubiłam się."
   ],
+  "whats-wrong": "Co się stało?",
+  "where-do-you-want-to-go": {
+   "informal": "Dokąd chcesz iść?",
+   "formal": [
+    "Dokąd pan chce iść?",
+    "Dokąd pani chce iść?"
+   ]
+  },
   "what-is-this": "Co to jest?",
   "whats-that-called": "Jak to się nazywa?",
   "its-a-key": "To jest klucz.",
@@ -199,6 +248,14 @@
    "Jestem szczęśliwy.",
    "Jestem szczęśliwa."
   ],
+  "go-and-rest": {
+   "informal": "Idź odpocząć.",
+   "formal": [
+    "Niech pan idzie odpocząć.",
+    "Niech pani idzie odpocząć."
+   ]
+  },
+  "thats-great": "Świetnie!",
   "im-cold": "Jest mi zimno.",
   "im-hot": "Jest mi gorąco.",
   "im-hungry": [
@@ -211,6 +268,20 @@
    "Jestem chora."
   ],
   "i-dont-feel-well": "Źle się czuję.",
+  "get-well-soon": {
+   "informal": "Wracaj szybko do zdrowia!",
+   "formal": [
+    "Niech pan szybko wraca do zdrowia!",
+    "Niech pani szybko wraca do zdrowia!"
+   ]
+  },
+  "do-you-need-a-doctor": {
+   "informal": "Potrzebujesz lekarza?",
+   "formal": [
+    "Czy potrzebuje pan lekarza?",
+    "Czy potrzebuje pani lekarza?"
+   ]
+  },
   "where-is-the-station": "Gdzie jest dworzec?",
   "where-are-the-toilets": "Gdzie jest toaleta?",
   "is-it-far": "Czy to daleko?",
@@ -262,6 +333,8 @@
     "Czy pani lubi muzykę?"
    ]
   },
+  "yes-i-do": "Tak, lubię.",
+  "no-i-dont": "Nie, nie lubię.",
   "this-is-my-mother": "To jest moja mama.",
   "this-is-my-father": "To jest mój tata.",
   "i-have-a-brother": "Mam brata.",
@@ -281,6 +354,8 @@
     "Czy ma pani rodzeństwo?"
    ]
   },
+  "yes-i-have-two": "Tak, mam dwoje.",
+  "no-i-dont-have-any": "Nie, nie mam.",
   "head": "Głowa.",
   "arm": "Ręka.",
   "leg": "Noga.",

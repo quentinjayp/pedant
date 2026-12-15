@@ -19,6 +19,8 @@
   "youre-welcome": "De nada.",
   "sorry": "Lo siento.",
   "excuse-me": "Perdone.",
+  "no-problem": "No pasa nada.",
+  "thats-ok": "Está bien.",
   "yes": "Sí.",
   "no": "No.",
   "yes-please": "Sí, por favor.",
@@ -28,11 +30,21 @@
    "informal": "¿Cómo te llamas?",
    "formal": "¿Cómo se llama usted?"
   },
+  "what-was-your-name-again": {
+   "informal": "Perdona, ¿cómo te llamabas?",
+   "formal": "Perdone, ¿cómo se llamaba?"
+  },
+  "nice-name": "¡Qué nombre tan bonito!",
   "pleased-to-meet-you": [
    "Encantado.",
    "Encantada."
   ],
   "me-too": "Igualmente.",
+  "nice-to-meet-you-too": [
+   "Encantado también.",
+   "Encantada también."
+  ],
+  "likewise": "Lo mismo digo.",
   "im-from": "Soy del país …",
   "i-live-in": "Vivo en la ciudad de …",
   "where-are-you-from": {
@@ -44,10 +56,17 @@
    "informal": "¿Puedes deletrearlo, por favor?",
    "formal": "¿Puede deletrearlo, por favor?"
   },
+  "sure": "Claro.",
+  "let-me-write-it-down": "Lo apunto.",
   "im-years-old": "Tengo … años.",
   "how-old-are-you": {
    "informal": "¿Cuántos años tienes?",
    "formal": "¿Cuántos años tiene usted?"
+  },
+  "same-age": "Tengo la misma edad.",
+  "you-look-younger": {
+   "informal": "¡Pareces más joven!",
+   "formal": "¡Parece más joven!"
   },
   "how-are-you": {
    "informal": "¿Qué tal?",
@@ -88,8 +107,15 @@
    "informal": "¿Cuál es tu número de teléfono?",
    "formal": "¿Cuál es su número de teléfono?"
   },
+  "no-phone": "Lo siento, no tengo teléfono.",
+  "ill-call-you": {
+   "informal": "Gracias, te llamo.",
+   "formal": "Gracias, le llamo."
+  },
   "it-costs": "Cuesta cinco euros.",
   "it-costs-cents": "Son dos euros con cincuenta.",
+  "ill-take-it": "Vale, me lo llevo.",
+  "thats-cheap": "¡Qué barato!",
   "monday": "Lunes.",
   "tuesday": "Martes.",
   "wednesday": "Miércoles.",
@@ -122,6 +148,11 @@
    "informal": "¿Tienes agua?",
    "formal": "¿Tiene agua?"
   },
+  "here-you-are": {
+   "informal": "Aquí tienes.",
+   "formal": "Aquí tiene."
+  },
+  "we-dont-have-any": "Lo siento, no nos queda.",
   "how-much-is-it": "¿Cuánto cuesta?",
   "how-much-are-they": "¿Cuánto cuestan?",
   "too-expensive": "Es demasiado caro.",
@@ -148,8 +179,12 @@
    "formal": "¿Puede repetir, por favor?"
   },
   "more-slowly": "Más despacio, por favor.",
+  "sure-no-problem": "Claro, sin problema.",
+  "is-that-better": "¿Así está mejor?",
   "how-do-you-say": "¿Cómo se dice esto en español?",
   "what-does-it-mean": "¿Qué significa eso?",
+  "is-that-correct": "¿Es correcto?",
+  "yes-thats-right": "Sí, eso es.",
   "can-you-help-me": {
    "informal": "¿Me ayudas, por favor?",
    "formal": "¿Me puede ayudar, por favor?"
@@ -158,6 +193,11 @@
    "Estoy perdido.",
    "Estoy perdida."
   ],
+  "whats-wrong": "¿Qué pasa?",
+  "where-do-you-want-to-go": {
+   "informal": "¿Adónde quieres ir?",
+   "formal": "¿Adónde quiere ir?"
+  },
   "what-is-this": "¿Qué es esto?",
   "whats-that-called": "¿Cómo se llama eso?",
   "its-a-key": "Es una llave.",
@@ -169,6 +209,11 @@
    "Estoy contento.",
    "Estoy contenta."
   ],
+  "go-and-rest": {
+   "informal": "Ve a descansar.",
+   "formal": "Vaya a descansar."
+  },
+  "thats-great": "¡Qué bien!",
   "im-cold": "Tengo frío.",
   "im-hot": "Tengo calor.",
   "im-hungry": "Tengo hambre.",
@@ -178,6 +223,14 @@
    "Estoy enferma."
   ],
   "i-dont-feel-well": "No me encuentro bien.",
+  "get-well-soon": {
+   "informal": "¡Que te mejores!",
+   "formal": "¡Que se mejore!"
+  },
+  "do-you-need-a-doctor": {
+   "informal": "¿Necesitas un médico?",
+   "formal": "¿Necesita un médico?"
+  },
   "where-is-the-station": "¿Dónde está la estación?",
   "where-are-the-toilets": "¿Dónde están los servicios?",
   "is-it-far": "¿Está lejos?",
@@ -223,6 +276,8 @@
    "informal": "¿Te gusta la música?",
    "formal": "¿Le gusta la música?"
   },
+  "yes-i-do": "Sí, me gusta.",
+  "no-i-dont": "No, no me gusta.",
   "this-is-my-mother": "Esta es mi madre.",
   "this-is-my-father": "Este es mi padre.",
   "i-have-a-brother": "Tengo un hermano.",
@@ -236,6 +291,8 @@
    "informal": "¿Tienes hermanos?",
    "formal": "¿Tiene hermanos?"
   },
+  "yes-i-have-two": "Sí, tengo dos.",
+  "no-i-dont-have-any": "No, no tengo.",
   "head": "La cabeza.",
   "arm": "El brazo.",
   "leg": "La pierna.",

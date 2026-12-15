@@ -19,6 +19,8 @@
   "youre-welcome": "Sama-sama.",
   "sorry": "Maaf.",
   "excuse-me": "Permisi.",
+  "no-problem": "Tidak masalah.",
+  "thats-ok": "Tidak apa-apa.",
   "yes": "Ya.",
   "no": "Tidak.",
   "yes-please": "Ya, boleh.",
@@ -28,8 +30,15 @@
    "informal": "Siapa namamu?",
    "formal": "Siapa nama Anda?"
   },
+  "what-was-your-name-again": {
+   "informal": "Maaf, siapa namamu tadi?",
+   "formal": "Maaf, siapa nama Anda tadi?"
+  },
+  "nice-name": "Nama yang bagus!",
   "pleased-to-meet-you": "Senang berkenalan.",
   "me-too": "Saya juga.",
+  "nice-to-meet-you-too": "Senang bertemu juga.",
+  "likewise": "Begitu juga.",
   "im-from": "Saya dari negara …",
   "i-live-in": "Saya tinggal di kota …",
   "where-are-you-from": {
@@ -41,10 +50,17 @@
    "informal": "Kamu bisa mengejanya?",
    "formal": "Anda bisa mengejanya?"
   },
+  "sure": "Tentu.",
+  "let-me-write-it-down": "Saya catat dulu.",
   "im-years-old": "Umur saya … tahun.",
   "how-old-are-you": {
    "informal": "Umurmu berapa?",
    "formal": "Umur Anda berapa?"
+  },
+  "same-age": "Umur saya sama.",
+  "you-look-younger": {
+   "informal": "Kamu kelihatan lebih muda!",
+   "formal": "Anda kelihatan lebih muda!"
   },
   "how-are-you": {
    "informal": "Gimana kabarmu?",
@@ -85,8 +101,15 @@
    "informal": "Nomor teleponmu berapa?",
    "formal": "Nomor telepon Anda berapa?"
   },
+  "no-phone": "Maaf, saya tidak punya telepon.",
+  "ill-call-you": {
+   "informal": "Makasih, nanti aku telepon kamu.",
+   "formal": "Terima kasih, nanti saya telepon Anda."
+  },
   "it-costs": "Harganya lima ribu rupiah.",
   "it-costs-cents": "Dua ribu lima ratus rupiah.",
+  "ill-take-it": "Oke, saya ambil.",
+  "thats-cheap": "Murah sekali!",
   "monday": "Senin.",
   "tuesday": "Selasa.",
   "wednesday": "Rabu.",
@@ -119,6 +142,11 @@
    "informal": "Kamu punya air?",
    "formal": "Anda punya air?"
   },
+  "here-you-are": {
+   "informal": "Ini untukmu.",
+   "formal": "Ini untuk Anda."
+  },
+  "we-dont-have-any": "Maaf, kami tidak punya.",
   "how-much-is-it": "Berapa harganya?",
   "how-much-are-they": "Berapa harga semuanya?",
   "too-expensive": "Terlalu mahal.",
@@ -145,24 +173,46 @@
    "formal": "Anda bisa ulangi?"
   },
   "more-slowly": "Tolong lebih pelan.",
+  "sure-no-problem": "Tentu, tidak masalah.",
+  "is-that-better": "Apakah sekarang lebih baik?",
   "how-do-you-say": "Apa bahasa Indonesianya?",
   "what-does-it-mean": "Apa artinya?",
+  "is-that-correct": "Apakah itu benar?",
+  "yes-thats-right": "Ya, betul.",
   "can-you-help-me": {
    "informal": "Kamu bisa bantu saya?",
    "formal": "Anda bisa bantu saya?"
   },
   "im-lost": "Saya tersesat.",
+  "whats-wrong": "Ada apa?",
+  "where-do-you-want-to-go": {
+   "informal": "Kamu mau ke mana?",
+   "formal": "Anda mau ke mana?"
+  },
   "what-is-this": "Ini apa?",
   "whats-that-called": "Itu namanya apa?",
   "its-a-key": "Itu kunci.",
   "im-tired": "Saya capek.",
   "im-happy": "Saya senang.",
+  "go-and-rest": {
+   "informal": "Istirahatlah.",
+   "formal": "Silakan istirahat."
+  },
+  "thats-great": "Bagus sekali!",
   "im-cold": "Saya kedinginan.",
   "im-hot": "Saya kepanasan.",
   "im-hungry": "Saya lapar.",
   "im-thirsty": "Saya haus.",
   "im-sick": "Saya sakit.",
   "i-dont-feel-well": "Saya tidak enak badan.",
+  "get-well-soon": {
+   "informal": "Cepat sembuh, ya!",
+   "formal": "Semoga lekas sembuh."
+  },
+  "do-you-need-a-doctor": {
+   "informal": "Kamu perlu dokter?",
+   "formal": "Apakah Anda perlu dokter?"
+  },
   "where-is-the-station": "Stasiunnya di mana?",
   "where-are-the-toilets": "Toiletnya di mana?",
   "is-it-far": "Jauh?",
@@ -208,6 +258,8 @@
    "informal": "Kamu suka musik?",
    "formal": "Anda suka musik?"
   },
+  "yes-i-do": "Ya, saya suka.",
+  "no-i-dont": "Tidak, saya tidak suka.",
   "this-is-my-mother": "Ini ibu saya.",
   "this-is-my-father": "Ini ayah saya.",
   "i-have-a-brother": "Saya punya saudara laki-laki.",
@@ -221,6 +273,8 @@
    "informal": "Kamu punya saudara?",
    "formal": "Anda punya saudara?"
   },
+  "yes-i-have-two": "Ya, saya punya dua.",
+  "no-i-dont-have-any": "Tidak, saya tidak punya.",
   "head": "Kepala.",
   "arm": "Lengan.",
   "leg": "Kaki.",
