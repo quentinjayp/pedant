@@ -76,6 +76,7 @@ No source tests GOP on Omnilingual. Whether it works is what Pedant's "GOP on Om
 - **Against:** a letter CTC model (XLS-R 300M) for Finland Swedish reached F1 35.0% at the letter level and 48.3% at the word level on learner speech, and its authors judged letter-level feedback unreliable without a link from letters to sounds ([Phan et al. 2025](https://arxiv.org/html/2506.01156v1)).
 - **Against:** CTC's peaky probabilities distort Viterbi alignment and make GOP that depends on an alignment unreliable; the segmentation-free method avoids the alignment ([paper](https://arxiv.org/pdf/2507.16838)).
 - **Words never said:** a small letter CTC model was overconfident in its probabilities, most of all on unfamiliar speech ([Naowarat et al. 2023](https://www.isca-archive.org/interspeech_2023/naowarat23b_interspeech.pdf)). For BPE CTC models, entropy-based word confidence removed about 40% of words invented over noise-only audio, at the cost of about 5% of correct words, and beat maximum probability by up to 2 times ([Laptev and Ginsburg](https://arxiv.org/pdf/2212.08703)).
+- **Pedant's test:** on speechocean762, Omnilingual's word-level GOP correlated with the experts' word accuracy at PCC 0.28–0.30 after fitting (GOP from ZIPA and Omnilingual on speechocean762, below).
 - **Another route:** Whisper's word hypotheses converted to phones through a dictionary gave GOP-like features that matched a hybrid system on speechocean762 (PCC 0.747 against 0.753) ([paper](https://arxiv.org/pdf/2603.25150)). That route brings a dictionary back in.
 
 ### Letters against sounds across the 25 languages
@@ -124,6 +125,38 @@ The study's pronunciations come from Wiktionary, with Russian through the wikt2p
 | Qwen2-Audio, zero-shot | 7B | English | Never scored poor speech low; scores clustered in the middle ([paper](https://arxiv.org/pdf/2601.16230)) |
 
 Pedant's own comparison results (stt.md): panphon was worse than Pedant's close-sounds table in 8 languages. At 1 false fail in 20, the table caught 16% of single-sound swaps among unlisted pairs and 12% among grouped pairs, against 6% and 4% for panphon.
+
+### GOP from ZIPA and Omnilingual on speechocean762
+
+Pedant's ZIPA and Omnilingual models (the int8 builds the app downloads; Omnilingual is the 300M CTC model, sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12) were scored on speechocean762's official split: 2,500 training and 2,500 test recordings, with 47,369 test sounds and 15,967 test words, the counts the papers report.
+
+- **Method:** the expected tokens were lined up against each model's per-frame scores by CTC forced alignment. For each token, two GOP values were averaged over its aligned frames:
+  - LPP, the expected token's log probability;
+  - LPR, how far it falls below the best non-blank token's log probability.
+- **ZIPA, per sound:**
+  - Each ARPAbet sound was mapped to ZIPA's IPA tokens (for example AY to aɪ, ER0 to ə˞), and a sound of several tokens took their mean.
+  - As in the speechocean762 paper, a curve for each sound (quadratic here; the paper doesn't give the degree) was fitted on the training half to turn GOP into a 0–2 score.
+  - Correlation (PCC) and mean squared error (MSE) are against the experts' sound scores on the test half.
+- **Omnilingual, per word:**
+  - Each word's letters were aligned, with Omnilingual's space token between words, and a word's GOP is the mean over its letters.
+  - One quadratic curve for all words was fitted on the training half.
+  - PCC is against the experts' word accuracy on the test half.
+
+| Model | Level | Measure | PCC, raw | PCC, fitted | MSE, fitted |
+| --- | --- | --- | --- | --- | --- |
+| Kaldi, LibriSpeech TDNN ([speechocean762 paper](https://arxiv.org/abs/2104.01378)) | Sound | GOP value | Not given | 0.25 | 0.69 |
+| ZIPA | Sound | LPR | 0.269 | 0.370 | 0.118 |
+| ZIPA | Sound | LPP | 0.138 | 0.402 | 0.115 |
+| Kaldi GOP features, SVR ([speechocean762 paper](https://arxiv.org/abs/2104.01378)) | Sound | 84 GOP features | — | 0.45 | 0.16 |
+| Kaldi GOP features, GOPT ([paper](https://arxiv.org/abs/2205.03432)) | Sound | 84 GOP features | — | 0.612 | 0.085 |
+| Omnilingual | Word | LPR | 0.210 | 0.283 | — |
+| Omnilingual | Word | LPP | 0.265 | 0.295 | — |
+| Kaldi GOP features, GOPT ([paper](https://arxiv.org/abs/2205.03432)) | Word | Accuracy | — | 0.533 | — |
+
+- **Comparable rows:** ZIPA's fitted GOP is the counterpart of the Kaldi "GOP value" row. The SVR and GOPT rows are trained models over 84 features per sound.
+- **Omnilingual:** no published GOP result at word level exists to compare. GOPT's word accuracy is a trained model over sound-level features.
+- **MSE:** the speechocean762 paper doesn't say how its MSE was computed, so the MSE columns may not compare.
+- **Skewed scores:** 81% of the test sounds have the experts' top score of 2.0, and 90% of the test words have 10.
 
 ### Word stress
 
