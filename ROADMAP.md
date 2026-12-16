@@ -209,6 +209,13 @@ separate from the language level (see Levels and scenarios), and every mode work
     - **The bar:** at least GOPT's results on speechocean762, against the experts: 0.612 correlation
       for each sound and 0.533 for each word. ZIPA's goodness of pronunciation alone reaches 0.40 for
       each sound.
+    - **Open: a higher bar.** For: GOPT is from 2022 and later systems score higher on
+      speechocean762, mostly with self-supervised speech features; ZIPA and Omnilingual give richer
+      inputs than GOPT's. Against: speechocean762 is English spoken by Mandarin speakers only, so
+      tuning to it could cost the other 24 languages; its scores for each sound have three levels and
+      experts disagree, so gains near the top may not be real; the systems that score higher are much
+      larger than GOPT's 27,000 parameters; and a bar is a floor, not a ceiling. If it's raised, the
+      tests outside English should count as much as speechocean762.
     - **Tested on real learners' errors,** not only made-up ones:
       - speechocean762's test half, for the bar;
       - L2-ARCTIC, held out from training;
@@ -230,13 +237,31 @@ separate from the language level (see Levels and scenarios), and every mode work
     text (vocabulary range, word rarity, sentence variety, length). A band output sits on top.
     - **Trained on** band-labelled speech (ICNALE), and band-labelled texts with no audio (NICT JLE's
       transcripts, MERLIN, KOST, CzeSL), which train the band through the transcript features only.
+    - **What ICNALE's bands measure:** each learner's test scores (TOEFL, TOEIC, IELTS, or a
+      vocabulary test), not a rating of the recording, so trained on them the scorer learns to predict
+      a learner's test score from a minute of speech. Speak & Improve and ICNALE's Global Rating
+      Archive rate the recording itself, so they're the right tests of it. How every dataset was
+      labelled: docs/research/scorer-data.md.
     - **Unscripted speech:** with no target text (ICNALE, NICT JLE, Free talk), the expected sounds
       come from the transcript.
     - **The baseline it has to beat:** logistic regression on the timing features alone. A timing
-      composite gave ρ 0.764 on ICNALE.
+      composite gave ρ 0.764 for fluency on ICNALE's Global Rating Archive.
     - **Tested on** the Speak & Improve Corpus 2025, never trained on: different speakers, tasks and
       recording conditions from ICNALE's, levels from A2 to C1+ where ICNALE stops at B2+, and
-      unscripted speech recorded through an app, as in Free talk.
+      unscripted speech recorded through an app, as in Free talk. Also on ICNALE's Global Rating
+      Archive: 140 role-plays, each rated by about 80 trained raters on 10 criteria, with the
+      learner's speech separated from the interviewer's, which ICNALE's terms forbid analysing.
+    - **Gemma, to be explored:** it isn't a good judge out of the box, so two uses that don't trust it
+      blindly:
+      - as inputs: its yes/no checks from the band test, and the probability it gives to "B1 or
+        above", become features beside timing and the transcript, and the scorer learns how much to
+        trust them;
+      - as a labeller outside English: it rates transcripts in languages with no band labels, used
+        only where it first agrees well enough with people's levels (MERLIN, KOST, CzeSL, CAES,
+        COPLE2). Gemma failed as a judge of translations (DECISIONS.md), so both depend on that test.
+    - **Outside English, unsolved:** band-labelled speech exists only in English; how to cover the
+      other languages is still to be worked out. Leads: GLCII's 318 spoken interviews (Greek, A1–C2;
+      licence not found), and Gemma as a labeller.
   - **Training:** both train on a computer's processor in minutes; running ZIPA over the training
     audio is the longer step.
   - **Where it runs:** on a desktop computer, with Claude Code there: the downloads are too large for
