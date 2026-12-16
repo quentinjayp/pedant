@@ -268,6 +268,22 @@ Sources:
 - https://arxiv.org/html/2607.02770 (Gemma 4 Technical Report, Table 7)
 - https://huggingface.co/google/gemma-4-E4B
 
+## The same models on different machines
+
+- **How Gemma picks each word:**
+  - **Argmax** (the single most likely word; top-k 1, temperature 0): transcribing and correcting
+    transcripts, in the app (Tutor.kt) and in the transcription and evals tests
+    (tools/transcription_accuracy.py, tools/evals.py).
+  - **Sampling** (top-k 40, top-p 0.95, temperature 0.7): the tutor's replies in the app, and the band
+    conversations test, which used a fixed seed for each turn (tools/band_conversations.py).
+- **Two builds of ONNX Runtime, measured:** on 27 French and English clips, the app's ONNX Runtime
+  (through its JVM package on a computer) against sherpa-onnx's Python package. ZIPA heard 9 of 1,959
+  sounds differently, each a close call between two sounds that rounding moved. Omnilingual wrote 62
+  of 2,571 characters differently, most in one 63-second clip (DECISIONS.md).
+- **Not measured:** Gemma's output on a phone's ARM processor against a computer's x86 one. With
+  argmax, only a near-tie that rounding tips can change a word, and the rest of the answer then
+  follows from it.
+
 ## Models
 
 ### Cohere Transcribe
