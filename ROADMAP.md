@@ -262,14 +262,32 @@ separate from the language level (see Levels and scenarios), and every mode work
     - Texts, for grammar and level: MERLIN (Czech, German, Italian learners' texts rated A1–C1, with
       error tags): CC BY-SA 4.0. KOST 2.1 (Slovenian): CC BY-SA 4.0 (2.0 not confirmed). CzeSL-SGT
       and CzeSL-GEC (Czech): CC BY-SA 3.0. NICT JLE (English interviews, transcripts only, nine-level
-      scores and error tags): CC BY-SA 3.0.
+      scores and error tags): CC BY-SA 3.0. COWS-L2H (Spanish learners' essays with corrections,
+      levels by university course rather than CEFR band; heritage speakers' courses to be left out):
+      Apache-2.0.
+    - Texts rated for how hard they are, not by learners: Ace-CEFR (890 English conversational
+      passages rated A1–C2+, most written or generated, 101 from learners' conversations): CC0 on its
+      arXiv entry. CEFR-SP's Wiki-Auto part (English sentences rated A1–C2): CC BY-SA 3.0.
   - **Non-commercial, so only for free Pedant:**
     - L2-ARCTIC v5.0 (English, 24 speakers of six first languages, sound-level error labels on 3,599
       recordings): CC BY-NC 4.0, downloaded through a form.
     - PoLKo (Polish learners' texts): CC BY-NC-SA 4.0.
+    - UniversalCEFR's learner parts, each keeping its source's licence (by its Hugging Face cards,
+      read 2026-12-16): ICLE500 (English essays) and CAES (Spanish): CC BY-NC 4.0. CEFR-ASAG (English
+      short answers) and COPLE2 (Portuguese): CC BY-NC-SA 4.0. PEAPL2 (Portuguese): CC BY-NC-SA 4.0 by
+      its tag, CC BY-NC 4.0 by its card. MERLIN's parts are listed above.
+    - CEFRLex's word lists by level, for word rarity: FLELex (French) and NT2Lex (Dutch): CC BY-NC-SA
+      4.0 on their download pages, CC BY-NC 4.0 on CEFRLex's repository entry. DAFlex (German),
+      EFLLex (English), ELELex (Spanish) and SVALex/SweLLex (Swedish): licences not found. A list used
+      ships with the app, under its own licence.
+    - CEFR-SP's SCoRE part (English sentences rated A1–C2): CC BY-NC-SA 4.0. Its Newsela part needs
+      Newsela's permission first.
   - **Licences that conflict:** Falko (German): CC BY 3.0 on its pages, but its licence agreement
     limits it to non-commercial, non-profit research. SweLL-gold (Swedish): its statistics are
     CC BY 4.0; its full texts need an application, under CLARIN terms that include no redistribution.
+    ReadMe++ (9,757 sentences rated A1–C2, in English, French, Hindi, Russian and Arabic; written for
+    readers, not by learners): MIT in its repository, "personal, research, and non-commercial" in its
+    README, CC BY-NC-SA 4.0 in UniversalCEFR; testing only until that's settled.
   - **Usable for a scorer by its current terms, for now:** ICNALE Spoken Monologues (English, 4,400
     one-minute recordings with CEFR-linked bands A2, B1_1, B1_2, B2+; also for judging the band). Its
     site gives no Creative Commons licence now (older papers gave CC BY-NC-ND 3.0), but Terms of Use
@@ -284,8 +302,9 @@ separate from the language level (see Levels and scenarios), and every mode work
       a corpus says otherwise, which they say keeps it out of commercial products, large language
       models included. The data can't be uploaded to web services that keep it, and each use must
       cite the corpus. Recordings need a TalkBank login.
-    - UniversalCEFR (texts in Czech, German, English, Spanish, French, Hindi, Italian, Dutch,
-      Portuguese, Russian): non-commercial research; each part keeps its own licence, some gated.
+    - UniversalCEFR's other parts (texts written for readers at each level, in Czech, German,
+      English, Spanish, French, Hindi, Italian, Dutch, Portuguese, Russian): non-commercial research;
+      each part keeps its own licence, some gated. Its learner parts are under "Non-commercial" above.
   - **Testing only, by choice:** the Speak & Improve Corpus 2025 (English learners, about 340 hours,
     scored A2 to C1+ by people), for testing the band scorer. Its licence, thought to be for
     non-commercial research, is still to be confirmed.
@@ -300,13 +319,16 @@ separate from the language level (see Levels and scenarios), and every mode work
     - ICLFI (Finnish): CLARIN restricted licence, with a research plan, and copies can't leave
       Kielipankki's servers.
   - **Can't be used here:** ASK (Norwegian): restricted, searched through an interface only.
-  - **Licence not found:** CEDEL2 (Spanish; 2.5% of it spoken), COPLE2 (Portuguese), the Russian
+  - **Licence not found:** CEDEL2 (Spanish; 2.5% of it spoken), the Russian
     Learner Corpus (its 2024 paper is CC BY-NC 4.0, which may not cover the data), Trinity Lancaster
     (English exam transcripts, B1–C2, free for research through Sketch Engine), GeWiss (German,
     Polish; registration, with restricted parts), the Korean learners' corpus (AI-Hub; French, German,
     Spanish, Russian, English, Japanese and Chinese, about 1,200 hours, each sentence's pronunciation
     and fluency scored 1–5 by people; papers say AI-Hub's access is limited to users in Korea).
-    "ItalSerb" (Italian) wasn't found under that name. Test sets outside English, checked 2026-12-16:
+    "ItalSerb" (Italian) wasn't found under that name. GLCII (Greek learners: 1,101 texts and 318
+    spoken interviews, across levels; its gateway calls it freely available, and its interviews may
+    be the only open learner speech outside English with levels). Test sets outside English, checked
+    2026-12-16:
     - L2SLRD (Spanish): on OSF, with no licence set on the project; its paper is CC BY 4.0, which
       may not cover the data.
     - TeflonNorL2 (Norwegian; the NOCASA challenge's release on Språkbanken): "Restricted access",
