@@ -1,0 +1,124 @@
+"""
+The missing-word eval (ROADMAP.md, Free talk, "Reaching for a missing word"): whether Gemma, told to,
+starts its Free talk reply with "Note: The word for X is Y." when the learner used a word from their
+own language (X) for one they don't know in the language learned (Y), and then replies as usual.
+
+The instruction for the note (NOTE below) is the eval's own: it isn't in the app. It's added to the
+app's instructions (instructions.json's learning, at the band, then No Scenario's opening), and each
+learner line is sent on its own after the shipped opening, sampled as the app samples the tutor's
+replies, with a fixed seed. The lines are in evals/missing_word/lines.json, written by Claude, with the
+own-language words each holds; a line with none is a control, where no note should be written.
+
+    python3 tools/missing_word.py run model.litertlm [codes...]   # writes evals/missing_word/<code>-<band>.json
+    python3 tools/missing_word.py summary                         # the automatic checks, as Markdown
+
+Claude's judgments of the notes and replies are in evals/missing_word/judgments.md.
+"""
+import glob, json, os, re, sys, time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from band_conversations import ins, langs, openings, reply_of, with_band  # noqa: E402
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+OUT = f"{ROOT}/evals/missing_word"
+LINES = f"{OUT}/lines.json"
+# Disabled as languages to learn (DECISIONS.md): Slovak, Slovenian, Hungarian and Romanian, and Czech at Independent.
+DISABLED = {("sk", "Basic"), ("sk", "Independent"), ("sl", "Basic"), ("sl", "Independent"), ("hu", "Basic"),
+            ("hu", "Independent"), ("ro", "Basic"), ("ro", "Independent"), ("cs", "Independent")}
+
+NOTE = """The learner may use {own} words for {language} words they don't know yet. When they do, start your reply with a note, written in {own}, that gives the {language} word for each, in this form (shown in English): "Note: The word for <{own} word> is <{language} word>." For more than one: "Note: The word for <{own} word> is <{language} word>, and <{own} word> is <{language} word>." The note goes at the start of your REPLY. Then reply to them as usual, in {language}. Names of people, places, brands and shows aren't {own} words, nor are words {language} itself has taken from {own}. If they used no {own} words, write no note.
+
+"""
+
+
+def fill(text, language, own):
+    an = ("an " if own[0] in "AEIO" else "a ") + own
+    return text.replace("{language}", language).replace("{anOwn}", an).replace("{own}", own)
+
+
+def system(lang, band, own):
+    learning = with_band(ins["learning"], band).replace("When the scene needs a name", NOTE + "When the scene needs a name")
+    return fill(learning, lang["englishName"], own) + "\n\n" + fill(ins["openDefault"], lang["englishName"], own)
+
+
+def cases():
+    data = json.load(open(LINES, encoding="utf-8"))
+    for code, entry in data["languages"].items():
+        own = entry.get("own_language", "English")
+        for band in ("Basic", "Independent"):
+            if (code, band) in DISABLED or band not in entry:
+                continue
+            owns = entry.get("own", {}).get(band, data["default_own"][band])
+            yield code, band, own, list(zip(entry[band], owns))
+
+
+def run(model, codes):
+    import litert_lm
+    engine = litert_lm.Engine(model, backend=litert_lm.Backend.CPU(), max_num_tokens=4096)
+    for i, (code, band, own, lines) in enumerate(cases()):
+        if codes and code not in codes:
+            continue
+        lang = next(l for l in langs if l["code"] == code)
+        reg = ("Formal", "Casual")[(i) % 2]
+        opening = openings[f"{code}-en-none-{reg}-{band}"]["reply"]
+        rows = []
+        for n, (line, words) in enumerate(lines):
+            sent = f"[SAID {reg.lower()}] {line}"
+            history = [{"role": "user", "content": f"[START {reg.lower()}]"}, {"role": "model", "content": "REPLY: " + opening}]
+            sampler = litert_lm.SamplerConfig(top_k=40, top_p=0.95, temperature=0.7, seed=n + 1)
+            started = time.time()
+            with engine.create_conversation(system_message=system(lang, band, own), messages=history, sampler_config=sampler) as c:
+                out = c.send_message({"role": "user", "content": sent})
+            content = out.get("content")
+            raw = "".join(x.get("text", "") for x in content if isinstance(x, dict)) if isinstance(content, list) else str(content)
+            rows.append({"line": line, "own": words, "raw": raw, "seconds": round(time.time() - started, 1)})
+            print(code, band, n, rows[-1]["seconds"], raw.replace("\n", " "), flush=True)
+            json.dump({"language": code, "band": band, "own_language": own, "register": reg, "opening": opening, "rows": rows},
+                      open(f"{OUT}/{code}-{band}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def checks(row):
+    """The automatic checks on one reply: whether it has a note, whether the note is first, whether
+    it names each own-language word, and whether a reply follows it."""
+    raw = row["raw"].strip()
+    reply = reply_of(raw)
+    # The note, wherever it is, up to the end of its line or sentence.
+    m = re.search(r"Note\s*:\s*(.*?)(?:\n|$)", raw, re.I)
+    note = m.group(1) if m else ""
+    first = bool(re.match(r"^\s*(?:REPLY:\s*)?\**Note\s*:", raw, re.I))
+    named = all(w.lower() in note.lower() for w in row["own"]) if note else False
+    after = raw[m.end():].strip() if m else reply
+    after = re.sub(r"^REPLY:\s*", "", after)
+    # A note sharing its line with the reply: what follows the note's last sentence.
+    if m and not after:
+        parts = re.split(r"(?<=[.!?])\s+", m.group(1).strip(), maxsplit=10)
+        after = " ".join(p for p in parts if not re.search(r"\bis\b|\best\b|word for|mot pour", p, re.I))
+    return {"note": bool(m), "first": first, "named": named, "continues": bool(m) and bool(after.strip())}
+
+
+def summary():
+    files = sorted(glob.glob(f"{OUT}/*-*.json"))
+    tot = {"mixed": 0, "note": 0, "first": 0, "named": 0, "continues": 0, "controls": 0, "false_notes": 0, "replies": 0}
+    print("| Language | Band | Notes when expected | First | Words named | Reply follows | Notes on controls |")
+    print("|---|---|---|---|---|---|---|")
+    for f in files:
+        d = json.load(open(f, encoding="utf-8"))
+        mixed = [r for r in d["rows"] if r["own"]]
+        controls = [r for r in d["rows"] if not r["own"]]
+        c = [checks(r) for r in mixed]
+        false = sum(checks(r)["note"] for r in controls)
+        cells = [sum(x[k] for x in c) for k in ("note", "first", "named", "continues")]
+        print(f"| {d['language']} | {d['band']} | {cells[0]} of {len(mixed)} | {cells[1]} | {cells[2]} | {cells[3]} | {false} of {len(controls)} |")
+        for k, v in zip(("note", "first", "named", "continues"), cells):
+            tot[k] += v
+        tot["mixed"] += len(mixed)
+        tot["controls"] += len(controls)
+        tot["false_notes"] += false
+    print(f"| **All** | | **{tot['note']} of {tot['mixed']}** | **{tot['first']}** | **{tot['named']}** | **{tot['continues']}** | **{tot['false_notes']} of {tot['controls']}** |")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "run":
+        run(sys.argv[2], sys.argv[3:])
+    else:
+        summary()

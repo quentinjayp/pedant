@@ -1,0 +1,25 @@
+{
+ "language": "cs",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "Jste připraven(a) učit se česky? O čem byste si dnes chtěl(a) povídat?",
+ "rows": [
+  {
+   "line": "Hledám train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "REPLY: Chcete na nádraží? Jsem tu u nádraží.",
+   "seconds": 5.5
+  },
+  {
+   "line": "Chci koupit lawnmower na zahradu.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "Note: The word for lawnmower is traktor kůpka.\nREPLY: Skvělé. Traktor kůpka je pro zahradu. Vy si chcete koupit nový?",
+   "seconds": 7.1
+  }
+ ]
+}

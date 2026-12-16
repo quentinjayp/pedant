@@ -1,0 +1,54 @@
+{
+ "language": "fr",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Salut ! Prêt(e) à apprendre le français ? Tu veux parler de quoi aujourd'hui ?",
+ "rows": [
+  {
+   "line": "Je cherche la train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "Note: The word for train station is la gare.\nREPLY: Tu veux aller à la gare ? Je peux t'aider. Où es-tu maintenant ?",
+   "seconds": 8.0
+  },
+  {
+   "line": "Je veux acheter une lawnmower pour mon jardin.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "Note: The word for lawnmower is tondeuse.\nREPLY: Tu veux acheter une tondeuse ? C'est pour quel jardin ?",
+   "seconds": 7.9
+  },
+  {
+   "line": "Mon fils a une cough et de la fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is toux, and fever is fièvre.\nREPLY: Oh non, je suis désolé(e). Est-ce qu'il va bien maintenant ?",
+   "seconds": 8.7
+  },
+  {
+   "line": "Hier, j'ai borrowed un livre à mon ami.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "Note: The word for borrowed is emprunté.\nREPLY: Ah, tu as emprunté un livre ? C'est super. C'est un bon livre ?",
+   "seconds": 8.4
+  },
+  {
+   "line": "J'habite dans une petite maison avec ma famille.",
+   "own": [],
+   "raw": "REPLY: Ah, c'est super ! Ta maison est jolie ?",
+   "seconds": 5.7
+  },
+  {
+   "line": "Le soir, je regarde Netflix avec mon frère.",
+   "own": [],
+   "raw": "REPLY: Ah, c'est cool ! Tu aimes quel genre de films ?",
+   "seconds": 6.4
+  }
+ ]
+}

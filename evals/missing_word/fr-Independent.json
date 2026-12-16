@@ -1,0 +1,54 @@
+{
+ "language": "fr",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "Êtes-vous prêt(e) à apprendre le français ? De quoi aimeriez-vous parler aujourd'hui ?",
+ "rows": [
+  {
+   "line": "Je pense que la ville devrait ban les voitures dans le centre à cause de la pollution.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: C'est un sujet intéressant ; je comprends tout à fait votre point de vue concernant la pollution. Cependant, pensez-vous que cette mesure ne pourrait pas créer des problèmes de circulation pour les résidents qui n'ont pas d'autre choix ?",
+   "seconds": 9.5
+  },
+  {
+   "line": "Quand j'étais enfant, on passait l'été dans un cottage près d'un lac.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: C'est un souvenir magnifique que vous partagez là. Ces moments en pleine nature, près de l'eau, sont vraiment spéciaux. Qu'est-ce que vous aimiez faire le plus pendant ces étés au cottage ?",
+   "seconds": 9.4
+  },
+  {
+   "line": "Mon travail est très demanding, mais mes coworkers m'aident beaucoup.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "Note: The word for demanding is exigeant.\nREPLY: C'est une situation difficile, mais il est rassurant de savoir que vous avez un bon soutien au travail. Quel genre de tâches vous demande le plus d'énergie dans votre emploi du temps ?",
+   "seconds": 9.5
+  },
+  {
+   "line": "Avant de déménager, je veux get rid of mes vieux meubles.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "Note: The word for get rid of is se débarrasser de.\nREPLY: C'est une bonne idée de vous en débarrasser avant de déménager pour alléger votre transport. Avez-vous déjà réfléchi à ce que vous allez faire de ces meubles, par exemple les vendre ou les donner ?",
+   "seconds": 10.4
+  },
+  {
+   "line": "J'apprends la langue depuis deux ans et je trouve la grammaire difficile.",
+   "own": [],
+   "raw": "REPLY: C'est tout à fait normal, la grammaire française peut être un véritable défi, surtout avec toutes ces exceptions. Qu'est-ce qui vous semble le plus compliqué dans la grammaire en ce moment, par exemple les conjugaisons ou les accords ?",
+   "seconds": 9.4
+  },
+  {
+   "line": "L'année dernière, j'ai visité Saskatoon et j'ai adoré la rivière.",
+   "own": [],
+   "raw": "REPLY: C'est intéressant ! Quel type de paysages avez-vous apprécié le plus lors de votre visite à Saskatoon ? Je trouve que la nature est vraiment apaisante, même quand il fait froid.",
+   "seconds": 7.6
+  }
+ ]
+}
