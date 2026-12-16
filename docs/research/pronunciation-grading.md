@@ -157,6 +157,11 @@ Pedant's ZIPA and Omnilingual models (the int8 builds the app downloads; Omnilin
 - **Omnilingual:** no published GOP result at word level exists to compare. GOPT's word accuracy is a trained model over sound-level features.
 - **MSE:** the speechocean762 paper doesn't say how its MSE was computed, so the MSE columns may not compare.
 - **Skewed scores:** 81% of the test sounds have the experts' top score of 2.0, and 90% of the test words have 10.
+- **ZIPA against Kaldi:** with one GOP value per sound, ZIPA's fitted LPP scored 0.402 against
+  Kaldi's 0.25. It came within 0.05 of the SVR trained on Kaldi's 84 features per sound (0.45).
+- **View, untested:** if one ZIPA value nearly matches 84 Kaldi features, GOPT given ZIPA's fuller
+  inputs (frame confidences, LPR, durations, the sound comparison) could pass GOPT's 0.612 on Kaldi
+  features. Path 1 would test this.
 
 ### Word stress
 
