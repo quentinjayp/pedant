@@ -248,6 +248,98 @@ none of those words turned up a speaking-assessment study by name, but the shape
 - **Not found:** a comparison of a network pronunciation scorer feeding a linear level model against
   one feeding a network level model, the roadmap's Path 1 and Path 2 mixes.
 
+### Techniques compared
+
+Results as each paper reports them. On speechocean762 the measure is Pearson correlation (PCC)
+with the human scores on the test set; higher is better. A row taken from a later paper's
+comparison table names that paper as its source.
+
+**Trained on speechocean762's scores.** Columns: phone; word accuracy, stress, total; sentence
+accuracy, completeness, fluency, prosody, total.
+
+| Technique | Phone | W acc | W stress | W total | S acc | S comp | S flu | S pro | S total | Source |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Deep features transferred from a recognizer (Lin and Wang 2021) | | | | | | | | | .720 | MuFFIN Table III |
+| Self-supervised model fine-tuned, BLSTM head (Kim et al. 2022) | | | | | | | .780 | .770 | | MuFFIN Table III |
+| LSTM on Kaldi GOP features | .591 | .514 | .294 | .531 | .720 | .076 | .745 | .747 | .741 | MuFFIN Table III |
+| GOPT, transformer on Kaldi GOP features | .612 | .533 | .291 | .549 | .714 | .155 | .753 | .760 | .742 | MuFFIN Table III |
+| 3M: GOP plus self-supervised and prosody features | .656 | .598 | .289 | .617 | .760 | .325 | .828 | .827 | .796 | MuFFIN Table III |
+| Gradformer | .646 | .598 | .334 | .614 | .732 | .318 | .769 | .767 | .756 | MuFFIN Table III |
+| HierGAT, graph attention | .683 | .648 | .327 | .663 | .798 | .531 | .840 | .833 | .821 | MuFFIN Table III |
+| 3MH, hierarchical context-aware | .693 | .682 | .361 | .694 | .782 | .374 | .843 | .836 | .811 | MuFFIN Table III |
+| Joint scoring and error detection (Ryu, Kim and Chung 2023) | | | | | .719 | | .775 | .773 | .743 | MuFFIN Table III |
+| JAM, joint scoring and error detection | .664 | .622 | .241 | .638 | .773 | .205 | .831 | .829 | .805 | MuFFIN Table III |
+| MuFFIN, hierarchical with error detection | .742 | .705 | .315 | .714 | .807 | .768 | .841 | .832 | .830 | MuFFIN Table III |
+| HierCB, hand-designed features with multi-task pretraining | .680 | .630 | .355 | .645 | .772 | .677 | .827 | .822 | .796 | Li et al. 2025 |
+| HMamba, state-space model | .74 | .71 | .37 | .72 | .81 | .28 | .85 | .84 | .83 | Wang et al. 2025, Table 1 |
+| JCAPT, bidirectional Mamba with sound attributes | .720 | .699 | .270 | .711 | .783 | .551 | .834 | .824 | .806 | JCAPT |
+| Golden speech from zero-shot TTS, fused with 3M | .647 | .615 | | .628 | | | | | | Lo et al. 2024 |
+| Azure Pronunciation Assessment (commercial) | | .623 | | | .700 | .258 | .715 | .842 | .782 | Wang et al. 2025a |
+| Qwen2-Audio-7B fine-tuned | .38 | .51 | .11 | .52 | .69 | | .74 | .73 | .72 | Wang et al. 2025, Table 1 |
+| Qwen2-Audio-7B fine-tuned with preference training (SimPO) | .38 | .52 | .08 | .53 | .68 | | .73 | .73 | .72 | Wang et al. 2025, Table 1 |
+| Qwen2-Audio-7B fine-tuned, one level at a time, plus private data | | .63 | .15 | .64 | .76 | | .80 | .78 | .78 | Wang et al. 2025 |
+| Qwen2-Audio, BDPO (S / M) | .40 / .42 | .57 / .52 | | | .62 / .66 | | .72 / .73 | .71 / .71 | | Parikh et al. 2026a, Table 3 |
+| Qwen2-Audio, rubric-guided, several raters' scores (MRR.GC) | | | | | ≈ .81 averaged over accuracy, fluency and prosody | | | | | Parikh et al. 2026b |
+
+- MuFFIN's rows are the mean of five runs. In Lo et al. 2024, 3M itself scores .636 / .598 / .614
+  on the same three columns.
+- JCAPT also reports error detection F1 51.05, against 41.40 for Ryu, Kim and Chung's joint model.
+- The fine-tuned Qwen2-Audio scores about .9 PCC on Microsoft's private test set, but Spearman
+  correlation there is about .6.
+
+**Same features, different scoring model** (Kim et al. 2022): a fine-tuned HuBERT Large with three
+heads. KESL is a holistic score on a Korean learners' English set.
+
+| Head | KESL holistic | speechocean762 fluency | speechocean762 prosody |
+| --- | --- | --- | --- |
+| Linear regression | .78 | .72 | .72 |
+| MLP | .80 | .73 | .74 |
+| BLSTM | .82 | .78 | .77 |
+
+**Not trained on speechocean762's scores.**
+
+| Technique | Result | Source |
+| --- | --- | --- |
+| GPT-4o, all levels in one prompt | Phone .241; word .216; sentence accuracy .459, fluency .418, prosody .406, completeness .116, total .445; 41.5% of utterances left unscored | Wang et al. 2025a |
+| GPT-4o, sentence only | Sentence total .502; 43.8% unscored | Wang et al. 2025a |
+| Qwen2-Audio, zero-shot | Accuracy .206, fluency .053, prosody .140, completeness −.021 | Parikh et al. 2026c |
+| Transcript and recognized IPA described to an LLM (TextPA) | Accuracy / fluency: gpt-4o-mini .507 / .466, Gemini 2.0 Flash .532 / .557; Gemini 2.0 Flash given the audio .562 / .556 | Chen, Ma and Hirschberg 2025 |
+| Masked HuBERT tokens, no scores used | Sentence .60, against .57 for GOP without regression; with regression GOP .64, GOP with BLSTM and MLP .67, deep features .72, GOPT .74 | Liu, Shi and Wang 2023 |
+| Token surprisal from native speech | Phone / word / sentence .597 / .694 / .688 from audio, .661 / .763 / .753 with the transcript | Token surprisal paper |
+
+On MultiPA's open-response data, TextPA with gpt-4o-mini scored accuracy .728 and fluency .650; the
+MultiPA model .618 / .683; the two combined .769 / .784 (Chen, Ma and Hirschberg 2025).
+
+**Holistic level, unscripted speech.**
+
+- **Speak & Improve 2025, assessment track** (from the NTNU paper's Table 2):
+
+  | Entry | RMSE | PCC | Spearman |
+  | --- | --- | --- | --- |
+  | perezoso, 1st | .364 | .826 | .830 |
+  | NTNU, 2nd: wav2vec 2.0 and Phi-4 | .375 | .820 | .827 |
+  | nhanphan, 3rd | .384 | .801 | .815 |
+  | Baseline: Whisper and BERT | .440 | .726 | .727 |
+
+- **ICNALE, from audio against from text:** frozen wav2vec 2.0 reached 77.9% CEFR accuracy against
+  53.5% for a BERT text baseline (Bañno and Matassoni 2022, as reported in arXiv 2608.26137).
+- **Duolingo's holistic scorer:** see Cai et al. 2025 under "Models feeding models".
+
+**Papers:** [MuFFIN](https://arxiv.org/pdf/2510.04956) (Yan, Tsai and Chen 2025);
+[GOPT](https://arxiv.org/pdf/2205.03432); [3M](https://arxiv.org/pdf/2208.09110);
+[3MH](https://arxiv.org/pdf/2305.18146); [HiPAMA](https://arxiv.org/pdf/2211.08102);
+[HierCB](https://arxiv.org/pdf/2509.16876) (Li, Yan, Wang and Chen 2025);
+[JCAPT](https://arxiv.org/pdf/2506.19315) (Yang, He and Chen 2025);
+[golden speech](https://arxiv.org/pdf/2409.07151v2) (Lo, Tsai, Sung and Chen 2024);
+[Wang et al. 2025](https://arxiv.org/pdf/2509.15701), fine-tuning Qwen2-Audio;
+[Wang et al. 2025a](https://arxiv.org/pdf/2503.11229), GPT-4o;
+[Parikh et al. 2026a](https://arxiv.org/pdf/2606.09470), BDPO;
+[Parikh et al. 2026b](https://arxiv.org/pdf/2603.16889), rubric-guided;
+[Parikh et al. 2026c](https://arxiv.org/pdf/2601.16230), zero-shot;
+[TextPA](https://arxiv.org/html/2509.14187v1); [Liu, Shi and Wang 2023](https://arxiv.org/pdf/2305.19563);
+[token surprisal](https://arxiv.org/pdf/2606.19910); [Kim et al. 2022](https://arxiv.org/pdf/2204.03863);
+[NTNU at S&I 2025](https://arxiv.org/pdf/2506.05121); [Bañno and Matassoni 2022](https://arxiv.org/pdf/2210.13168).
+
 ### Expected pronunciations
 
 - **espeak-ng:** GPLv3; Pedant uses its whole-phrase reading with liaisons (DECISIONS.md).
@@ -557,6 +649,7 @@ These are my views, not findings.
 - Intonation and rhythm: [native templates](https://arxiv.org/pdf/2607.13721), [envelope rhythm](https://arxiv.org/pdf/2609.24818), [golden TTS](https://arxiv.org/pdf/2409.07151v2), [voice-cloned DTW](https://web3.arxiv.org/pdf/2507.10985)
 - Synthetic errors: [Korzekwa et al.](https://ar5iv.labs.arxiv.org/html/2207.00774)
 - Level scoring: [ICNALE timing](https://arxiv.org/pdf/2608.26137)
+- Techniques compared: [MuFFIN](https://arxiv.org/pdf/2510.04956), [3M](https://arxiv.org/pdf/2208.09110), [3MH](https://arxiv.org/pdf/2305.18146), [HiPAMA](https://arxiv.org/pdf/2211.08102), [HierCB](https://arxiv.org/pdf/2509.16876), [JCAPT](https://arxiv.org/pdf/2506.19315), [Qwen2-Audio fine-tuning](https://arxiv.org/pdf/2509.15701), [GPT-4o](https://arxiv.org/pdf/2503.11229), [BDPO](https://arxiv.org/pdf/2606.09470), [rubric-guided](https://arxiv.org/pdf/2603.16889), [zero-shot HuBERT](https://arxiv.org/pdf/2305.19563), [Kim et al. 2022](https://arxiv.org/pdf/2204.03863), [NTNU at S&I 2025](https://arxiv.org/pdf/2506.05121)
 - Stacking: [Bannò et al. 2022](https://arxiv.org/pdf/2211.08849), [SpeechRater v5.0](https://files.eric.ed.gov/fulltext/EJ1202795.pdf), [Papi et al. 2020](https://arxiv.org/pdf/2106.12475), [Cai 2025](https://onlinelibrary.wiley.com/doi/full/10.1111/lang.70000), [Wong and Chen](https://arxiv.org/pdf/2603.25150), [HiPPO](https://arxiv.org/pdf/2512.04964), [Language Assessment Quarterly](https://www.tandfonline.com/doi/pdf/10.1080/15434303.2023.2292265)
 - Data: [speechocean762](https://huggingface.co/datasets/mispeech/speechocean762/blob/main/README.md), [Korean learners' corpus](https://aclanthology.org/2024.lrec-main.334.pdf), [OMPAL](https://www.isca-archive.org/interspeech_2025/hsieh25b_interspeech.pdf)
 - Expected pronunciations: [CharsiuG2P paper](https://www.arxiv.org/pdf/2204.03067), [CharsiuG2P model](https://huggingface.co/charsiu/g2p_multilingual_byT5_tiny_16_layers_100), [Epitran](https://github.com/dmort27/epitran)
