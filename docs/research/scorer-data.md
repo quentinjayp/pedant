@@ -15,8 +15,8 @@ section. Looked up 2026-12-16.
 | L2SLRD | Spanish, by 42 US learners | Native Spanish listeners rated comprehensibility and accentedness of short utterances, and some also wrote down what they heard (intelligibility): 80 listeners from five countries, then 60 and 49 more without transcribing ([dataset paper](https://www.cambridge.org/core/product/F531610392BD47B62F83BF41F572F85C/core-reader), [follow-up](https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/revisiting-the-moderating-effect-of-speaker-proficiency-on-the-relationships-among-intelligibility-comprehensibility-and-accentedness-in-l2-spanish/B73669B41697C4D7450DF3B7D51D67B2)) | Not read. The counts found add to 189, not the 201 on its OSF page. |
 | TeflonNorL2 | Norwegian, children aged 4–12, native and not | Each single word was rated 1–5 by at least one assessor, from "not identifiable as the target word" to "prototypical, adult-like" ([LREC-COLING 2024](https://aclanthology.org/2024.lrec-main.313.pdf), [data.norge.no](https://data.norge.no/en/datasets/35f8420f-6c20-360a-a368-e64c38a98467/teflonnorl2-nocasa-challenge-dataset)) | Not found. With one assessor for some words, agreement can't be measured on those. |
 | IFCASL | French and German, about 100 speakers | Sounds and words were aligned automatically, and more than half corrected by hand ([LREC 2016](https://aclanthology.org/L16-1212/)) | A study of its French part had seven annotators against an expert on 18 sentences: boundaries 7.6 ms apart on average, 93% within 20 ms, with weaker agreement on devoicing. It was found only on a [mirror](https://lawinsider.com/contracts/similar/6mWbFokBmz7). |
-| Dutch-CAPT | Dutch | Not a released corpus as far as found: Dutch-CAPT is a training system whose 11 target sounds were chosen from three databases of 116 learners' speech ([Strik et al. 2007](https://www.isca-archive.org/interspeech_2007/strik07_interspeech.pdf)) | Not found. |
-| EURONOUNCE | Polish, by German speakers | 721 read sentences by 18 speakers, collected for a pronunciation tutor ([SLaTE 2009](https://www.isca-archive.org/slate_2009/cylwik09_slate.html)) | How it was marked wasn't found. |
+| Dutch-CAPT **(no release found)** | Dutch | Not a released corpus as far as found: Dutch-CAPT is a training system whose 11 target sounds were chosen from three databases of 116 learners' speech ([Strik et al. 2007](https://www.isca-archive.org/interspeech_2007/strik07_interspeech.pdf)) | Not found. |
+| EURONOUNCE **(no release found)** | Polish, by German speakers | 721 read sentences by 18 speakers, collected for a pronunciation tutor ([SLaTE 2009](https://www.isca-archive.org/slate_2009/cylwik09_slate.html)); its site no longer answers, and no download or catalogue entry was found | How it was marked wasn't found. |
 | LeaP | German and English learners | Hand-made in Praat: sounds, syllables, words, phrases, and intonation in a modified ToBI ([Gut](https://benjamins.com/catalog/hsm.14.03gut), [review](https://www.iastatedigitalpress.com/psllt/article/id/15328/)) | Not found. No proficiency labels were found. |
 
 ## Bands: speech with levels
@@ -61,7 +61,7 @@ section. Looked up 2026-12-16.
   TeflonNorL2, Speak & Improve, NICT JLE, MERLIN's figures, and the learner text sets other than
   CEFR-ASAG.
 - How levels were set wasn't found for GLCII, CzeSL-SGT, PoLKo, CAES and COPLE2.
-- Dutch-CAPT and EURONOUNCE may not exist as datasets anyone can get.
+- **No release found:** Dutch-CAPT and EURONOUNCE may not exist as datasets anyone can get.
 - The ICLE500 figure in UniversalCEFR looks wrong, and wasn't checked against the source.
 
 ## Views
