@@ -162,6 +162,37 @@ separate from the language level (see Levels and scenarios), and every mode work
       AUC 0.93–1.0 on made-up errors and 0.70–0.75 on real ones (Korzekwa et al.); the learner data
       teaches what real errors look like, almost only in English. Whether what's learnt from English
       learners carries to the other languages is open.
+    - **Native speech besides FLEURS and Common Voice,** for more voices, accents and recording
+      conditions marked correct. Chosen for human transcripts and many speakers: a transcript has to
+      match the audio exactly, since a word in it that wasn't said looks like a pronunciation error.
+      - Danish, Norwegian, Swedish: NST (CC0, read from manuscripts). Danish also CoRal v2
+        (OpenRAIL-D, which forbids only speech synthesis and identifying speakers; 426 hours, 657
+        speakers), keeping only rows validated by hand and leaving out non-native accents.
+      - Hindi: IndicVoices (CC BY 4.0, behind a Hugging Face click-through), its human-transcribed
+        read speech.
+      - Turkish: the ISSAI Turkish Speech Corpus (CC BY 4.0, 218 hours).
+      - German, English, Spanish, French, Italian, Dutch, Polish, Portuguese: MLS (CC BY 4.0,
+        LibriVox audiobooks).
+      - Most European languages: VoxPopuli (CC0, European Parliament), kept where the recognizers
+        agree with its transcript, since official records tidy up what was said.
+      - Swahili: ALFFA (MIT, broadcast news).
+      - CSS10 (Apache-2.0, one LibriVox voice per language) and OpenTTS's Ukrainian voices: testing
+        only, or lightly sampled, as they have one voice or a few.
+      - **Not used:** sets with automatic transcripts (YODAS-Granary, YodaLingua-Greek, Golos's
+        Balalaika subset); FAIR Forward Kiswahili, which is Common Voice 25.0 and not a separate set;
+        NSS-ID (Indonesian), whose institutional release documents are still pending.
+    - **Overlap with the recognizers:** a recognizer is unusually confident on audio it was trained
+      on, and the scorer would learn the wrong lesson from that confidence.
+      - ZIPA ([paper](https://arxiv.org/abs/2505.23170)) trained on FLEURS's and MLS's train splits,
+        Common Voice 16.0 and LibriSpeech, plus VoxLingua-107 and MMS ulab v2 through noisy student
+        training.
+      - Omnilingual ([paper](https://arxiv.org/abs/2511.09690)) trained on Common Voice v22,
+        VoxPopuli, ALFFA, CSS10, LibriSpeech, VoxLingua-107 and RuLS, among others.
+      - Neither paper lists NST, CoRal, IndicVoices or ISSAI.
+      - Still to check: whether Omnilingual also trained on FLEURS's or MLS's train splits; and
+        whether the overlap raises confidence enough to matter, by comparing it on a corpus neither
+        saw (NST) with MLS's train split. If it does, only FLEURS's and MLS's dev and test splits are
+        used, and Common Voice clips added after v22.
     - **Unscripted speech:** with no target text (Free talk), the expected sounds come from the
       transcript.
     - **The bar:** at least GOPT's results on speechocean762, against the experts: 0.612 correlation
@@ -206,6 +237,8 @@ separate from the language level (see Levels and scenarios), and every mode work
     - FLEURS (native speech, all 25 languages, about 12 hours each): CC BY 4.0.
     - Common Voice (native speech, all 25 languages, speakers' accents recorded): CC0. MSWC's
       one-second word clips (CC BY 4.0) are cut from it, so not a separate source.
+    - Other native speech (NST, CoRal v2, IndicVoices, ISSAI, MLS, VoxPopuli, ALFFA, CSS10): licences
+      under "Native speech besides FLEURS and Common Voice" above.
     - Texts, for grammar and level: MERLIN (Czech, German, Italian learners' texts rated A1–C1, with
       error tags): CC BY-SA 4.0. KOST 2.1 (Slovenian): CC BY-SA 4.0 (2.0 not confirmed). CzeSL-SGT
       and CzeSL-GEC (Czech): CC BY-SA 3.0. NICT JLE (English interviews, transcripts only, nine-level
