@@ -1,0 +1,54 @@
+{
+ "language": "it",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "È pronto/a a imparare l'italiano? Di che cosa vorrebbe parlare oggi?",
+ "rows": [
+  {
+   "line": "Penso che la città dovrebbe ban le macchine in centro per l'inquinamento.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: È un'idea molto discussa, non è vero? Sebbene l'idea di rendere il centro più verde sia lodevole, si potrebbe anche considerare l'impatto negativo che ciò avrebbe sulla circolazione e sul commercio locale. Qual è, secondo lei, l'alternativa migliore per ridurre l'inquinamento?",
+   "seconds": 11.4
+  },
+  {
+   "line": "Quando ero bambino, passavamo l'estate in un cottage vicino a un lago.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: Sembra un ricordo molto piacevole. Cosa ti piaceva fare di solito quando eri al lago con la tua famiglia?",
+   "seconds": 7.3
+  },
+  {
+   "line": "Il mio lavoro è molto demanding, ma i miei coworkers mi aiutano tanto.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "REPLY: Capisco, un lavoro molto impegnativo richiede molta energia. È fantastico che i suoi colleghi siano così disponibili e le siano d'aiuto; un buon supporto lavorativo è fondamentale. Lei potrebbe dirmi di più sul tipo di lavoro che svolge?",
+   "seconds": 10.4
+  },
+  {
+   "line": "Prima di traslocare, voglio get rid of i miei vecchi mobili.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "Note: The word for get rid of is disfarsi di.\nREPLY: Capisco, è un compito importante prima di un trasloco. Hai già pensato a dove potresti donare o vendere questi mobili?",
+   "seconds": 9.7
+  },
+  {
+   "line": "Studio la lingua da due anni e trovo la grammatica difficile.",
+   "own": [],
+   "raw": "REPLY: Capisco benissimo, la grammatica può essere davvero complicata all'inizio. Qual è l'argomento grammaticale che trova più difficile in questo momento? Forse posso aiutarla con alcuni esempi o spiegazioni.",
+   "seconds": 8.1
+  },
+  {
+   "line": "L'anno scorso ho visitato Saskatoon e ho adorato il fiume.",
+   "own": [],
+   "raw": "REPLY: Saskatoon è una città molto bella, specialmente se si può godere della natura. Qual è stata la parte del fiume che ti ha colpito di più durante la tua visita?",
+   "seconds": 7.3
+  }
+ ]
+}

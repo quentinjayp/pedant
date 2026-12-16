@@ -1,0 +1,25 @@
+{
+ "language": "nl",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Hoi! Klaar om Nederlands te leren? Waarover wil je vandaag praten?",
+ "rows": [
+  {
+   "line": "Ik zoek het train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "REPLY: Note: The word for station is station. Ga naar het station. Waar ben je?",
+   "seconds": 6.0
+  },
+  {
+   "line": "Ik wil een lawnmower kopen voor mijn tuin.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "REPLY: Goed idee! Wil je een kleine of een grote lawnmower?",
+   "seconds": 5.6
+  }
+ ]
+}
