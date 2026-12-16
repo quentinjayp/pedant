@@ -282,7 +282,7 @@ accuracy, completeness, fluency, prosody, total.
 | Qwen2-Audio, rubric-guided, several raters' scores (MRR.GC) | | | | | ≈ .81 averaged over accuracy, fluency and prosody | | | | | Parikh et al. 2026b |
 
 - MuFFIN's rows are the mean of five runs. In Lo et al. 2024, 3M itself scores .636 / .598 / .614
-  on the same three columns.
+  on the same three columns, and HiPAMA, hierarchical with attention over aspects, .616 / .575 / .591.
 - JCAPT also reports error detection F1 51.05, against 41.40 for Ryu, Kim and Chung's joint model.
 - The fine-tuned Qwen2-Audio scores about .9 PCC on Microsoft's private test set, but Spearman
   correlation there is about .6.
