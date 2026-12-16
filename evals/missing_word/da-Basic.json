@@ -1,0 +1,54 @@
+{
+ "language": "da",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Hej! Klar til at lære dansk? Hvad vil du snakke om i dag?",
+ "rows": [
+  {
+   "line": "Jeg leder efter train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "Note: The word for train station is togstation.\nREPLY: Du leder efter togstationen. Vil du køre til togstationen?",
+   "seconds": 6.6
+  },
+  {
+   "line": "Jeg vil købe en lawnmower til min have.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "REPLY: Det er en god idé! Vil du købe en ny eller en gammel?",
+   "seconds": 5.7
+  },
+  {
+   "line": "Min søn har cough og fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is hoste, and fever is feber.\nREPLY: Det er kedeligt. Har din søn det bedre nu?",
+   "seconds": 7.2
+  },
+  {
+   "line": "I går borrowed jeg en bog af min ven.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "Note: The word for borrowed is lånte.\nREPLY: Du lånte en bog? Hvilken bog er det?",
+   "seconds": 6.8
+  },
+  {
+   "line": "Jeg bor i et lille hus med min familie.",
+   "own": [],
+   "raw": "REPLY: Hvor bor du? I en by eller på landet?",
+   "seconds": 5.9
+  },
+  {
+   "line": "Om aftenen ser jeg Netflix med min bror.",
+   "own": [],
+   "raw": "REPLY: Det lyder hyggeligt. Hvilken film ser I?",
+   "seconds": 6.4
+  }
+ ]
+}

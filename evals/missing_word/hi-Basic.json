@@ -1,0 +1,54 @@
+{
+ "language": "hi",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "हाय! हिंदी सीखने के लिए तैयार हो? आज किस बारे में बात करना चाहते हो?",
+ "rows": [
+  {
+   "line": "मैं train station ढूँढ रहा हूँ।",
+   "own": [
+    "train station"
+   ],
+   "raw": "Note: The word for train station is train station (or station).\nREPLY: स्टेशन कहाँ है? क्या आप मदद चाहते हैं?",
+   "seconds": 6.5
+  },
+  {
+   "line": "मैं अपने बगीचे के लिए एक lawnmower खरीदना चाहता हूँ।",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "Note: The word for lawnmower is घास काटने की मशीन.\nREPLY: अच्छा! घास काटने की मशीन? आपको कैसी मशीन चाहिए?",
+   "seconds": 6.8
+  },
+  {
+   "line": "मेरे बेटे को cough और fever है।",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is खाँसी (khaँसी), and fever is बुखार (bukhaar).\nREPLY: ओह, सुनकर बुरा लगा। क्या वह ठीक है?",
+   "seconds": 7.3
+  },
+  {
+   "line": "कल मैंने अपने दोस्त से एक किताब borrow की।",
+   "own": [
+    "borrow"
+   ],
+   "raw": "Note: The word for borrow is udhaar lena.\nREPLY: अच्छा! कौन सी किताब ली?",
+   "seconds": 6.5
+  },
+  {
+   "line": "मैं अपने परिवार के साथ एक छोटे घर में रहता हूँ।",
+   "own": [],
+   "raw": "REPLY: बहुत अच्छा! आपके परिवार में और कौन-कौन है?",
+   "seconds": 5.5
+  },
+  {
+   "line": "शाम को मैं अपने भाई के साथ Netflix देखता हूँ।",
+   "own": [],
+   "raw": "REPLY: अच्छा! आप कौन सी फ़िल्में देखते हैं?",
+   "seconds": 5.7
+  }
+ ]
+}

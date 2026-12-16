@@ -1,0 +1,54 @@
+{
+ "language": "fi",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Moi! Valmiina opiskelemaan suomea? Mistä haluat puhua tänään?",
+ "rows": [
+  {
+   "line": "Etsin train stationia.",
+   "own": [
+    "train station"
+   ],
+   "raw": "Note: The word for train station is juna-asema.\nREPLY: Juna-asema on suuri paikka. Sinä haluat mennä sinne?",
+   "seconds": 7.5
+  },
+  {
+   "line": "Haluan ostaa lawnmowerin puutarhaani.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "Note: The word for lawnmower is nurmikone.\nREPLY: Hyvä! Haluat ostaa nurmikoneen. Minkälaista nurmikonea etsit?",
+   "seconds": 7.4
+  },
+  {
+   "line": "Pojallani on cough ja fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is yskä, and the word for fever is kuume.\nREPLY: Kuume on vaikea. Onko hänellä yskää paljon?",
+   "seconds": 7.5
+  },
+  {
+   "line": "Eilen minä borrowed kirjan ystävältäni.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "Note: The word for borrowed is lainasi.\nREPLY: Hyvää! Kuka on ystäväsi?",
+   "seconds": 6.0
+  },
+  {
+   "line": "Asun pienessä talossa perheeni kanssa.",
+   "own": [],
+   "raw": "REPLY: Kaunis. Onko sinulla iso puutarha?",
+   "seconds": 5.3
+  },
+  {
+   "line": "Illalla katson Netflixiä veljeni kanssa.",
+   "own": [],
+   "raw": "Note: The word for Netflix is Netflix (or suoratoistopalvelu), and the word for brother is veli.\nREPLY: Mitä katsot Netflixissä? Katsotko elokuvaa vai sarjaa?",
+   "seconds": 8.0
+  }
+ ]
+}

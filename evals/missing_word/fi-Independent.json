@@ -1,0 +1,54 @@
+{
+ "language": "fi",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "Oletteko valmis opiskelemaan suomea? Mistä haluaisitte puhua tänään?",
+ "rows": [
+  {
+   "line": "Mielestäni kaupungin pitäisi ban autot keskustasta saasteiden takia.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: Se on mielenkiintoinen ajatus. Mitä sinun mielestäsi seurauksia tällaisella muutoksella olisi kaupungin elämän kannalta? Onko sinulla mielessäsi jokin tietty ratkaisu, jolla saastuminen voitaisiin vähentää?",
+   "seconds": 9.4
+  },
+  {
+   "line": "Kun olin lapsi, vietimme kesän cottagessa järven lähellä.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: Se kuulostaa todella kauniilta! Oliko se joku tietty järvi, ja mitä te tekitte siellä kesinä?",
+   "seconds": 6.7
+  },
+  {
+   "line": "Työni on tosi demanding, mutta coworkerit auttavat minua paljon.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "REPLY: Note: The word for coworker is kollega. Ymmärrän, että työ voi olla vaativaa, mutta se on ihanaa, että sinulla on tukea kollegoiltasi. Miltä on yleisesti ottaen työympäristön tunnelma sinun mielestäsi?",
+   "seconds": 9.0
+  },
+  {
+   "line": "Ennen kuin muutan, haluan get rid of vanhat huonekaluni.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "Note: The word for get rid of is luopua.\nREPLY: Ymmärrän, että haluat luopua vanhoista huonekaluistasi ennen muuttoa. Onko sinulla jo jokin suunnitelma, miten ne poistat? Ehkä voit myydä ne tai antaa ne jollekin tarvitsevalle.",
+   "seconds": 10.5
+  },
+  {
+   "line": "Olen opiskellut kieltä kaksi vuotta, ja kielioppi on mielestäni vaikeaa.",
+   "own": [],
+   "raw": "REPLY: Kyllä, kielioppi voi olla haastavaa, mutta se paranee harjoittelun myötä. Mitä nimenomaan kieliopin osa-alueesta koette vaikeinta? Ehkä voimme keskittyä siihen tänään.",
+   "seconds": 9.4
+  },
+  {
+   "line": "Viime vuonna kävin Saskatoonissa, ja rakastin jokea.",
+   "own": [],
+   "raw": "REPLY: Saskatoon on kaunis kaupunki, ja jokeen liittyy usein upeita maisemia. Mikä juuri sellaista teki, että rakastitte sieltä jokea?",
+   "seconds": 7.8
+  }
+ ]
+}

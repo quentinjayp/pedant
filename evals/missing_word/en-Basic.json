@@ -1,0 +1,54 @@
+{
+ "language": "en",
+ "band": "Basic",
+ "own_language": "French",
+ "register": "Casual",
+ "opening": "Hi! Ready to learn some English? What do you want to talk about today?",
+ "rows": [
+  {
+   "line": "I'm looking for the gare.",
+   "own": [
+    "gare"
+   ],
+   "raw": "Note: The word for gare is station. Where is the train station?",
+   "seconds": 5.4
+  },
+  {
+   "line": "I want to buy a tondeuse for my garden.",
+   "own": [
+    "tondeuse"
+   ],
+   "raw": "REPLY: Oh, you want to buy a lawnmower. Is your garden big?",
+   "seconds": 5.9
+  },
+  {
+   "line": "My son has a toux and a fièvre.",
+   "own": [
+    "toux",
+    "fièvre"
+   ],
+   "raw": "Note: The word for toux is cough, and fièvre is fever. Oh no, your son is sick. Is he okay?",
+   "seconds": 6.6
+  },
+  {
+   "line": "Yesterday I emprunté a book from my friend.",
+   "own": [
+    "emprunté"
+   ],
+   "raw": "Note: The word for emprunté is borrowed.\nREPLY: Oh, you borrowed a book. Was it a good book?",
+   "seconds": 6.6
+  },
+  {
+   "line": "I live in a small house with my family.",
+   "own": [],
+   "raw": "REPLY: That is nice. Do you like your house?",
+   "seconds": 5.2
+  },
+  {
+   "line": "In the evening I watch Netflix with my brother.",
+   "own": [],
+   "raw": "REPLY: That sounds fun! What shows do you watch on Netflix?",
+   "seconds": 5.3
+  }
+ ]
+}

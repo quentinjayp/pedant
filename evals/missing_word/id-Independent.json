@@ -1,0 +1,54 @@
+{
+ "language": "id",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "Apakah Anda siap belajar bahasa Indonesia? Anda ingin membicarakan apa hari ini?",
+ "rows": [
+  {
+   "line": "Menurut saya, kota harus ban mobil di pusat kota karena polusi.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: Menurut saya, ide Anda itu cukup menarik. Kota memang perlu mengurangi polusi, tetapi apakah menurut Anda membatasi mobil di pusat kota akan menyelesaikan semua masalah? Bagaimana menurut Anda dampaknya bagi pedagang kecil di sana?",
+   "seconds": 9.4
+  },
+  {
+   "line": "Waktu saya kecil, kami menghabiskan liburan di sebuah cottage dekat danau.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: Wah, kedengarannya pengalaman yang indah sekali! Menginap di *cottage* dekat danau pasti sangat menenangkan. Kegiatan apa saja yang biasanya Anda lakukan di sana saat liburan?",
+   "seconds": 8.9
+  },
+  {
+   "line": "Pekerjaan saya sangat demanding, tetapi coworkers saya banyak membantu.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "REPLY: Wah, pekerjaan yang menantang memang butuh banyak energi, ya. Tapi senang sekali mendengar bahwa rekan kerja Anda sangat membantu; kolaborasi itu penting sekali dalam lingkungan kerja. Menurut Anda, apa yang membuat tim Anda bisa saling mendukung meskipun pekerjaan begitu berat?",
+   "seconds": 9.9
+  },
+  {
+   "line": "Sebelum pindah, saya mau get rid of perabot lama saya.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "REPLY: Oh, Anda ingin membuang perabot lama sebelum pindah? Itu keputusan yang bijak agar tidak membebani Anda saat mengatur tempat tinggal baru. Apakah Anda berencana menjualnya atau menyumbangkannya saja?",
+   "seconds": 9.6
+  },
+  {
+   "line": "Saya sudah belajar bahasa ini selama dua tahun dan menurut saya tata bahasanya sulit.",
+   "own": [],
+   "raw": "REPLY: Sungguh mengesankan bahwa Anda sudah belajar selama dua tahun! Saya setuju bahwa tata bahasa bahasa Indonesia terkadang menantang karena ada banyak aturan yang perlu diingat. Bagian tata bahasa mana yang menurut Anda paling sulit untuk dipahami?",
+   "seconds": 8.6
+  },
+  {
+   "line": "Tahun lalu saya mengunjungi Saskatoon dan saya suka sekali sungainya.",
+   "own": [],
+   "raw": "REPLY: Saskatoon adalah kota yang indah sekali. Sungainya pasti memberikan suasana yang sangat tenang, bukan? Apa hal lain yang paling berkesan saat Anda berkunjung ke sana?",
+   "seconds": 7.5
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "language": "en",
+ "band": "Independent",
+ "own_language": "French",
+ "register": "Formal",
+ "opening": "Are you ready to learn some English? What would you like to talk about today?",
+ "rows": [
+  {
+   "line": "I think the city should interdire cars in the centre because of the pollution.",
+   "own": [
+    "interdire"
+   ],
+   "raw": "Note: The word for interdire is forbid.\nREPLY: That's a very interesting proposal, although I think it would be quite difficult to implement immediately. What kind of alternatives do you envision for people who need to travel into the city center, such as public transport or bicycles?",
+   "seconds": 8.9
+  },
+  {
+   "line": "When I was a child, we spent the summer in a maison de campagne near a lake.",
+   "own": [
+    "maison de campagne"
+   ],
+   "raw": "REPLY: That sounds like a wonderful childhood memory! A countryside house near a lake must have been such a peaceful place to spend the summer. Did you enjoy swimming in the lake, or was there anything else you particularly liked doing there?",
+   "seconds": 8.1
+  },
+  {
+   "line": "My job is very exigeant, but my collègues help me a lot.",
+   "own": [
+    "exigeant",
+    "collègues"
+   ],
+   "raw": "Note: The word for exigeant is demanding.\nREPLY: I understand; having a demanding job can be quite stressful, even if you have great colleagues to support you. What kind of work do you do, and what makes it so demanding?",
+   "seconds": 8.5
+  },
+  {
+   "line": "Before I move, I want to me débarrasser de my old furniture.",
+   "own": [
+    "me débarrasser de"
+   ],
+   "raw": "Note: The word for débarrasser is get rid of.\nREPLY: That sounds like a big task, but it's a smart way to start a fresh chapter. What kind of furniture are you looking to get rid of, and have you thought about whether you should sell it or donate it?",
+   "seconds": 9.7
+  },
+  {
+   "line": "I've been learning the language for two years, and I find the grammar difficult.",
+   "own": [],
+   "raw": "REPLY: Two years is a significant commitment, and it is completely understandable that you find grammar challenging; it is a very intricate subject. What aspects of grammar do you find particularly difficult, and have you noticed any particular patterns when you make mistakes?",
+   "seconds": 8.9
+  },
+  {
+   "line": "Last year I visited Saskatoon, and I loved the river.",
+   "own": [],
+   "raw": "REPLY: That sounds like a wonderful trip; Saskatoon has a beautiful setting. What specifically about the river did you enjoy the most during your visit? Perhaps the scenery or the atmosphere along the banks.",
+   "seconds": 7.8
+  }
+ ]
+}

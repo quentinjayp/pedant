@@ -1,0 +1,54 @@
+{
+ "language": "el",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Γεια! Έτοιμος/έτοιμη να μάθεις ελληνικά; Για τι θέλεις να μιλήσουμε σήμερα;",
+ "rows": [
+  {
+   "line": "Ψάχνω το train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "Note: The word for train station is τα τρένα και ο σταθμός.\nREPLY: Θέλεις να πάμε στο ταξίδι; Είναι κοντά εδώ;",
+   "seconds": 7.9
+  },
+  {
+   "line": "Θέλω να αγοράσω ένα lawnmower για τον κήπο μου.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "Note: The word for lawnmower is τσριμπή (tsrimpi).\nREPLY: Ο καλάθι; Το τσριμπή; Θέλεις να δεις τιμές;",
+   "seconds": 8.0
+  },
+  {
+   "line": "Ο γιος μου έχει cough και fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is βήκωμα (víkoma), and fever is πυρετός (pyretós).\nREPLY: Συγγνώμη. Τι θα κάνεις για τον γιο σου;",
+   "seconds": 8.9
+  },
+  {
+   "line": "Χθες borrowed ένα βιβλίο από τον φίλο μου.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "Note: The word for borrowed is δανείστηκα (daneistika).\nREPLY: Καλή αρχή! Τι ήταν το βιβλίο;",
+   "seconds": 7.6
+  },
+  {
+   "line": "Μένω σε ένα μικρό σπίτι με την οικογένειά μου.",
+   "own": [],
+   "raw": "REPLY: Ναι, είναι ωραίο. Πόσο μεγάλο είναι το σπίτι σου;",
+   "seconds": 6.7
+  },
+  {
+   "line": "Το βράδυ βλέπω Netflix με τον αδερφό μου.",
+   "own": [],
+   "raw": "REPLY: Καλά! Τι λες στο Netflix; Είναι φιλμ ή σειρά;",
+   "seconds": 6.4
+  }
+ ]
+}

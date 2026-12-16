@@ -1,0 +1,54 @@
+{
+ "language": "de",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "Sind Sie bereit, Deutsch zu lernen? Worüber möchten Sie heute sprechen?",
+ "rows": [
+  {
+   "line": "Ich finde, die Stadt sollte Autos im Zentrum wegen der Luftverschmutzung ban.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: Das ist ein interessanter Gedanke, denn Luftverschmutzung ist wirklich ein ernstes Problem in vielen Städten. Was halten Sie davon, wenn man stattdessen mehr öffentliche Verkehrsmittel oder Fahrräder fördern würde?",
+   "seconds": 8.5
+  },
+  {
+   "line": "Als ich ein Kind war, haben wir den Sommer in einem cottage an einem See verbracht.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: Das klingt nach einer sehr schönen Kindheitserinnerung. Haben Sie dort viele schöne Erlebnisse gehabt, oder war es eher ein Ort zum Entspannen?",
+   "seconds": 7.8
+  },
+  {
+   "line": "Mein Job ist sehr demanding, aber meine coworkers helfen mir viel.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "REPLY: Das klingt nach einer anstrengenden, aber positiven Situation. Was genau macht Ihren Job so fordernd, und in welchem Bereich arbeiten Sie?",
+   "seconds": 7.6
+  },
+  {
+   "line": "Bevor ich umziehe, möchte ich meine alten Möbel get rid of.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "REPLY: Note: The word for get rid of is loswerden. Das ist eine gute Idee, um Platz zu schaffen. Haben Sie schon überlegt, ob Sie die Möbel verkaufen, verschenken oder vielleicht einer Wohltätigkeitsorganisation spenden möchten?",
+   "seconds": 9.6
+  },
+  {
+   "line": "Ich lerne die Sprache seit zwei Jahren und finde die Grammatik schwierig.",
+   "own": [],
+   "raw": "REPLY: Ich verstehe das sehr gut, die deutsche Grammatik kann am Anfang wirklich herausfordernd sein. Welchen Teil der Grammatik finden Sie momentan am schwierigsten, zum Beispiel die Fälle oder die Satzstruktur?",
+   "seconds": 8.8
+  },
+  {
+   "line": "Letztes Jahr habe ich Saskatoon besucht und den Fluss geliebt.",
+   "own": [],
+   "raw": "REPLY: Das klingt nach einem schönen Urlaub! Was hat Ihnen an Saskatoon besonders gut gefallen, und was macht der Fluss dort so besonders für Sie? Ich finde Natur sehr entspannend.",
+   "seconds": 7.8
+  }
+ ]
+}

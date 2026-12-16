@@ -1,0 +1,54 @@
+{
+ "language": "de",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Hallo! Bereit, Deutsch zu lernen? Worüber willst du heute reden?",
+ "rows": [
+  {
+   "line": "Ich suche den train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "REPLY: Note: The word for station is Bahnhof. Willkommen! Wo bist du?",
+   "seconds": 5.8
+  },
+  {
+   "line": "Ich möchte einen lawnmower für meinen Garten kaufen.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "REPLY: Note: The word for lawnmower is Rasenmäher. Oh, du möchtest einen Rasenmäher kaufen. Wo wohnst du?",
+   "seconds": 7.4
+  },
+  {
+   "line": "Mein Sohn hat cough und fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is Husten, and the word for fever is Fieber.\nREPLY: Oh nein, das ist nicht gut. Ist dein Sohn krank?",
+   "seconds": 7.0
+  },
+  {
+   "line": "Gestern habe ich ein Buch von meinem Freund borrowed.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "Note: The word for borrowed is ausgeliehen.\nREPLY: Ach, du hast ein Buch ausgeliehen. Was ist das Buch?",
+   "seconds": 6.2
+  },
+  {
+   "line": "Ich wohne mit meiner Familie in einem kleinen Haus.",
+   "own": [],
+   "raw": "REPLY: Ein kleines Haus ist schön! Wo ist dein Haus?",
+   "seconds": 5.4
+  },
+  {
+   "line": "Abends schaue ich mit meinem Bruder Netflix.",
+   "own": [],
+   "raw": "REPLY: Das ist schön! Was schaut ihr denn gern?",
+   "seconds": 5.2
+  }
+ ]
+}

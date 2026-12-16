@@ -20,6 +20,35 @@
    ],
    "raw": "Note: The word for lawnmower is traktor kůpka.\nREPLY: Skvělé. Traktor kůpka je pro zahradu. Vy si chcete koupit nový?",
    "seconds": 7.1
+  },
+  {
+   "line": "Můj syn má cough a fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is kašel, and fever is horečka.\nREPLY: Je mu špatně? A jak se má váš syn?",
+   "seconds": 6.8
+  },
+  {
+   "line": "Včera jsem borrowed knihu od kamaráda.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "Note: The word for borrowed is půjčil/a.\nREPLY: Dobře. Kniha je dobrá? Kdo je ten kamarád?",
+   "seconds": 6.7
+  },
+  {
+   "line": "Bydlím v malém domě s rodinou.",
+   "own": [],
+   "raw": "REPLY: Velmi dobře. A kolik lidí je v vaší rodině?",
+   "seconds": 5.1
+  },
+  {
+   "line": "Večer se dívám na Netflix s bratrem.",
+   "own": [],
+   "raw": "REPLY: To je fajn. Jaké filmy máte na Netflixu?",
+   "seconds": 5.3
   }
  ]
 }

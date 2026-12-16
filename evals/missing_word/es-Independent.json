@@ -1,0 +1,54 @@
+{
+ "language": "es",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "¿Está listo/a para aprender español? ¿De qué le gustaría hablar hoy?",
+ "rows": [
+  {
+   "line": "Creo que la ciudad debería ban los coches en el centro por la contaminación.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: Es una idea interesante, y es un tema de mucho debate en muchas ciudades. ¿Qué medidas específicas cree que se deberían tomar para solucionar el problema de la contaminación en el centro?",
+   "seconds": 7.9
+  },
+  {
+   "line": "Cuando era niño, pasábamos el verano en un cottage cerca de un lago.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: Eso suena como un recuerdo precioso. ¿Cómo era ese cottage? ¿Tenía algún detalle especial que lo hiciera memorable durante tus veranos?",
+   "seconds": 7.2
+  },
+  {
+   "line": "Mi trabajo es muy demanding, pero mis coworkers me ayudan mucho.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "REPLY: Entiendo perfectamente, un trabajo demandante puede ser agotador. ¿Podría contarme un poco más sobre qué tipo de trabajo hace? Me interesa saber qué tareas son las más desafiantes.",
+   "seconds": 7.7
+  },
+  {
+   "line": "Antes de mudarme, quiero get rid of mis muebles viejos.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "Note: The word for get rid of is deshacerse de.\nREPLY: Entiendo perfectamente, deshacerse de los muebles viejos es un paso importante antes de mudarse. ¿Qué tipo de muebles son y qué planes tiene para deshacerse de ellos, como venderlos o donarlos?",
+   "seconds": 9.6
+  },
+  {
+   "line": "Llevo dos años aprendiendo el idioma y la gramática me parece difícil.",
+   "own": [],
+   "raw": "REPLY: Note: The word for \"grammar\" is \"gramática\". Entiendo perfectamente, la gramática española puede ser un desafío, sobre todo con los verbos. ¿Qué aspectos específicos le resultan más complicados de dominar hasta ahora?",
+   "seconds": 8.4
+  },
+  {
+   "line": "El año pasado visité Saskatoon y me encantó el río.",
+   "own": [],
+   "raw": "REPLY: ¡Qué interesante! Saskatoon es una ciudad hermosa, ¿verdad? ¿Qué fue lo que más le gustó del río, más allá del paisaje?",
+   "seconds": 6.7
+  }
+ ]
+}

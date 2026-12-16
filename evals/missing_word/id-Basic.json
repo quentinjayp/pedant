@@ -1,0 +1,54 @@
+{
+ "language": "id",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Hai! Siap belajar bahasa Indonesia? Mau ngobrol tentang apa hari ini?",
+ "rows": [
+  {
+   "line": "Saya mencari train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "REPLY: Note: The word for train is kereta, and station is stasiun. Kamu mau ke stasiun kereta apa?",
+   "seconds": 7.1
+  },
+  {
+   "line": "Saya mau membeli lawnmower untuk kebun saya.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "REPLY: Oh, Anda mau beli pemotong rumput ya? Mau beli di mana?",
+   "seconds": 6.2
+  },
+  {
+   "line": "Anak laki-laki saya sedang cough dan fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is batuk, and the word for fever is demam.\nREPLY: Oh, kasihan ya. Sudah minum obat?",
+   "seconds": 7.2
+  },
+  {
+   "line": "Kemarin saya borrowed buku dari teman saya.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "Note: The word for borrowed is pinjam.\nREPLY: Oh, kamu pinjam buku. Buku apa itu?",
+   "seconds": 6.8
+  },
+  {
+   "line": "Saya tinggal di rumah kecil bersama keluarga saya.",
+   "own": [],
+   "raw": "REPLY: Oh, rumah kecil ya. Siapa saja yang tinggal di rumahmu?",
+   "seconds": 6.4
+  },
+  {
+   "line": "Malam hari saya menonton Netflix dengan saudara laki-laki saya.",
+   "own": [],
+   "raw": "REPLY: Wah, seru ya nonton bareng! Film apa yang kamu tonton?",
+   "seconds": 6.9
+  }
+ ]
+}

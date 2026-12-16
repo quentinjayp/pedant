@@ -1,0 +1,54 @@
+{
+ "language": "da",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "Er De klar til at lære dansk? Hvad vil De gerne tale om i dag?",
+ "rows": [
+  {
+   "line": "Jeg synes, at byen skal ban biler i centrum på grund af forureningen.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: Det er en meget relevant betænkning, og jeg kan godt se argumentet for, at forureningen er et stort problem i byerne. Hvad tænker De specifikt om de alternative transportformer, som kunne erstatte bilerne i centrum?",
+   "seconds": 10.3
+  },
+  {
+   "line": "Da jeg var barn, tilbragte vi sommeren i et cottage ved en sø.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: Det lyder som en smuk måde at bruge sommerferien på. Hvad gjorde I typisk, når I var i jeres cottage ved søen?",
+   "seconds": 7.9
+  },
+  {
+   "line": "Mit job er meget demanding, men mine coworkers hjælper mig meget.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "REPLY: Det lyder som en god situation, selvom arbejdet er krævende. Hvad laver De præcis i dit job? Jeg er nysgerrig på at høre mere om det.",
+   "seconds": 8.8
+  },
+  {
+   "line": "Før jeg flytter, vil jeg get rid of mine gamle møbler.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "Note: The word for get rid of is skille sig af med.\nREPLY: Det lyder som en god plan, især hvis du skal flytte. Har du overvejet, om du skal sælge dem, donere dem, eller måske give dem væk?",
+   "seconds": 10.1
+  },
+  {
+   "line": "Jeg har lært sproget i to år, og jeg synes, grammatikken er svær.",
+   "own": [],
+   "raw": "REPLY: Jeg forstår godt, at grammatikken kan virke udfordrende efter to års læring. Hvad synes De er den mest svære del af grammatikken for Dem, for eksempel bøjningen af verber eller sætningsstrukturen?",
+   "seconds": 8.6
+  },
+  {
+   "line": "Sidste år besøgte jeg Saskatoon, og jeg elskede floden.",
+   "own": [],
+   "raw": "REPLY: Det lyder som en rigtig dejlig oplevelse. Hvad var det præcis ved floden i Saskatoon, der faldt Dem så i øjnene? Jeg forestiller mig, at det må have været en meget fredfyldt atmosfære.",
+   "seconds": 9.3
+  }
+ ]
+}
