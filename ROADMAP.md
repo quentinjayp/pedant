@@ -149,6 +149,9 @@ separate from the language level (see Levels and scenarios), and every mode work
       the band scorer rarely, over a whole stretch of speech, perhaps in the background.
     - Training them as one model is a later experiment, kept only if it beats the two.
   - **Built in stages:** the pronunciation scorer first, then the band scorer on top of it.
+  - **Two paths, tested against each other:** Path 1 is the networks described below (GOPT, and a
+    pooling layer for the band); Path 2 is linear models (under "Path 2" below). The inputs, training
+    data and tests below are shared; only the model differs.
   - **The pronunciation scorer:** GOPT (27,000 parameters). It reads each sentence's sounds and gives
     that sentence's sound, word and sentence scores, and a summary of it.
     - **Inputs,** taken from the recognizers, as the graders above do: ZIPA's and Omnilingual's
@@ -262,6 +265,29 @@ separate from the language level (see Levels and scenarios), and every mode work
     - **Outside English, unsolved:** band-labelled speech exists only in English; how to cover the
       other languages is still to be worked out. Leads: GLCII's 318 spoken interviews (Greek, A1–C2;
       licence not found), and Gemma as a labeller.
+  - **Path 2: linear models,** the same two stages:
+    - **Pronunciation:** a linear regression for each sound on its features (ZIPA's goodness of
+      pronunciation, the gap to ZIPA's best competing sound, Omnilingual's confidence for the letters,
+      the sound's duration against native durations from FLEURS, whether ZIPA heard the expected
+      sound); one for each word on its sounds' scores (the average, the lowest, how many fell below a
+      threshold); and one for each sentence on its words' scores, the same way. Trained on
+      speechocean762's experts: a few dozen weights in all.
+    - **Band:** an ordinal logistic regression on the averaged sentence scores, timing (speech rate,
+      pauses inside clauses, runs between pauses), the transcript (word rarity from CEFRLex,
+      vocabulary range, sentence length, linking) and, if its role is settled, Gemma's checks. The
+      baseline above with more features.
+    - **For it:** each weight can be read; it trains in seconds; it needs less data; its weights are
+      the same for every language, so it may carry across them better, and each language's scores can
+      be shifted so native FLEURS speech scores at the top.
+    - **For Path 1:** GOPT scores each sound in the context of its sentence, and learns sounds, words
+      and sentences together; a regression does neither.
+  - **Comparing the paths:**
+    - The same inputs, splits and test sets; only the model differs.
+    - Each model is compared on its own, so four combinations: Path 1 or 2 for the pronunciation
+      scorer, with Path 1 or 2 for the band scorer.
+    - Results are paired on the same recordings, with bootstrapped confidence intervals.
+    - The rule is set before testing: Path 2 is kept unless Path 1 beats it by a stated margin, as
+      Path 2 is cheaper in every way.
   - **Training:** both train on a computer's processor in minutes; running ZIPA over the training
     audio is the longer step.
   - **Where it runs:** on a desktop computer, with Claude Code there: the downloads are too large for
