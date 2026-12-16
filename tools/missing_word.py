@@ -12,6 +12,13 @@ own-language words each holds; a line with none is a control, where no note shou
     python3 tools/missing_word.py run model.litertlm [codes...]   # writes evals/missing_word/<code>-<band>.json
     python3 tools/missing_word.py summary                         # the automatic checks, as Markdown
 
+The hint approach asks for the words in a separate one-off request instead (HINT below), as the app's
+lookups are made: the learner's line on its own, answered with the most likely words (top-k 1), as
+lines of "<own word> | <word in the language>", or NONE. The app would show them as the note.
+
+    python3 tools/missing_word.py hint model.litertlm [codes...]  # writes evals/missing_word/hint/<code>-<band>.json
+    python3 tools/missing_word.py hintsummary
+
 Claude's judgments of the notes and replies are in evals/missing_word/judgments.md.
 """
 import glob, json, os, re, sys, time
@@ -29,6 +36,10 @@ DISABLED = {("sk", "Basic"), ("sk", "Independent"), ("sl", "Basic"), ("sl", "Ind
 NOTE = """The learner may use {own} words for {language} words they don't know yet. When they do, start your reply with a note, written in {own}, that gives the {language} word for each, in this form (shown in English): "Note: The word for <{own} word> is <{language} word>." For more than one: "Note: The word for <{own} word> is <{language} word>, and <{own} word> is <{language} word>." The note goes at the start of your REPLY. Then reply to them as usual, in {language}. Names of people, places, brands and shows aren't {own} words, nor are words {language} itself has taken from {own}. If they used no {own} words, write no note.
 
 """
+HINT = """You help {anOwn}-speaking learner of {language}. You get a sentence the learner said in {language}. Where they didn't know a {language} word, they may have used {anOwn} word instead. Find each {own} word or phrase used in place of a {language} one, and give the {language} word or phrase they needed, in the form that fits their sentence. Names of people, places, brands and shows don't count, nor do words {language} itself uses that come from {own}, nor {language} words.
+Answer in exactly this format and nothing else, one line for each:
+<the {own} word, as they said it> | <the {language} word>
+If they used no {own} words, answer exactly: NONE"""
 
 
 def fill(text, language, own):
@@ -117,8 +128,59 @@ def summary():
     print(f"| **All** | | **{tot['note']} of {tot['mixed']}** | **{tot['first']}** | **{tot['named']}** | **{tot['continues']}** | **{tot['false_notes']} of {tot['controls']}** |")
 
 
+def hint(model, codes):
+    import litert_lm
+    os.makedirs(f"{OUT}/hint", exist_ok=True)
+    engine = litert_lm.Engine(model, backend=litert_lm.Backend.CPU(), max_num_tokens=4096)
+    greedy = litert_lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0)
+    for code, band, own, lines in cases():
+        if codes and code not in codes:
+            continue
+        lang = next(l for l in langs if l["code"] == code)
+        rows = []
+        for n, (line, words) in enumerate(lines):
+            started = time.time()
+            with engine.create_conversation(system_message=fill(HINT, lang["englishName"], own), sampler_config=greedy) as c:
+                out = c.send_message({"role": "user", "content": line})
+            content = out.get("content")
+            raw = "".join(x.get("text", "") for x in content if isinstance(x, dict)) if isinstance(content, list) else str(content)
+            rows.append({"line": line, "own": words, "raw": raw, "seconds": round(time.time() - started, 1)})
+            print(code, band, n, rows[-1]["seconds"], raw.replace("\n", " / "), flush=True)
+            json.dump({"language": code, "band": band, "own_language": own, "rows": rows},
+                      open(f"{OUT}/hint/{code}-{band}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def pairs(raw):
+    """The (own word, word) pairs in a hint answer; none for NONE."""
+    return [tuple(x.strip() for x in l.split("|", 1)) for l in raw.strip().splitlines() if "|" in l]
+
+
+def hintsummary():
+    tot = {"mixed": 0, "hinted": 0, "named": 0, "extra": 0, "controls": 0, "false": 0, "format": 0, "rows": 0}
+    print("| Language | Band | Hint when expected | Words named | Extra words | Hints on controls | Format kept |")
+    print("|---|---|---|---|---|---|---|")
+    for f in sorted(glob.glob(f"{OUT}/hint/*-*.json")):
+        d = json.load(open(f, encoding="utf-8"))
+        c = {"mixed": 0, "hinted": 0, "named": 0, "extra": 0, "controls": 0, "false": 0, "format": 0, "rows": 0}
+        for r in d["rows"]:
+            p = pairs(r["raw"])
+            c["rows"] += 1
+            c["format"] += r["raw"].strip() == "NONE" or (bool(p) and len(p) == len(r["raw"].strip().splitlines()))
+            if r["own"]:
+                c["mixed"] += 1
+                c["hinted"] += bool(p)
+                said = [a.lower() for a, _ in p]
+                c["named"] += all(any(w.lower() in s or s in w.lower() for s in said) for w in r["own"])
+                c["extra"] += sum(not any(s in w.lower() or w.lower() in s for w in r["own"]) for s in said)
+            else:
+                c["controls"] += 1
+                c["false"] += bool(p)
+        print(f"| {d['language']} | {d['band']} | {c['hinted']} of {c['mixed']} | {c['named']} | {c['extra']} | {c['false']} of {c['controls']} | {c['format']} of {c['rows']} |")
+        for k in tot:
+            tot[k] += c[k]
+    print(f"| **All** | | **{tot['hinted']} of {tot['mixed']}** | **{tot['named']}** | **{tot['extra']}** | **{tot['false']} of {tot['controls']}** | **{tot['format']} of {tot['rows']}** |")
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "run":
-        run(sys.argv[2], sys.argv[3:])
-    else:
-        summary()
+    {"run": lambda: run(sys.argv[2], sys.argv[3:]), "summary": summary,
+     "hint": lambda: hint(sys.argv[2], sys.argv[3:]), "hintsummary": hintsummary}[sys.argv[1]]()
