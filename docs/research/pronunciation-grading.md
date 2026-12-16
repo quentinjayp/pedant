@@ -212,6 +212,13 @@ Pedant's ZIPA and Omnilingual models (the int8 builds the app downloads; Omnilin
   - **Raw:** the score tracks every criterion, since stronger speakers do better on all of them.
   - **Held constant:** the link to fluency stays and turns negative for content criteria. The
     authors read it as measuring delivery, not overall level.
+- **Prosody on the CEFR scale** (docs/research/bands.md, "Prosodic features"): A1 to B1 ask for
+  intelligibility despite a strong influence from other languages on stress, rhythm and intonation;
+  B2 for prosody that supports the message; C1 and C2 for stress and intonation used to express
+  precise meaning and finer shades of it.
+- **Prosody alone against overall level:** Microsoft's prosody score reached ρ .77 against Duolingo's
+  holistic ratings, against .82 for Duolingo's scorer and .86 between humans (Cai et al. 2025,
+  under "Models feeding models").
 - **Filled pauses and repetitions:** not surveyed.
 
 ### Models feeding models (stacking)
@@ -655,6 +662,10 @@ These are my views, not findings.
 - **Expected sounds:** MFA, WikiPron and CharsiuG2P add nothing that Pedant's Wiktionary data doesn't already hold. The lexicons for 15 languages in the table are the ones that could check espeak-ng from outside Wiktionary, for example by comparing each against espeak-ng on FLEURS words. The CC0 and CC BY ones (NST, NB Uttale, CMUdict, Aeiouadô) are the least restricted.
 - **Data:** the Korean learners' corpus is the only learner data found for French, German, Spanish and Russian, and its access terms are worth asking about.
 - **Intonation:** SwiftF0 compared against Piper's rendering is the cheapest route the sources support, but given the agreement figures, feedback only seems the right use.
+- **Fluency and prosody across bands:** timing (speech rate, run length, pauses) separates the lower
+  and intermediate bands better than intermediate from advanced. The higher bands are judged on
+  content and on prosody used for meaning, which current measures handle worst (intonation against
+  native recordings r .33–.41).
 - **Licence:** anything trained on top of ZIPA stays non-commercial and share-alike; anything trained on Omnilingual stays Apache-2.0.
 
 ## Sources
