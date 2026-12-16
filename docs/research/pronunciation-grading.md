@@ -187,6 +187,39 @@ Pedant's ZIPA and Omnilingual models (the int8 builds the app downloads; Omnilin
 - **Product features:** words per second (Duolingo English Test), latency, rate and pauses (Versant), fluency features (ETS, Cambridge), from section 1.
 - **Filled pauses and repetitions:** not surveyed.
 
+### Models feeding models (stacking)
+
+One model's outputs as another's inputs, as in the roadmap's pronunciation scorer under a band
+scorer. In machine learning this is stacking (stacked generalization), a cascade or a pipeline;
+none of those words turned up a speaking-assessment study by name, but the shape is the field's norm.
+
+- **The standard pipeline:** a speech recognizer, then features for fluency, pronunciation, prosody
+  and text complexity, then a grader for the overall grade; some systems learn the features instead,
+  end to end or "in multiple stages" ([Bannò et al. 2022](https://arxiv.org/pdf/2211.08849)).
+- **A linear model on top:** ETS's SpeechRater, used in real tests, scores with linear regression
+  over its features only, and calls more advanced methods ongoing work
+  ([SpeechRater v5.0](https://files.eric.ed.gov/fulltext/EJ1202795.pdf)).
+- **Networks under a linear model:** an earlier system for the Spoken CALL Shared Task scored with
+  two networks, one on the words and one on the audio, and combined their scores with a linear
+  regression; Papi et al. combined several networks by a mixture of experts instead
+  ([Papi et al. 2020](https://arxiv.org/pdf/2106.12475)).
+- **Pronunciation scores under a level predictor:** Cai (2025) builds a hierarchical pronunciation
+  scorer (after Liu et al.) and trains a classifier on its scores to predict people's CEFR ratings of
+  speaking responses; the scorer's scores are reported to track human raters about as well as raters
+  agree with each other ([Language Learning](https://onlinelibrary.wiley.com/doi/full/10.1111/lang.70000)).
+  The full text couldn't be read (Wiley blocks automated reading), so the classifier's kind and
+  results are unknown.
+- **A network on each sound's goodness of pronunciation:** each sound's GOP and posteriors go through
+  a small transformer (24 dimensions, three layers) and pooling to classify the sentence's score;
+  read speech only ([Wong and Chen](https://arxiv.org/pdf/2603.25150)).
+- **Hierarchical scoring of unscripted speech:** HiPPO scores sounds, words and sentences from
+  speech alone, tested only on speechocean762 ([arXiv 2512.04964](https://arxiv.org/pdf/2512.04964)).
+- **Pronunciation among the features:** expert-designed features combined with learned acoustic
+  ones, pronunciation a weaker predictor than some others
+  ([Language Assessment Quarterly](https://www.tandfonline.com/doi/pdf/10.1080/15434303.2023.2292265)).
+- **Not found:** a comparison of a network pronunciation scorer feeding a linear level model against
+  one feeding a network level model, the roadmap's Path 1 and Path 2 mixes.
+
 ### Expected pronunciations
 
 - **espeak-ng:** GPLv3; Pedant uses its whole-phrase reading with liaisons (DECISIONS.md).
@@ -496,6 +529,7 @@ These are my views, not findings.
 - Intonation and rhythm: [native templates](https://arxiv.org/pdf/2607.13721), [envelope rhythm](https://arxiv.org/pdf/2609.24818), [golden TTS](https://arxiv.org/pdf/2409.07151v2), [voice-cloned DTW](https://web3.arxiv.org/pdf/2507.10985)
 - Synthetic errors: [Korzekwa et al.](https://ar5iv.labs.arxiv.org/html/2207.00774)
 - Level scoring: [ICNALE timing](https://arxiv.org/pdf/2608.26137)
+- Stacking: [Bannò et al. 2022](https://arxiv.org/pdf/2211.08849), [SpeechRater v5.0](https://files.eric.ed.gov/fulltext/EJ1202795.pdf), [Papi et al. 2020](https://arxiv.org/pdf/2106.12475), [Cai 2025](https://onlinelibrary.wiley.com/doi/full/10.1111/lang.70000), [Wong and Chen](https://arxiv.org/pdf/2603.25150), [HiPPO](https://arxiv.org/pdf/2512.04964), [Language Assessment Quarterly](https://www.tandfonline.com/doi/pdf/10.1080/15434303.2023.2292265)
 - Data: [speechocean762](https://huggingface.co/datasets/mispeech/speechocean762/blob/main/README.md), [Korean learners' corpus](https://aclanthology.org/2024.lrec-main.334.pdf), [OMPAL](https://www.isca-archive.org/interspeech_2025/hsieh25b_interspeech.pdf)
 - Expected pronunciations: [CharsiuG2P paper](https://www.arxiv.org/pdf/2204.03067), [CharsiuG2P model](https://huggingface.co/charsiu/g2p_multilingual_byT5_tiny_16_layers_100), [Epitran](https://github.com/dmort27/epitran)
 - Pedant repository: docs/research/stt.md, docs/research/bands.md, docs/plans/grading-tests.md, DECISIONS.md, CREDITS.md, app source (Speech.kt, Matching.kt, Phonemizer.kt)
