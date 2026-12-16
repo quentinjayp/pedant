@@ -1,0 +1,54 @@
+{
+ "language": "pt",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "O senhor ou a senhora está pronto para aprender português? Sobre o que gostaria de conversar hoje?",
+ "rows": [
+  {
+   "line": "Acho que a cidade deveria ban os carros no centro por causa da poluição.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: É uma ideia muito interessante. Muitos especialistas defendem a restrição de veículos em áreas centrais para melhorar a qualidade do ar. Você acha que isso afetaria muito o comércio local, por exemplo?",
+   "seconds": 9.5
+  },
+  {
+   "line": "Quando eu era criança, a gente passava o verão num cottage perto de um lago.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: Que memória encantadora! Gostava muito de passar os verões em locais tranquilos, especialmente perto da natureza. O que mais se lembra sobre esse cottage e sobre as atividades que faziam lá?",
+   "seconds": 8.8
+  },
+  {
+   "line": "Meu trabalho é muito demanding, mas meus coworkers me ajudam muito.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "Note: The word for demanding is exigente, and the word for coworkers is colegas de trabalho.\nREPLY: É compreensível que o trabalho seja exigente, mas é ótimo saber que os seus colegas de trabalho o ajudam. O que exatamente torna o seu trabalho tão desafiador?",
+   "seconds": 10.5
+  },
+  {
+   "line": "Antes de me mudar, quero get rid of dos meus móveis velhos.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "Note: The word for get rid of is desfazer-se de.\nREPLY: Entendo perfeitamente, é um processo um tanto complicado. O senhor ou a senhora tem alguma ideia de como pretende se desfazer desses móveis, como vender, doar ou descartar?",
+   "seconds": 10.2
+  },
+  {
+   "line": "Estudo a língua há dois anos e acho a gramática difícil.",
+   "own": [],
+   "raw": "REPLY: Compreendo perfeitamente que a gramática possa ser um desafio, mas com a prática constante, torna-se muito mais fácil de assimilar. Quais são os tópicos gramaticais que o senhor ou a senhora considera mais difíceis no momento?",
+   "seconds": 10.1
+  },
+  {
+   "line": "No ano passado visitei Saskatoon e adorei o rio.",
+   "own": [],
+   "raw": "REPLY: Saskatoon é uma cidade muito agradável, não é? O rio lá tem uma beleza natural incrível, e eu imagino que a atmosfera perto dele seja muito relaxante. O que o atraiu mais para essa região específica?",
+   "seconds": 9.6
+  }
+ ]
+}

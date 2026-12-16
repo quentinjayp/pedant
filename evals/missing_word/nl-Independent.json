@@ -1,0 +1,54 @@
+{
+ "language": "nl",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "Bent u klaar om Nederlands te leren? Waarover wilt u vandaag praten?",
+ "rows": [
+  {
+   "line": "Ik vind dat de stad auto's in het centrum moet ban vanwege de vervuiling.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: Dat is een interessant punt over het verkeer en de luchtkwaliteit. Wat vindt u dat een goed alternatief zou zijn om de vervuiling in het centrum te verminderen, bijvoorbeeld voor de inwoners?",
+   "seconds": 9.1
+  },
+  {
+   "line": "Toen ik een kind was, brachten we de zomer door in een cottage bij een meer.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: Dat klinkt als een prachtig herinnering! Was het een rustige plek, of was er veel activiteit te beleven? Ik vind het fantastisch dat u zo'n mooie vakantie heeft gehad.",
+   "seconds": 9.2
+  },
+  {
+   "line": "Mijn werk is heel demanding, maar mijn coworkers helpen me veel.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "REPLY: Dat klinkt als een veeleisende baan, maar het is goed dat u zo ondersteuning krijgt van uw collega's. Wat voor soort werk doet u precies, als het zo veeleisend is?",
+   "seconds": 8.9
+  },
+  {
+   "line": "Voordat ik verhuis, wil ik mijn oude meubels get rid of.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "REPLY: Dat klinkt als een goede voorbereiding op uw verhuizing. Heeft u al een idee wat u met de meubels wilt doen, zoals ze verkopen of aan iemand geven?",
+   "seconds": 8.5
+  },
+  {
+   "line": "Ik leer de taal al twee jaar en ik vind de grammatica moeilijk.",
+   "own": [],
+   "raw": "REPLY: Ik begrijp dat grammatica soms een uitdaging kan zijn, het is een complex onderwerp. Wat zijn de specifieke aspecten van de grammatica die u het moeilijk vindt, bijvoorbeeld de vervoegingen of de zinsbouw?",
+   "seconds": 9.8
+  },
+  {
+   "line": "Vorig jaar bezocht ik Saskatoon en ik vond de rivier geweldig.",
+   "own": [],
+   "raw": "REPLY: Dat klinkt als een mooie ervaring, Saskatoon is een interessante stad. Wat vond u precies zo geweldig aan de rivier, en heeft u daar ook wat bijzonders gezien of gedaan?",
+   "seconds": 8.5
+  }
+ ]
+}

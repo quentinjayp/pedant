@@ -1,0 +1,54 @@
+{
+ "language": "no",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "Er du klar til å lære norsk? Hva vil du gjerne snakke om i dag?",
+ "rows": [
+  {
+   "line": "Jeg synes byen burde ban biler i sentrum på grunn av forurensningen.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: Det er et veldig relevant poeng, for luftkvaliteten i byer er en stor utfordring. Hva tenker du ville vært den beste erstatningen for bilene, kanskje bedre kollektivtransport eller sykkelveier?",
+   "seconds": 9.4
+  },
+  {
+   "line": "Da jeg var barn, tilbrakte vi sommeren i en cottage ved en innsjø.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: Det høres ut som et veldig fint minne. Hvor i Norge var denne hytta, hvis jeg ikke husker feil? Var det en spesifikk innsjø som gjorde det så minneverdig for dere?",
+   "seconds": 9.0
+  },
+  {
+   "line": "Jobben min er veldig demanding, men mine coworkers hjelper meg mye.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "REPLY: Det høres ut som om du har en krevende jobb, men det er flott at du har gode kolleger! Hvilken type jobb har du, og hva er det som gjør den så demanding for deg?",
+   "seconds": 9.0
+  },
+  {
+   "line": "Før jeg flytter, vil jeg get rid of de gamle møblene mine.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "Note: The word for get rid of is å kvitte seg med.\nREPLY: Det er en god idé å bli kvitt gamle møbler før man flytter for å spare plass. Skal du selge dem, gi dem bort, eller kanskje kaste dem?",
+   "seconds": 9.9
+  },
+  {
+   "line": "Jeg har lært språket i to år, og jeg synes grammatikken er vanskelig.",
+   "own": [],
+   "raw": "REPLY: To år er en god innsats, og jeg forstår at grammatikk kan være utfordrende, det er faktisk vanskelig for de fleste. Hvilke spesifikke regler synes du er mest kompliserte å forstå eller bruke?",
+   "seconds": 9.6
+  },
+  {
+   "line": "I fjor besøkte jeg Saskatoon, og jeg elsket elva.",
+   "own": [],
+   "raw": "REPLY: Det høres veldig fint ut! Saskatoon er en vakker by, og elver kan virkelig være en avslappende opplevelse. Hva var det du likte best ved elva der?",
+   "seconds": 8.8
+  }
+ ]
+}

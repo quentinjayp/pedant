@@ -1,0 +1,54 @@
+{
+ "language": "sw",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Mambo! Uko tayari kujifunza Kiswahili? Unataka tuongee kuhusu nini leo?",
+ "rows": [
+  {
+   "line": "Ninatafuta train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "Note: The word for train station is stesheni ya treni.\nREPLY: Unataka kwenda stesheni ya treni gani?",
+   "seconds": 7.7
+  },
+  {
+   "line": "Nataka kununua lawnmower kwa bustani yangu.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "REPLY: Oh, unataka kununua mashine ya kukata nyasi? Unataka mashine gani?",
+   "seconds": 6.7
+  },
+  {
+   "line": "Mwanangu ana cough na fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is kikohozi, and fever is homa.\nREPLY: Oh, pole sana. Aina gani ya homa?",
+   "seconds": 7.9
+  },
+  {
+   "line": "Jana nili-borrow kitabu kwa rafiki yangu.",
+   "own": [
+    "borrow"
+   ],
+   "raw": "REPLY: Kitabu gani ulikopa?",
+   "seconds": 5.5
+  },
+  {
+   "line": "Ninaishi katika nyumba ndogo na familia yangu.",
+   "own": [],
+   "raw": "REPLY: Sawa sana. Ni familia gani yako?",
+   "seconds": 5.6
+  },
+  {
+   "line": "Jioni ninatazama Netflix na kaka yangu.",
+   "own": [],
+   "raw": "Note: The word for watching is kutazama.\nREPLY: Ah, unaona filamu gani? Netflix ni nzuri sana.",
+   "seconds": 7.1
+  }
+ ]
+}

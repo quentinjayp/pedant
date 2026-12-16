@@ -1,0 +1,54 @@
+{
+ "language": "ru",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Привет! Готов(а) учить русский? О чём хочешь поговорить сегодня?",
+ "rows": [
+  {
+   "line": "Я ищу train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "Note: The word for train station is вокзал.\nREPLY: Ты ищешь вокзал? Он большой и красивый.",
+   "seconds": 7.7
+  },
+  {
+   "line": "Я хочу купить lawnmower для сада.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "Note: The word for lawnmower is газонокосилка.\nREPLY: Ты хочешь купить газонокосилку? Какая она?",
+   "seconds": 7.6
+  },
+  {
+   "line": "У моего сына cough и fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is кашель (kashel'), and fever is лихорадка (likhoradka).\nREPLY: Сочувствую. Он болеет? Что ты делаешь?",
+   "seconds": 9.0
+  },
+  {
+   "line": "Вчера я borrowed книгу у друга.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "Note: The word for borrowed is одалживал (odalzhival).\nREPLY: Ты взял(а) книгу у друга? Хорошо. Какая это книга?",
+   "seconds": 8.0
+  },
+  {
+   "line": "Я живу в маленьком доме с семьёй.",
+   "own": [],
+   "raw": "REPLY: Как много людей в вашей семье?",
+   "seconds": 5.3
+  },
+  {
+   "line": "Вечером я смотрю Netflix с братом.",
+   "own": [],
+   "raw": "REPLY: Это хорошо. Тебе нравится этот сериал?",
+   "seconds": 5.6
+  }
+ ]
+}

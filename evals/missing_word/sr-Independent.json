@@ -1,0 +1,54 @@
+{
+ "language": "sr",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "Da li ste spremni da učite srpski? O čemu biste želeli da razgovaramo danas?",
+ "rows": [
+  {
+   "line": "Mislim da grad treba da ban automobile u centru zbog zagađenja.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: To je zanimljivo mišljenje; mislite da bi to bilo efikasno rešenje za smanjenje zagađenja u gradskom centru? Ja verujem da bi to moglo da pomogne, ali se pitao bih da li bi to uticalo na saobraćaj i život ljudi u tom delu grada.",
+   "seconds": 10.4
+  },
+  {
+   "line": "Kad sam bio dete, provodili smo leto u cottage pored jezera.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: To zvuči kao zaista lep i miran način da se proživi dete. Da li ste se često tu vraćali ili je to bio jedinstveni odmor?",
+   "seconds": 7.7
+  },
+  {
+   "line": "Moj posao je veoma demanding, ali mi coworkers mnogo pomažu.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "Note: The word for demanding is zahtevan, and coworkers is kolege.\nREPLY: Razumem, zahtevani posao može biti veoma iscrpljujući, ali je sasvim važno imati podršku kolega. Šta tačno radiš u svom poslu, ako ne želiš da otkriješ previše detalja?",
+   "seconds": 11.4
+  },
+  {
+   "line": "Pre selidbe hoću da get rid of stari nameštaj.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "Note: The word for get rid of is se rešiti.\nREPLY: Razumem, želite da se rešite starog nameštaja pre selidbe. Da li imate neke specifične planove za to, na primer da ga donirate ili da ga prodajete?",
+   "seconds": 10.5
+  },
+  {
+   "line": "Učim ovaj jezik dve godine i gramatika mi je teška.",
+   "own": [],
+   "raw": "REPLY: Učavanje bilo kog novog jezika zahteva mnogo truda, posebno gramatika, pa ne morate da se brinete ako vam je teško. Da li postoji neki konkretan deo gramatike koji vas najviše muči, možda padeži ili konjugacija glagola?",
+   "seconds": 10.8
+  },
+  {
+   "line": "Prošle godine sam posetio Saskatoon i mnogo mi se dopala reka.",
+   "own": [],
+   "raw": "REPLY: To zvuči kao da ste imali prijatan doživljaj, Saskatoon je zanimivo mesto. Koju reku ste točno mislili, i šta je vas u njoj toliko privuklo?",
+   "seconds": 8.7
+  }
+ ]
+}

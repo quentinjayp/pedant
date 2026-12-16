@@ -1,0 +1,54 @@
+{
+ "language": "pt",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Oi! Pronto/a para aprender português? Sobre o que você quer conversar hoje?",
+ "rows": [
+  {
+   "line": "Estou procurando a train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "Note: The word for train is trem and station is estação.\nREPLY: A estação de trem? Você quer ir para a estação de Trem Central?",
+   "seconds": 8.1
+  },
+  {
+   "line": "Quero comprar um lawnmower para o meu jardim.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "Note: The word for lawnmower is cortador de grama.\nREPLY: Você quer comprar um cortador de grama novo? Onde você quer comprar?",
+   "seconds": 8.3
+  },
+  {
+   "line": "Meu filho está com cough e fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is tosse, and fever is febre.\nREPLY: Oh, que pena! Ele está bem agora?",
+   "seconds": 7.8
+  },
+  {
+   "line": "Ontem eu borrowed um livro do meu amigo.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "Note: The word for borrowed is peguei emprestado.\nREPLY: Você pegou um livro emprestado ontem? Qual é o nome do seu amigo?",
+   "seconds": 8.2
+  },
+  {
+   "line": "Moro numa casa pequena com a minha família.",
+   "own": [],
+   "raw": "REPLY: É bom ter família em casa. Você gosta da sua casa?",
+   "seconds": 6.4
+  },
+  {
+   "line": "À noite eu assisto Netflix com o meu irmão.",
+   "own": [],
+   "raw": "REPLY: Que legal! Qual série você assiste com ele?",
+   "seconds": 6.2
+  }
+ ]
+}

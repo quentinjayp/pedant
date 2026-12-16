@@ -20,6 +20,35 @@
    ],
    "raw": "REPLY: Goed idee! Wil je een kleine of een grote lawnmower?",
    "seconds": 5.6
+  },
+  {
+   "line": "Mijn zoon heeft cough en fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is hoest, and fever is koorts.\nREPLY: Oh, dat is niet goed. Wat doet de dokter?",
+   "seconds": 7.3
+  },
+  {
+   "line": "Gisteren heb ik een boek van mijn vriend borrowed.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "Note: The word for borrowed is geleend.\nREPLY: Leuk! Wat voor boek is het?",
+   "seconds": 6.4
+  },
+  {
+   "line": "Ik woon in een klein huis met mijn gezin.",
+   "own": [],
+   "raw": "REPLY: Ah, een klein huis! Leef je in een stad of op het platteland?",
+   "seconds": 6.7
+  },
+  {
+   "line": "'s Avonds kijk ik Netflix met mijn broer.",
+   "own": [],
+   "raw": "REPLY: Dat is leuk. Wat voor series kijk je?",
+   "seconds": 6.0
   }
  ]
 }

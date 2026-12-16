@@ -1,0 +1,54 @@
+{
+ "language": "uk",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Привіт! Готовий(готова) вчити українську? Про що хочеш поговорити сьогодні?",
+ "rows": [
+  {
+   "line": "Я шукаю train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "Note: The word for train is поїзд (poizd), and station is станція (stantsiya).\nREPLY: Тобі потрібна залізнична станція. Ти знаєш, де вона?",
+   "seconds": 8.7
+  },
+  {
+   "line": "Я хочу купити lawnmower для саду.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "Note: The word for lawnmower is газонокосилка.\nREPLY: Ти хочеш купити газонокосилку. Ти вже бачив(ла) якісь?",
+   "seconds": 8.0
+  },
+  {
+   "line": "У мого сина cough і fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is кашель, and fever is температура.\nREPLY: Ой, шкода. Він поганий? Йому треба ліки?",
+   "seconds": 7.4
+  },
+  {
+   "line": "Вчора я borrowed книжку в друга.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "Note: The word for borrowed is взяв.\nREPLY: Ти взяв книжку вчора? Це була цікава книга?",
+   "seconds": 6.9
+  },
+  {
+   "line": "Я живу в маленькому будинку з родиною.",
+   "own": [],
+   "raw": "REPLY: О, це добре! Який твій будинок? Він великий чи маленький?",
+   "seconds": 6.0
+  },
+  {
+   "line": "Увечері я дивлюся Netflix з братом.",
+   "own": [],
+   "raw": "REPLY: Це добре! Ти дивишся фільми? Які фільми?",
+   "seconds": 5.7
+  }
+ ]
+}

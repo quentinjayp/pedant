@@ -1,0 +1,54 @@
+{
+ "language": "no",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Hei! Klar til å lære norsk? Hva har du lyst til å snakke om i dag?",
+ "rows": [
+  {
+   "line": "Jeg leter etter train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "Note: The word for train station is stasjonen.\nREPLY: Du leter etter stasjonen. Skal vi snakke om reise?",
+   "seconds": 7.3
+  },
+  {
+   "line": "Jeg vil kjøpe en lawnmower til hagen min.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "REPLY: Kjøpe gressklippar? Fine! Hva slags gressklippar vil du ha?",
+   "seconds": 6.7
+  },
+  {
+   "line": "Sønnen min har cough og fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is hoste, and fever is feber.\nREPLY: Å, det er vondt. Hvordan føler han seg nå?",
+   "seconds": 7.7
+  },
+  {
+   "line": "I går borrowed jeg en bok av vennen min.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "Note: The word for borrowed is lånte.\nREPLY: Så fint! Hva heter vennen din?",
+   "seconds": 6.9
+  },
+  {
+   "line": "Jeg bor i et lite hus med familien min.",
+   "own": [],
+   "raw": "REPLY: Det høres fint ut! Er huset ditt i byen eller på bygda?",
+   "seconds": 6.3
+  },
+  {
+   "line": "Om kvelden ser jeg Netflix med broren min.",
+   "own": [],
+   "raw": "REPLY: Så gøy! Hvilken serie ser du?",
+   "seconds": 5.7
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "language": "tr",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "Türkçe öğrenmeye hazır mısınız? Bugün ne hakkında konuşmak istersiniz?",
+ "rows": [
+  {
+   "line": "Bence belediye kirlilik yüzünden şehir merkezinde arabaları ban etmeli.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: Bu oldukça ilginç ve düşündürücü bir fikir. Sizce bu tür bir uygulamanın çevreye olumlu etkileri ne olurdu? Ayrıca, insanların ulaşım alternatiflerine ne kadar uyum sağlayabileceğini düşünüyorsunuz?",
+   "seconds": 9.0
+  },
+  {
+   "line": "Çocukken yazı bir gölün yakınındaki bir cottage'da geçirirdik.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: Ah, ne güzel bir anı! Göl kenarındaki o küçük kulübede çocukluk geçirmek gerçekten huzurlu olmalı. Peki, o zamanlar en çok ne yapmayı severdiniz?",
+   "seconds": 8.9
+  },
+  {
+   "line": "İşim çok demanding ama coworker'larım bana çok yardım ediyor.",
+   "own": [
+    "demanding",
+    "coworker"
+   ],
+   "raw": "Note: The word for demanding is talepkar, and coworker is meslektaş.\nREPLY: İşinizin çok talepkar olduğunu duyduğuma üzüldüm, ancak meslektaşlarınızın size yardım etmesi harika bir durum. Bu yoğun tempoda kendinize ayırdığınız bir zaman dilimi var mı?",
+   "seconds": 11.0
+  },
+  {
+   "line": "Taşınmadan önce eski mobilyalarımı get rid of etmek istiyorum.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "REPLY: Note: The word for \"get rid of\" is \"atılmak\" veya \"elden çıkarmak\". Eski mobilyalarınızı nasıl elden çıkarmayı düşünüyorsunuz? Onları bağışlamak mı yoksa satmak mı istersiniz?",
+   "seconds": 9.3
+  },
+  {
+   "line": "İki yıldır bu dili öğreniyorum ve dilbilgisini zor buluyorum.",
+   "own": [],
+   "raw": "REPLY: Note: The word for dilbilgisi is dilbilgisi. İki yıldır bu dili öğreniyorsanız, dilbilgisindeki zorluklarınızı anlamak çok normal. Özellikle karmaşık yapılar başlangıçta kafa karıştırıcı olabilir. Sizin için en çok hangi dilbilgisi konusu zor geliyor?",
+   "seconds": 10.2
+  },
+  {
+   "line": "Geçen yıl Saskatoon'u ziyaret ettim ve nehre bayıldım.",
+   "own": [],
+   "raw": "REPLY: Saskatoon'u ziyaret etmeniz harika bir deneyim olmuş olmalı. Nehrin hangi özelliği sizi bu kadar etkiledi? Sizin için nehir, doğanın en sakin veya en hareketli yerlerinden biri mi?",
+   "seconds": 8.8
+  }
+ ]
+}

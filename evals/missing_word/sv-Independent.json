@@ -1,0 +1,54 @@
+{
+ "language": "sv",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "Är ni redo att lära er svenska? Vad skulle ni vilja prata om i dag?",
+ "rows": [
+  {
+   "line": "Jag tycker att staden borde ban bilar i centrum på grund av föroreningarna.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: Det är en intressant åsikt. Tycker du att det skulle vara lättare att lösa föroreningsproblemen på det sättet, eller finns det andra lösningar du tycker är mer effektiva?",
+   "seconds": 8.6
+  },
+  {
+   "line": "När jag var barn tillbringade vi sommaren i en cottage vid en sjö.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: Det låter som en fantastisk och rolig upplevelse. Vilka aktiviteter gjorde ni oftast när ni var vid sjön?",
+   "seconds": 7.2
+  },
+  {
+   "line": "Mitt jobb är väldigt demanding, men mina coworkers hjälper mig mycket.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "REPLY: Det låter som en kombination av mycket arbete och mycket stöd, vilket är en bra balans. Vad är det för slags jobb, om jag får fråga? Jag undrar hur man bäst hanterar sådana krävande perioder.",
+   "seconds": 9.6
+  },
+  {
+   "line": "Innan jag flyttar vill jag get rid of mina gamla möbler.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "REPLY: Det är en stor uppgift, att bli av med gamla möbler innan man flyttar. Har du funderat på vad du ska göra med dem, till exempel om du ska sälja dem eller donera dem?",
+   "seconds": 9.6
+  },
+  {
+   "line": "Jag har lärt mig språket i två år och jag tycker att grammatiken är svår.",
+   "own": [],
+   "raw": "REPLY: Note: The word for difficult is svår. Det är helt förståeligt att du tycker att grammatiken är svår efter två år; den kan vara ganska utmanande. Vilken del av grammatiken tycker du är mest komplicerad just nu?",
+   "seconds": 10.3
+  },
+  {
+   "line": "Förra året besökte jag Saskatoon och jag älskade floden.",
+   "own": [],
+   "raw": "REPLY: Det låter som en trevlig resa. Vad var det som gjorde floden i Saskatoon så speciell för dig? Var det själva landskapet eller kanske något annat du såg där?",
+   "seconds": 8.7
+  }
+ ]
+}

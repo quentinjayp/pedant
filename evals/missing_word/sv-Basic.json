@@ -1,0 +1,54 @@
+{
+ "language": "sv",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Hej! Redo att lära dig svenska? Vad vill du prata om i dag?",
+ "rows": [
+  {
+   "line": "Jag letar efter train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "REPLY: Stationen är nära här. Vill du gå till stationen?",
+   "seconds": 6.1
+  },
+  {
+   "line": "Jag vill köpa en lawnmower till min trädgård.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "REPLY: Coolt! En gräsklippare. Var ska du köpa den?",
+   "seconds": 6.5
+  },
+  {
+   "line": "Min son har cough och fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is hosta, and fever is feber.\nREPLY: Åh, jag är ledsen. Vill du prata om din son?",
+   "seconds": 7.7
+  },
+  {
+   "line": "Igår borrowed jag en bok av min kompis.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "REPLY: Jättebra! Vad hette din kompis?",
+   "seconds": 5.8
+  },
+  {
+   "line": "Jag bor i ett litet hus med min familj.",
+   "own": [],
+   "raw": "REPLY: Bra! Vad heter ditt hus? Bor du i stan eller på landet?",
+   "seconds": 6.4
+  },
+  {
+   "line": "På kvällen tittar jag på Netflix med min bror.",
+   "own": [],
+   "raw": "REPLY: Vad tittar ni på? Netflix är bra.",
+   "seconds": 5.9
+  }
+ ]
+}

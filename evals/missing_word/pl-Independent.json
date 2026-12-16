@@ -1,0 +1,54 @@
+{
+ "language": "pl",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "Czy jest Pan/Pani gotowy/gotowa do nauki polskiego? O czym chciałby Pan/chciałaby Pani dziś porozmawiać?",
+ "rows": [
+  {
+   "line": "Myślę, że miasto powinno ban samochody w centrum z powodu zanieczyszczenia.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: To jest bardzo ciekawy pomysł, choć rozumiem Pana/Pani obawy dotyczące zanieczyszczenia. Czy uważa Pan/Pani, że całkowity zakaz miałby pozytywny wpływ na jakość powietrza w mieście? Jakie są Pana/Pani główne argumenty za tym rozwiązaniem?",
+   "seconds": 10.9
+  },
+  {
+   "line": "Kiedy byłem dzieckiem, spędzaliśmy lato w cottage nad jeziorem.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: To brzmi jak bardzo piękna i spokojna wspomnienie. Czy mogłaby Pani/mógłby Pan opowiedzieć nieco więcej o tym miejscu? Co najbardziej lubił Pan/Pani robić tam latem?",
+   "seconds": 9.1
+  },
+  {
+   "line": "Moja praca jest bardzo demanding, ale moi coworkers bardzo mi pomagają.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "Note: The word for demanding is wymagający, and the word for coworkers is współpracownicy.\nREPLY: Rozumiem, że praca bywa bardzo wymagająca, ale to świetnie, że ma Pan/Pani wspierające współpracowników. Jakie są główne wyzwania w Pana/Pani dzisiejszej pracy?",
+   "seconds": 11.7
+  },
+  {
+   "line": "Zanim się przeprowadzę, chcę get rid of moje stare meble.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "REPLY: To spory projekt, musi być dużo pracy, żeby pozbyć się starych mebli. Czy myśli Pan/Pani o tym, żeby oddać je na cele charytatywne, czy może szuka Pan/Pani kogoś, kto je odebrałby za darmo?",
+   "seconds": 11.8
+  },
+  {
+   "line": "Uczę się tego języka od dwóch lat i gramatyka wydaje mi się trudna.",
+   "own": [],
+   "raw": "REPLY: Note: The word for difficult is trudna. Rozumiem, że polska gramatyka może wydawać się wyzwaniem, ponieważ ma wiele specyficznych zasad. Co konkretnie sprawia Panu/Pani najwięcej problemów, czy może jest to kwestia odmiany czasowników?",
+   "seconds": 11.8
+  },
+  {
+   "line": "W zeszłym roku odwiedziłem Saskatoon i bardzo podobała mi się rzeka.",
+   "own": [],
+   "raw": "REPLY: To brzmi jak bardzo miłe wspomnienie, Saskatoon to miasto o ciekawym klimacie. Czy ta rzeka była głównym elementem, który sprawił, że tak się spodobał Pan/Pani ten wyjazd?",
+   "seconds": 10.4
+  }
+ ]
+}

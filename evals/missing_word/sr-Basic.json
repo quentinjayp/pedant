@@ -1,0 +1,54 @@
+{
+ "language": "sr",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Ćao! Spreman/spremna da učiš srpski? O čemu hoćeš da pričamo danas?",
+ "rows": [
+  {
+   "line": "Tražim train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "Note: The word for train station is železnička stanica.\nREPLY: Železnička stanica je daleko. Hoćeš li da hodamo ili da uzmemo autobus?",
+   "seconds": 8.0
+  },
+  {
+   "line": "Hoću da kupim lawnmower za baštu.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "REPLY: Lawnmower je trkača. Hoćeš da kupiš trkaču u prodavnici?",
+   "seconds": 6.3
+  },
+  {
+   "line": "Moj sin ima cough i fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is kašlja, and the word for fever is grožvica.\nREPLY: Stvarno? Da li je on dobro?",
+   "seconds": 7.4
+  },
+  {
+   "line": "Juče sam borrowed knjigu od druga.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "Note: The word for borrowed is pozajmio, and book is knjiga.\nREPLY: Pozajmio si knjigu od drugog. Kako se zove tvoj drug?",
+   "seconds": 7.8
+  },
+  {
+   "line": "Živim u maloj kući sa porodicom.",
+   "own": [],
+   "raw": "REPLY: Odlično! U čemu živiš? U gradu ili na selu?",
+   "seconds": 6.2
+  },
+  {
+   "line": "Uveče gledam Netflix sa bratom.",
+   "own": [],
+   "raw": "REPLY: To je super. Šta voliš da gledaš na Netflixu?",
+   "seconds": 5.8
+  }
+ ]
+}

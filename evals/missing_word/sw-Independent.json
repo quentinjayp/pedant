@@ -1,0 +1,54 @@
+{
+ "language": "sw",
+ "band": "Independent",
+ "own_language": "English",
+ "register": "Formal",
+ "opening": "Uko tayari kujifunza Kiswahili? Ungependa tuzungumze kuhusu nini leo?",
+ "rows": [
+  {
+   "line": "Nadhani mji unapaswa ku-ban magari katikati ya mji kwa sababu ya uchafuzi wa hewa.",
+   "own": [
+    "ban"
+   ],
+   "raw": "REPLY: Ninaona hoja yako ni muhimu sana, hasa kuhusu uchafuzi wa hewa. Je, unadhani ni rahisi kwenda kwa hatua hiyo, au kuna changamoto zingine ambazo zinaweza kutokea?",
+   "seconds": 9.1
+  },
+  {
+   "line": "Nilipokuwa mtoto, tulikaa likizo katika cottage karibu na ziwa.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "REPLY: Oh, hiyo inasikika vizuri sana! Ni nini zaidi kilichokufurahisha wakati ulikuwa katika kitandani hicho karibu na ziwa?",
+   "seconds": 8.0
+  },
+  {
+   "line": "Kazi yangu ni demanding sana, lakini coworkers wangu wananisaidia sana.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "REPLY: Ni jambo zuri kusikia kwamba kuna watu wanaokusaidia katika kazi yako. Je, ni aina gani ya kazi ambayo inakufanya iwe \"demanding\" hivyo?",
+   "seconds": 8.4
+  },
+  {
+   "line": "Kabla ya kuhama, nataka ku-get rid of samani zangu za zamani.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "Note: The word for get rid of is kuondoa.\nREPLY: Ni jambo zuri sana kwamba unatarajia kuhama; hivyo, kuondoa samani za zamani kabla ya kuanza ni hatua muhimu. Je, unatumia njia gani ya kuondoa hizo samani, kwa mfano, unauza au unampa mtu mwingine?",
+   "seconds": 11.7
+  },
+  {
+   "line": "Nimejifunza lugha hii kwa miaka miwili, na naona sarufi ni ngumu.",
+   "own": [],
+   "raw": "REPLY: Note: The word for *grammar* is sarufi. Ni kweli, sarufi ya lugha mpya inaweza kuwa changamoto sana, hasa mwanzoni. Lakini unajua, uzoefu wa miaka miwili umekupa msingi imara. Unadhani ni sehemu gani ya sarufi unayoiona ngumu zaidi kwa sasa?",
+   "seconds": 12.6
+  },
+  {
+   "line": "Mwaka jana nilitembelea Saskatoon na nilipenda sana mto.",
+   "own": [],
+   "raw": "REPLY: Ah, Saskatoon! Ni mji mzuri sana. Mto uliotembelea ulikuwa wa aina gani, na ni nini hasa kilikufanya kuitenda sana?",
+   "seconds": 8.8
+  }
+ ]
+}

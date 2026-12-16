@@ -1,0 +1,54 @@
+{
+ "language": "pl",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Cześć! Gotowy/gotowa do nauki polskiego? O czym chcesz dziś pogadać?",
+ "rows": [
+  {
+   "line": "Szukam train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "REPLY: Note: The word for train station is dworzec. Chcesz pójść na dworzec?",
+   "seconds": 7.0
+  },
+  {
+   "line": "Chcę kupić lawnmower do mojego ogrodu.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "REPLY: Super! Lawnmower to kosiak. Ty masz duży ogród?",
+   "seconds": 6.5
+  },
+  {
+   "line": "Mój syn ma cough i fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is kaszel, and fever is gorączka.\nREPLY: Ojej, współczuję! Czy twój syn jest chory?",
+   "seconds": 7.8
+  },
+  {
+   "line": "Wczoraj ja borrowed książkę od kolegi.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "REPLY: Super! Kto to był za kolega?",
+   "seconds": 5.7
+  },
+  {
+   "line": "Mieszkam w małym domu z rodziną.",
+   "own": [],
+   "raw": "REPLY: Super! A ile osób mieszkają w domu?",
+   "seconds": 5.9
+  },
+  {
+   "line": "Wieczorem oglądam Netflix z bratem.",
+   "own": [],
+   "raw": "REPLY: Super! Co oglądacie na Netflix? Jaki to jest film?",
+   "seconds": 6.1
+  }
+ ]
+}

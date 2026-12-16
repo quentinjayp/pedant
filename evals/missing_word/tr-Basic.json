@@ -1,0 +1,54 @@
+{
+ "language": "tr",
+ "band": "Basic",
+ "own_language": "English",
+ "register": "Casual",
+ "opening": "Merhaba! Türkçe öğrenmeye hazır mısın? Bugün ne hakkında konuşmak istersin?",
+ "rows": [
+  {
+   "line": "Train station'ı arıyorum.",
+   "own": [
+    "train station"
+   ],
+   "raw": "Note: The word for train station is tren garı. Tren garı nerede?",
+   "seconds": 6.3
+  },
+  {
+   "line": "Bahçem için bir lawnmower almak istiyorum.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "Note: The word for lawnmower is çim biçme makinesi.\nREPLY: Bir çim biçme makinesi mi? Ne kadar para istiyor?",
+   "seconds": 7.7
+  },
+  {
+   "line": "Oğlumun cough'u ve fever'ı var.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "Note: The word for cough is öksürük, and fever is ateş.\nREPLY: Anladım. Oğlun çok mu hasta?",
+   "seconds": 6.9
+  },
+  {
+   "line": "Dün arkadaşımdan bir kitap borrow ettim.",
+   "own": [
+    "borrow"
+   ],
+   "raw": "Note: The word for borrow is ödünç almak.\nREPLY: Güzel. Kitap çok mu iyi?",
+   "seconds": 6.3
+  },
+  {
+   "line": "Ailemle küçük bir evde yaşıyorum.",
+   "own": [],
+   "raw": "REPLY: Çok güzel. Ailen ne yapıyor?",
+   "seconds": 4.9
+  },
+  {
+   "line": "Akşamları kardeşimle Netflix izliyorum.",
+   "own": [],
+   "raw": "REPLY: Güzel. Netflix'te hangi filmleri seviyorsun?",
+   "seconds": 5.4
+  }
+ ]
+}
