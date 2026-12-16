@@ -412,6 +412,10 @@ how Pedant uses it. Words in *italics* have their own entry.
   or of the stretches with speech. Pedant plans to measure it alongside Gemma's judgement of the band.
 - **speechocean762.** A corpus of English read by learners whose first language is Mandarin, scored by
   experts for sounds, words and sentences, including stress and fluency. Apache-2.0.
+- **Spearman's ρ (rho).** A rank correlation: how well two sets of scores agree on the order of the
+  recordings, from −1 (opposite orders) through 0 (no relationship) to 1 (the same order). Only the
+  order counts, so two raters who always differ by one band but rank everyone alike score 1. See
+  *PCC*, its counterpart for the values themselves.
 - **Stress (word stress).** The syllable said with more emphasis, through pitch, loudness and length:
   "REcord" the noun against "reCORD" the verb. espeak-ng marks it with ˈ, which Pedant's Phonemizer
   drops before comparison. Showing a wrongly stressed word as feedback is decided, not built.

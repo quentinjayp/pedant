@@ -188,7 +188,7 @@ Pedant's ZIPA and Omnilingual models (the int8 builds the app downloads; Omnilin
 
 ### Fluency and level
 
-- **Timing features:** a timing composite gave ρ 0.764 on ICNALE; blended with an LLM 0.818; a single human rater 0.62 to 0.73; describing pauses in the LLM prompt didn't help ([paper](https://arxiv.org/pdf/2608.26137)).
+- **Timing features:** a timing composite gave ρ 0.764 on ICNALE; blended with an LLM 0.818; a single human rater 0.62 to 0.73 (about 80 raters scored each recording, and their average is the consensus: one rater against it ρ 0.62, the median rater 0.73); describing pauses in the LLM prompt didn't help ([paper](https://arxiv.org/pdf/2608.26137)).
 - **Product features:** words per second (Duolingo English Test), latency, rate and pauses (Versant), fluency features (ETS, Cambridge), from section 1.
 - **Fluency measures against level, across studies:** speech rate r .76, mean length of run (syllables
   between pauses) r .72, pause frequency r −.59 (Suzuki et al. 2021 meta-analysis, as cited in
