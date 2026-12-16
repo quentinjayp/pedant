@@ -166,33 +166,44 @@ separate from the language level (see Levels and scenarios), and every mode work
       conditions marked correct. Chosen for human transcripts and many speakers: a transcript has to
       match the audio exactly, since a word in it that wasn't said looks like a pronunciation error.
       - Danish, Norwegian, Swedish: NST (CC0, read from manuscripts). Danish also CoRal v2
-        (OpenRAIL-D, which forbids only speech synthesis and identifying speakers; 426 hours, 657
-        speakers), keeping only rows validated by hand and leaving out non-native accents.
+        (OpenRAIL-D, which allows commercial use but forbids speech synthesis and identifying
+        speakers; downloaded after sharing contact details), keeping only rows validated by hand and
+        leaving out non-native accents. Its card gives 426 hours from 657 speakers for the train split
+        in one place and 49 hours from 160 in another.
       - Hindi: IndicVoices (CC BY 4.0, behind a Hugging Face click-through), its human-transcribed
-        read speech.
-      - Turkish: the ISSAI Turkish Speech Corpus (CC BY 4.0, 218 hours).
+        read speech, which is 9% of the dataset across its 22 languages.
+      - Turkish: the ISSAI Turkish Speech Corpus (218 hours; CC BY 4.0 on ISSAI's site, MIT on its
+        Hugging Face card).
       - German, English, Spanish, French, Italian, Dutch, Polish, Portuguese: MLS (CC BY 4.0,
         LibriVox audiobooks).
-      - Most European languages: VoxPopuli (CC0, European Parliament), kept where the recognizers
-        agree with its transcript, since official records tidy up what was said.
+      - Czech, German, English, Spanish, Finnish, French, Hungarian, Italian, Dutch, Polish, Romanian,
+        Slovak, Slovenian: VoxPopuli (CC0, European Parliament; from 10 hours for Slovenian to 543 for
+        English), kept where the recognizers agree with its transcript, since official records tidy up
+        what was said.
       - Swahili: ALFFA (MIT, broadcast news).
-      - CSS10 (Apache-2.0, one LibriVox voice per language) and OpenTTS's Ukrainian voices: testing
-        only, or lightly sampled, as they have one voice or a few.
+      - CSS10 (Apache-2.0, one LibriVox voice per language) and OpenTTS's five Ukrainian voices (24
+        hours; four Apache-2.0, the fifth, kateryna, CC BY-NC): testing only, or lightly sampled, as
+        they have one voice or a few.
       - **Not used:** sets with automatic transcripts (YODAS-Granary, YodaLingua-Greek, Golos's
-        Balalaika subset); FAIR Forward Kiswahili, which is Common Voice 25.0 and not a separate set;
-        NSS-ID (Indonesian), whose institutional release documents are still pending.
+        Balalaika subset); FAIR Forward Kiswahili, whose figures (1,064 hours, CC0) are those of
+        Common Voice 25.0's Swahili; NSS-ID (Indonesian, 134 hours from 20 speakers), whose human
+        recordings are CC BY 4.0 but whose 132 synthetic clips have unverified rights, with its
+        institutional records still being completed.
     - **Overlap with the recognizers:** a recognizer is unusually confident on audio it was trained
       on, and the scorer would learn the wrong lesson from that confidence.
       - ZIPA ([paper](https://arxiv.org/abs/2505.23170)) trained on FLEURS's and MLS's train splits,
         Common Voice 16.0 and LibriSpeech, plus VoxLingua-107 and MMS ulab v2 through noisy student
         training.
-      - Omnilingual ([paper](https://arxiv.org/abs/2511.09690)) trained on Common Voice v22,
-        VoxPopuli, ALFFA, CSS10, LibriSpeech, VoxLingua-107 and RuLS, among others.
+      - Omnilingual ([paper](https://arxiv.org/abs/2511.09690)) trained on FLEURS, MLS, Common Voice
+        v22, VoxPopuli, ALFFA, CSS10, LibriSpeech, VoxLingua-107, RuLS and NPSC, among others,
+        including an internal dataset of publicly available recordings. It reports results on
+        FLEURS's and MLS's dev and test splits.
       - Neither paper lists NST, CoRal, IndicVoices or ISSAI.
-      - Still to check: whether Omnilingual also trained on FLEURS's or MLS's train splits; and
-        whether the overlap raises confidence enough to matter, by comparing it on a corpus neither
-        saw (NST) with MLS's train split. If it does, only FLEURS's and MLS's dev and test splits are
-        used, and Common Voice clips added after v22.
+      - So FLEURS, MLS and Common Voice were seen by both recognizers, and the scorer is tested on
+        FLEURS's dev and test splits.
+      - Still to check: whether the overlap raises confidence enough to matter, by comparing it on a
+        corpus neither saw (NST) with MLS's train split. If it does, only FLEURS's and MLS's dev and
+        test splits are used for training too, and Common Voice clips added after v22.
     - **Unscripted speech:** with no target text (Free talk), the expected sounds come from the
       transcript.
     - **The bar:** at least GOPT's results on speechocean762, against the experts: 0.612 correlation
