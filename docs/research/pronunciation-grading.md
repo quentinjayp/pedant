@@ -190,6 +190,28 @@ Pedant's ZIPA and Omnilingual models (the int8 builds the app downloads; Omnilin
 
 - **Timing features:** a timing composite gave ρ 0.764 on ICNALE; blended with an LLM 0.818; a single human rater 0.62 to 0.73; describing pauses in the LLM prompt didn't help ([paper](https://arxiv.org/pdf/2608.26137)).
 - **Product features:** words per second (Duolingo English Test), latency, rate and pauses (Versant), fluency features (ETS, Cambridge), from section 1.
+- **Fluency measures against level, across studies:** speech rate r .76, mean length of run (syllables
+  between pauses) r .72, pause frequency r −.59 (Suzuki et al. 2021 meta-analysis, as cited in
+  [arXiv 2608.26137](https://arxiv.org/pdf/2608.26137)). They separate intermediate from advanced
+  speakers less well (docs/research/bands.md, "Fluency measures").
+- **A timing score against each rated criterion** on ICNALE's Global Rating Archive (n = 130; same
+  paper, Table 5). The score uses pauses and speech rate only.
+
+  | Criterion | Raw ρ | ρ with the holistic score held constant |
+  | --- | --- | --- |
+  | Fluency | .765 | +.44 |
+  | Accuracy | .744 | +.27 |
+  | Involvement | .739 | +.22 |
+  | Intelligibility | .736 | +.22 |
+  | Complexity | .713 | −.04 |
+  | Comprehensibility | .712 | −.07 |
+  | Logicality | .686 | −.17 |
+  | Purposefulness | .684 | −.21 |
+  | Sophistication | .682 | −.30 |
+
+  - **Raw:** the score tracks every criterion, since stronger speakers do better on all of them.
+  - **Held constant:** the link to fluency stays and turns negative for content criteria. The
+    authors read it as measuring delivery, not overall level.
 - **Filled pauses and repetitions:** not surveyed.
 
 ### Models feeding models (stacking)
