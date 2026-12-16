@@ -214,8 +214,17 @@ separate from the language level (see Levels and scenarios), and every mode work
       - L2-ARCTIC, held out from training;
       - FLEURS, in all 25 languages: as correct speech, where anything marked wrong is a false alarm,
         and with made-up errors, to see whether the scorer catches them;
-      - the Korean learners' corpus, whose sentences are scored by people in French, German, Spanish
-        and Russian, if its terms allow.
+      - outside English, where they can be had. Terms are under the licences below, and each set's
+        terms are to be checked on its own page before it's used:
+        - scored by people: L2SLRD (Spanish, 42 US learners rated by 201 native listeners),
+          TeflonNorL2 (Norwegian, children aged 5–12 saying single words, rated 1–5), and the Korean
+          learners' corpus (French, German, Spanish and Russian, each sentence scored);
+        - errors marked by hand: IFCASL (French and German, about 100 speakers, marked for each
+          sound), Dutch-CAPT (Dutch) and EURONOUNCE (Polish, spoken by German learners);
+        - levels only, to check that scores rise with level: SLABank's SPLLOC (Spanish, 20 learners
+          at each of three levels), LANGSNAP (French and Spanish, before, during and after a year
+          abroad) and Dresden corpus (Czech and French, German children), and LeaP (German, 55
+          learners).
   - **The band scorer:** a pooling layer combines the pronunciation scorer's summary of every sentence
     (kept fixed) with timing features (speech rate, pauses) and transcript features over the whole
     text (vocabulary range, word rarity, sentence variety, length). A band output sits on top.
@@ -271,8 +280,10 @@ separate from the language level (see Levels and scenarios), and every mode work
     aren't yet read.
   - **Testing only, by terms agreed on download:**
     - TalkBank's SLABank (SPLLOC for Spanish; LANGSNAP and the Dresden corpus for French; several
-      other languages): CC BY-NC-SA 3.0 by default, but its ground rules say the data can't be included
-      in models (written for commercial users) and can't be uploaded to AI services that keep it.
+      other languages): its ground rules (read 2026-12-16) put the data under CC BY-NC-SA 4.0 unless
+      a corpus says otherwise, which they say keeps it out of commercial products, large language
+      models included. The data can't be uploaded to web services that keep it, and each use must
+      cite the corpus. Recordings need a TalkBank login.
     - UniversalCEFR (texts in Czech, German, English, Spanish, French, Hindi, Italian, Dutch,
       Portuguese, Russian): non-commercial research; each part keeps its own licence, some gated.
   - **Testing only, by choice:** the Speak & Improve Corpus 2025 (English learners, about 340 hours,
@@ -294,10 +305,22 @@ separate from the language level (see Levels and scenarios), and every mode work
     (English exam transcripts, B1–C2, free for research through Sketch Engine), GeWiss (German,
     Polish; registration, with restricted parts), the Korean learners' corpus (AI-Hub; French, German,
     Spanish, Russian, English, Japanese and Chinese, about 1,200 hours, each sentence's pronunciation
-    and fluency scored 1–5 by people). "ItalSerb" (Italian) wasn't found under that name.
+    and fluency scored 1–5 by people; papers say AI-Hub's access is limited to users in Korea).
+    "ItalSerb" (Italian) wasn't found under that name. Test sets outside English, checked 2026-12-16:
+    - L2SLRD (Spanish): on OSF, with no licence set on the project; its paper is CC BY 4.0, which
+      may not cover the data.
+    - TeflonNorL2 (Norwegian; the NOCASA challenge's release on Språkbanken): "Restricted access",
+      with no terms given; questions go to NTNU.
+    - IFCASL (French, German): its site offers only four sample sentences. The paper said the corpus
+      would be offered for non-commercial research from the end of 2016; how to get it wasn't
+      found.
+    - EURONOUNCE (Polish): its site no longer answers; its authors would have to be asked.
+    - Dutch-CAPT (Dutch): not in the Dutch Language Institute's catalogue.
+    - LeaP (German): a free download on SourceForge, with no licence on its page or file list. Its
+      manual isn't yet read.
   - **No learner data named in the search** for Danish, Greek, Indonesian, Romanian, Slovak, Serbian,
-    Swahili, Turkish and Ukrainian, which would have native speech only. Hungarian and Dutch appear
-    only in SLABank's language list, and Dutch and Hindi only as texts in UniversalCEFR.
+    Swahili, Turkish and Ukrainian, which would have native speech only. Hungarian appears only in
+    SLABank's language list, and Hindi only as texts in UniversalCEFR.
 
 ## Levels and scenarios
 
