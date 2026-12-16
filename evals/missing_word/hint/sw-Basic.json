@@ -1,0 +1,52 @@
+{
+ "language": "sw",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Ninatafuta train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "train station | kituo cha treni",
+   "seconds": 2.3
+  },
+  {
+   "line": "Nataka kununua lawnmower kwa bustani yangu.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | mashine ya kukata nyasi",
+   "seconds": 2.5
+  },
+  {
+   "line": "Mwanangu ana cough na fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | kikohozi",
+   "seconds": 2.1
+  },
+  {
+   "line": "Jana nili-borrow kitabu kwa rafiki yangu.",
+   "own": [
+    "borrow"
+   ],
+   "raw": "borrow | mkopo",
+   "seconds": 1.9
+  },
+  {
+   "line": "Ninaishi katika nyumba ndogo na familia yangu.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 1.7
+  },
+  {
+   "line": "Jioni ninatazama Netflix na kaka yangu.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 1.6
+  }
+ ]
+}

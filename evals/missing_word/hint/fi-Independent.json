@@ -1,0 +1,52 @@
+{
+ "language": "fi",
+ "band": "Independent",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Mielestäni kaupungin pitäisi ban autot keskustasta saasteiden takia.",
+   "own": [
+    "ban"
+   ],
+   "raw": "ban | kieltää",
+   "seconds": 2.2
+  },
+  {
+   "line": "Kun olin lapsi, vietimme kesän cottagessa järven lähellä.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "NONE",
+   "seconds": 1.9
+  },
+  {
+   "line": "Työni on tosi demanding, mutta coworkerit auttavat minua paljon.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "demanding | vaativa",
+   "seconds": 2.1
+  },
+  {
+   "line": "Ennen kuin muutan, haluan get rid of vanhat huonekaluni.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "get rid of | päästä eroon",
+   "seconds": 2.3
+  },
+  {
+   "line": "Olen opiskellut kieltä kaksi vuotta, ja kielioppi on mielestäni vaikeaa.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 1.6
+  },
+  {
+   "line": "Viime vuonna kävin Saskatoonissa, ja rakastin jokea.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 1.7
+  }
+ ]
+}

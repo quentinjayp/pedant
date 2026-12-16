@@ -1,0 +1,52 @@
+{
+ "language": "sw",
+ "band": "Independent",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Nadhani mji unapaswa ku-ban magari katikati ya mji kwa sababu ya uchafuzi wa hewa.",
+   "own": [
+    "ban"
+   ],
+   "raw": "ban | kufunga",
+   "seconds": 2.1
+  },
+  {
+   "line": "Nilipokuwa mtoto, tulikaa likizo katika cottage karibu na ziwa.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "cottage | nyumba ya kukodisha",
+   "seconds": 2.5
+  },
+  {
+   "line": "Kazi yangu ni demanding sana, lakini coworkers wangu wananisaidia sana.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "demanding | inayohitaji sana",
+   "seconds": 2.3
+  },
+  {
+   "line": "Kabla ya kuhama, nataka ku-get rid of samani zangu za zamani.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "get rid of | kuondoa",
+   "seconds": 2.2
+  },
+  {
+   "line": "Nimejifunza lugha hii kwa miaka miwili, na naona sarufi ni ngumu.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 1.7
+  },
+  {
+   "line": "Mwaka jana nilitembelea Saskatoon na nilipenda sana mto.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 1.7
+  }
+ ]
+}

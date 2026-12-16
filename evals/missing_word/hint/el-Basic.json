@@ -1,0 +1,52 @@
+{
+ "language": "el",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Ψάχνω το train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "train station | σταθμό τρένων",
+   "seconds": 4.1
+  },
+  {
+   "line": "Θέλω να αγοράσω ένα lawnmower για τον κήπο μου.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | γ máy刈ρισης",
+   "seconds": 3.0
+  },
+  {
+   "line": "Ο γιος μου έχει cough και fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | βήχας\nfever | πυρετός",
+   "seconds": 3.2
+  },
+  {
+   "line": "Χθες borrowed ένα βιβλίο από τον φίλο μου.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "borrowed | έδωξη",
+   "seconds": 2.3
+  },
+  {
+   "line": "Μένω σε ένα μικρό σπίτι με την οικογένειά μου.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.0
+  },
+  {
+   "line": "Το βράδυ βλέπω Netflix με τον αδερφό μου.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.0
+  }
+ ]
+}

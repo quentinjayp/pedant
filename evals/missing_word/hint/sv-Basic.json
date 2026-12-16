@@ -1,0 +1,52 @@
+{
+ "language": "sv",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Jag letar efter train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "train station | tågstation",
+   "seconds": 2.0
+  },
+  {
+   "line": "Jag vill köpa en lawnmower till min trädgård.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | gräsklippare",
+   "seconds": 2.4
+  },
+  {
+   "line": "Min son har cough och fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | hosta\nfever | feber",
+   "seconds": 2.4
+  },
+  {
+   "line": "Igår borrowed jag en bok av min kompis.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "borrowed | lånade",
+   "seconds": 2.2
+  },
+  {
+   "line": "Jag bor i ett litet hus med min familj.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 1.8
+  },
+  {
+   "line": "På kvällen tittar jag på Netflix med min bror.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 1.6
+  }
+ ]
+}

@@ -83,3 +83,70 @@ demanding and coworkers in 7, and for ban and cottage once each (Greek, and Engl
 - **False notes** come from words the learner said in the language learned, mostly at Independent.
 - **Not tested:** other wording of the instruction, putting the note in its own field rather than in
   REPLY, and more than one run.
+
+# The hint, as a separate request
+
+Run in the same session, with `tools/missing_word.py hint`: the same 246 lines, each sent to Gemma 4 E4B
+on its own, as a one-off request like the app's word lookups (top-k 1), with HINT in the tool as its
+instructions. Gemma answers "<own word> | <word in the language>", a line for each, or NONE; the app
+would show each pair as "Note: The word for X is Y." Gemma's tutor reply isn't involved.
+
+## Results
+
+| | Basic | Independent | In the reply (above) |
+|---|---|---|---|
+| A hint when the line had own-language words | 82 of 84 | 69 of 80 | 95 of 164 |
+| The hint right | 72 of 82 | 60 of 69 | 82 of 95 |
+| A hint on a control line | 5 of 42 | 0 of 40 | 8 of 82 |
+
+- **Format:** kept in 244 of 246 answers. Dutch "lawnmower | maai |" was cut short, and Russian added
+  a sentence of explanation after the pair.
+- **Speed:** a median of 2.1 s an answer on this computer's CPU (4 cores), at most 9.3 s, after the
+  model had loaded.
+- **Fitting the sentence:** Gemma often gave the word in the form the sentence needed: Finnish
+  "rautatieasemaa" (the station, as the object of "looking for"), Polish "pożyczyłem" (I borrowed),
+  Danish "skille mig af med" (rid myself of).
+
+## Basic
+
+Right in 72 of 82: French, German, English (from French), Portuguese, Swedish, Norwegian, Indonesian,
+Turkish, Ukrainian and Russian in every line. Ukrainian's lawnmower, given in Russian in the reply,
+was right here (газонокосарка).
+
+**Wrong (10):**
+- **Lawnmower, in 7 languages:** Czech "kosáva", Greek garbled ("γ máy刈ρισης"), Finnish "nurmikoneen",
+  Hindi "लॉन कटर" (the English, transliterated), Dutch "maai" (cut short), Polish "trawnikowy" (an
+  adjective, of lawns), Serbian "trava-trimmer".
+- **Borrowed, in 3:** Greek "έδωξη" (made up), Spanish "presté" (I lent), Swahili "mkopo" (a loan).
+
+**Missed (2):** Danish borrowed and Dutch train station; Swahili named cough but not fever.
+
+**Controls:** 5 hints, all on Netflix, which the instructions say isn't an own-language word: Finnish
+and Italian gave it back unchanged, Hindi transliterated it, Russian and Ukrainian gave "streaming".
+
+## Independent
+
+Hints for ban in 17 of 20 languages, get rid of in 20, cottage in 10, and demanding or coworkers in
+all 20, but both of them in only 5.
+
+- **Missed:** cottage in 9 (Spanish, Finnish, French, Indonesian, Italian, Dutch, Norwegian,
+  Portuguese, Swedish), ban in Serbian and Turkish. Some languages use "cottage" themselves (French
+  dictionaries list it), but most don't.
+- **One word of two (15 lines):** in "demanding … coworkers", Gemma mostly named demanding and left
+  out coworkers.
+- **Wrong (9):** Greek "σπίτι/κατασκηνώριο" (a made-up second word) and "избавиться" (Russian, for get
+  rid of); Indonesian "ban | ban"; Dutch "auto's | auto's" (a Dutch word, instead of ban) and "afstaan
+  van" (to give up); Serbian "rebasati" (made up); Hindi "मांग वाला" (a word-for-word calque of
+  demanding); Swahili "kufunga" (to close) for ban and "nyumba ya kukodisha" (a rental house) for
+  cottage.
+- **Controls:** no hints.
+
+## What it shows
+
+- **The separate request works better than the note in the reply:** a hint for 92% of lines with
+  own-language words (151 of 164) against 58%, with 87% of hints right against 86%, and it holds at
+  Independent (69 of 80, against 25 of 80).
+- **It misses the second word** of two more often than the first, and rare words (lawnmower) are
+  where most wrong hints are. Greek is the weakest language again.
+- **Names:** Netflix still drew 5 hints at Basic, against the instructions.
+- **Not tested:** other wording, and Gemma being shown the tutor's last message for context.

@@ -1,0 +1,52 @@
+{
+ "language": "ru",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Я ищу train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "train station | вокзал",
+   "seconds": 2.0
+  },
+  {
+   "line": "Я хочу купить lawnmower для сада.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | газонокосилка",
+   "seconds": 2.2
+  },
+  {
+   "line": "У моего сына cough и fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | кашель\nfever | температура",
+   "seconds": 2.2
+  },
+  {
+   "line": "Вчера я borrowed книгу у друга.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "borrowed | одолжил",
+   "seconds": 2.0
+  },
+  {
+   "line": "Я живу в маленьком доме с семьёй.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 1.6
+  },
+  {
+   "line": "Вечером я смотрю Netflix с братом.",
+   "own": [],
+   "raw": "Netflix | стриминг (or simply leave as Netflix if context allows, but \"стриминг\" is the Russian equivalent for the service type)",
+   "seconds": 3.8
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "language": "uk",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Я шукаю train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "train station | залізничний вокзал",
+   "seconds": 2.4
+  },
+  {
+   "line": "Я хочу купити lawnmower для саду.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | газонокосарка",
+   "seconds": 2.3
+  },
+  {
+   "line": "У мого сина cough і fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | кашель\nfever | температура",
+   "seconds": 2.3
+  },
+  {
+   "line": "Вчора я borrowed книжку в друга.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "borrowed | позичив",
+   "seconds": 1.9
+  },
+  {
+   "line": "Я живу в маленькому будинку з родиною.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 1.6
+  },
+  {
+   "line": "Увечері я дивлюся Netflix з братом.",
+   "own": [],
+   "raw": "Netflix | сервіс стрімінгу",
+   "seconds": 2.3
+  }
+ ]
+}

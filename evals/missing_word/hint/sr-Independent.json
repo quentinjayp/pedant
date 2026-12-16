@@ -1,0 +1,52 @@
+{
+ "language": "sr",
+ "band": "Independent",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Mislim da grad treba da ban automobile u centru zbog zagađenja.",
+   "own": [
+    "ban"
+   ],
+   "raw": "NONE",
+   "seconds": 1.7
+  },
+  {
+   "line": "Kad sam bio dete, provodili smo leto u cottage pored jezera.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "cottage | kuća",
+   "seconds": 2.1
+  },
+  {
+   "line": "Moj posao je veoma demanding, ali mi coworkers mnogo pomažu.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "coworkers | kolege",
+   "seconds": 2.0
+  },
+  {
+   "line": "Pre selidbe hoću da get rid of stari nameštaj.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "get rid of | rebasati",
+   "seconds": 2.1
+  },
+  {
+   "line": "Učim ovaj jezik dve godine i gramatika mi je teška.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 1.6
+  },
+  {
+   "line": "Prošle godine sam posetio Saskatoon i mnogo mi se dopala reka.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 1.7
+  }
+ ]
+}
