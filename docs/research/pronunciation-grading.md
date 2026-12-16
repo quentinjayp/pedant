@@ -203,12 +203,26 @@ none of those words turned up a speaking-assessment study by name, but the shape
   two networks, one on the words and one on the audio, and combined their scores with a linear
   regression; Papi et al. combined several networks by a mixture of experts instead
   ([Papi et al. 2020](https://arxiv.org/pdf/2106.12475)).
-- **Pronunciation scores under a level predictor:** Cai (2025) builds a hierarchical pronunciation
-  scorer (after Liu et al.) and trains a classifier on its scores to predict people's CEFR ratings of
-  speaking responses; the scorer's scores are reported to track human raters about as well as raters
-  agree with each other ([Language Learning](https://onlinelibrary.wiley.com/doi/full/10.1111/lang.70000)).
-  The full text couldn't be read (Wiley blocks automated reading), so the classifier's kind and
-  results are unknown.
+- **Duolingo's pronunciation scorer for unscripted speech** (Cai et al. 2025, Duolingo English Test;
+  CC BY; [Language Learning](https://onlinelibrary.wiley.com/doi/full/10.1111/lang.70000), read
+  from the full text). Not a cascade into a level predictor, as searches suggested: the "ML
+  classifier trained to predict the human CEFR rating" was used only to balance the sample by level.
+  - **Model:** hierarchical, after Liu et al. (2023): a phoneme recognizer's frame features averaged
+    for each sound and joined with embeddings of the expected sounds and their similarity; a
+    transformer over the sounds, averaged into words; a transformer over the words, averaged into the
+    utterance; one fully connected layer gives the score.
+  - **Unscripted speech:** Whisper's transcript serves as the expected text; it's cut into segments
+    of 10–35 words, aligned to the audio, each scored, and the response's score is their average
+    weighted by duration.
+  - **Labels:** 2,624 samples of about 30 seconds from 1,312 test takers, 29 first languages and L1
+    English speakers, across all six CEFR levels; one holistic 1–6 rating (A1–C2) from three CEFR
+    scales (overall phonological control, sound articulation, prosodic features), by trained expert
+    raters; about 20% rated twice. Agreement: QWK .85, Spearman .84, ICC .85.
+  - **Results** (Spearman ρ with people, five-fold cross-validation): human against human .86; this
+    scorer .82; trained on speechocean762 instead, .71; Microsoft's prosody score .77 and
+    pronunciation score .75; Whisper's confidence .72; averaged GOP .66.
+  - **Bias:** little by gender; lower scores on Windows than Mac, which the authors trace to audio
+    quality and the training data; some by language family, such as Indo-Aryan speakers.
 - **A network on each sound's goodness of pronunciation:** each sound's GOP and posteriors go through
   a small transformer (24 dimensions, three layers) and pooling to classify the sentence's score;
   read speech only ([Wong and Chen](https://arxiv.org/pdf/2603.25150)).
