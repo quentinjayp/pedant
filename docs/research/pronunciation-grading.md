@@ -218,9 +218,23 @@ none of those words turned up a speaking-assessment study by name, but the shape
     English speakers, across all six CEFR levels; one holistic 1–6 rating (A1–C2) from three CEFR
     scales (overall phonological control, sound articulation, prosodic features), by trained expert
     raters; about 20% rated twice. Agreement: QWK .85, Spearman .84, ICC .85.
-  - **Results** (Spearman ρ with people, five-fold cross-validation): human against human .86; this
-    scorer .82; trained on speechocean762 instead, .71; Microsoft's prosody score .77 and
-    pronunciation score .75; Whisper's confidence .72; averaged GOP .66.
+  - **Results:** against the expert ratings, five-fold cross-validation (Cai, Naismith, Kostromitina,
+    Teng, Yancey and LaFlair, 2025, "Developing an Automatic Pronunciation Scorer: Aligning Speech
+    Evaluation Models and Applied Linguistics Constructs", *Language Learning* 75(S1), 170–203,
+    [doi:10.1111/lang.70000](https://doi.org/10.1111/lang.70000), Table 5):
+
+    | Method | Spearman ρ | 95% CI | QWK | 95% CI |
+    | --- | --- | --- | --- | --- |
+    | Human against human | .86 | .84–.88 | .87 | .84–.88 |
+    | Their scorer, trained on their ratings | .82 ± .02 | .81–.84 | .81 ± .01 | .80–.83 |
+    | Microsoft's prosody score | .77 | .75–.78 | .71 | .69–.74 |
+    | Microsoft's pronunciation score | .75 | .74–.77 | .70 | .68–.73 |
+    | Whisper (medium) confidence | .72 | .71–.74 | .69 | .67–.72 |
+    | Their scorer, trained on speechocean762 | .71 | .69–.73 | .65 | .63–.68 |
+    | Averaged goodness of pronunciation | .66 | .64–.68 | .60 | .58–.65 |
+
+    Each score is for a whole response of about 30 seconds, against one holistic 1–6 rating. The
+    rated dataset isn't stated to be public.
   - **Bias:** little by gender; lower scores on Windows than Mac, which the authors trace to audio
     quality and the training data; some by language family, such as Indo-Aryan speakers.
 - **A network on each sound's goodness of pronunciation:** each sound's GOP and posteriors go through
