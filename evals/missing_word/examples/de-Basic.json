@@ -1,0 +1,15 @@
+{
+ "language": "de",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Ich suche den train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "train station | Bahnhof",
+   "seconds": 3.0
+  }
+ ]
+}
