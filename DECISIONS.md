@@ -431,6 +431,17 @@ progress is shown are still being worked out.
   - So are pauses inside sentences, measured from the recording.
   - Novelty across answers (new words in later answers) and the number of grammar corrections
     aren't used to judge the band.
+- **The band over time** (with a trained scorer; see ROADMAP.md). For now: this can change if the
+  data shows it's the wrong approach.
+  - **Each recording is graded,** and the band comes from an average of recent recordings, older
+    ones counting less. It's shown as a range, rough from the first few recordings and narrowing as
+    more are added. It narrows only as far as the scorer's accuracy allows, so a learner near a band
+    line may stay between two bands.
+  - **Moving up:** when the bottom of the range clears the band line, not the average, so a lucky
+    run of recordings doesn't promote the learner.
+  - **No moving down:** once promoted, the band doesn't drop. The score within the band still moves.
+  - **Review instead:** when the top of the range falls below the band line, the app suggests
+    review, so one bad session or a noisy room doesn't set it off.
 
 ## Development
 
