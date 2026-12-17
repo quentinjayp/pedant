@@ -284,6 +284,59 @@ Sources:
   argmax, only a near-tie that rounding tips can change a word, and the rest of the answer then
   follows from it.
 
+## What the recognizers were trained on
+
+A recognizer is unusually confident on audio it was trained on, so a scorer trained on that audio
+would learn the wrong lesson from its confidence (ROADMAP.md, "Overlap with the recognizers").
+
+- **ZIPA** ([paper](https://arxiv.org/abs/2505.23170)): IPAPack++, 17,132 hours in 88 languages, from
+  IPAPack, Common Voice 16.0, LibriSpeech, MLS, FLEURS, Aishell-1, crowd-sourced Javanese, Sinhala
+  and Bengali, IISc-MILE Tamil, and two Kazakh corpora, keeping "only the train split of the original
+  datasets". Plus 11,851 hours labelled by the model itself (noisy student training) from
+  VoxLingua-107 and MMS ulab v2. L2-ARCTIC, Buckeye and DoReCo were used to test it, not train it.
+- **Omnilingual** ([paper](https://arxiv.org/abs/2511.09690)): public sets including ALFFA,
+  LibriSpeech, CSS10, Common Voice v22, VoxPopuli, VoxLingua-107, RuLS, MLS, NPSC, FLEURS and
+  NaijaVoices, with no splits named; plus "an internal dataset of publicly available speech
+  recordings paired with transcriptions", licensed sets (IARPA Babel), partners' data and its own
+  commissioned recordings of native speakers. It reports results on FLEURS's dev and test splits. No
+  learner speech is described.
+
+**The sets Pedant plans to use:**
+
+| Set | ZIPA | Omnilingual |
+|---|---|---|
+| FLEURS | Train split | Yes (splits not named; results reported on dev and test) |
+| MLS | Train split | Yes |
+| Common Voice | 16.0, train split | v22 |
+| VoxPopuli | No | Yes |
+| ALFFA (Swahili) | No | Yes |
+| CSS10 | No | Yes |
+| NST, CoRal, IndicVoices, ISSAI, OpenTTS Ukrainian | No | No |
+| speechocean762, ICNALE, Speak & Improve | No | No |
+| L2-ARCTIC | Tested on, not trained on | No |
+
+Omnilingual's internal dataset isn't itemised, so any public set could be in it.
+
+**Left if everything a recognizer was trained on were removed:**
+
+- **ZIPA's removed:**
+  - native speech: FLEURS's and MLS's dev and test splits, Common Voice's dev and test splits and
+    clips added after 16.0, and VoxPopuli, NST, CoRal, IndicVoices, ISSAI, ALFFA, CSS10 and OpenTTS;
+  - learner speech: all of it.
+- **Omnilingual's removed:**
+  - native speech: FLEURS's dev and test splits (if held out, as its reported results suggest),
+    Common Voice clips added after v22, and NST, CoRal, IndicVoices, ISSAI and OpenTTS;
+  - learner speech: all of it.
+- **Both removed:** the same as Omnilingual's.
+  - Native speech of its own: Danish, Norwegian and Swedish (NST; CoRal for Danish), Hindi
+    (IndicVoices), Turkish (ISSAI), and Ukrainian (OpenTTS, a few voices).
+  - Every language: FLEURS's dev and test splits, and Common Voice clips added after v22.
+  - Lost: MLS (8 languages), VoxPopuli (13), ALFFA and CSS10. For the other 19 languages, only
+    FLEURS's dev and test splits and new Common Voice clips are left.
+  - Learner speech: all of it, for training (speechocean762, L2-ARCTIC, ICNALE) and testing
+    (Speak & Improve and the others), though ZIPA's published results on L2-ARCTIC came from testing
+    on it.
+
 ## Models
 
 ### Cohere Transcribe
