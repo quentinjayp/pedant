@@ -3315,9 +3315,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     learning = Learning(item, item.forms, LearnStage.Yours)
                     launchAction(Busy.Preparing) {
                         tell(listOf(listOf(
-                            LessonLine.Tutor(
-                                "Now make it yours. ${personal.removeSuffix(".")} in ${own.englishName}, starting " +
-                                    "${quoted(item.meaning)}, and we'll translate it into ${run.language.englishName}.",
+                            LessonLine.Yours(
+                                personal,
+                                "Say it in ${own.englishName}, and we'll translate it into ${run.language.englishName}.",
                             ),
                         )))
                     }

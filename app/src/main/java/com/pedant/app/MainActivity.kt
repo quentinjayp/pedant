@@ -778,6 +778,17 @@ private fun TipCard(text: String) = Column(
     Text(text, fontSize = 14.sp, color = Pastel.CtaInk)
 }
 
+/** A personal phrase's card: what to say about themselves, apart from the tutor's lines and the tips. */
+@Composable
+private fun YoursCard(ask: String, how: String) = Column(
+    Modifier.fillMaxWidth().card(Pastel.VioletContainer, Pastel.Violet, RoundedCornerShape(18.dp)).padding(16.dp),
+    verticalArrangement = Arrangement.spacedBy(6.dp),
+) {
+    SmallLabel("Make it yours", Pastel.VioletDark)
+    Text(ask, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Pastel.VioletInk)
+    Text(how, fontSize = 14.sp, color = Pastel.VioletInk)
+}
+
 /** Debug mode: off unless something needs looking into, since recording slows the app a little. */
 @Composable
 private fun DebugModeSetting(vm: AppViewModel) {
@@ -3767,6 +3778,7 @@ private fun LessonLineView(vm: AppViewModel, line: LessonLine, idle: Boolean, on
         }
         is LessonLine.Tutor -> TutorLine(line.text, line.play?.let { play -> { vm.hearLesson(listOf(play)) } }, idle)
         is LessonLine.Tip -> TipCard(line.text)
+        is LessonLine.Yours -> YoursCard(line.ask, line.how)
         is LessonLine.Phrase -> PhraseCard(vm, line, idle)
         // The learner's own words for a personal phrase have a menu to edit or delete them, as in Repeat word.
         is LessonLine.Said -> Bubble(

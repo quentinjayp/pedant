@@ -12,6 +12,9 @@ sealed interface LessonLine {
     /** The tutor's line; [play] is something it says that can be heard again (▶). */
     data class Tutor(val text: String, val play: String? = null) : LessonLine
 
+    /** A personal phrase's card: [ask], what to say about themselves, and [how], in which language. */
+    data class Yours(val ask: String, val how: String) : LessonLine
+
     /** A tip card: more about how something works. */
     data class Tip(val text: String) : LessonLine
 
@@ -60,6 +63,7 @@ data class LessonChat(val lines: List<LessonLine>, val lessonId: String?, val po
         private fun line(o: JSONObject): LessonLine = when (o.getString("type")) {
             "start" -> LessonLine.Start(o.getString("title"))
             "tip" -> LessonLine.Tip(o.getString("text"))
+            "yours" -> LessonLine.Yours(o.getString("ask"), o.getString("how"))
             "phrase" -> LessonLine.Phrase(
                 o.getJSONArray("forms").strings(),
                 o.getJSONArray("ipa").let { a -> (0 until a.length()).map { if (a.isNull(it)) null else a.getString(it) } },
@@ -77,6 +81,7 @@ data class LessonChat(val lines: List<LessonLine>, val lessonId: String?, val po
             is LessonLine.Start -> JSONObject().put("type", "start").put("title", line.title)
             is LessonLine.Tutor -> JSONObject().put("type", "tutor").put("text", line.text).put("play", line.play)
             is LessonLine.Tip -> JSONObject().put("type", "tip").put("text", line.text)
+            is LessonLine.Yours -> JSONObject().put("type", "yours").put("ask", line.ask).put("how", line.how)
             is LessonLine.Phrase -> JSONObject().put("type", "phrase").put("forms", JSONArray(line.forms))
                 .put("ipa", JSONArray(line.ipa.map { it ?: JSONObject.NULL })).put("register", line.register?.name)
             is LessonLine.Said -> JSONObject().put("type", "said").put("text", line.text)
