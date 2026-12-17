@@ -1,0 +1,58 @@
+{
+ "language": "hi",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "मैं train station ढूँढ रहा हूँ।",
+   "own": [
+    "train station"
+   ],
+   "raw": "train station | रेलवे स्टेशन",
+   "found": "train station",
+   "seconds": 3.1
+  },
+  {
+   "line": "मैं अपने बगीचे के लिए एक lawnmower खरीदना चाहता हूँ।",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | लॉन कटर",
+   "found": "lawnmower",
+   "seconds": 3.0
+  },
+  {
+   "line": "मेरे बेटे को cough और fever है।",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | खांसी\nfever | बुखार",
+   "found": "cough\nfever",
+   "seconds": 4.1
+  },
+  {
+   "line": "कल मैंने अपने दोस्त से एक किताब borrow की।",
+   "own": [
+    "borrow"
+   ],
+   "raw": "borrow | उधार ली",
+   "found": "borrow",
+   "seconds": 3.4
+  },
+  {
+   "line": "मैं अपने परिवार के साथ एक छोटे घर में रहता हूँ।",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.6
+  },
+  {
+   "line": "शाम को मैं अपने भाई के साथ Netflix देखता हूँ।",
+   "own": [],
+   "raw": "Netflix | नेटफ्लिक्स",
+   "found": "Netflix",
+   "seconds": 2.6
+  }
+ ]
+}

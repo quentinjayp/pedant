@@ -1,0 +1,58 @@
+{
+ "language": "hi",
+ "band": "Independent",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "मुझे लगता है कि शहर को प्रदूषण की वजह से केंद्र में गाड़ियों को ban करना चाहिए।",
+   "own": [
+    "ban"
+   ],
+   "raw": "ban | प्रतिबंध लगाना",
+   "found": "ban",
+   "seconds": 2.9
+  },
+  {
+   "line": "जब मैं बच्चा था, हम गर्मियाँ एक झील के पास एक cottage में बिताते थे।",
+   "own": [
+    "cottage"
+   ],
+   "raw": "cottage | कुटीर",
+   "found": "cottage",
+   "seconds": 2.9
+  },
+  {
+   "line": "मेरा काम बहुत demanding है, लेकिन मेरे coworkers मेरी बहुत मदद करते हैं।",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "demanding | चुनौतीपूर्ण\ncoworkers | सहकर्मी",
+   "found": "demanding\ncoworkers",
+   "seconds": 4.6
+  },
+  {
+   "line": "घर बदलने से पहले मैं अपना पुराना फ़र्नीचर get rid of करना चाहता हूँ।",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "get rid of | छुटकारा पाना",
+   "found": "get rid of",
+   "seconds": 2.9
+  },
+  {
+   "line": "मैं दो साल से यह भाषा सीख रहा हूँ और मुझे व्याकरण मुश्किल लगता है।",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.5
+  },
+  {
+   "line": "पिछले साल मैं Saskatoon गया था और मुझे नदी बहुत पसंद आई।",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.4
+  }
+ ]
+}

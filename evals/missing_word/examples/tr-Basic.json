@@ -1,0 +1,52 @@
+{
+ "language": "tr",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Train station'ı arıyorum.",
+   "own": [
+    "train station"
+   ],
+   "raw": "Train station | Tren istasyonu",
+   "seconds": 2.7
+  },
+  {
+   "line": "Bahçem için bir lawnmower almak istiyorum.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | çim biçme makinesi",
+   "seconds": 2.9
+  },
+  {
+   "line": "Oğlumun cough'u ve fever'ı var.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | öksürük\nfever | ateş",
+   "seconds": 3.0
+  },
+  {
+   "line": "Dün arkadaşımdan bir kitap borrow ettim.",
+   "own": [
+    "borrow"
+   ],
+   "raw": "borrow | ödünç almak",
+   "seconds": 2.9
+  },
+  {
+   "line": "Ailemle küçük bir evde yaşıyorum.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.2
+  },
+  {
+   "line": "Akşamları kardeşimle Netflix izliyorum.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.4
+  }
+ ]
+}

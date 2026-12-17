@@ -1,0 +1,58 @@
+{
+ "language": "it",
+ "band": "Independent",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Penso che la città dovrebbe ban le macchine in centro per l'inquinamento.",
+   "own": [
+    "ban"
+   ],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.6
+  },
+  {
+   "line": "Quando ero bambino, passavamo l'estate in un cottage vicino a un lago.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.5
+  },
+  {
+   "line": "Il mio lavoro è molto demanding, ma i miei coworkers mi aiutano tanto.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "demanding | impegnativo\ncoworkers | colleghi",
+   "found": "demanding\ncoworkers",
+   "seconds": 3.8
+  },
+  {
+   "line": "Prima di traslocare, voglio get rid of i miei vecchi mobili.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "get rid of | liberarmene",
+   "found": "get rid of",
+   "seconds": 2.9
+  },
+  {
+   "line": "Studio la lingua da due anni e trovo la grammatica difficile.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.5
+  },
+  {
+   "line": "L'anno scorso ho visitato Saskatoon e ho adorato il fiume.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.6
+  }
+ ]
+}

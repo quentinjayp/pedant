@@ -1,0 +1,52 @@
+{
+ "language": "nl",
+ "band": "Independent",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Ik vind dat de stad auto's in het centrum moet ban vanwege de vervuiling.",
+   "own": [
+    "ban"
+   ],
+   "raw": "auto's | auto's",
+   "seconds": 3.1
+  },
+  {
+   "line": "Toen ik een kind was, brachten we de zomer door in een cottage bij een meer.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "NONE",
+   "seconds": 2.3
+  },
+  {
+   "line": "Mijn werk is heel demanding, maar mijn coworkers helpen me veel.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "demanding | veeleisend",
+   "seconds": 2.9
+  },
+  {
+   "line": "Voordat ik verhuis, wil ik mijn oude meubels get rid of.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "get rid of | afstoten",
+   "seconds": 3.2
+  },
+  {
+   "line": "Ik leer de taal al twee jaar en ik vind de grammatica moeilijk.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.9
+  },
+  {
+   "line": "Vorig jaar bezocht ik Saskatoon en ik vond de rivier geweldig.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.5
+  }
+ ]
+}

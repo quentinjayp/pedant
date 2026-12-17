@@ -1,0 +1,58 @@
+{
+ "language": "tr",
+ "band": "Independent",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Bence belediye kirlilik yüzünden şehir merkezinde arabaları ban etmeli.",
+   "own": [
+    "ban"
+   ],
+   "raw": "ban | yasaklamalı",
+   "found": "ban",
+   "seconds": 2.8
+  },
+  {
+   "line": "Çocukken yazı bir gölün yakınındaki bir cottage'da geçirirdik.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "cottage | kulübe",
+   "found": "cottage",
+   "seconds": 3.0
+  },
+  {
+   "line": "İşim çok demanding ama coworker'larım bana çok yardım ediyor.",
+   "own": [
+    "demanding",
+    "coworker"
+   ],
+   "raw": "demanding | zorlayıcı",
+   "found": "demanding",
+   "seconds": 3.2
+  },
+  {
+   "line": "Taşınmadan önce eski mobilyalarımı get rid of etmek istiyorum.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "get rid of | atmak",
+   "found": "get rid of",
+   "seconds": 2.7
+  },
+  {
+   "line": "İki yıldır bu dili öğreniyorum ve dilbilgisini zor buluyorum.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.5
+  },
+  {
+   "line": "Geçen yıl Saskatoon'u ziyaret ettim ve nehre bayıldım.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.5
+  }
+ ]
+}

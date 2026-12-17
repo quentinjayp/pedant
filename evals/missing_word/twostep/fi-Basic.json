@@ -1,0 +1,58 @@
+{
+ "language": "fi",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Etsin train stationia.",
+   "own": [
+    "train station"
+   ],
+   "raw": "train stationia | rautatieasemaa",
+   "found": "train stationia",
+   "seconds": 4.0
+  },
+  {
+   "line": "Haluan ostaa lawnmowerin puutarhaani.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmowerin | nurmikoneen",
+   "found": "lawnmowerin",
+   "seconds": 3.4
+  },
+  {
+   "line": "Pojallani on cough ja fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | yskä\nfever | kuume",
+   "found": "cough\nfever",
+   "seconds": 3.8
+  },
+  {
+   "line": "Eilen minä borrowed kirjan ystävältäni.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "borrowed | lainasin",
+   "found": "borrowed",
+   "seconds": 3.0
+  },
+  {
+   "line": "Asun pienessä talossa perheeni kanssa.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.8
+  },
+  {
+   "line": "Illalla katson Netflixiä veljeni kanssa.",
+   "own": [],
+   "raw": "Netflixiä | Netflixiä",
+   "found": "Netflixiä",
+   "seconds": 3.3
+  }
+ ]
+}

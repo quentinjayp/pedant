@@ -1,0 +1,52 @@
+{
+ "language": "id",
+ "band": "Independent",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Menurut saya, kota harus ban mobil di pusat kota karena polusi.",
+   "own": [
+    "ban"
+   ],
+   "raw": "ban | ban",
+   "seconds": 2.4
+  },
+  {
+   "line": "Waktu saya kecil, kami menghabiskan liburan di sebuah cottage dekat danau.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "cottage | pondok",
+   "seconds": 2.5
+  },
+  {
+   "line": "Pekerjaan saya sangat demanding, tetapi coworkers saya banyak membantu.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "demanding | menuntut\ncoworkers | rekan kerja",
+   "seconds": 3.3
+  },
+  {
+   "line": "Sebelum pindah, saya mau get rid of perabot lama saya.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "get rid of | membuang",
+   "seconds": 2.9
+  },
+  {
+   "line": "Saya sudah belajar bahasa ini selama dua tahun dan menurut saya tata bahasanya sulit.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.3
+  },
+  {
+   "line": "Tahun lalu saya mengunjungi Saskatoon dan saya suka sekali sungainya.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.2
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "language": "da",
+ "band": "Independent",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Jeg synes, at byen skal ban biler i centrum på grund af forureningen.",
+   "own": [
+    "ban"
+   ],
+   "raw": "ban | forbyde",
+   "found": "ban",
+   "seconds": 2.8
+  },
+  {
+   "line": "Da jeg var barn, tilbragte vi sommeren i et cottage ved en sø.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "cottage | hytte",
+   "found": "cottage",
+   "seconds": 2.5
+  },
+  {
+   "line": "Mit job er meget demanding, men mine coworkers hjælper mig meget.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "coworkers | kolleger",
+   "found": "coworkers",
+   "seconds": 2.8
+  },
+  {
+   "line": "Før jeg flytter, vil jeg get rid of mine gamle møbler.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "get rid of | skille mig af med",
+   "found": "get rid of",
+   "seconds": 3.1
+  },
+  {
+   "line": "Jeg har lært sproget i to år, og jeg synes, grammatikken er svær.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.5
+  },
+  {
+   "line": "Sidste år besøgte jeg Saskatoon, og jeg elskede floden.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.5
+  }
+ ]
+}

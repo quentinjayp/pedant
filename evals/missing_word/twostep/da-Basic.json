@@ -1,0 +1,58 @@
+{
+ "language": "da",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Jeg leder efter train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "train station | togstation",
+   "found": "train station",
+   "seconds": 2.5
+  },
+  {
+   "line": "Jeg vil købe en lawnmower til min have.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | græsslåmaskine",
+   "found": "lawnmower",
+   "seconds": 3.4
+  },
+  {
+   "line": "Min søn har cough og fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | host\nfever | feber",
+   "found": "cough\nfever",
+   "seconds": 3.9
+  },
+  {
+   "line": "I går borrowed jeg en bog af min ven.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 2.2
+  },
+  {
+   "line": "Jeg bor i et lille hus med min familie.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.6
+  },
+  {
+   "line": "Om aftenen ser jeg Netflix med min bror.",
+   "own": [],
+   "raw": "Netflix | Netflix",
+   "found": "Netflix",
+   "seconds": 3.0
+  }
+ ]
+}

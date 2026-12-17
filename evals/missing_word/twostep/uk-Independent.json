@@ -1,0 +1,58 @@
+{
+ "language": "uk",
+ "band": "Independent",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Я думаю, що місто має ban машини в центрі через забруднення.",
+   "own": [
+    "ban"
+   ],
+   "raw": "ban | забороняти",
+   "found": "ban",
+   "seconds": 2.7
+  },
+  {
+   "line": "Коли я був дитиною, ми проводили літо в cottage біля озера.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "cottage | будиночок",
+   "found": "cottage",
+   "seconds": 2.8
+  },
+  {
+   "line": "Моя робота дуже demanding, але мої coworkers мені дуже допомагають.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "demanding | вимагаюча\ncoworkers | колеги",
+   "found": "demanding\ncoworkers",
+   "seconds": 4.4
+  },
+  {
+   "line": "Перед переїздом я хочу get rid of старі меблі.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "get rid of | позбутися",
+   "found": "get rid of",
+   "seconds": 2.7
+  },
+  {
+   "line": "Я вивчаю цю мову два роки, і граматика здається мені складною.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.7
+  },
+  {
+   "line": "Минулого року я був у Saskatoon, і мені дуже сподобалася річка.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.7
+  }
+ ]
+}

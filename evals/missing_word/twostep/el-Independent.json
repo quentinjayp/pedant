@@ -1,0 +1,58 @@
+{
+ "language": "el",
+ "band": "Independent",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Νομίζω ότι η πόλη πρέπει να ban τα αυτοκίνητα στο κέντρο λόγω της ρύπανσης.",
+   "own": [
+    "ban"
+   ],
+   "raw": "ban | απαγορεύσει",
+   "found": "ban",
+   "seconds": 2.9
+  },
+  {
+   "line": "Όταν ήμουν παιδί, περνούσαμε το καλοκαίρι σε ένα cottage κοντά σε μια λίμνη.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "cottage | ένα σπίτι-καταφύγιο",
+   "found": "cottage",
+   "seconds": 4.6
+  },
+  {
+   "line": "Η δουλειά μου είναι πολύ demanding, αλλά οι coworkers μου με βοηθούν πολύ.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "demanding | απαιτητική\ncoworkers | συνάδελφοι",
+   "found": "demanding\ncoworkers",
+   "seconds": 4.2
+  },
+  {
+   "line": "Πριν μετακομίσω, θέλω να get rid of τα παλιά μου έπιπλα.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "get rid of | избавиться από",
+   "found": "get rid of",
+   "seconds": 3.3
+  },
+  {
+   "line": "Μαθαίνω τη γλώσσα εδώ και δύο χρόνια και βρίσκω τη γραμματική δύσκολη.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.6
+  },
+  {
+   "line": "Πέρσι επισκέφτηκα το Saskatoon και μου άρεσε πολύ το ποτάμι.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.8
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "language": "cs",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Hledám train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "train station | nádraží",
+   "found": "train station",
+   "seconds": 3.4
+  },
+  {
+   "line": "Chci koupit lawnmower na zahradu.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | kosáček",
+   "found": "lawnmower",
+   "seconds": 3.3
+  },
+  {
+   "line": "Můj syn má cough a fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | kašl\nfever | horečka",
+   "found": "cough\nfever",
+   "seconds": 4.5
+  },
+  {
+   "line": "Včera jsem borrowed knihu od kamaráda.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "borrowed | půjčil jsem si",
+   "found": "borrowed",
+   "seconds": 2.7
+  },
+  {
+   "line": "Bydlím v malém domě s rodinou.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.5
+  },
+  {
+   "line": "Večer se dívám na Netflix s bratrem.",
+   "own": [],
+   "raw": "Netflix | na Netflixu",
+   "found": "Netflix",
+   "seconds": 2.9
+  }
+ ]
+}

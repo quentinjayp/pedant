@@ -1,0 +1,58 @@
+{
+ "language": "sr",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Tražim train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "train station | železnička stanica",
+   "found": "train station",
+   "seconds": 3.3
+  },
+  {
+   "line": "Hoću da kupim lawnmower za baštu.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | kosilicu",
+   "found": "lawnmower",
+   "seconds": 3.3
+  },
+  {
+   "line": "Moj sin ima cough i fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | kašlaj\nfever | grožvica",
+   "found": "cough\nfever",
+   "seconds": 4.6
+  },
+  {
+   "line": "Juče sam borrowed knjigu od druga.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "borrowed | pozajmio",
+   "found": "borrowed",
+   "seconds": 2.8
+  },
+  {
+   "line": "Živim u maloj kući sa porodicom.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.4
+  },
+  {
+   "line": "Uveče gledam Netflix sa bratom.",
+   "own": [],
+   "raw": "Netflix | Netflix",
+   "found": "Netflix",
+   "seconds": 2.6
+  }
+ ]
+}

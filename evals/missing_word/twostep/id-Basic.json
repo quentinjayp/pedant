@@ -1,0 +1,58 @@
+{
+ "language": "id",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Saya mencari train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "train station | stasiun kereta",
+   "found": "train station",
+   "seconds": 1.9
+  },
+  {
+   "line": "Saya mau membeli lawnmower untuk kebun saya.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | mesin pemotong rumput",
+   "found": "lawnmower",
+   "seconds": 3.0
+  },
+  {
+   "line": "Anak laki-laki saya sedang cough dan fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | batuk\nfever | demam",
+   "found": "cough\nfever",
+   "seconds": 4.4
+  },
+  {
+   "line": "Kemarin saya borrowed buku dari teman saya.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "borrowed | meminjam",
+   "found": "borrowed",
+   "seconds": 3.1
+  },
+  {
+   "line": "Saya tinggal di rumah kecil bersama keluarga saya.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.8
+  },
+  {
+   "line": "Malam hari saya menonton Netflix dengan saudara laki-laki saya.",
+   "own": [],
+   "raw": "Netflix | Netflix",
+   "found": "Netflix",
+   "seconds": 2.8
+  }
+ ]
+}

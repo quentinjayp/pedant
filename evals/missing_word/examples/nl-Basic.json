@@ -1,0 +1,52 @@
+{
+ "language": "nl",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Ik zoek het train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "train station | treinstation",
+   "seconds": 2.9
+  },
+  {
+   "line": "Ik wil een lawnmower kopen voor mijn tuin.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | maai | ma",
+   "seconds": 330.3
+  },
+  {
+   "line": "Mijn zoon heeft cough en fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | hoest\nfever | koorts",
+   "seconds": 3.9
+  },
+  {
+   "line": "Gisteren heb ik een boek van mijn vriend borrowed.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "borrowed | geleend",
+   "seconds": 3.2
+  },
+  {
+   "line": "Ik woon in een klein huis met mijn gezin.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.5
+  },
+  {
+   "line": "'s Avonds kijk ik Netflix met mijn broer.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.5
+  }
+ ]
+}

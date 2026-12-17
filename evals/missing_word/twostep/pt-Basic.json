@@ -1,0 +1,58 @@
+{
+ "language": "pt",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Estou procurando a train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "train station | estação de trem",
+   "found": "train station",
+   "seconds": 3.0
+  },
+  {
+   "line": "Quero comprar um lawnmower para o meu jardim.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | cortador de grama",
+   "found": "lawnmower",
+   "seconds": 3.0
+  },
+  {
+   "line": "Meu filho está com cough e fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | tosse\nfever | febre",
+   "found": "cough\nfever",
+   "seconds": 4.0
+  },
+  {
+   "line": "Ontem eu borrowed um livro do meu amigo.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "borrowed | peguei emprestado",
+   "found": "borrowed",
+   "seconds": 3.2
+  },
+  {
+   "line": "Moro numa casa pequena com a minha família.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.6
+  },
+  {
+   "line": "À noite eu assisto Netflix com o meu irmão.",
+   "own": [],
+   "raw": "Netflix | Netflix",
+   "found": "Netflix",
+   "seconds": 2.6
+  }
+ ]
+}

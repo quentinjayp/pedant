@@ -1,0 +1,52 @@
+{
+ "language": "en",
+ "band": "Basic",
+ "own_language": "French",
+ "rows": [
+  {
+   "line": "I'm looking for the gare.",
+   "own": [
+    "gare"
+   ],
+   "raw": "gare | station",
+   "seconds": 3.2
+  },
+  {
+   "line": "I want to buy a tondeuse for my garden.",
+   "own": [
+    "tondeuse"
+   ],
+   "raw": "tondeuse | lawnmower",
+   "seconds": 3.0
+  },
+  {
+   "line": "My son has a toux and a fièvre.",
+   "own": [
+    "toux",
+    "fièvre"
+   ],
+   "raw": "toux | cough\nfièvre | fever",
+   "seconds": 3.1
+  },
+  {
+   "line": "Yesterday I emprunté a book from my friend.",
+   "own": [
+    "emprunté"
+   ],
+   "raw": "emprunté | borrowed",
+   "seconds": 3.1
+  },
+  {
+   "line": "I live in a small house with my family.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.6
+  },
+  {
+   "line": "In the evening I watch Netflix with my brother.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.4
+  }
+ ]
+}

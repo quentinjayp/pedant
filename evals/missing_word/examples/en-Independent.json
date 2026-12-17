@@ -1,0 +1,52 @@
+{
+ "language": "en",
+ "band": "Independent",
+ "own_language": "French",
+ "rows": [
+  {
+   "line": "I think the city should interdire cars in the centre because of the pollution.",
+   "own": [
+    "interdire"
+   ],
+   "raw": "interdire | ban",
+   "seconds": 2.5
+  },
+  {
+   "line": "When I was a child, we spent the summer in a maison de campagne near a lake.",
+   "own": [
+    "maison de campagne"
+   ],
+   "raw": "maison de campagne | country house",
+   "seconds": 2.9
+  },
+  {
+   "line": "My job is very exigeant, but my collègues help me a lot.",
+   "own": [
+    "exigeant",
+    "collègues"
+   ],
+   "raw": "exigeant | demanding\ncollègues | colleagues",
+   "seconds": 3.3
+  },
+  {
+   "line": "Before I move, I want to me débarrasser de my old furniture.",
+   "own": [
+    "me débarrasser de"
+   ],
+   "raw": "débarrasser de | get rid of",
+   "seconds": 3.1
+  },
+  {
+   "line": "I've been learning the language for two years, and I find the grammar difficult.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.2
+  },
+  {
+   "line": "Last year I visited Saskatoon, and I loved the river.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.3
+  }
+ ]
+}

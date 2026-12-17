@@ -1,0 +1,58 @@
+{
+ "language": "nl",
+ "band": "Basic",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Ik zoek het train station.",
+   "own": [
+    "train station"
+   ],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.4
+  },
+  {
+   "line": "Ik wil een lawnmower kopen voor mijn tuin.",
+   "own": [
+    "lawnmower"
+   ],
+   "raw": "lawnmower | gazonmaaier",
+   "found": "lawnmower",
+   "seconds": 2.6
+  },
+  {
+   "line": "Mijn zoon heeft cough en fever.",
+   "own": [
+    "cough",
+    "fever"
+   ],
+   "raw": "cough | hoest\nfever | koorts",
+   "found": "cough\nfever",
+   "seconds": 3.7
+  },
+  {
+   "line": "Gisteren heb ik een boek van mijn vriend borrowed.",
+   "own": [
+    "borrowed"
+   ],
+   "raw": "borrowed | geleend",
+   "found": "borrowed",
+   "seconds": 2.8
+  },
+  {
+   "line": "Ik woon in een klein huis met mijn gezin.",
+   "own": [],
+   "raw": "NONE",
+   "found": "NONE",
+   "seconds": 1.6
+  },
+  {
+   "line": "'s Avonds kijk ik Netflix met mijn broer.",
+   "own": [],
+   "raw": "Netflix | Netflix",
+   "found": "Netflix",
+   "seconds": 2.3
+  }
+ ]
+}

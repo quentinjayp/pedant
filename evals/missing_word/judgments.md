@@ -150,3 +150,85 @@ all 20, but both of them in only 5.
   where most wrong hints are. Greek is the weakest language again.
 - **Names:** Netflix still drew 5 hints at Basic, against the instructions.
 - **Not tested:** other wording, and Gemma being shown the tutor's last message for context.
+
+# Other prompts for the hint
+
+The same 246 lines, as one-off greedy requests, with two other prompts:
+
+- **Worked examples** (`tools/missing_word.py examples`): HINT, then four worked examples: two
+  own-language words in one sentence, a sentence with only names (answer NONE), a brand (NONE), and
+  one word. The examples are in Spanish (Italian when Spanish is learned, and French-own Spanish when
+  English is learned).
+- **Two steps** (`tools/missing_word.py twostep`): one request lists the own-language words in the
+  sentence, or NONE; then one request for each word gives the word in the language learned.
+
+## Results
+
+| | First prompt | Worked examples | Two steps |
+|---|---|---|---|
+| A hint when the line had own-language words | 151 of 164 | 152 of 164 | 153 of 164 |
+| The hint right | 132 of 151 | 128 of 152 | 136 of 153 |
+| Cottage named (of 20) | 11 | 9 | 14 |
+| Only one word named of "demanding … coworkers" (of 20) | 15 | 8 | 8 |
+| A hint on a control line | 5 of 82 | 3 of 82 | 17 of 82 |
+| Format kept | 244 of 246 | 245 of 246 | 246 of 246 |
+| Median time a line | 2.1 s | 2.7 s | 2.8 s |
+
+The rows of the table are by line, as above: a line's hint is right when every pair in it is right.
+
+## Worked examples
+
+**Basic: right in 70 of 84.** Wrong (14):
+- **Lawnmower, in 8 languages:** Czech "kosy" (scythes), Greek garbled, Finnish "leikkuri" (a cutter),
+  Hindi "लॉन कटर", Dutch "maai" repeated until the length limit (330 s), Polish "trawnikowy", Serbian
+  "trava-kosača" (made up), Ukrainian "газонокосилка" (Russian).
+- **Borrowed, in 4:** Greek "έδρασε" (acted), Spanish "presté" (I lent), Portuguese "peguei" (I took,
+  without emprestado), Swahili "mkopo" (a loan).
+- **Cough:** Norwegian "host" (the verb's imperative; the noun is hoste) and Serbian "kašlja", with
+  "grožnja" (a threat) for fever.
+- Swahili wrote "kituo cha tren" for kituo cha treni (counted right).
+- Dutch train station, missed by the first prompt, was right ("treinstation").
+
+**Independent: hints in 68 of 80, right in 58.**
+- **Missed:** cottage in 11, ban in Turkish; Dutch and Serbian gave "auto's" and "automobile" back
+  instead of ban.
+- **Wrong (10):** Greek "избавиться από" (Russian); Hindi "मांग वाला"; Indonesian "ban | ban"; Dutch
+  "auto's | auto's" and "afstoten" (to divest); Serbian "automobile | automobile", "kuća" (a house)
+  and "rebasiti" (made up); Swahili "kufunga" (to close) and "nyumba ya kukodisha" (a rental house).
+- **Both of "demanding … coworkers":** in 12 languages, against 5 with the first prompt.
+
+**Controls:** 3 hints, all Netflix (Danish, Finnish, Hindi).
+
+## Two steps
+
+**Basic: hints in 82 of 84, right in 72.**
+- **Missed:** Danish borrowed and Dutch train station, as with the first prompt.
+- **Wrong (10):** lawnmower in Czech "kosáček", Greek garbled (with Vietnamese, "γ máy cắt cỏ"),
+  Finnish "nurmikoneen", Hindi "लॉन कटर", Polish "kosę" (a scythe), Ukrainian "газонокосилку"
+  (Russian); Greek "έδωκα" (I gave) for borrowed; Danish and Norwegian "host" for cough; Serbian
+  "kašlaj / grožvica" (misspelt, and made up).
+- **Fixed:** Dutch "gazonmaaier", Serbian "kosilicu", Spanish "pedí prestado", Portuguese "peguei
+  emprestado", Swahili "kukopa".
+- **Articles and case:** the word often came with what the sentence needed around it: "la gare", "den
+  Bahnhof", "de la fièvre", "un tosaerba", Polish "dworca", Turkish "öksürüğü".
+
+**Independent: hints in 71 of 80, right in 64.**
+- **Missed:** cottage in 6 (Finnish, French, Indonesian, Italian, Norwegian, Swedish), ban in Italian
+  and Serbian, and Dutch "demanding … coworkers".
+- **Wrong (7):** Greek "ένα σπίτι-καταφύγιο" (made up) and "избавиться από" (Russian); Indonesian
+  "ban | ban"; Dutch "auto's | auto's" and "afstoten"; Serbian "kuća" and "rebasiti".
+- **Fixed:** Hindi "चुनौतीपूर्ण / सहकर्मी", Swahili "kukataza" and "nyumba ndogo", Spanish "cabaña",
+  Portuguese "chalé", German "Ferienhaus", Danish "hytte".
+
+**Controls:** 17 hints, all Netflix, at Basic, in every language but Swedish, Swahili and English.
+Some translated it: Italian "la serie", Turkish "dizi", Russian "стриминг", Ukrainian "серіали".
+
+## What it shows
+
+- **Two steps gives the most right hints** (136 of 153), finds cottage most often, and fixes several
+  wrong words, but its first step flags Netflix in 17 of 21 languages.
+- **Worked examples** keep names out best (3 of 82) and name both of two words more often, but get no
+  more words right than the first prompt, and one answer looped.
+- **In all three:** lawnmower is wrong in 6 to 8 languages; Greek, Serbian and Dutch give the most
+  wrong words; Indonesian "ban" and Dutch "auto's" come back unchanged.
+- **Not tested:** two steps with worked examples in its first step.

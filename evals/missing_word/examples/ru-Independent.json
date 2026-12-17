@@ -1,0 +1,52 @@
+{
+ "language": "ru",
+ "band": "Independent",
+ "own_language": "English",
+ "rows": [
+  {
+   "line": "Я думаю, что город должен ban машины в центре из-за загрязнения.",
+   "own": [
+    "ban"
+   ],
+   "raw": "ban | запрещать",
+   "seconds": 2.9
+  },
+  {
+   "line": "Когда я был ребёнком, мы проводили лето в cottage у озера.",
+   "own": [
+    "cottage"
+   ],
+   "raw": "cottage | домик",
+   "seconds": 3.4
+  },
+  {
+   "line": "Моя работа очень demanding, но мои coworkers мне очень помогают.",
+   "own": [
+    "demanding",
+    "coworkers"
+   ],
+   "raw": "demanding | напряжённая\ncoworkers | коллеги",
+   "seconds": 3.9
+  },
+  {
+   "line": "Перед переездом я хочу get rid of старую мебель.",
+   "own": [
+    "get rid of"
+   ],
+   "raw": "get rid of | избавиться от",
+   "seconds": 3.8
+  },
+  {
+   "line": "Я учу этот язык два года, и грамматика мне кажется трудной.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.6
+  },
+  {
+   "line": "В прошлом году я был в Saskatoon, и мне очень понравилась река.",
+   "own": [],
+   "raw": "NONE",
+   "seconds": 2.3
+  }
+ ]
+}
