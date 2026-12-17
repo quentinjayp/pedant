@@ -247,6 +247,9 @@ separate from the language level (see Levels and scenarios), and every mode work
       labelled: docs/research/scorer-data.md.
     - **Unscripted speech:** with no target text (ICNALE, NICT JLE, Free talk), the expected sounds
       come from the transcript.
+    - **In Free talk:** what the learner says is recorded and kept for grading, and deleted once
+      it's been graded. The pronunciation scorer (GOPT) may run on each recording in a background
+      job; the band is then judged either in a background job or in a grading run the learner starts.
     - **The baseline it has to beat:** logistic regression on the timing features alone. A timing
       composite gave ρ 0.764 for fluency on ICNALE's Global Rating Archive.
     - **Tested on** the Speak & Improve Corpus 2025, never trained on: different speakers, tasks and
@@ -405,10 +408,6 @@ built (see DECISIONS.md and [docs/plans/levels-and-scenarios.md](docs/plans/leve
   Gemma E4B's language reached C1 (idiom, register, structured turns), but it agreed with every
   point the learner made instead of challenging them, and it had little of C2's humour, irony and
   allusion. See "Investigate models other than the phone's" under Models.
-- **Investigate judging the band in the background during Free talk.** The learner's band judged from
-  their Free talk conversations by the band scorer (above) in a background job, from recordings Free talk keeps for it, deleted
-  once they've been graded. Once it grades, words from the learner's own language could be marked
-  wrong at chosen bands.
 - **Investigate measuring how common the words are, at each band.** For the band evals and the
   translation evals: the share of a reply's or translation's words that are common in the language.
   It needs a frequency list for each of the 25 languages.
