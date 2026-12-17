@@ -1,0 +1,1442 @@
+[
+ {
+  "language": "cs",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Co chceš?",
+  "say": "Co chceš?",
+  "seconds": 99.4
+ },
+ {
+  "language": "cs",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Co bys chtěl/chtěla?",
+  "say": "Co bys chtěl/chtěla?",
+  "seconds": 11.0
+ },
+ {
+  "language": "cs",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Co chcete?",
+  "say": "Co chcete?",
+  "seconds": 6.9
+ },
+ {
+  "language": "cs",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Co byste chtěl/a?",
+  "say": "Co byste chtěl/a?",
+  "seconds": 3.4
+ },
+ {
+  "language": "da",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Hvad vil du have?",
+  "say": "Hvad vil du have?",
+  "seconds": 3.6
+ },
+ {
+  "language": "da",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Hvad vil du have?",
+  "say": "Hvad vil du have?",
+  "seconds": 3.1
+ },
+ {
+  "language": "da",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Hvad vil du have?",
+  "say": "Hvad vil du have?",
+  "seconds": 3.4
+ },
+ {
+  "language": "da",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Hvad vil du gerne have?",
+  "say": "Hvad vil du gerne have?",
+  "seconds": 3.3
+ },
+ {
+  "language": "de",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Was willst du?",
+  "say": "Was willst du?",
+  "seconds": 3.3
+ },
+ {
+  "language": "de",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Was möchtest du?",
+  "say": "Was möchtest du?",
+  "seconds": 3.0
+ },
+ {
+  "language": "de",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Was möchten Sie?",
+  "say": "Was möchten Sie?",
+  "seconds": 3.0
+ },
+ {
+  "language": "de",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Was möchten Sie?",
+  "say": "Was möchten Sie?",
+  "seconds": 2.9
+ },
+ {
+  "language": "de",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Was willst du?",
+  "say": "Was willst du?",
+  "seconds": 3.0
+ },
+ {
+  "language": "de",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Was möchtest du?",
+  "say": "Was möchtest du?",
+  "seconds": 3.1
+ },
+ {
+  "language": "de",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Was möchten Sie?",
+  "say": "Was möchten Sie?",
+  "seconds": 3.0
+ },
+ {
+  "language": "de",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Was möchten Sie haben?",
+  "say": "Was möchten Sie haben?",
+  "seconds": 3.1
+ },
+ {
+  "language": "el",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Τι θέλεις;",
+  "say": "Τι θέλεις;",
+  "seconds": 3.5
+ },
+ {
+  "language": "el",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Τι θέλεις;",
+  "say": "Τι θέλεις;",
+  "seconds": 3.1
+ },
+ {
+  "language": "el",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Τι θέλετε;",
+  "say": "Τι θέλετε;",
+  "seconds": 3.1
+ },
+ {
+  "language": "el",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Τι θέλετε;",
+  "say": "Τι θέλετε;",
+  "seconds": 3.0
+ },
+ {
+  "language": "el",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Τι θέλεις;",
+  "say": "Τι θέλεις;",
+  "seconds": 3.1
+ },
+ {
+  "language": "el",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Τι θα ήθελες;",
+  "say": "Τι θα ήθελες;",
+  "seconds": 3.6
+ },
+ {
+  "language": "el",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Τι θέλετε;",
+  "say": "Τι θέλετε;",
+  "seconds": 3.0
+ },
+ {
+  "language": "el",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Τι θα θέλατε;",
+  "say": "Τι θα θέλατε;",
+  "seconds": 3.0
+ },
+ {
+  "language": "en",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "Qu'est-ce que tu veux ?",
+  "raw": "SAY: What do you want?",
+  "say": "What do you want?",
+  "seconds": 4.2
+ },
+ {
+  "language": "en",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "Qu'est-ce que tu voudrais ?",
+  "raw": "SAY: What do you want?",
+  "say": "What do you want?",
+  "seconds": 3.2
+ },
+ {
+  "language": "en",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "Qu'est-ce que tu veux ?",
+  "raw": "SAY: What do you want?",
+  "say": "What do you want?",
+  "seconds": 2.8
+ },
+ {
+  "language": "en",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "Qu'est-ce que tu voudrais ?",
+  "raw": "SAY: What would you like?",
+  "say": "What would you like?",
+  "seconds": 2.8
+ },
+ {
+  "language": "es",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: ¿Qué quieres?",
+  "say": "¿Qué quieres?",
+  "seconds": 2.8
+ },
+ {
+  "language": "es",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: ¿Qué quieres?",
+  "say": "¿Qué quieres?",
+  "seconds": 2.9
+ },
+ {
+  "language": "es",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: ¿Qué quiere usted?",
+  "say": "¿Qué quiere usted?",
+  "seconds": 2.7
+ },
+ {
+  "language": "es",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: ¿Qué quiere?",
+  "say": "¿Qué quiere?",
+  "seconds": 2.8
+ },
+ {
+  "language": "es",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: ¿Qué quieres?",
+  "say": "¿Qué quieres?",
+  "seconds": 2.7
+ },
+ {
+  "language": "es",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: ¿Qué quieres?",
+  "say": "¿Qué quieres?",
+  "seconds": 2.9
+ },
+ {
+  "language": "es",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: ¿Qué quiere?",
+  "say": "¿Qué quiere?",
+  "seconds": 3.2
+ },
+ {
+  "language": "es",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: ¿Qué le gustaría?",
+  "say": "¿Qué le gustaría?",
+  "seconds": 3.3
+ },
+ {
+  "language": "fi",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Mitä haluat?",
+  "say": "Mitä haluat?",
+  "seconds": 3.0
+ },
+ {
+  "language": "fi",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Mitä haluat?",
+  "say": "Mitä haluat?",
+  "seconds": 2.9
+ },
+ {
+  "language": "fi",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Mitä haluat?",
+  "say": "Mitä haluat?",
+  "seconds": 2.8
+ },
+ {
+  "language": "fi",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Mitä haluatte?",
+  "say": "Mitä haluatte?",
+  "seconds": 2.9
+ },
+ {
+  "language": "fi",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Mitä haluat?",
+  "say": "Mitä haluat?",
+  "seconds": 2.7
+ },
+ {
+  "language": "fi",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Mitä haluaisit?",
+  "say": "Mitä haluaisit?",
+  "seconds": 2.9
+ },
+ {
+  "language": "fi",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Mitä haluatte?",
+  "say": "Mitä haluatte?",
+  "seconds": 2.8
+ },
+ {
+  "language": "fi",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Mitä haluaisitte?",
+  "say": "Mitä haluaisitte?",
+  "seconds": 2.8
+ },
+ {
+  "language": "fr",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Qu'est-ce que tu veux ?",
+  "say": "Qu'est-ce que tu veux ?",
+  "seconds": 3.3
+ },
+ {
+  "language": "fr",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Qu'est-ce que tu veux ?",
+  "say": "Qu'est-ce que tu veux ?",
+  "seconds": 3.1
+ },
+ {
+  "language": "fr",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Qu'est-ce que vous voulez ?",
+  "say": "Qu'est-ce que vous voulez ?",
+  "seconds": 2.9
+ },
+ {
+  "language": "fr",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Qu'est-ce que vous voulez ?",
+  "say": "Qu'est-ce que vous voulez ?",
+  "seconds": 3.0
+ },
+ {
+  "language": "fr",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Qu'est-ce que tu veux ?",
+  "say": "Qu'est-ce que tu veux ?",
+  "seconds": 3.1
+ },
+ {
+  "language": "fr",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Qu'est-ce que tu veux ?",
+  "say": "Qu'est-ce que tu veux ?",
+  "seconds": 3.2
+ },
+ {
+  "language": "fr",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Qu'est-ce que vous voulez ?",
+  "say": "Qu'est-ce que vous voulez ?",
+  "seconds": 3.2
+ },
+ {
+  "language": "fr",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Qu'est-ce que vous aimeriez ?",
+  "say": "Qu'est-ce que vous aimeriez ?",
+  "seconds": 3.2
+ },
+ {
+  "language": "hi",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: आपको क्या चाहिए?",
+  "say": "आपको क्या चाहिए?",
+  "seconds": 2.6
+ },
+ {
+  "language": "hi",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: आपको क्या चाहिए?",
+  "say": "आपको क्या चाहिए?",
+  "seconds": 2.5
+ },
+ {
+  "language": "hi",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: आपको क्या चाहिए?",
+  "say": "आपको क्या चाहिए?",
+  "seconds": 2.5
+ },
+ {
+  "language": "hi",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: आप क्या चाहते हैं?",
+  "say": "आप क्या चाहते हैं?",
+  "seconds": 2.6
+ },
+ {
+  "language": "hi",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: तुम्हें क्या चाहिए?",
+  "say": "तुम्हें क्या चाहिए?",
+  "seconds": 2.8
+ },
+ {
+  "language": "hi",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: आपको क्या चाहिए?",
+  "say": "आपको क्या चाहिए?",
+  "seconds": 2.7
+ },
+ {
+  "language": "hi",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: आपको क्या चाहिए?",
+  "say": "आपको क्या चाहिए?",
+  "seconds": 2.5
+ },
+ {
+  "language": "hi",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: आप क्या लेना चाहेंगे?",
+  "say": "आप क्या लेना चाहेंगे?",
+  "seconds": 3.0
+ },
+ {
+  "language": "id",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Kamu mau apa?",
+  "say": "Kamu mau apa?",
+  "seconds": 3.7
+ },
+ {
+  "language": "id",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Kamu mau apa?",
+  "say": "Kamu mau apa?",
+  "seconds": 2.4
+ },
+ {
+  "language": "id",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Apa yang Anda mau?",
+  "say": "Apa yang Anda mau?",
+  "seconds": 2.5
+ },
+ {
+  "language": "id",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Anda mau apa?",
+  "say": "Anda mau apa?",
+  "seconds": 2.5
+ },
+ {
+  "language": "id",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Kamu mau apa?",
+  "say": "Kamu mau apa?",
+  "seconds": 2.4
+ },
+ {
+  "language": "id",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Kamu mau apa?",
+  "say": "Kamu mau apa?",
+  "seconds": 2.7
+ },
+ {
+  "language": "id",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Apa yang Anda inginkan?",
+  "say": "Apa yang Anda inginkan?",
+  "seconds": 2.6
+ },
+ {
+  "language": "id",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Anda ingin apa?",
+  "say": "Anda ingin apa?",
+  "seconds": 2.5
+ },
+ {
+  "language": "it",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Cosa vuoi?",
+  "say": "Cosa vuoi?",
+  "seconds": 5.0
+ },
+ {
+  "language": "it",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Cosa vuoi?",
+  "say": "Cosa vuoi?",
+  "seconds": 3.0
+ },
+ {
+  "language": "it",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Cosa vuole?",
+  "say": "Cosa vuole?",
+  "seconds": 2.6
+ },
+ {
+  "language": "it",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Cosa vuole?",
+  "say": "Cosa vuole?",
+  "seconds": 2.7
+ },
+ {
+  "language": "it",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Cosa vuoi?",
+  "say": "Cosa vuoi?",
+  "seconds": 2.6
+ },
+ {
+  "language": "it",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Cosa vuoi?",
+  "say": "Cosa vuoi?",
+  "seconds": 2.6
+ },
+ {
+  "language": "it",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Cosa desidera?",
+  "say": "Cosa desidera?",
+  "seconds": 2.7
+ },
+ {
+  "language": "it",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Cosa desidera?",
+  "say": "Cosa desidera?",
+  "seconds": 2.6
+ },
+ {
+  "language": "nl",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Wat wil je?",
+  "say": "Wat wil je?",
+  "seconds": 2.7
+ },
+ {
+  "language": "nl",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Wat wil je?",
+  "say": "Wat wil je?",
+  "seconds": 2.9
+ },
+ {
+  "language": "nl",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Wat wilt u?",
+  "say": "Wat wilt u?",
+  "seconds": 2.7
+ },
+ {
+  "language": "nl",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Wat wilt u?",
+  "say": "Wat wilt u?",
+  "seconds": 2.7
+ },
+ {
+  "language": "nl",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Wat wil je?",
+  "say": "Wat wil je?",
+  "seconds": 2.7
+ },
+ {
+  "language": "nl",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Wat wil je?",
+  "say": "Wat wil je?",
+  "seconds": 3.1
+ },
+ {
+  "language": "nl",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Wat wilt u?",
+  "say": "Wat wilt u?",
+  "seconds": 2.8
+ },
+ {
+  "language": "nl",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Wat wilt u graag?",
+  "say": "Wat wilt u graag?",
+  "seconds": 2.8
+ },
+ {
+  "language": "no",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Hva vil du ha?",
+  "say": "Hva vil du ha?",
+  "seconds": 2.9
+ },
+ {
+  "language": "no",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Hva vil du ha?",
+  "say": "Hva vil du ha?",
+  "seconds": 3.1
+ },
+ {
+  "language": "no",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Hva vil du ha?",
+  "say": "Hva vil du ha?",
+  "seconds": 3.3
+ },
+ {
+  "language": "no",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Hva vil du ha?",
+  "say": "Hva vil du ha?",
+  "seconds": 3.1
+ },
+ {
+  "language": "pl",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Co ty chcesz?",
+  "say": "Co ty chcesz?",
+  "seconds": 3.1
+ },
+ {
+  "language": "pl",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Co chcesz?",
+  "say": "Co chcesz?",
+  "seconds": 2.8
+ },
+ {
+  "language": "pl",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Co Pan/Pani chce?",
+  "say": "Co Pan/Pani chce?",
+  "seconds": 3.1
+ },
+ {
+  "language": "pl",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Co Pan/Pani chce?",
+  "say": "Co Pan/Pani chce?",
+  "seconds": 3.1
+ },
+ {
+  "language": "pl",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Co ty chcesz?",
+  "say": "Co ty chcesz?",
+  "seconds": 2.8
+ },
+ {
+  "language": "pl",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Co byś chciał/chciała?",
+  "say": "Co byś chciał/chciała?",
+  "seconds": 3.8
+ },
+ {
+  "language": "pl",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Czego Pan/Pani chce?",
+  "say": "Czego Pan/Pani chce?",
+  "seconds": 3.6
+ },
+ {
+  "language": "pl",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Co byś chciał/a?",
+  "say": "Co byś chciał/a?",
+  "seconds": 3.1
+ },
+ {
+  "language": "pt",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: O que você quer?",
+  "say": "O que você quer?",
+  "seconds": 2.9
+ },
+ {
+  "language": "pt",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: O que você quer?",
+  "say": "O que você quer?",
+  "seconds": 2.9
+ },
+ {
+  "language": "pt",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: O que você quer?",
+  "say": "O que você quer?",
+  "seconds": 3.2
+ },
+ {
+  "language": "pt",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: O que você quer?",
+  "say": "O que você quer?",
+  "seconds": 2.9
+ },
+ {
+  "language": "pt",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: O que você quer?",
+  "say": "O que você quer?",
+  "seconds": 2.8
+ },
+ {
+  "language": "pt",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: O que você gostaria?",
+  "say": "O que você gostaria?",
+  "seconds": 3.4
+ },
+ {
+  "language": "pt",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: O que você gostaria?",
+  "say": "O que você gostaria?",
+  "seconds": 2.9
+ },
+ {
+  "language": "pt",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: O que você gostaria?",
+  "say": "O que você gostaria?",
+  "seconds": 2.9
+ },
+ {
+  "language": "ru",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Что ты хочешь?",
+  "say": "Что ты хочешь?",
+  "seconds": 3.2
+ },
+ {
+  "language": "ru",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Что ты хочешь?",
+  "say": "Что ты хочешь?",
+  "seconds": 2.9
+ },
+ {
+  "language": "ru",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Что вы хотите?",
+  "say": "Что вы хотите?",
+  "seconds": 2.7
+ },
+ {
+  "language": "ru",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Что вы хотите?",
+  "say": "Что вы хотите?",
+  "seconds": 2.8
+ },
+ {
+  "language": "ru",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Чего ты хочешь?",
+  "say": "Чего ты хочешь?",
+  "seconds": 2.9
+ },
+ {
+  "language": "ru",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Что бы ты хотел?",
+  "say": "Что бы ты хотел?",
+  "seconds": 3.0
+ },
+ {
+  "language": "ru",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Что вы хотите?",
+  "say": "Что вы хотите?",
+  "seconds": 2.9
+ },
+ {
+  "language": "ru",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Что бы вы хотели?",
+  "say": "Что бы вы хотели?",
+  "seconds": 3.0
+ },
+ {
+  "language": "sr",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Šta ti treba?",
+  "say": "Šta ti treba?",
+  "seconds": 3.0
+ },
+ {
+  "language": "sr",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Šta ti želiš?",
+  "say": "Šta ti želiš?",
+  "seconds": 3.3
+ },
+ {
+  "language": "sr",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Šta vi želite?",
+  "say": "Šta vi želite?",
+  "seconds": 3.8
+ },
+ {
+  "language": "sr",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Šta biste želeli?",
+  "say": "Šta biste želeli?",
+  "seconds": 3.0
+ },
+ {
+  "language": "sr",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Šta ti treba?",
+  "say": "Šta ti treba?",
+  "seconds": 2.8
+ },
+ {
+  "language": "sr",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Šta bi voleo/la?",
+  "say": "Šta bi voleo/la?",
+  "seconds": 2.9
+ },
+ {
+  "language": "sr",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Šta želite?",
+  "say": "Šta želite?",
+  "seconds": 2.8
+ },
+ {
+  "language": "sr",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Šta biste želeli?",
+  "say": "Šta biste želeli?",
+  "seconds": 2.9
+ },
+ {
+  "language": "sv",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Vad vill du ha?",
+  "say": "Vad vill du ha?",
+  "seconds": 3.1
+ },
+ {
+  "language": "sv",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Vad vill du ha?",
+  "say": "Vad vill du ha?",
+  "seconds": 2.7
+ },
+ {
+  "language": "sv",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Vad vill du ha?",
+  "say": "Vad vill du ha?",
+  "seconds": 2.7
+ },
+ {
+  "language": "sv",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Vad vill du ha?",
+  "say": "Vad vill du ha?",
+  "seconds": 2.9
+ },
+ {
+  "language": "sw",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Unataka nini?",
+  "say": "Unataka nini?",
+  "seconds": 3.6
+ },
+ {
+  "language": "sw",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Ungependa nini?",
+  "say": "Ungependa nini?",
+  "seconds": 3.1
+ },
+ {
+  "language": "sw",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Unataka nini?",
+  "say": "Unataka nini?",
+  "seconds": 2.9
+ },
+ {
+  "language": "sw",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Ungependa nini?",
+  "say": "Ungependa nini?",
+  "seconds": 2.9
+ },
+ {
+  "language": "tr",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Ne istiyorsun?",
+  "say": "Ne istiyorsun?",
+  "seconds": 3.1
+ },
+ {
+  "language": "tr",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Ne istersin?",
+  "say": "Ne istersin?",
+  "seconds": 2.8
+ },
+ {
+  "language": "tr",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Ne istiyorsunuz?",
+  "say": "Ne istiyorsunuz?",
+  "seconds": 2.8
+ },
+ {
+  "language": "tr",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Ne istersiniz?",
+  "say": "Ne istersiniz?",
+  "seconds": 2.9
+ },
+ {
+  "language": "tr",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Ne istiyorsun?",
+  "say": "Ne istiyorsun?",
+  "seconds": 2.8
+ },
+ {
+  "language": "tr",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Ne istersin?",
+  "say": "Ne istersin?",
+  "seconds": 2.9
+ },
+ {
+  "language": "tr",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Ne istiyorsunuz?",
+  "say": "Ne istiyorsunuz?",
+  "seconds": 3.0
+ },
+ {
+  "language": "tr",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Ne istersiniz?",
+  "say": "Ne istersiniz?",
+  "seconds": 2.9
+ },
+ {
+  "language": "uk",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Що ти хочеш?",
+  "say": "Що ти хочеш?",
+  "seconds": 3.5
+ },
+ {
+  "language": "uk",
+  "band": "Basic",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Що ти хочеш?",
+  "say": "Що ти хочеш?",
+  "seconds": 3.0
+ },
+ {
+  "language": "uk",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Що ви хочете?",
+  "say": "Що ви хочете?",
+  "seconds": 2.7
+ },
+ {
+  "language": "uk",
+  "band": "Basic",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Що ви хочете?",
+  "say": "Що ви хочете?",
+  "seconds": 2.7
+ },
+ {
+  "language": "uk",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Що ти хочеш?",
+  "say": "Що ти хочеш?",
+  "seconds": 2.9
+ },
+ {
+  "language": "uk",
+  "band": "Independent",
+  "register": "casual",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Що ти хочеш?",
+  "say": "Що ти хочеш?",
+  "seconds": 3.0
+ },
+ {
+  "language": "uk",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "want",
+  "said": "What do you want?",
+  "raw": "SAY: Що ви хочете?",
+  "say": "Що ви хочете?",
+  "seconds": 2.9
+ },
+ {
+  "language": "uk",
+  "band": "Independent",
+  "register": "formal",
+  "kind": "like",
+  "said": "What would you like?",
+  "raw": "SAY: Що б Ви хотіли?",
+  "say": "Що б Ви хотіли?",
+  "seconds": 3.0
+ }
+]
