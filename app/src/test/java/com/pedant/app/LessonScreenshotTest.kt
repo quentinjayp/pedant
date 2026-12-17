@@ -94,6 +94,23 @@ class LessonScreenshotTest {
     }
 
     @Test
+    fun makeItYours() {
+        val vm = AppViewModel(app)
+        val r = run(vm, "from") { steps -> steps.indexOfFirst { (it as? LessonStep.Learn)?.item?.phraseId == "im-from" } }
+        val item = (r.step as LessonStep.Learn).item
+        vm.showLessonForTest(
+            r,
+            listOf(
+                LessonLine.Start(r.lesson.title),
+                tutor(r.lesson.about),
+                LessonLine.Yours(checkNotNull(item.personal), "Say it in English, and we'll translate it into French."),
+            ),
+            AppViewModel.Learning(item, item.forms, AppViewModel.LearnStage.Yours),
+        )
+        draw("04b-make-it-yours", vm)
+    }
+
+    @Test
     fun tourTried() {
         val vm = AppViewModel(app)
         val r = run(vm, "intro") { 1 }
