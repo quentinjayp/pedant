@@ -250,6 +250,9 @@ separate from the language level (see Levels and scenarios), and every mode work
     - **In Free talk:** what the learner says is recorded and kept for grading, and deleted once
       it's been graded. The pronunciation scorer (GOPT) may run on each recording in a background
       job; the band is then judged either in a background job or in a grading run the learner starts.
+    - **Words from the learner's own language,** once grading works: they could be marked wrong at
+      chosen bands, as part of grading that also judges the grammar. Finding them works (evals/
+      missing_word/judgments.md); judging the grammar of speech with Gemma doesn't yet.
     - **The baseline it has to beat:** logistic regression on the timing features alone. A timing
       composite gave ρ 0.764 for fluency on ICNALE's Global Rating Archive.
     - **Tested on** the Speak & Improve Corpus 2025, never trained on: different speakers, tasks and
