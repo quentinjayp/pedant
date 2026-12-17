@@ -17,7 +17,16 @@ lookups are made: the learner's line on its own, answered with the most likely w
 lines of "<own word> | <word in the language>", or NONE. The app would show them as the note.
 
     python3 tools/missing_word.py hint model.litertlm [codes...]  # writes evals/missing_word/hint/<code>-<band>.json
-    python3 tools/missing_word.py hintsummary
+    python3 tools/missing_word.py hintsummary [hint|examples|twostep]
+
+Two other prompts for the hint, each run the same way:
+- examples: HINT with worked examples (EXAMPLES below), for a speaker of the own language learning
+  Spanish (Italian, for Spanish learned): two own-language words in one line, a name, a brand, a verb.
+- twostep: two requests. The first only lists the own-language words in the line (FIND); then, for
+  each, a second gives the word in the language for it in that sentence (WORD).
+
+    python3 tools/missing_word.py examples model.litertlm [codes...]
+    python3 tools/missing_word.py twostep model.litertlm [codes...]
 
 Claude's judgments of the notes and replies are in evals/missing_word/judgments.md.
 """
@@ -40,6 +49,38 @@ HINT = """You help {anOwn}-speaking learner of {language}. You get a sentence th
 Answer in exactly this format and nothing else, one line for each:
 <the {own} word, as they said it> | <the {language} word>
 If they used no {own} words, answer exactly: NONE"""
+
+
+# Worked examples for the examples prompt: (example language, own language) -> lines and answers.
+EXAMPLES = {
+    ("Spanish", "English"): [("Necesito comprar un umbrella y unos gloves.", "umbrella | paraguas\ngloves | guantes"),
+                             ("Mañana voy a Toronto con mi amiga Sarah.", "NONE"),
+                             ("Ayer vi una película en YouTube con mi hermana.", "NONE"),
+                             ("Quiero aprender a swim este verano.", "swim | nadar")],
+    ("Italian", "English"): [("Devo comprare un umbrella e dei gloves.", "umbrella | ombrello\ngloves | guanti"),
+                             ("Domani vado a Toronto con la mia amica Sarah.", "NONE"),
+                             ("Ieri ho guardato un film su YouTube con mia sorella.", "NONE"),
+                             ("Voglio imparare a swim quest'estate.", "swim | nuotare")],
+    ("Spanish", "French"): [("Necesito comprar un parapluie y unos gants.", "parapluie | paraguas\ngants | guantes"),
+                            ("Mañana voy a Toronto con mi amiga Sarah.", "NONE"),
+                            ("Ayer vi una película en YouTube con mi hermana.", "NONE"),
+                            ("Quiero aprender a nager este verano.", "nager | nadar")],
+}
+
+
+def with_examples(lang_name, own):
+    example = "Italian" if lang_name == "Spanish" else "Spanish"
+    shown = "\n\n".join(f"Sentence: {line}\nAnswer:\n{answer}" for line, answer in EXAMPLES[(example, own)])
+    an = ("an " if own[0] in "AEIO" else "a ") + own
+    return (fill(HINT, lang_name, own) + f"\n\nExamples, for {an} speaker learning {example} (answer the same way for {lang_name}):\n\n" + shown)
+
+
+FIND = """You help {anOwn}-speaking learner of {language}. You get a sentence the learner said in {language}. Where they didn't know a {language} word, they may have used {anOwn} word instead. List each {own} word or phrase used in place of a {language} one, exactly as they said it, one per line. Names of people, places, brands and shows don't count, nor do words {language} itself uses that come from {own}, nor {language} words.
+Answer with only the list, or, if there are none, exactly: NONE"""
+
+WORD = """You help {anOwn}-speaking learner of {language}. You get a sentence the learner said in {language}, and {anOwn} word or phrase in it that they used because they didn't know the {language} one. Give the {language} word or phrase they needed, in the form that fits their sentence.
+Answer in exactly this format and nothing else:
+WORD: <the {language} word or phrase>"""
 
 
 def fill(text, language, own):
@@ -150,16 +191,55 @@ def hint(model, codes):
                       open(f"{OUT}/hint/{code}-{band}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+def ask(engine, greedy, system, message):
+    with engine.create_conversation(system_message=system, sampler_config=greedy) as c:
+        out = c.send_message({"role": "user", "content": message})
+    content = out.get("content")
+    return "".join(x.get("text", "") for x in content if isinstance(x, dict)) if isinstance(content, list) else str(content)
+
+
+def variant(name, model, codes):
+    """The examples or twostep prompt, written like hint's answers ("own | word" lines, or NONE)."""
+    import litert_lm
+    os.makedirs(f"{OUT}/{name}", exist_ok=True)
+    engine = litert_lm.Engine(model, backend=litert_lm.Backend.CPU(), max_num_tokens=4096)
+    greedy = litert_lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0)
+    for code, band, own, lines in cases():
+        if codes and code not in codes:
+            continue
+        name_ = next(l for l in langs if l["code"] == code)["englishName"]
+        rows = []
+        for n, (line, words) in enumerate(lines):
+            started = time.time()
+            if name == "examples":
+                raw = ask(engine, greedy, with_examples(name_, own), f"Sentence: {line}\nAnswer:")
+                steps = {}
+            else:
+                found = ask(engine, greedy, fill(FIND, name_, own), line).strip()
+                listed = [] if found.upper().startswith("NONE") else [w.strip(" -*•\"'") for w in found.splitlines() if w.strip(" -*•\"'")]
+                answers = []
+                for w in listed:
+                    a = ask(engine, greedy, fill(WORD, name_, own), f"Sentence: {line}\n{own} word or phrase: {w}")
+                    m = re.search(r"WORD:\s*(.*)", a)
+                    answers.append(f"{w} | {(m.group(1) if m else a).strip()}")
+                raw = "\n".join(answers) or "NONE"
+                steps = {"found": found}
+            rows.append({"line": line, "own": words, "raw": raw, **steps, "seconds": round(time.time() - started, 1)})
+            print(code, band, n, rows[-1]["seconds"], raw.replace("\n", " / "), flush=True)
+            json.dump({"language": code, "band": band, "own_language": own, "rows": rows},
+                      open(f"{OUT}/{name}/{code}-{band}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 def pairs(raw):
     """The (own word, word) pairs in a hint answer; none for NONE."""
     return [tuple(x.strip() for x in l.split("|", 1)) for l in raw.strip().splitlines() if "|" in l]
 
 
-def hintsummary():
+def hintsummary(folder="hint"):
     tot = {"mixed": 0, "hinted": 0, "named": 0, "extra": 0, "controls": 0, "false": 0, "format": 0, "rows": 0}
     print("| Language | Band | Hint when expected | Words named | Extra words | Hints on controls | Format kept |")
     print("|---|---|---|---|---|---|---|")
-    for f in sorted(glob.glob(f"{OUT}/hint/*-*.json")):
+    for f in sorted(glob.glob(f"{OUT}/{folder}/*-*.json")):
         d = json.load(open(f, encoding="utf-8"))
         c = {"mixed": 0, "hinted": 0, "named": 0, "extra": 0, "controls": 0, "false": 0, "format": 0, "rows": 0}
         for r in d["rows"]:
@@ -183,4 +263,6 @@ def hintsummary():
 
 if __name__ == "__main__":
     {"run": lambda: run(sys.argv[2], sys.argv[3:]), "summary": summary,
-     "hint": lambda: hint(sys.argv[2], sys.argv[3:]), "hintsummary": hintsummary}[sys.argv[1]]()
+     "hint": lambda: hint(sys.argv[2], sys.argv[3:]), "hintsummary": lambda: hintsummary(*sys.argv[2:3]),
+     "examples": lambda: variant("examples", sys.argv[2], sys.argv[3:]),
+     "twostep": lambda: variant("twostep", sys.argv[2], sys.argv[3:])}[sys.argv[1]]()
