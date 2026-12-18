@@ -3111,7 +3111,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val run = lessonRun ?: return
         val file = lessonChatFile(run.language, run.lesson) ?: return
         val chat = LessonChat(lessonChat.toList(), run.lesson.id, run.position, stepStart)
-        viewModelScope.launch(savingDispatcher) { runCatching { chat.save(file) } }
+        viewModelScope.launch(savingDispatcher) {
+            runCatching { chat.save(file) }.onFailure { diagnostics.log("Couldn't save the lesson chat: ${it.message}") }
+        }
     }
 
     /** Shows [beats] of lines: the first now, each of the others when Continue is tapped; then [then]. */
@@ -3317,7 +3319,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         tell(listOf(listOf(
                             LessonLine.Yours(
                                 personal,
-                                "Say it in ${own.englishName}, and we'll translate it into ${run.language.englishName}.",
+                                LessonLine.Yours.how(own.englishName, run.language.englishName),
                             ),
                         )))
                     }
@@ -3379,6 +3381,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             quoted(item.meaning) + (item.register?.takeIf { item.meaning in twice }?.let { " (${it.title.lowercase()})" } ?: "")
         }
         val phrases = if (items.size == 1) "one phrase: ${meanings.first()}" else "${items.size} phrases: ${listed(meanings)}"
+        // A personal phrase is said first in the learner's own language, then translated, and only then heard.
+        val yours = items.filter { it.personal != null }.map { quoted(it.meaning) }
+        val yoursFirst = if (yours.isEmpty()) "" else
+            " For ${listed(yours)}, you'll first say your own in ${own.englishName}, and we'll translate it."
         val after = listOfNotNull(
             when (exercises) {
                 0 -> null
@@ -3391,7 +3397,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             LessonLine.Tutor(run.lesson.about),
             LessonLine.Tutor("You'll learn $phrases."),
             LessonLine.Tutor(
-                "For each one, you'll hear it, then say it, and we'll grade how well you pronounce it. " +
+                "For each one, you'll hear it, then say it, and we'll grade how well you pronounce it.$yoursFirst " +
                     "After that, ${listed(after)}.",
             ),
         )

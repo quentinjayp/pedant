@@ -31,6 +31,9 @@ class LessonYoursEditTest {
     @get:Rule
     val compose = createComposeRule()
 
+    /** The card asking for the learner's own words, as a personal phrase's page shows it. */
+    private val card = LessonLine.Yours("Say your name.", LessonLine.Yours.how("English", "French"))
+
     @Test
     fun ownWordsCanBeDeletedBeforeTheyreTried() {
         val app = RuntimeEnvironment.getApplication()
@@ -41,7 +44,7 @@ class LessonYoursEditTest {
         }.first { it.second.personal != null }
         val steps = LessonMaker.steps(lesson, french, checkNotNull(Lessons.texts(app, "fr")), Lessons.texts(app, "en"))
         val at = steps.indexOfFirst { (it as? LessonStep.Learn)?.item?.phraseId == item.phraseId }
-        val chat = listOf(LessonLine.Tutor("Say your name."), LessonLine.Said("my name is quenton"), LessonLine.Tutor("In French, that's:"))
+        val chat = listOf(card, LessonLine.Said("my name is quenton"), LessonLine.Tutor("In French, that's:"))
         vm.showLessonForTest(
             AppViewModel.LessonRun(french, lesson, steps, at),
             chat,
@@ -58,7 +61,7 @@ class LessonYoursEditTest {
         compose.onNodeWithText("Edit").assertExists()
         compose.onNodeWithText("Delete").performClick()
         compose.waitForIdle()
-        assertEquals(listOf<LessonLine>(LessonLine.Tutor("Say your name.")), vm.lessonChat.toList())
+        assertEquals(listOf<LessonLine>(card), vm.lessonChat.toList())
         assertEquals(AppViewModel.LearnStage.Yours, vm.learning?.stage)
         assertFalse(vm.yoursEditable(1))
     }
@@ -74,7 +77,7 @@ class LessonYoursEditTest {
         val steps = LessonMaker.steps(lesson, french, checkNotNull(Lessons.texts(app, "fr")), Lessons.texts(app, "en"))
         val at = steps.indexOfFirst { (it as? LessonStep.Learn)?.item?.phraseId == item.phraseId }
         val chat = listOf(
-            LessonLine.Tutor("Say your name."),
+            card,
             LessonLine.Said("my name is quenton"),
             LessonLine.Tutor("In French, that's:"),
             LessonLine.Phrase(listOf("Je m'appelle Quenton."), listOf(null), item.register),

@@ -327,8 +327,11 @@ roadmap. Research: docs/research/bands.md, Pre-A1.
     one. Lines from a lesson already left can't be edited.
   - **Asked on its own card** ("Make it yours"), apart from the tutor's lines and the tips: the
     question or instruction in bold ("Which country are you from?", "Which city do you live in?"),
-    then "Say it in <own language>, and we'll translate it into <language>." The model phrase ("I'm
-    from the country of …") isn't shown with it, so it isn't read out as part of the answer.
+    then "Say it as a whole sentence in <own language>, and we'll translate it into <language>." The
+    model phrase ("I'm from the country of …") isn't shown with it, so it isn't read out as part of
+    the answer; "a whole sentence" is so the answer isn't just a name ("Germany"), which would be
+    taught as the phrase. The lesson's opening says these phrases are said first in the learner's
+    own language.
   - **Fixed phrases with a form for each gender** in a gendered language (languages.json's gendered),
     like "enchanté / enchantée" or "je suis fatigué / fatiguée", are written ahead, the man's form
     first: both forms are shown, each labelled ("The speaker is a man or boy", "The speaker is a woman or girl"),

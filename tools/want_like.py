@@ -28,9 +28,21 @@ SENTENCES = {
 }
 
 
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def write(rows):
+    """Writes the rows so far, so a run stopped partway keeps what it has."""
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(rows, f, ensure_ascii=False, indent=1)
+
+
 def main(model):
-    ins = json.load(open(f"{ROOT}/app/src/main/assets/instructions.json", encoding="utf-8"))
-    langs = json.load(open(f"{ROOT}/app/src/main/assets/languages.json", encoding="utf-8"))["languages"]
+    ins = load(f"{ROOT}/app/src/main/assets/instructions.json")
+    langs = load(f"{ROOT}/app/src/main/assets/languages.json")["languages"]
     ask, close = litert_asker(model)
     rows = []
     try:
@@ -48,10 +60,10 @@ def main(model):
                                "said": text, "raw": raw, "say": answer("line", raw), "seconds": round(time.time() - started, 1)}
                         rows.append(row)
                         print(lang["code"], band, register, kind, repr(row["say"]), flush=True)
+            write(rows)
     finally:
         close()
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(rows, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        write(rows)
 
 
 if __name__ == "__main__":

@@ -164,7 +164,8 @@ class LessonTexts(private val phrases: Map<String, Map<Register?, List<String>>>
 /**
  * A phrase as a lesson teaches it: one register of it, with both [forms] when it has a form for
  * each gender, its [meaning] in the learner's own language, and, for a personal one, what to say
- * about themselves ([personal], "Say your name."), in their own language, starting with [meaning].
+ * about themselves ([personal], "Which country are you from?"), in their own language, asked on its
+ * own card without [meaning], the model.
  */
 data class LessonItem(
     val phraseId: String,

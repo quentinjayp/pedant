@@ -3,8 +3,10 @@ package com.pedant.app
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
-/** A line of a lesson's chat: the tutor's, a tip, a phrase taught, or the learner's reply. */
+/** A line of a lesson's chat: the tutor's, a personal phrase's card, a tip, a phrase taught, or the learner's reply. */
 sealed interface LessonLine {
     /** Where a lesson starts in its topic's chat. */
     data class Start(val title: String) : LessonLine
@@ -12,8 +14,16 @@ sealed interface LessonLine {
     /** The tutor's line; [play] is something it says that can be heard again (▶). */
     data class Tutor(val text: String, val play: String? = null) : LessonLine
 
-    /** A personal phrase's card: [ask], what to say about themselves, and [how], in which language. */
-    data class Yours(val ask: String, val how: String) : LessonLine
+    /**
+     * A personal phrase's card ("Make it yours"): [ask], what to say about themselves, and [how], in
+     * which language. The phrase's model ("I'm from the country of …") isn't shown on it.
+     */
+    data class Yours(val ask: String, val how: String) : LessonLine {
+        companion object {
+            /** The card's [how]: a whole sentence in [own], translated into [language] (English names). */
+            fun how(own: String, language: String) = "Say it as a whole sentence in $own, and we'll translate it into $language."
+        }
+    }
 
     /** A tip card: more about how something works. */
     data class Tip(val text: String) : LessonLine
@@ -46,7 +56,7 @@ data class LessonChat(val lines: List<LessonLine>, val lessonId: String?, val po
             .put("stepStart", stepStart)
         val tmp = File(file.path + ".tmp")
         tmp.writeText(o.toString())
-        tmp.renameTo(file)
+        Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
     }
 
     companion object {
@@ -56,11 +66,12 @@ data class LessonChat(val lines: List<LessonLine>, val lessonId: String?, val po
         fun load(file: File): LessonChat? = runCatching {
             if (!file.exists()) return null
             val o = JSONObject(file.readText())
-            val lines = o.getJSONArray("lines").objects().map(::line)
+            val lines = o.getJSONArray("lines").objects().mapNotNull(::line)
             LessonChat(lines, o.optStringOrNull("lessonId"), o.optInt("position"), o.optInt("stepStart"))
         }.getOrNull()
 
-        private fun line(o: JSONObject): LessonLine = when (o.getString("type")) {
+        /** A saved line, or null for a type this build doesn't know (from a later build), which is left out. */
+        private fun line(o: JSONObject): LessonLine? = when (o.getString("type")) {
             "start" -> LessonLine.Start(o.getString("title"))
             "tip" -> LessonLine.Tip(o.getString("text"))
             "yours" -> LessonLine.Yours(o.getString("ask"), o.getString("how"))
@@ -74,14 +85,17 @@ data class LessonChat(val lines: List<LessonLine>, val lessonId: String?, val po
             "learned" -> LessonLine.Learned(
                 o.getJSONArray("phrases").objects().map { it.getJSONArray("forms").strings() to it.getString("meaning") },
             )
-            else -> LessonLine.Tutor(o.getString("text"), o.optStringOrNull("play"))
+            "tutor" -> LessonLine.Tutor(o.getString("text"), o.optStringOrNull("play"))
+            else -> o.optStringOrNull("text")?.let { LessonLine.Tutor(it) }
         }
 
         private fun json(line: LessonLine): JSONObject = when (line) {
             is LessonLine.Start -> JSONObject().put("type", "start").put("title", line.title)
             is LessonLine.Tutor -> JSONObject().put("type", "tutor").put("text", line.text).put("play", line.play)
             is LessonLine.Tip -> JSONObject().put("type", "tip").put("text", line.text)
+            // With a text too, which a build without the card reads as a tutor line.
             is LessonLine.Yours -> JSONObject().put("type", "yours").put("ask", line.ask).put("how", line.how)
+                .put("text", "${line.ask} ${line.how}")
             is LessonLine.Phrase -> JSONObject().put("type", "phrase").put("forms", JSONArray(line.forms))
                 .put("ipa", JSONArray(line.ipa.map { it ?: JSONObject.NULL })).put("register", line.register?.name)
             is LessonLine.Said -> JSONObject().put("type", "said").put("text", line.text)

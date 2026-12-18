@@ -251,8 +251,30 @@ separate from the language level (see Levels and scenarios), and every mode work
       it's been graded. The pronunciation scorer (GOPT) may run on each recording in a background
       job; the band is then judged either in a background job or in a grading run the learner starts.
     - **Words from the learner's own language,** once grading works: they could be marked wrong at
-      chosen bands, as part of grading that also judges the grammar. Finding them works (evals/
-      missing_word/judgments.md); judging the grammar of speech with Gemma doesn't yet.
+      chosen bands, as part of grading that also judges the grammar. Finding them works in typed
+      lines (evals/missing_word/judgments.md); judging the grammar of speech with Gemma doesn't yet.
+      Open problems, from a code review:
+      - **Decisions it would change:** these words are welcome in Free talk (DECISIONS.md,
+        Conversations), as the CEFR counts reaching for one as a strategy, B1 included
+        (docs/research/bands.md); "Reaching for a missing word" (Free talk, above) asks for them.
+        And grading doesn't depend on Gemma (DECISIONS.md, The app: "Partly deterministic"), so
+        Gemma's finding would be an input to the scorer, as under "Gemma, to be explored", not a
+        verdict.
+      - **Speech, not typed lines:** finding them was tested only on typed lines, with English as the
+        own language. With Fast reply on, the speech recognizer garbled the English in all 8 mixed
+        sentences tested (DECISIONS.md), so it needs a test on transcripts of mixed speech, and with
+        other own languages.
+      - **Good enough for a hint, not a penalty:** the two-step prompt flagged Netflix on 17 of 82
+        lines with nothing to flag, and the first prompt missed the second of two words in 15 of 20.
+        Marking wrong needs its false fails measured, word by word.
+      - **Pronunciation:** the expected sounds come from the transcript, read in the language
+        learned, so an own-language word would score as mispronounced at every band; it has to be
+        left out of the pronunciation score wherever it isn't marked wrong.
+      - **Grammar:** the band scorer's inputs above have none, and the number of grammar corrections
+        isn't used to judge the band (DECISIONS.md, Progress).
+      - **The transcript graded:** the learner's line can be edited before grading, and Gemma's
+        spelling correction once wrote English "is" for French "est" (DECISIONS.md), so the check
+        needs the transcript as heard, compared with Omnilingual's.
     - **The baseline it has to beat:** logistic regression on the timing features alone. A timing
       composite gave ρ 0.764 for fluency on ICNALE's Global Rating Archive.
     - **Tested on** the Speak & Improve Corpus 2025, never trained on: different speakers, tasks and

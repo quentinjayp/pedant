@@ -48,8 +48,8 @@ phrases (the shapes are teaching methods, borrowed; the content is Pedant's):
   for a language with a formal "you".
 
 **Personal phrases** (your name, age, where you're from) start differently: the lesson
-asks the learner to say it about themselves in their own language ("Say your name: My name is…"),
-Gemma translates it, as Repeat word does, and steps 2 to 4 follow with their own phrase.
+asks the learner to say it about themselves in their own language, on its own "Make it yours" card
+that shows the question ("Which country are you from?") without the model phrase, Gemma translates it, as Repeat word does, and steps 2 to 4 follow with their own phrase.
 
 **The quiz** at the end asks for each of the lesson's tasks from memory, with nothing shown: "Give me
 a greeting", "Ask how much something costs". The answer is graded on pronunciation:
