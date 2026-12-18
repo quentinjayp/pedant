@@ -18,8 +18,13 @@ separate from the language level (see Levels and scenarios), and every mode work
     translated only if it's tapped. The two-step prompt's second step in evals/missing_word (the
     word and its sentence, translated) is the nearest test: mostly right, with rare words (lawnmower
     in 6 languages) and Greek and Serbian the weak spots.
+    - **Swap:** the word bubble has a Swap button that puts the word in the language into your line
+      in place of the English one. The swapped word is left out of the pronunciation score, since it
+      wasn't said in the language. Each swap is kept with the line, as a word reached for in your own
+      language: one of the band scorer's inputs, nothing more. The learner isn't told it counts
+      against them.
   - **Open, for both:** at B1–B2, reaching for a word in your own language may count as wrong,
-    which affects one or both of these.
+    which affects one or both of these. With Swap, it's weighed only in the band rating.
   - **Tutor's note.** After you say something, and before the tutor's reply, a correction or
     clarification of what you said is shown, perhaps as its own card in the conversation called
     "Tutor's note". The tutor then replies as normal.
