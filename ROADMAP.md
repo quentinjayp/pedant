@@ -11,6 +11,15 @@ separate from the language level (see Levels and scenarios), and every mode work
   straight to the tutor, with nothing to repeat. Still to come:
   - **Reaching for a missing word.** Say a sentence in the language with the one word you don't
     know in English, and get back just that word.
+  - **Tapping a word from your own language.** In your own line, tap a word you said in English
+    to get it in the language, as the word bubble does for the language's words. Gemma is told to
+    translate the word into the language if it isn't in it already. Only the words tapped are
+    translated, so the learner, not Gemma, picks out the English ones; a name such as Netflix is
+    translated only if it's tapped. The two-step prompt's second step in evals/missing_word (the
+    word and its sentence, translated) is the nearest test: mostly right, with rare words (lawnmower
+    in 6 languages) and Greek and Serbian the weak spots.
+  - **Open, for both:** at B1–B2, reaching for a word in your own language may count as wrong,
+    which affects one or both of these.
   - **Tutor's note.** After you say something, and before the tutor's reply, a correction or
     clarification of what you said is shown, perhaps as its own card in the conversation called
     "Tutor's note". The tutor then replies as normal.
