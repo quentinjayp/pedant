@@ -1215,6 +1215,48 @@ have some birthday cake?" and "How do you spell that?".
 lesson all the same, through which greeting or goodbye to use ("hi" or "hello", "bye" or "goodbye",
 "Good afternoon") and how to give your name. In French it's also "tu" and "vous".
 
+### Open courses, and studies on structuring lessons
+
+Looked up 2026-12-21, from search results; the full papers weren't read, and each course's licence
+is to be confirmed on its own page before use.
+
+**Courses that are open or in the public domain:**
+- **FSI (US Foreign Service Institute) courses:** generally treated as public domain, as works of
+  the US government. Full courses, mostly from the 1960s–70s, for French, German, Spanish, Italian,
+  Portuguese and others. Mostly hosted by third parties rather than FSI, so each copy's completeness
+  isn't verified.
+  - https://fsi-language-courses.org/
+  - French Basic (Revised), digitised: https://dominik-peters.de/fsi/
+  - Clozemaster's digitised copies: https://www.clozemaster.com/fsi-courses
+- **Peace Corps manuals:** often in the public domain, but not all. Live Lingua hosts only those that
+  say they are, and mostly in languages outside Pedant's 25.
+  https://live-lingua-docs.helpscoutdocs.com/article/32-what-is-the-live-lingua-project
+- **COERLL (University of Texas at Austin) open textbooks:** *Français interactif* (French, CC BY), a
+  first-year course in use since 2004; *Trayectos* (Spanish, beginners), listed as CC BY-SA.
+  - https://coerll.utexas.edu/coerll/materials/license/cc-by/
+  - Open Textbook Library, languages: https://open.umn.edu/opentextbooks/subjects/languages
+
+**Studies on how to structure lessons:**
+- **Nation's four strands:** a course splits its time roughly evenly between meaning-focused input
+  (listening, reading), meaning-focused output (speaking, writing), language-focused learning
+  (deliberate study, no more than about a quarter of the time) and fluency development (using what's
+  already known). Newton (2024) notes that courses rarely achieve the balance.
+  - https://core.ac.uk/download/357330216.pdf
+  - *Language Curriculum Design*: https://moodle.swarthmore.edu/pluginfile.php/1070718/mod_folder/intro/Language%20Curriculum%20Design.pdf
+- **Spaced practice:** Kim and Webb (2022, *Language Learning* 72(1), 269–319), a meta-analysis of 48
+  experiments (3,411 learners): spacing had a medium-to-large effect; short gaps matched long ones on
+  immediate tests but did worse on delayed ones.
+  https://eld.bl.uk/catalog/100152978253_0x000001
+- **Retrieval over re-exposure:** recalling a phrase from memory taught it better than having
+  attention drawn to it again (Boone and Eyckmans, *VIAL*).
+  https://revistas.uvigo.es/index.php/vial/article/download/1463/1437
+- **Retrieval for fluency:** spaced retrieval of whole phrases (formulaic sequences), after teaching
+  them, gave longer runs of speech a week later (Baleghizadeh and Shafeie, 2019, intermediate
+  learners). https://doaj.org/article/0a68cdfb2e0a4ee69f508431a74b8596
+- **At A1:** a 2025 case study of spaced retrieval practice with Spanish-speaking A1 adults learning
+  English, on vocabulary and oral fluency (*Frontiers in Education*).
+  https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2025.1715111/full
+
 ## Judging speaking against the bands
 
 For the progress being worked out (see DECISIONS.md, Progress): a test to pass a band, and judging
