@@ -24,7 +24,7 @@ competences (pages 130–142), and Appendix 3 (pages 183–185).
 Most scales also have "plus" levels (A2+, B1+, B2+) printed within the level above them. They're
 counted with their level here, which makes no difference at band level.
 
-The Companion Volume also has a Pre-A1 level, below the bands, in [Pre-A1](#pre-a1).
+The Companion Volume also has a level below the bands, Pre-A1, called A0 here: see [A0](#a0).
 
 ## The scales that concern Pedant
 
@@ -871,11 +871,11 @@ Vocabulary range, pages 130–131).
 - **Where the language is spoken:** the themes are the same for every language. Gemma sets each
   scene where the language is spoken (task 9).
 
-## Pre-A1
+## A0
 
-Research for the roadmap's "Investigate sentence starters (Pre-A1)", with French (France) as the one
+Research for the roadmap's "Investigate sentence starters (A0)", with French (France) as the one
 language studied. France has its own level for the very start of learning, A1.1, so French has more
-published Pre-A1 material than most languages.
+published A0 material than most languages.
 
 ### Sources
 
@@ -902,7 +902,7 @@ Not read: the Council of Europe's own A1.1 documents (rm.coe.int blocks automate
 (lire-et-ecrire.be, which didn't download). The English *Breakthrough* specification (A1) was never
 published.
 
-### What Pre-A1 is
+### What A0 is
 
 The CEFR 2001 already described a band below A1 (quoted in the Companion Volume, page 37):
 
@@ -941,7 +941,7 @@ booklet puts A1.1 listening at "environ 300 mots" (about 300 words), against abo
 
 ### The speaking descriptors
 
-The Companion Volume's Pre-A1 descriptors for speaking:
+The Companion Volume's A0 descriptors for speaking:
 
 - **Overall oral production** (page 62): "Can produce short phrases about themselves, giving basic
   personal information (e.g. name, address, family, nationality)."
@@ -974,7 +974,7 @@ The Companion Volume's Pre-A1 descriptors for speaking:
 - **Fluency** (page 142): "Can manage very short, isolated, rehearsed utterances using gesture and
   signalled requests for help when necessary."
 
-No Pre-A1 descriptors: Planning (page 69), Turntaking (page 88), Co-operating and Asking for
+No A0 descriptors: Planning (page 69), Turntaking (page 88), Co-operating and Asking for
 clarification (page 89), Phonological control (page 133), Sociolinguistic appropriateness (page 137).
 
 ### The French A1.1 descriptors
@@ -1046,7 +1046,7 @@ someone accepts or refuses, a public announcement.
 
 ### What the sources agree on
 
-Every source that lists Pre-A1 or A1.1 speaking has these:
+Every source that lists A0 or A1.1 speaking has these:
 - greeting and saying goodbye;
 - yes, no, please, thank you, excuse me, sorry;
 - saying one's name, and the basic personal details: age, where one is from, where one lives;
@@ -1057,10 +1057,10 @@ Most have these:
 - asking what something is (Companion Volume, Paris);
 - saying how one feels (Companion Volume, Paris);
 - asking how someone is (DGLFLF, Paris; the Companion Volume has it at A1);
-- asking the way, or where something is (Paris, LMU; not in the Companion Volume's Pre-A1);
+- asking the way, or where something is (Paris, LMU; not in the Companion Volume's A0);
 - saying one doesn't understand, and asking for a repeat or for slower speech (Paris, DELF Prim; the
   Companion Volume's Fluency descriptor has "signalled requests for help", and its Asking for
-  clarification scale has no Pre-A1 descriptor).
+  clarification scale has no A0 descriptor).
 
 None of the sources has a list of ten phrases. The CEFR 2001's six "useful objectives for beginners"
 are the nearest, and are tasks, not phrases. The French sources are lists of tasks too ("je peux
@@ -1164,7 +1164,7 @@ voicemail). It calls A1.1 "une étape très symbolique" (a very symbolic step), 
 importante" (an important first step). fide likewise teaches through scenarios from everyday life,
 chosen with the learners.
 
-**Pre-A1 in fide.** fide has no descriptors or training material for a level below A1. Its rating
+**A0 in fide.** fide has no descriptors or training material for a level below A1. Its rating
 grid and reference films start at A1 ("Les 24 films illustrent des performances linguistiques à
 partir du niveau A1"), and its test is for A1 to B1, where "<A1" is only a result below the lowest
 level.
@@ -1186,7 +1186,7 @@ so its beginner courses were read for how they handle formal and informal at the
   https://www.oup.es/wp-content/uploads/2024/10/EF4e-A1-TG-unit-1.pdf
 - **Headway Elementary** (Oxford, 5th edition), teacher's guide, unit 1 "Nice to meet you!".
   https://www.oup.es/wp-content/uploads/2024/07/HW5e-Elementary-TG-unit1.pdf
-- **Cambridge English Pre A1 Starters** (an exam at Pre-A1, for children), the handbook for teachers.
+- **Cambridge English Pre A1 Starters** (an exam at A0, for children), the handbook for teachers.
   https://www.cambridgeenglish.org/es/Images/young-learners-handbook-2024.pdf
 
 **English File Beginner, the first lesson** ("A cappuccino, please", in a coffee shop where people are

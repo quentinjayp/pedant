@@ -6,6 +6,8 @@ how Pedant uses it. Words in *italics* have their own entry.
 
 ## A
 
+- **A0.** Pedant's name for the CEFR's level below A1, which the CEFR calls Pre-A1: learners with a
+  few words and phrases. Pedant's lessons are planned around it; see docs/plans/a0-lessons.md.
 - **A1, A2, B1, B2, C1, C2.** The six *CEFR* levels, from beginner (A1) to mastery (C2). "Plus" levels
   (A2+, B1+, B2+) sit between some of them. Pedant groups them into *bands*.
 - **Accentedness.** How strongly a listener hears the influence of the speaker's own language. It's
@@ -343,8 +345,6 @@ how Pedant uses it. Words in *italics* have their own entry.
 - **Posteriors.** The probabilities a recognizer gives each symbol in each frame. docs/research/stt.md
   calls them ZIPA's scores in every frame. GOP is computed from them; Pedant now uses only the top one
   per frame.
-- **Pre-A1.** The CEFR's level below A1, for learners with a few words and phrases. Pedant's lessons
-  are planned around it; see docs/plans/pre-a1-lessons.md.
 - **Probability of yes.** For a yes-or-no question, the probability Gemma gives to answering "yes",
   read from the engine rather than from the word Gemma writes. It gives a score rather than a bare
   answer. Pedant's band test plans to use it for "B1 or above".

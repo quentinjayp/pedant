@@ -1,13 +1,13 @@
-# Plan: Pre-A1 lessons
+# Plan: A0 lessons
 
-The plan for ROADMAP.md's "Investigate LLM and/or non-LLM backed guided lessons for pre-A1", broken
-into tasks. Built, but for task 4 (see Tasks). It follows the decisions in DECISIONS.md, "Pre-A1
+The plan for ROADMAP.md's "Investigate LLM and/or non-LLM backed guided lessons for A0", broken
+into tasks. Built, but for task 4 (see Tasks). It follows the decisions in DECISIONS.md, "A0
 lessons", whose "As built" lists the judgement calls made in building it, and the research in
-docs/research/bands.md, "Pre-A1".
+docs/research/bands.md, "A0".
 
 ## Context
 
-Pre-A1 is "a 'milestone' halfway towards Level A1", where the learner "relies upon a repertoire of
+A0 is "a 'milestone' halfway towards Level A1", where the learner "relies upon a repertoire of
 words and formulaic expressions" (CEFR Companion Volume, page 243). Courses start there with a "unit 0"
 of greetings, names, numbers and days, then go on to everyday tasks. The lessons teach those phrases
 directly: the learner hears a phrase and says it back, rather than saying it in their own language

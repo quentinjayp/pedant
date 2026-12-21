@@ -8,9 +8,9 @@ import java.text.Normalizer
 import kotlin.random.Random
 
 /**
- * The Pre-A1 lessons: topics, their lessons, and each lesson's phrases and quiz, from
+ * The A0 lessons: topics, their lessons, and each lesson's phrases and quiz, from
  * assets/lessons.json (the English source, written for Pedant), with each language's phrases in
- * assets/lessons/<code>.json. See docs/plans/pre-a1-lessons.md.
+ * assets/lessons/<code>.json. See docs/plans/a0-lessons.md.
  */
 data class LessonTopic(val id: String, val title: String, val lessons: List<Lesson>)
 
